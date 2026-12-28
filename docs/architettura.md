@@ -34,7 +34,7 @@ Solo con TV, da 3 a 8 giocatori. Superano la stessa suite di sicurezza degli alt
 - **Invenzioni Assurde** (`games/pitch-night`): si scrive un problema, si disegna l'invenzione per il problema di un altro e si vende quella di un terzo. Poi cinque gettoni a testa, mai sulla propria.
 - **Frasi Rubate** (`games/stolen-words`): tre domande innocue, poi due scomode a cui si risponde solo con parole scritte dagli altri.
 - I duelli dei due giochi stanno in `packages/sdk/src/duel.ts`; schermate comuni in `packages/ui/src/duel` e `waiting`.
-- Prova in stanza vera: `e2e/browser/duels-and-pitches.spec.ts`.
+- Prova in stanza vera, in otto: `e2e/browser/duels-and-pitches.spec.ts`.
 - `useArrivals` vuole la lista della vista così com'è: una copia nuova a ogni disegno manda la TV in ciclo e la svuota.
 
 ## Regole dei giochi
@@ -51,7 +51,7 @@ Nella corsa finale di Si Salvi Chi Sa, `ui/Race.tsx` disegna un solo tratto di m
 - La nave si inclina e l'acqua sale con le domande (`ui/Ship.tsx`); dal 60% del naufragio la musica passa da `tension` a `panic`, creata da `make-music.mjs`.
 - Il tempo di «trattieni il fiato» e della presa è misurato sul telefono.
 - Il VIP sceglie le domande nella stanza (`RoomOptions.topic`). «Strane» usa i pacchetti `facts` di Contaballe, con la stessa memoria delle frasi già viste; «Cultura generale» usa i pacchetti `trivia` in `packs/lifeboat`. La scelta passa da `GameDefinition.contentKindFor`.
-- Mancano ancora i test del gioco e la sua stanza salvata (`pnpm saved-rooms`).
+- Test: regole, sfide, corsa e schermate in `games/lifeboat/src`; suite di sicurezza e stanza salvata come gli altri giochi. `e2e/browser/lifeboat.spec.ts` gioca due partite vere: in otto con le domande strane, in tre veloce con la cultura generale. I telefoni leggono dai messaggi della TV che cosa c'è sullo schermo (`e2e/browser/lifeboat.ts`).
 
 ## Frasi già viste
 La memoria vale per tutte le stanze: tabella `played_content` (migrazione `0004`), letta e scritta da `apps/worker/src/played.ts`. Una frase torna solo quando i pacchetti accesi non ne hanno abbastanza di nuove. Se la lettura fallisce, vale la memoria della singola stanza. È pensata per un solo gruppo: con più gruppi andrebbe divisa.

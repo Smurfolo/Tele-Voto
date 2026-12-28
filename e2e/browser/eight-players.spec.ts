@@ -1,5 +1,5 @@
-// A full room: eight phones and a TV play Real or Nah and Doodle Bluff to the final scores. On the
-// way one phone reloads and another closes its tab and comes back in a new one.
+// A full room: eight phones and a TV play Real or Nah, Doodle Bluff, Most Likely To and Sketch Phone to the final
+// scores. On the way one phone reloads and another closes its tab and comes back in a new one.
 import { expect, test, type Page } from "@playwright/test";
 import { shownCount } from "../../games/doodle-bluff/src/state";
 import { drawOneStroke } from "./doodle-bluff";
@@ -14,10 +14,13 @@ import {
   type Phone,
 } from "./harness";
 import { assertLayout } from "./layout-check";
+import { playOneRound } from "./most-likely-to";
 import { playOneFact } from "./real-or-nah";
+import { playSketchPhone } from "./sketch-phone";
 
 const NAMES = ["Ava", "Ben", "Cleo", "Dan", "Eli", "Fay", "Gus", "Hana"];
 const FACTS_PER_GAME = 6;
+const PROMPTS_PER_GAME = 10;
 const PHASE_MS = 45_000;
 
 test.setTimeout(600_000);
@@ -58,6 +61,33 @@ test("eight phones play a full Real or Nah game, with a reload and a reopened ta
   await expect(reopened.page.getByLabel("Your lie")).toBeVisible({ timeout: PHASE_MS });
   await repeat(FACTS_PER_GAME - 1, () => playOneFact(tv, phones));
 
+  await expectEveryoneScored(tv);
+  await Promise.all(phones.map((phone) => phone.context.close()));
+});
+
+test("eight phones play a full Most Likely To game", async ({ page: tv, browser }) => {
+  const code = await startRoom(tv);
+  await expectTvLobby(tv, code);
+  const phones = await joinPhones(browser, tv, code, NAMES);
+  await startWithEight(phones, "Most Likely To");
+  let prompt = 0;
+  await repeat(PROMPTS_PER_GAME, async () => {
+    prompt += 1;
+    await expect(tv.getByText(`Prompt ${prompt} of ${PROMPTS_PER_GAME}`)).toBeVisible({ timeout: PHASE_MS });
+    await playOneRound(tv, phones);
+  });
+  await expectEveryoneScored(tv);
+  await Promise.all(phones.map((phone) => phone.context.close()));
+});
+
+test("eight phones play a full Sketch Phone game", async ({ page: tv, browser }) => {
+  // Eight chains, each replayed link by link and voted on.
+  test.setTimeout(900_000);
+  const code = await startRoom(tv);
+  await expectTvLobby(tv, code);
+  const phones = await joinPhones(browser, tv, code, NAMES);
+  await startWithEight(phones, "Sketch Phone");
+  await playSketchPhone(tv, phones, { artists: new Set(["Ava"]) });
   await expectEveryoneScored(tv);
   await Promise.all(phones.map((phone) => phone.context.close()));
 });

@@ -107,8 +107,9 @@ const LABEL: CSSProperties = {
  * long one row's lie or name runs. A grid per row cannot do that, and fixed pixel widths only
  * do it until a 40-character lie, eight fooled avatars or an Italian heading turns up.
  */
-function liesGrid(density: TableDensity): CSSProperties {
+function liesGrid(density: TableDensity): CSSProperties & Record<"--opg-row-tracks", string> {
   return {
+    "--opg-row-tracks": ROW_TRACKS,
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 250px) minmax(0, 270px) auto",
     columnGap: 16,
@@ -117,10 +118,13 @@ function liesGrid(density: TableDensity): CSSProperties {
   };
 }
 
+/** The same columns at fixed widths, for a browser whose rows cannot share the table's. */
+const ROW_TRACKS = "minmax(0, 1fr) 136px minmax(0, 250px) minmax(0, 270px) 110px";
+
+/** Goes with the `opg-table-row` class, which gives the row its columns. */
 const ROW_SPAN: CSSProperties = {
   gridColumn: "1 / -1",
   display: "grid",
-  gridTemplateColumns: "subgrid",
   alignItems: "center",
 };
 
@@ -410,7 +414,7 @@ const HEADER_CELL: CSSProperties = {
 
 function LiesHeader({ t }: { t: Dictionary }) {
   return (
-    <div style={{ ...ROW_SPAN, padding: "0 20px" }}>
+    <div className="opg-table-row" style={{ ...ROW_SPAN, padding: "0 20px" }}>
       <div style={HEADER_CELL}>{t.realOrNah.colLie}</div>
       <div />
       <div style={HEADER_CELL}>{t.realOrNah.colWrittenBy}</div>
@@ -544,7 +548,7 @@ function RemovedLieRow({
   t: Dictionary;
 }) {
   return (
-    <FxIn live={live} preset="slideIn" style={rowStyle(true, false, density)}>
+    <FxIn live={live} preset="slideIn" className="opg-table-row" style={rowStyle(true, false, density)}>
       <div
         style={{
           fontSize: density.fontSize,
@@ -590,6 +594,7 @@ function FoolerRow({
     <FxIn
       live={lie.progress.live.in}
       preset="slideIn"
+      className="opg-table-row"
       style={rowStyle(false, lie.index % 2 === 1, density)}
     >
       <LieText text={lie.text} density={density} />
@@ -622,7 +627,7 @@ function FoolerRow({
 
 function DudRow({ lie, players, live, density, t }: RowProps & { lie: RonFooledLie; live: boolean }) {
   return (
-    <FxIn live={live} preset="tapeOn" style={rowStyle(true, false, density)}>
+    <FxIn live={live} preset="tapeOn" className="opg-table-row" style={rowStyle(true, false, density)}>
       <LieText text={lie.text} density={density} />
       <Stamp size={density.stampSize} tilt={-6}>
         {t.realOrNah.nahStamp}

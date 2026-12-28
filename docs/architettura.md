@@ -58,3 +58,11 @@ La memoria vale per tutte le stanze: tabella `played_content` (migrazione `0004`
 
 ## Nome
 «Tele-Voto!» è in `packages/i18n/src/*/join.ts` (`brand`), `apps/web/index.html`, nel manifest e in `keepsake-layout.ts`. Gli indirizzi e `og-image.png` sono ancora quelli originali: da cambiare alla pubblicazione.
+
+## Smart TV meno recenti
+Una TV tiene il browser con cui è uscita: le Samsung del 2022 hanno Chromium 85, le LG del 2022 il 87. Tre punti le fanno funzionare:
+- `build.target` in `apps/web/vite.config.ts` traduce la sintassi recente.
+- `apps/web/src/older-browsers.ts` aggiunge le funzioni che mancano (`at`, `Object.hasOwn`, `Intl.Segmenter`, lo stile `inset`). `main.tsx` lo esegue e solo dopo importa `start.tsx`: un import normale partirebbe troppo tardi e la pagina resterebbe bianca.
+- Le righe delle tabelle «Le balle» usano la classe `opg-table-row`: `subgrid` dove esiste (Chromium 117), altrimenti le colonne fisse in `--opg-row-tracks`.
+
+Provato con Chromium 85 e 94 veri: tutti i giochi partono senza errori. Su questi browser mancano alcune animazioni (`translate`, `scale` e `rotate` separati arrivano con Chromium 104).

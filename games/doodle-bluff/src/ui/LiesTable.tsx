@@ -13,8 +13,9 @@ import { fooledAvatarSize } from "./reveal-layout";
 import type { RevealDensity } from "./reveal-layout";
 
 /** Title, NAH, written by, fooled, points. Rows are subgrids of it, so the columns line up. */
-function gridStyle(density: RevealDensity): CSSProperties {
+function gridStyle(density: RevealDensity): CSSProperties & Record<"--opg-row-tracks", string> {
   return {
+    "--opg-row-tracks": ROW_TRACKS,
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, max-content) minmax(0, 236px) auto",
     columnGap: 14,
@@ -23,10 +24,13 @@ function gridStyle(density: RevealDensity): CSSProperties {
   };
 }
 
+/** The same columns at fixed widths, for a browser whose rows cannot share the table's. */
+const ROW_TRACKS = "minmax(0, 1fr) 136px 210px 236px 110px";
+
+/** Goes with the `opg-table-row` class, which gives the row its columns. */
 const ROW_SPAN: CSSProperties = {
   gridColumn: "1 / -1",
   display: "grid",
-  gridTemplateColumns: "subgrid",
   alignItems: "center",
 };
 
@@ -78,7 +82,7 @@ function LieTableRow({ title, index, live, players, density }: { title: DoodleFo
   const { t } = useLocale();
   const dud = title.fooledIds.length === 0;
   return (
-    <FxIn live={live} preset="slideIn" style={rowStyle(dud, index, density)}>
+    <FxIn live={live} preset="slideIn" className="opg-table-row" style={rowStyle(dud, index, density)}>
       <div style={{ minWidth: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
         <div dir="auto" style={{ maxWidth: "100%", fontSize: density.lieText, fontWeight: 700, lineHeight: 1.12, overflowWrap: "anywhere" }}>{title.text}</div>
         <PickStamp title={title} size={28} />
@@ -95,7 +99,7 @@ function LieTableRow({ title, index, live, players, density }: { title: DoodleFo
 
 function HeaderRow({ t }: { t: Dictionary }) {
   return (
-    <div style={{ ...ROW_SPAN, padding: "0 22px" }}>
+    <div className="opg-table-row" style={{ ...ROW_SPAN, padding: "0 22px" }}>
       <div style={QUIET}>{t.doodleBluff.colTitle}</div>
       <div />
       <div style={QUIET}>{t.doodleBluff.colWrittenBy}</div>

@@ -163,6 +163,25 @@
   --opg-next-bar-h: 84px;
 }
 
+/* A screen's title takes focus on each new phase so a screen reader starts there. Nobody can act on
+   it, so it shows no ring: with a TV remote it would otherwise be drawn round every title. */
+.opg-root [tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* A row of a TV table, on the table's own columns. TV browsers before Chromium 117 have no subgrid:
+   there each row lays out the tracks its table names in --opg-row-tracks. */
+.opg-table-row {
+  grid-template-columns: var(--opg-row-tracks);
+  column-gap: inherit;
+}
+
+@supports (grid-template-columns: subgrid) {
+  .opg-table-row {
+    grid-template-columns: subgrid;
+  }
+}
+
 button.opg-reset {
   font: inherit;
   color: inherit;

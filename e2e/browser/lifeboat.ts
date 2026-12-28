@@ -29,7 +29,10 @@ export function recordTv(tv: Page): LifeboatHostView[] {
   const views: LifeboatHostView[] = [];
   tv.on("websocket", (socket) => {
     socket.on("framereceived", ({ payload }) => {
-      const message = JSON.parse(String(payload));
+      const text = String(payload);
+      // The room answers a keep-alive with a bare word.
+      if (!text.startsWith("{")) return;
+      const message = JSON.parse(text);
       if (message.t === "state" && message.view.game?.id === "lifeboat") views.push(lifeboatHostViewSchema.parse(message.view.game.view));
     });
   });
@@ -47,7 +50,14 @@ export interface Player {
 export interface Table {
   views: readonly LifeboatHostView[];
   answers: ReadonlyMap<string, string>;
+  /** The scenes looked at so far. Nobody plays one before that, or it could be gone unseen. */
+  checked: ReadonlySet<string>;
   isOver: () => boolean;
+}
+
+/** One name for every screen the TV has: the phase, whether it is the race, and the challenge. */
+export function sceneOf({ phase, isRace, challenge }: LifeboatHostView): string {
+  return [phase, isRace ? "race" : "sea", challenge?.type ?? ""].join(" ").trim();
 }
 
 interface Turn extends Player {
@@ -145,10 +155,11 @@ const MOVES: readonly Move[] = [
 export async function playPhone(player: Player, table: Table): Promise<void> {
   const { page } = player.phone;
   if (table.isOver()) return;
-  const view = table.views.at(-1);
   const asked = await Promise.all(MOVES.map((move) => move.asks(page).isVisible().catch(() => false)));
+  // Read after the phone, which hears of a new scene no earlier than the TV does.
+  const view = table.views.at(-1);
   const move = MOVES[asked.indexOf(true)];
-  if (view !== undefined) await move?.play({ ...player, page, view, table }).catch(() => undefined);
+  if (view !== undefined && table.checked.has(sceneOf(view))) await move?.play({ ...player, page, view, table }).catch(() => undefined);
   await page.waitForTimeout(LOOK_AGAIN_MS).catch(() => undefined);
   await playPhone(player, table);
 }

@@ -32,7 +32,8 @@ export const SABOTAGE_POINTS = 50;
 export const BITE_POINTS = 100;
 export const SAVED_POINTS = 500;
 
-/** How long the shoal is on screen, and how long each signal of the sequence is. */
+/** The warning before the shoal, how long it is on screen, and how long each signal of the sequence is. */
+export const SHOAL_LEAD_MS = 3_000;
 export const SHOAL_SHOWN_MS = 6_000;
 export const SIGNAL_LEAD_MS = 1_500;
 export const SIGNAL_MS = 1_000;

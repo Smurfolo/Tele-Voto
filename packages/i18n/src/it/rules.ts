@@ -51,7 +51,7 @@ export const rules: Dictionary["rules"] = {
     step1: "Scrivete un problema assurdo. Qualcun altro dovrà risolverlo.",
     step2: "Inventate un aggeggio per il problema ricevuto: disegno e nome.",
     step3: "Vendete a voce l'aggeggio di un altro, poi investite cinque gettoni.",
-    points: "Ogni gettone sulla tua invenzione: 200. Su quella che hai venduto: 100.",
+    points: "Ogni gettone sulla tua invenzione: 200. Su quella che hai venduto: 100. La più finanziata: 500 in più.",
     tip: "Non puoi investire sulla tua invenzione, né dire agli altri qual è.",
   },
   stolenWords: {
@@ -65,7 +65,7 @@ export const rules: Dictionary["rules"] = {
     step1: "Rispondete al quiz. Chi sbaglia finisce in acqua.",
     step2: "In acqua c'è un minigioco per risalire. Chi è a bordo vi sabota.",
     step3: "Alla fine si corre alla scialuppa: ogni risposta giusta avvicina.",
-    points: "Risposta giusta: 100, o 50 in acqua. Arrivare alla scialuppa: 500.",
+    points: "Risposta giusta: 100, o 50 in acqua. Risalire o sabotare: 50. Mordere: 100. Arrivare alla scialuppa: 500.",
     tip: "Due minigiochi persi di fila e sei uno squalo: nella corsa, raggiungi qualcuno e gli rubi il posto.",
   },
 };

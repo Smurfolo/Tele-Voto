@@ -9,6 +9,7 @@ export const lifeboat = {
   inWater: "In the water",
   boatZone: "Lifeboat",
   strokesLeft: { one: "One stroke to the lifeboat", other: "{count} strokes to the lifeboat" },
+  shoalWatch: "Eyes up here: count the fish before they go",
   shoalGone: "They are gone! How many were there?",
   signalsWatch: "Watch closely…",
   signalsGo: "Now tap them in the same order",

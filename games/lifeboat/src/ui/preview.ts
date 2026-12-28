@@ -1,7 +1,7 @@
 // Sample Lifeboat screens for the dev gallery and the layout suite, all of them the worst case.
 import type { PreviewMoment, PreviewStep } from "@opg/ui";
 import { hostPreview, phonePreview, PREVIEW_IDS, PREVIEW_NOW, PREVIEW_TOTALS } from "@opg/ui/preview";
-import { REVEAL_MS, SHOAL_SHOWN_MS, type Fish, type LifeboatHostView, type LifeboatPlayerView } from "../state";
+import { REVEAL_MS, SHOAL_LEAD_MS, SHOAL_SHOWN_MS, type Fish, type LifeboatHostView, type LifeboatPlayerView } from "../state";
 import { phoneChallenge } from "../views";
 
 /** Wider than any question we ship: the odd ones come from Contaballe's packs. */
@@ -68,8 +68,9 @@ export const lifeboatPreviews = [
   tv("reveal, one fell", { ...REVEAL, picks: { ...PICKS, p1: 0, p2: 0, p4: 0 }, fallen: ["p1"] }, true),
   tv("reveal, bite", { ...RACE, phase: "reveal", correct: 0, source: REVEAL.source, picks: PICKS, doneIds: [], sharks: ["p2", "p7"], bites: [{ shark: "p5", prey: "p2" }] }, true),
   tv("reveal, race", { ...RACE, phase: "reveal", correct: 0, source: REVEAL.source, picks: PICKS, doneIds: [] }, true),
-  tv("challenge, shoal", { ...SWIM, challenge: shoal }),
-  tv("challenge, shoal gone", { ...SWIM, challenge: { ...shoal, startedAt: PREVIEW_NOW - SHOAL_SHOWN_MS - 1000 } }),
+  tv("challenge, shoal, get ready", { ...SWIM, challenge: shoal }),
+  tv("challenge, shoal", { ...SWIM, challenge: { ...shoal, startedAt: PREVIEW_NOW - SHOAL_LEAD_MS - 1000 } }),
+  tv("challenge, shoal gone", { ...SWIM, challenge: { ...shoal, startedAt: PREVIEW_NOW - SHOAL_LEAD_MS - SHOAL_SHOWN_MS - 1000 } }),
   tv("challenge, signals, get ready", { ...SWIM, challenge: signals }),
   tv("challenge, signals", { ...SWIM, challenge: { ...signals, startedAt: PREVIEW_NOW - 2600 } }),
   tv("challenge, signals over", { ...SWIM, challenge: { ...signals, startedAt: PREVIEW_NOW - 9000 } }),

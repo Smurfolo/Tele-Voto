@@ -1,7 +1,7 @@
 // The TV during a swimmers' challenge: the shoal, the signals or the breath to hold.
 import { Card, Marker, Timer, type ServerClock } from "@opg/ui";
 import { format, useLocale, type Dictionary } from "@opg/i18n";
-import { SHOAL_SHOWN_MS, SIGNAL_LEAD_MS, SIGNAL_MS, type Challenge, type Fish, type LifeboatHostView } from "../state";
+import { SHOAL_LEAD_MS, SHOAL_SHOWN_MS, SIGNAL_LEAD_MS, SIGNAL_MS, type Challenge, type Fish, type LifeboatHostView } from "../state";
 import { secondsText, SIGNALS, useElapsed } from "./common";
 import { Crew, WATER } from "./Crew";
 import type { HostProps } from "./Host";
@@ -29,8 +29,9 @@ function FishDrawing({ fish }: { fish: Fish }) {
 
 function Shoal({ challenge, clock }: Of<"shoal">) {
   const { t } = useLocale();
-  const isShown = useElapsed(clock, challenge.startedAt) < SHOAL_SHOWN_MS;
-  if (!isShown) return <Marker size={72}>{t.lifeboat.shoalGone}</Marker>;
+  const swimming = useElapsed(clock, challenge.startedAt) - SHOAL_LEAD_MS;
+  if (swimming < 0) return <Marker size={72}>{t.lifeboat.shoalWatch}</Marker>;
+  if (swimming >= SHOAL_SHOWN_MS) return <Marker size={72}>{t.lifeboat.shoalGone}</Marker>;
   return <>{challenge.fish.map((fish) => <FishDrawing key={`${fish.x}:${fish.y}`} fish={fish} />)}</>;
 }
 

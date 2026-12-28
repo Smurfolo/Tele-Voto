@@ -76,7 +76,7 @@
         "salto della corda",
         "lancio della torta",
         "nascondino",
-        "gioco delle bocce"
+        "corsa con i sacchi"
       ],
       "source": {
         "title": "Tug of war",
@@ -146,7 +146,7 @@
     },
     {
       "id": "gomma-rosa",
-      "prompt": "La prima gomma per fare i palloncini era rosa perché il rosa era ____.",
+      "prompt": "La prima gomma da masticare per fare i palloncini era rosa perché il rosa era ____.",
       "answer": "l'unico colorante disponibile",
       "alternates": [
         "l'unico colore disponibile",
@@ -208,9 +208,9 @@
     {
       "id": "hell-norvegia",
       "prompt": "In Norvegia c'è un paesino che d'inverno gela, e si chiama ____.",
-      "answer": "Hell, come l'inferno",
+      "answer": "Hell",
       "alternates": [
-        "Hell",
+        "Hell, come l'inferno",
         "Inferno"
       ],
       "decoys": [
@@ -335,7 +335,7 @@
     },
     {
       "id": "rondone-volo",
-      "prompt": "Senza mai posarsi, un rondone può restare in volo per ____.",
+      "prompt": "Senza mai posarsi, un rondone può restare in volo fino a ____.",
       "answer": "dieci mesi",
       "alternates": [
         "10 mesi",
@@ -678,19 +678,17 @@
     },
     {
       "id": "venere-giorno",
-      "prompt": "Su Venere, per girare una volta su sé stesso, il pianeta impiega più di ____.",
-      "answer": "un suo anno",
+      "prompt": "C'è un pianeta che impiega più tempo a girare su sé stesso che attorno al Sole: ____.",
+      "answer": "Venere",
       "alternates": [
-        "un anno",
-        "un anno di Venere",
-        "un anno venusiano"
+        "il pianeta Venere"
       ],
       "decoys": [
-        "un secolo",
-        "mille anni",
-        "un'eclissi",
-        "un minuto",
-        "dieci secondi"
+        "Marte",
+        "Giove",
+        "Saturno",
+        "Urano",
+        "Nettuno"
       ],
       "source": {
         "title": "Venus",

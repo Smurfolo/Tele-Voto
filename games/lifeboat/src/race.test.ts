@@ -116,5 +116,5 @@ it("hands out awards for what players did the most of", () => {
     di: { right: 0, dips: 0, rescues: 0, sabotages: 0, bites: 0 },
   };
   const given = awards({ ...start, tallies });
-  expect(given.map(({ id }) => id)).toEqual(["know-it-all", "cat-lives", "sea-dog", "jaws", "rope-cutter"]);
+  expect(given.map(({ id }) => id)).toEqual(["jaws", "rope-cutter", "know-it-all", "cat-lives", "sea-dog"]);
 });

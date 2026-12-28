@@ -56,7 +56,7 @@ export interface LandingGame {
   maxPlayers: number;
   minutes: number;
   icon: IconName;
-  /** The icon's colour, from the avatar palette: two games share the pencil and differ by it. */
+  /** The icon's colour, from the avatar palette: games that share an icon differ by it. */
   iconFill: string;
   avatar: AvatarId;
 }
@@ -158,7 +158,7 @@ export const LANDING_GAMES: LandingGame[] = [
     maxPlayers: 8,
     minutes: 14,
     icon: "mask",
-    iconFill: "#CDB8FF",
+    iconFill: "#FFA8A8",
     avatar: "cloud",
   },
   {
@@ -167,10 +167,10 @@ export const LANDING_GAMES: LandingGame[] = [
     blurb: "A quiz on a sinking ship. Get it wrong and you swim.",
     minPlayers: 3,
     maxPlayers: 8,
-    minutes: 10,
+    minutes: 12,
     icon: "point",
     iconFill: "#A3CCFF",
-    avatar: "drop",
+    avatar: "sun",
   },
 ];
 
@@ -401,21 +401,21 @@ const GAME_REGISTRY = new Map<string, RegisteredGame>([
     }),
   ],
   [
-    "lifeboat",
-    registerGame({
-      loadScreens: () => import("@opg/game-lifeboat/ui").then((m) => m.lifeboatUi),
-      awardCopy: lifeboatAwardCopy,
-      hostViewSchema: lifeboatHostViewSchema,
-      playerViewSchema: lifeboatPlayerViewSchema,
-    }),
-  ],
-  [
     "stolen-words",
     registerGame({
       loadScreens: () => import("@opg/game-stolen-words/ui").then((m) => m.stolenWordsUi),
       awardCopy: stolenWordsAwardCopy,
       hostViewSchema: stolenHostViewSchema,
       playerViewSchema: stolenPlayerViewSchema,
+    }),
+  ],
+  [
+    "lifeboat",
+    registerGame({
+      loadScreens: () => import("@opg/game-lifeboat/ui").then((m) => m.lifeboatUi),
+      awardCopy: lifeboatAwardCopy,
+      hostViewSchema: lifeboatHostViewSchema,
+      playerViewSchema: lifeboatPlayerViewSchema,
     }),
   ],
 ]);

@@ -41,10 +41,9 @@ describe("gameIconFor", () => {
 });
 
 describe("GameIcon", () => {
-  it("draws the two pencil games in different colours", () => {
-    const sketch = render(<GameIcon id="sketch-phone" size={40} />).container.innerHTML;
-    const doodle = render(<GameIcon id="doodle-bluff" size={40} />).container.innerHTML;
-    expect(sketch).not.toBe(doodle);
+  it("draws no two games alike, in shape or in colour", () => {
+    const icons = LANDING_GAMES.map(({ id }) => render(<GameIcon id={id} size={40} />).container.innerHTML);
+    expect(new Set(icons).size).toBe(icons.length);
   });
 
   it("falls back to the plain cards for an unknown game", () => {

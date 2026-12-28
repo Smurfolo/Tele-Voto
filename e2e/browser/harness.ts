@@ -6,8 +6,10 @@ import {
   expect,
   type Browser,
   type BrowserContext,
+  type Locator,
   type Page,
 } from "@playwright/test";
+import { en } from "../../packages/i18n/src/dictionary";
 import { INVARIANTS_PATH } from "./layout-check";
 
 export interface Phone {
@@ -136,6 +138,11 @@ export async function expectFinalScores(tv: Page): Promise<void> {
   await expect(tv.getByText(/(wins|share) the crown/).first()).toBeVisible({
     timeout: 60_000,
   });
+}
+
+/** The rows a phone picks from, top to bottom: every such button but the "?" that opens the rules. */
+export function optionRows(page: Page): Locator {
+  return page.locator(`button.opg-reset:not([aria-label="${en.rules.title}"])`);
 }
 
 /** Runs `action` `count` times; recursion keeps the await out of a loop. */

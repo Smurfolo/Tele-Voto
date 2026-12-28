@@ -6,7 +6,7 @@
 
 import { expect, type Page } from "@playwright/test";
 import { assertLayout } from "./layout-check";
-import { repeat, type Phone } from "./harness";
+import { optionRows, repeat, type Phone } from "./harness";
 
 const WORDS_PER_GAME = 6;
 const WRONG_GUESS = "definitely-not-the-word";
@@ -120,7 +120,7 @@ async function voteOut(
 
 /** Crew votes for the imposter; the imposter votes for anyone but itself. */
 async function castVote(phone: Phone, imposter: Phone): Promise<void> {
-      const rows = phone.page.locator("button.opg-reset");
+      const rows = optionRows(phone.page);
       const target =
             phone === imposter
                   ? rows.first()

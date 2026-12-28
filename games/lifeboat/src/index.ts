@@ -299,11 +299,14 @@ function isSpotOn(challenge: Challenge | null, spot: number): boolean {
   return challenge !== null && isSpotChallenge(challenge) && spot < SPOT_COUNTS[challenge.type];
 }
 
+/** Whether an attempt names a rope or a crate that is not there. */
+function isOffTheMap(challenge: Challenge | null, [spot = 0]: readonly number[]): boolean {
+  return challenge !== null && isSpotChallenge(challenge) && !isSpotOn(challenge, spot);
+}
+
 function applyAttempt(state: LifeboatState, playerId: PlayerId, value: number[], ctx: Ctx): LifeboatState {
-  const { challenge } = state;
   const isOpen = state.phase === "challenge" && state.overboard.includes(playerId) && state.attempts[playerId] === undefined;
-  const isOffTheMap = challenge !== null && isSpotChallenge(challenge) && !isSpotOn(challenge, value[0] ?? 0);
-  return isOpen && !isOffTheMap ? settle({ ...state, attempts: { ...state.attempts, [playerId]: value } }, ctx) : state;
+  return isOpen && !isOffTheMap(state.challenge, value) ? settle({ ...state, attempts: { ...state.attempts, [playerId]: value } }, ctx) : state;
 }
 
 /** What a dry player's sabotage comes to, or null when they have none left to do. */
@@ -375,7 +378,7 @@ function botInChallenge(view: LifeboatPlayerView, rng: Rng): LifeboatAction | nu
   const { challenge, questionIndex: question } = view;
   if (challenge === null) return null;
   if (view.isOverboard) return view.myAttempt === null ? { type: "attempt", question, value: botAttempt(challenge, rng) } : null;
-  if (view.mySabotages > 0 || challenge.sabotage === null) return null;
+  if (challenge.sabotage === null || view.mySabotages >= (challenge.type === "steady" ? WAVES_EACH : 1)) return null;
   return { type: "sabotage", question, spot: rng.int(challenge.sabotage) };
 }
 

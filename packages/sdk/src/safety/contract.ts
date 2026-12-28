@@ -28,7 +28,7 @@ export interface SecretAction<PlayerView> {
 export interface DealtSecret<State> {
   /** The same state with this secret changed, or null when nothing about it is secret right now. */
   change(state: State): State | null;
-  /** Who may see it anyway, asked of the unchanged state. Leave it out when nobody may. */
+  /** Who may see it anyway, asked of the unchanged state: players, or `TV`. Leave it out when nobody may. */
   knownBy?(state: State): readonly PlayerId[];
 }
 

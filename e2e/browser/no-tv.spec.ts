@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import {
   findVip,
   joinPhone,
+  optionRows,
   startGame,
   startRoomFromPhone,
   type Phone,
@@ -87,7 +88,7 @@ test("a phone reloads mid-reveal and lands on the settled state", async ({
   );
   await Promise.all(
     phones.map(async (phone) => {
-      await phone.page.locator("button.opg-reset").first().click();
+      await optionRows(phone.page).first().click();
       await phone.page.getByRole("button", { name: /Lock in vote/ }).click();
     }),
   );

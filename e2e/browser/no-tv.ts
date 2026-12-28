@@ -3,7 +3,7 @@
 
 import { expect } from "@playwright/test";
 import { assertLayout } from "./layout-check";
-import type { Phone } from "./harness";
+import { optionRows, type Phone } from "./harness";
 
 /** Waits until every phone's vote form is ready for the round, and checks the no-TV stage —
  * carried on the same screen as the vote controls, so this is exactly where the stage could
@@ -21,7 +21,7 @@ async function expectVoteReady(phones: Phone[]): Promise<void> {
 
 /** Picks the top row (the first player to join) and locks in. */
 async function lockVote(phone: Phone): Promise<void> {
-  await phone.page.locator("button.opg-reset").first().click();
+  await optionRows(phone.page).first().click();
   await phone.page.getByRole("button", { name: /Lock in vote/ }).click();
 }
 

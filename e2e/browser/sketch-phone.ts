@@ -7,7 +7,7 @@
 // One phone draws its drawings for real with page.mouse so the pointer path, the chunk upload
 // and the canvas are exercised; the rest send the squiggle.
 import { expect, type Page } from "@playwright/test";
-import type { Phone } from "./harness";
+import { optionRows, type Phone } from "./harness";
 import { assertLayout } from "./layout-check";
 
 const POLL_MS = 250;
@@ -61,7 +61,7 @@ async function vote(phone: Phone): Promise<boolean> {
   const lockIn = phone.page.getByRole("button", { name: "Lock in" });
   if (!(await lockIn.isVisible())) return false;
   // Option rows are the reset-styled buttons; the player's own link is disabled.
-  const option = phone.page.locator("button.opg-reset:not([disabled])").first();
+  const option = optionRows(phone.page).and(phone.page.locator(":enabled")).first();
   if (!(await option.isVisible())) return false;
   await option.click();
   if (await lockIn.isEnabled()) await lockIn.click();

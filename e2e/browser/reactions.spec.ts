@@ -1,6 +1,6 @@
 // Reactions and the mid-game joiner's live stage, through real rooms with real taps.
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { expectTvLobby, findVip, joinPhones, newPhonePage, startGame, startRoom, startRoomFromPhone, joinPhone } from "./harness";
+import { expectTvLobby, findVip, joinPhones, newPhonePage, startGame, startRoom, startRoomFromPhone, joinPhone, optionRows } from "./harness";
 import type { Phone } from "./harness";
 import { assertLayout } from "./layout-check";
 
@@ -9,7 +9,7 @@ async function lockVotes(phones: Phone[]): Promise<void> {
   await Promise.all(
     phones.map(async ({ page }) => {
       await expect(page.getByRole("button", { name: /Lock in vote/ })).toBeVisible({ timeout: 45_000 });
-      await page.locator("button.opg-reset").first().click();
+      await optionRows(page).first().click();
       await page.getByRole("button", { name: /Lock in vote/ }).click();
     }),
   );

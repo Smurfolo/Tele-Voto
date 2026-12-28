@@ -4,7 +4,7 @@
 
 import { expect, type Page } from "@playwright/test";
 import { assertLayout } from "./layout-check";
-import type { Phone } from "./harness";
+import { optionRows, type Phone } from "./harness";
 
 /**
  * Plays one full round: everyone votes for the first player, so the TV must
@@ -38,7 +38,7 @@ async function lockVotes(phones: Phone[]): Promise<void> {
 
 /** Picks the top row (the first player to join) and locks in. */
 async function lockVote(phone: Phone): Promise<void> {
-  await phone.page.locator("button.opg-reset").first().click();
+  await optionRows(phone.page).first().click();
   await phone.page.getByRole("button", { name: /Lock in vote/ }).click();
 }
 

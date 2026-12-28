@@ -1,0 +1,211 @@
+{
+  "id": "chi-potrebbe-piccante",
+  "name": "Chi potrebbe, dopo le undici",
+  "kind": "superlatives",
+  "rating": "adult",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "scrivere-all-ex-dopo-il-terzo-bicchiere",
+      "prompt": "scrivere all'ex dopo il terzo bicchiere"
+    },
+    {
+      "id": "sbagliare-nome-nel-momento-peggiore",
+      "prompt": "sbagliare nome nel momento peggiore"
+    },
+    {
+      "id": "addormentarsi-sul-piu-bello",
+      "prompt": "addormentarsi sul più bello"
+    },
+    {
+      "id": "fare-il-bagno-senza-costume-e-perdere-i-vestiti",
+      "prompt": "fare il bagno senza costume e perdere i vestiti"
+    },
+    {
+      "id": "mandare-una-foto-ose-nella-chat-sbagliata",
+      "prompt": "mandare una foto osé nella chat sbagliata"
+    },
+    {
+      "id": "innamorarsi-di-chi-ha-conosciuto-da-dieci-minuti",
+      "prompt": "innamorarsi di chi ha conosciuto da dieci minuti"
+    },
+    {
+      "id": "baciare-qualcuno-per-vincere-una-scommessa",
+      "prompt": "baciare qualcuno per vincere una scommessa"
+    },
+    {
+      "id": "andare-a-letto-con-un-collega-e-negare-tutto",
+      "prompt": "andare a letto con un collega e negare tutto"
+    },
+    {
+      "id": "tenere-un-cassetto-che-nessuno-deve-aprire",
+      "prompt": "tenere un cassetto che nessuno deve aprire"
+    },
+    {
+      "id": "farsi-beccare-in-macchina-dai-carabinieri",
+      "prompt": "farsi beccare in macchina dai carabinieri"
+    },
+    {
+      "id": "avere-un-profilo-segreto-su-un-app-di-incontri",
+      "prompt": "avere un profilo segreto su un'app di incontri"
+    },
+    {
+      "id": "uscire-con-due-persone-nella-stessa-sera",
+      "prompt": "uscire con due persone nella stessa sera"
+    },
+    {
+      "id": "dire-ti-amo-troppo-presto",
+      "prompt": "dire «ti amo» troppo presto"
+    },
+    {
+      "id": "sparire-la-mattina-dopo-senza-lasciare-un-biglietto",
+      "prompt": "sparire la mattina dopo senza lasciare un biglietto"
+    },
+    {
+      "id": "fare-uno-spogliarello-al-karaoke",
+      "prompt": "fare uno spogliarello al karaoke"
+    },
+    {
+      "id": "rimorchiare-a-un-funerale",
+      "prompt": "rimorchiare a un funerale"
+    },
+    {
+      "id": "fingere-un-mal-di-testa-per-vedere-una-serie",
+      "prompt": "fingere un mal di testa per vedere una serie"
+    },
+    {
+      "id": "svegliare-tutto-il-condominio",
+      "prompt": "svegliare tutto il condominio"
+    },
+    {
+      "id": "raccontare-troppi-dettagli-a-tavola",
+      "prompt": "raccontare troppi dettagli a tavola"
+    },
+    {
+      "id": "tornare-a-casa-con-le-mutande-di-qualcun-altro",
+      "prompt": "tornare a casa con le mutande di qualcun altro"
+    },
+    {
+      "id": "usare-la-stessa-frase-per-rimorchiare-da-dieci-anni",
+      "prompt": "usare la stessa frase per rimorchiare da dieci anni"
+    },
+    {
+      "id": "provarci-con-il-cameriere-davanti-a-tutti",
+      "prompt": "provarci con il cameriere davanti a tutti"
+    },
+    {
+      "id": "farsi-un-tatuaggio-con-il-nome-sbagliato",
+      "prompt": "farsi un tatuaggio con il nome sbagliato"
+    },
+    {
+      "id": "comprare-un-giochino-e-dire-che-e-per-la-cervicale",
+      "prompt": "comprare un giochino e dire che è per la cervicale"
+    },
+    {
+      "id": "guardare-il-telefono-sul-piu-bello",
+      "prompt": "guardare il telefono sul più bello"
+    },
+    {
+      "id": "finire-in-una-storia-d-amore-con-tre-persone",
+      "prompt": "finire in una storia d'amore con tre persone"
+    },
+    {
+      "id": "rimettersi-con-l-ex-per-la-quinta-volta",
+      "prompt": "rimettersi con l'ex per la quinta volta"
+    },
+    {
+      "id": "fare-la-doccia-in-compagnia-per-risparmiare-acqua",
+      "prompt": "fare la doccia in compagnia «per risparmiare acqua»"
+    },
+    {
+      "id": "arrossire-leggendo-questa-domanda",
+      "prompt": "arrossire leggendo questa domanda"
+    },
+    {
+      "id": "baciare-tutti-a-mezzanotte-due-volte",
+      "prompt": "baciare tutti a mezzanotte, due volte"
+    },
+    {
+      "id": "vantarsi-di-cose-mai-successe",
+      "prompt": "vantarsi di cose mai successe"
+    },
+    {
+      "id": "sedurre-qualcuno-parlando-di-tasse",
+      "prompt": "sedurre qualcuno parlando di tasse"
+    },
+    {
+      "id": "farsi-venire-un-crampo-nel-momento-peggiore",
+      "prompt": "farsi venire un crampo nel momento peggiore"
+    },
+    {
+      "id": "chiedere-un-voto-da-uno-a-dieci-dopo",
+      "prompt": "chiedere un voto da uno a dieci, dopo"
+    },
+    {
+      "id": "incontrare-il-capo-in-una-spiaggia-per-nudisti",
+      "prompt": "incontrare il capo in una spiaggia per nudisti"
+    },
+    {
+      "id": "avere-una-storia-imbarazzante-e-tacere-stasera",
+      "prompt": "avere una storia imbarazzante e tacere stasera"
+    },
+    {
+      "id": "farsi-trovare-nudo-dal-corriere",
+      "prompt": "farsi trovare nudo dal corriere"
+    },
+    {
+      "id": "perdere-a-strip-poker-e-non-volersi-rivestire",
+      "prompt": "perdere a strip poker e non volersi rivestire"
+    },
+    {
+      "id": "dare-un-numero-falso-e-poi-pentirsene",
+      "prompt": "dare un numero falso e poi pentirsene"
+    },
+    {
+      "id": "controllare-le-storie-dell-ex-da-un-profilo-finto",
+      "prompt": "controllare le storie dell'ex da un profilo finto"
+    },
+    {
+      "id": "portare-qualcuno-a-casa-e-scordarsi-come-si-chiama",
+      "prompt": "portare qualcuno a casa e scordarsi come si chiama"
+    },
+    {
+      "id": "fare-un-complimento-e-sembrare-un-maniaco",
+      "prompt": "fare un complimento e sembrare un maniaco"
+    },
+    {
+      "id": "finire-la-serata-in-un-locale-di-spogliarelli",
+      "prompt": "finire la serata in un locale di spogliarelli"
+    },
+    {
+      "id": "rispondere-al-telefono-in-un-momento-molto-intimo",
+      "prompt": "rispondere al telefono in un momento molto intimo"
+    },
+    {
+      "id": "ballare-sul-cubo-e-cadere",
+      "prompt": "ballare sul cubo e cadere"
+    },
+    {
+      "id": "comprare-biancheria-sexy-e-tenerla-nel-cassetto",
+      "prompt": "comprare biancheria sexy e tenerla nel cassetto"
+    },
+    {
+      "id": "scoprire-di-essere-uscito-con-un-cugino",
+      "prompt": "scoprire di essere uscito con un cugino"
+    },
+    {
+      "id": "farsi-una-doccia-fredda-dopo-questa-partita",
+      "prompt": "farsi una doccia fredda dopo questa partita"
+    },
+    {
+      "id": "far-cambiare-le-regole-all-albergo",
+      "prompt": "far cambiare le regole all'albergo"
+    },
+    {
+      "id": "flirtare-con-il-vigile-per-evitare-la-multa",
+      "prompt": "flirtare con il vigile per evitare la multa"
+    }
+  ]
+}

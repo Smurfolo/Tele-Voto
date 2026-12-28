@@ -1,0 +1,203 @@
+{
+  "id": "problemi-piccanti",
+  "name": "Problemi da non dire a cena",
+  "kind": "problems",
+  "rating": "adult",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "il-letto-cigola-e-i-vicini-applaudono",
+      "prompt": "Il letto cigola e i vicini applaudono"
+    },
+    {
+      "id": "mi-scappa-sempre-il-nome-sbagliato",
+      "prompt": "Mi scappa sempre il nome sbagliato"
+    },
+    {
+      "id": "il-reggiseno-non-si-slaccia-mai-al-primo-colpo",
+      "prompt": "Il reggiseno non si slaccia mai al primo colpo"
+    },
+    {
+      "id": "mia-madre-entra-sempre-senza-bussare",
+      "prompt": "Mia madre entra sempre senza bussare"
+    },
+    {
+      "id": "mi-viene-un-crampo-sul-piu-bello",
+      "prompt": "Mi viene un crampo sul più bello"
+    },
+    {
+      "id": "il-gatto-ci-fissa-e-giudica",
+      "prompt": "Il gatto ci fissa e giudica"
+    },
+    {
+      "id": "scrivo-al-mio-ex-quando-bevo",
+      "prompt": "Scrivo al mio ex quando bevo"
+    },
+    {
+      "id": "non-trovo-mai-le-mutande-la-mattina-dopo",
+      "prompt": "Non trovo mai le mutande la mattina dopo"
+    },
+    {
+      "id": "le-foto-ose-finiscono-nella-chat-di-famiglia",
+      "prompt": "Le foto osé finiscono nella chat di famiglia"
+    },
+    {
+      "id": "il-partner-si-addormenta-dopo-due-minuti",
+      "prompt": "Il partner si addormenta dopo due minuti"
+    },
+    {
+      "id": "i-miei-appuntamenti-scappano-prima-del-dolce",
+      "prompt": "I miei appuntamenti scappano prima del dolce"
+    },
+    {
+      "id": "in-macchina-non-c-e-mai-abbastanza-spazio",
+      "prompt": "In macchina non c'è mai abbastanza spazio"
+    },
+    {
+      "id": "il-materasso-ha-una-fossa-e-ci-finiamo-sempre-dentro",
+      "prompt": "Il materasso ha una fossa e ci finiamo sempre dentro"
+    },
+    {
+      "id": "il-coinquilino-torna-sempre-nel-momento-peggiore",
+      "prompt": "Il coinquilino torna sempre nel momento peggiore"
+    },
+    {
+      "id": "non-so-mai-dove-guardare-in-uno-spogliatoio",
+      "prompt": "Non so mai dove guardare in uno spogliatoio"
+    },
+    {
+      "id": "il-succhiotto-si-vede-in-riunione",
+      "prompt": "Il succhiotto si vede in riunione"
+    },
+    {
+      "id": "la-biancheria-sexy-prude-da-morire",
+      "prompt": "La biancheria sexy prude da morire"
+    },
+    {
+      "id": "mi-rubano-sempre-tutta-la-coperta-dopo",
+      "prompt": "Mi rubano sempre tutta la coperta, dopo"
+    },
+    {
+      "id": "rido-nel-momento-meno-adatto",
+      "prompt": "Rido nel momento meno adatto"
+    },
+    {
+      "id": "il-corriere-consegna-il-pacco-imbarazzante-alla-vicina",
+      "prompt": "Il corriere consegna il pacco imbarazzante alla vicina"
+    },
+    {
+      "id": "il-preservativo-non-si-apre-mai-al-buio",
+      "prompt": "Il preservativo non si apre mai al buio"
+    },
+    {
+      "id": "i-bottoni-dei-jeans-si-bloccano-nel-momento-decisivo",
+      "prompt": "I bottoni dei jeans si bloccano nel momento decisivo"
+    },
+    {
+      "id": "il-telefono-riproduce-il-video-sbagliato-a-tutto-volume",
+      "prompt": "Il telefono riproduce il video sbagliato a tutto volume"
+    },
+    {
+      "id": "il-mio-ex-abita-sullo-stesso-pianerottolo",
+      "prompt": "Il mio ex abita sullo stesso pianerottolo"
+    },
+    {
+      "id": "arrossisco-appena-qualcuno-mi-guarda",
+      "prompt": "Arrossisco appena qualcuno mi guarda"
+    },
+    {
+      "id": "non-so-mai-come-salutare-la-mattina-dopo",
+      "prompt": "Non so mai come salutare la mattina dopo"
+    },
+    {
+      "id": "il-divano-letto-si-chiude-mentre-siamo-dentro",
+      "prompt": "Il divano letto si chiude mentre siamo dentro"
+    },
+    {
+      "id": "le-candele-profumate-mi-fanno-starnutire",
+      "prompt": "Le candele profumate mi fanno starnutire"
+    },
+    {
+      "id": "ho-baciato-la-persona-sbagliata-al-veglione",
+      "prompt": "Ho baciato la persona sbagliata al veglione"
+    },
+    {
+      "id": "la-nonna-ha-trovato-il-mio-cassetto-segreto",
+      "prompt": "La nonna ha trovato il mio cassetto segreto"
+    },
+    {
+      "id": "i-calzini-restano-sempre-addosso",
+      "prompt": "I calzini restano sempre addosso"
+    },
+    {
+      "id": "le-mie-frasi-per-rimorchiare-fanno-piangere",
+      "prompt": "Le mie frasi per rimorchiare fanno piangere"
+    },
+    {
+      "id": "il-massaggio-romantico-finisce-sempre-dal-fisioterapista",
+      "prompt": "Il massaggio romantico finisce sempre dal fisioterapista"
+    },
+    {
+      "id": "mando-i-cuori-alla-chat-del-condominio",
+      "prompt": "Mando i cuori alla chat del condominio"
+    },
+    {
+      "id": "il-costume-si-sfila-a-ogni-tuffo",
+      "prompt": "Il costume si sfila a ogni tuffo"
+    },
+    {
+      "id": "mi-innamoro-di-tutti-i-camerieri",
+      "prompt": "Mi innamoro di tutti i camerieri"
+    },
+    {
+      "id": "le-pareti-di-casa-sono-di-cartone",
+      "prompt": "Le pareti di casa sono di cartone"
+    },
+    {
+      "id": "la-doccia-in-due-e-una-lotta-per-l-acqua-calda",
+      "prompt": "La doccia in due è una lotta per l'acqua calda"
+    },
+    {
+      "id": "il-cane-salta-sul-letto-sul-piu-bello",
+      "prompt": "Il cane salta sul letto sul più bello"
+    },
+    {
+      "id": "il-mio-appuntamento-ha-portato-sua-madre",
+      "prompt": "Il mio appuntamento ha portato sua madre"
+    },
+    {
+      "id": "nessuno-crede-che-sia-solo-un-massaggiatore",
+      "prompt": "Nessuno crede che sia solo un massaggiatore"
+    },
+    {
+      "id": "dopo-il-terzo-bicchiere-mi-spoglio",
+      "prompt": "Dopo il terzo bicchiere mi spoglio"
+    },
+    {
+      "id": "le-manette-si-sono-chiuse-e-la-chiave-non-c-e",
+      "prompt": "Le manette si sono chiuse e la chiave non c'è"
+    },
+    {
+      "id": "il-profumo-afrodisiaco-attira-solo-zanzare",
+      "prompt": "Il profumo afrodisiaco attira solo zanzare"
+    },
+    {
+      "id": "lo-specchio-in-camera-mi-mette-in-imbarazzo",
+      "prompt": "Lo specchio in camera mi mette in imbarazzo"
+    },
+    {
+      "id": "la-mia-foto-profilo-ha-dieci-anni",
+      "prompt": "La mia foto profilo ha dieci anni"
+    },
+    {
+      "id": "il-letto-dell-albergo-sono-due-letti-uniti-male",
+      "prompt": "Il letto dell'albergo sono due letti uniti male"
+    },
+    {
+      "id": "racconto-troppi-dettagli-dopo-mezzanotte",
+      "prompt": "Racconto troppi dettagli dopo mezzanotte"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "botta-secca-piccante",
+  "name": "Risposte da bollino rosso",
+  "kind": "quips",
+  "rating": "adult",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "la-cosa-peggiore-da-dire-a-letto",
+      "prompt": "La cosa peggiore da dire a letto"
+    },
+    {
+      "id": "il-nome-di-un-preservativo-che-nessuno-comprerebbe",
+      "prompt": "Il nome di un preservativo che nessuno comprerebbe"
+    },
+    {
+      "id": "cosa-pensa-il-materasso-di-te",
+      "prompt": "Cosa pensa il materasso di te"
+    },
+    {
+      "id": "il-peggior-posto-dove-farlo-di-nascosto",
+      "prompt": "Il peggior posto dove farlo di nascosto"
+    },
+    {
+      "id": "una-frase-da-film-a-luci-rosse-girato-all-ufficio-postale",
+      "prompt": "Una frase da film a luci rosse girato all'ufficio postale"
+    },
+    {
+      "id": "il-titolo-di-un-film-per-adulti-ambientato-in-un-agriturismo",
+      "prompt": "Il titolo di un film per adulti ambientato in un agriturismo"
+    },
+    {
+      "id": "la-peggior-canzone-da-mettere-per-creare-l-atmosfera",
+      "prompt": "La peggior canzone da mettere per creare l'atmosfera"
+    },
+    {
+      "id": "cosa-non-scrivere-nella-biografia-di-un-app-di-incontri",
+      "prompt": "Cosa NON scrivere nella biografia di un'app di incontri"
+    },
+    {
+      "id": "la-scusa-peggiore-per-uscire-dal-letto-subito-dopo",
+      "prompt": "La scusa peggiore per uscire dal letto subito dopo"
+    },
+    {
+      "id": "il-messaggio-piccante-mandato-per-sbaglio-nella-chat-di-famiglia",
+      "prompt": "Il messaggio piccante mandato per sbaglio nella chat di famiglia"
+    },
+    {
+      "id": "un-modo-elegante-per-dire-andiamo-da-me",
+      "prompt": "Un modo elegante per dire «andiamo da me»"
+    },
+    {
+      "id": "cosa-trova-la-donna-delle-pulizie-sotto-il-letto-di-un-single",
+      "prompt": "Cosa trova la donna delle pulizie sotto il letto di un single"
+    },
+    {
+      "id": "il-peggior-soprannome-da-dare-a-una-parte-del-corpo",
+      "prompt": "Il peggior soprannome da dare a una parte del corpo"
+    },
+    {
+      "id": "una-posizione-del-kamasutra-per-chi-ha-mal-di-schiena",
+      "prompt": "Una posizione del Kamasutra per chi ha mal di schiena"
+    },
+    {
+      "id": "cosa-gridare-al-posto-del-nome-sbagliato",
+      "prompt": "Cosa gridare al posto del nome sbagliato"
+    },
+    {
+      "id": "la-vera-ragione-per-cui-la-camera-d-albergo-aveva-lo-specchio-sul-soffitto",
+      "prompt": "La vera ragione per cui la camera d'albergo aveva lo specchio sul soffitto"
+    },
+    {
+      "id": "un-oggetto-da-cucina-che-non-guarderai-piu-allo-stesso-modo",
+      "prompt": "Un oggetto da cucina che non guarderai più allo stesso modo"
+    },
+    {
+      "id": "il-peggior-regalo-comprato-in-un-sexy-shop",
+      "prompt": "Il peggior regalo comprato in un sexy shop"
+    },
+    {
+      "id": "la-recensione-a-una-stella-di-una-notte-di-passione",
+      "prompt": "La recensione a una stella di una notte di passione"
+    },
+    {
+      "id": "cosa-si-dicono-le-mutande-a-fine-serata",
+      "prompt": "Cosa si dicono le mutande a fine serata"
+    },
+    {
+      "id": "il-peggior-posto-dove-dimenticare-il-reggiseno",
+      "prompt": "Il peggior posto dove dimenticare il reggiseno"
+    },
+    {
+      "id": "un-corso-serale-che-il-parroco-farebbe-chiudere",
+      "prompt": "Un corso serale che il parroco farebbe chiudere"
+    },
+    {
+      "id": "cosa-rispondere-a-e-gia-finita",
+      "prompt": "Cosa rispondere a «È già finita?»"
+    },
+    {
+      "id": "la-frase-che-un-urologo-non-dovrebbe-mai-dire",
+      "prompt": "La frase che un urologo non dovrebbe mai dire"
+    },
+    {
+      "id": "lo-slogan-di-un-hotel-che-si-paga-a-ore",
+      "prompt": "Lo slogan di un hotel che si paga a ore"
+    },
+    {
+      "id": "il-peggior-outfit-per-un-primo-appuntamento",
+      "prompt": "Il peggior outfit per un primo appuntamento"
+    },
+    {
+      "id": "cosa-succede-davvero-alle-cene-aziendali-dopo-mezzanotte",
+      "prompt": "Cosa succede davvero alle cene aziendali dopo mezzanotte"
+    },
+    {
+      "id": "un-modo-creativo-per-dire-stasera-ho-mal-di-testa",
+      "prompt": "Un modo creativo per dire «stasera ho mal di testa»"
+    },
+    {
+      "id": "il-nome-di-un-cocktail-che-porta-sempre-a-un-errore",
+      "prompt": "Il nome di un cocktail che porta sempre a un errore"
+    },
+    {
+      "id": "la-cosa-piu-imbarazzante-da-spiegare-al-pronto-soccorso",
+      "prompt": "La cosa più imbarazzante da spiegare al pronto soccorso"
+    },
+    {
+      "id": "il-peggior-momento-per-ricevere-una-chiamata-dalla-mamma",
+      "prompt": "Il peggior momento per ricevere una chiamata dalla mamma"
+    },
+    {
+      "id": "cosa-scriveresti-sul-citofono-di-un-love-hotel",
+      "prompt": "Cosa scriveresti sul citofono di un love hotel"
+    },
+    {
+      "id": "il-nome-d-arte-di-uno-spogliarellista-di-cuneo",
+      "prompt": "Il nome d'arte di uno spogliarellista di Cuneo"
+    },
+    {
+      "id": "un-gusto-di-lubrificante-che-nessuno-ha-chiesto",
+      "prompt": "Un gusto di lubrificante che nessuno ha chiesto"
+    },
+    {
+      "id": "cosa-pensa-il-cane-quando-lo-chiudete-fuori-dalla-camera",
+      "prompt": "Cosa pensa il cane quando lo chiudete fuori dalla camera"
+    },
+    {
+      "id": "la-frase-per-rimorchiare-piu-triste-mai-sentita-in-discoteca",
+      "prompt": "La frase per rimorchiare più triste mai sentita in discoteca"
+    },
+    {
+      "id": "il-peggior-costume-per-una-serata-piccante",
+      "prompt": "Il peggior costume per una serata piccante"
+    },
+    {
+      "id": "cosa-si-trova-nella-valigia-di-chi-va-via-per-lavoro",
+      "prompt": "Cosa si trova nella valigia di chi va via «per lavoro»"
+    },
+    {
+      "id": "il-titolo-del-diario-segreto-di-un-bagnino",
+      "prompt": "Il titolo del diario segreto di un bagnino"
+    },
+    {
+      "id": "una-clausola-strana-in-un-contratto-tra-amanti",
+      "prompt": "Una clausola strana in un contratto tra amanti"
+    },
+    {
+      "id": "la-cosa-meno-sexy-da-dire-togliendosi-i-calzini",
+      "prompt": "La cosa meno sexy da dire togliendosi i calzini"
+    },
+    {
+      "id": "cosa-succede-quando-finiscono-le-pile",
+      "prompt": "Cosa succede quando finiscono le pile"
+    },
+    {
+      "id": "il-peggior-consiglio-di-coppia-dato-da-uno-zio-ubriaco",
+      "prompt": "Il peggior consiglio di coppia dato da uno zio ubriaco"
+    },
+    {
+      "id": "il-motto-di-una-spiaggia-per-nudisti",
+      "prompt": "Il motto di una spiaggia per nudisti"
+    },
+    {
+      "id": "cosa-non-fare-con-la-panna-montata",
+      "prompt": "Cosa NON fare con la panna montata"
+    },
+    {
+      "id": "il-motivo-per-cui-il-massaggio-e-finito-male",
+      "prompt": "Il motivo per cui il massaggio è finito male"
+    },
+    {
+      "id": "una-domanda-da-non-fare-mai-al-primo-appuntamento",
+      "prompt": "Una domanda da non fare mai al primo appuntamento"
+    },
+    {
+      "id": "la-confessione-che-ha-fatto-arrossire-il-prete",
+      "prompt": "La confessione che ha fatto arrossire il prete"
+    },
+    {
+      "id": "cosa-racconterebbe-il-sedile-posteriore-della-tua-macchina",
+      "prompt": "Cosa racconterebbe il sedile posteriore della tua macchina"
+    },
+    {
+      "id": "il-peggior-modo-di-scoprire-che-le-pareti-sono-sottili",
+      "prompt": "Il peggior modo di scoprire che le pareti sono sottili"
+    }
+  ]
+}

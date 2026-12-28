@@ -113,41 +113,6 @@
       ]
     },
     {
-      "id": "qual-e-la-vera-ragione-per-cui-ti-hanno-lasciato",
-      "prompt": "Qual è la vera ragione per cui ti hanno lasciato?",
-      "openers": [
-        "Che cosa c'è nel tuo frigorifero?",
-        "Come si pulisce bene un bagno?",
-        "Descrivi la persona seduta accanto a te"
-      ],
-      "glue": [
-        "il",
-        "la",
-        "i",
-        "le",
-        "un",
-        "una",
-        "di",
-        "a",
-        "con",
-        "per",
-        "e",
-        "ma",
-        "non",
-        "che",
-        "è",
-        "sono",
-        "mio",
-        "mia",
-        "in",
-        "senza",
-        "molto",
-        "quando",
-        "perché",
-        "ho"
-      ]
-    },
-    {
       "id": "cosa-c-e-scritto-sulla-tua-lapide",
       "prompt": "Cosa c'è scritto sulla tua lapide?",
       "openers": [
@@ -189,41 +154,6 @@
         "Cosa compri sempre al supermercato?",
         "Che tempo fa oggi, e come ti fa sentire?",
         "Descrivi il tuo mezzo di trasporto preferito"
-      ],
-      "glue": [
-        "il",
-        "la",
-        "i",
-        "le",
-        "un",
-        "una",
-        "di",
-        "a",
-        "con",
-        "per",
-        "e",
-        "ma",
-        "non",
-        "che",
-        "è",
-        "sono",
-        "mio",
-        "mia",
-        "in",
-        "senza",
-        "molto",
-        "quando",
-        "perché",
-        "ho"
-      ]
-    },
-    {
-      "id": "cosa-fai-quando-resti-in-casa-senza-nessuno",
-      "prompt": "Cosa fai quando resti in casa senza nessuno?",
-      "openers": [
-        "Come si cuoce la pasta perfetta?",
-        "Cosa facevi da bambino in estate?",
-        "Descrivi la casa dei tuoi nonni"
       ],
       "glue": [
         "il",
@@ -323,41 +253,6 @@
       ]
     },
     {
-      "id": "descrivi-il-tuo-ultimo-sogno-imbarazzante",
-      "prompt": "Descrivi il tuo ultimo sogno imbarazzante",
-      "openers": [
-        "Racconta il tuo sport preferito",
-        "Cosa ti serve per montare una tenda?",
-        "Descrivi un mercato affollato"
-      ],
-      "glue": [
-        "il",
-        "la",
-        "i",
-        "le",
-        "un",
-        "una",
-        "di",
-        "a",
-        "con",
-        "per",
-        "e",
-        "ma",
-        "non",
-        "che",
-        "è",
-        "sono",
-        "mio",
-        "mia",
-        "in",
-        "senza",
-        "molto",
-        "quando",
-        "perché",
-        "ho"
-      ]
-    },
-    {
       "id": "cosa-pensano-davvero-di-te-i-vicini",
       "prompt": "Cosa pensano davvero di te i vicini?",
       "openers": [
@@ -399,41 +294,6 @@
         "Descrivi il tuo divano",
         "Come ci si comporta in biblioteca?",
         "Cosa succede dal veterinario?"
-      ],
-      "glue": [
-        "il",
-        "la",
-        "i",
-        "le",
-        "un",
-        "una",
-        "di",
-        "a",
-        "con",
-        "per",
-        "e",
-        "ma",
-        "non",
-        "che",
-        "è",
-        "sono",
-        "mio",
-        "mia",
-        "in",
-        "senza",
-        "molto",
-        "quando",
-        "perché",
-        "ho"
-      ]
-    },
-    {
-      "id": "cosa-hai-trovato-nel-telefono-del-tuo-ex",
-      "prompt": "Cosa hai trovato nel telefono del tuo ex?",
-      "openers": [
-        "Racconta una gita in montagna",
-        "Che cosa tieni sul comodino?",
-        "Come si lava un'automobile?"
       ],
       "glue": [
         "il",
@@ -603,41 +463,6 @@
       ]
     },
     {
-      "id": "cosa-hai-promesso-alla-tua-ultima-sbronza",
-      "prompt": "Cosa hai promesso alla tua ultima sbronza?",
-      "openers": [
-        "Racconta la tua ultima visita dal dentista",
-        "Che cosa si mette in un panino?",
-        "Descrivi un pesce che hai visto"
-      ],
-      "glue": [
-        "il",
-        "la",
-        "i",
-        "le",
-        "un",
-        "una",
-        "di",
-        "a",
-        "con",
-        "per",
-        "e",
-        "ma",
-        "non",
-        "che",
-        "è",
-        "sono",
-        "mio",
-        "mia",
-        "in",
-        "senza",
-        "molto",
-        "quando",
-        "perché",
-        "ho"
-      ]
-    },
-    {
       "id": "il-consiglio-d-amore-peggiore-che-puoi-dare",
       "prompt": "Il consiglio d'amore peggiore che puoi dare",
       "openers": [
@@ -778,12 +603,12 @@
       ]
     },
     {
-      "id": "la-prima-cosa-che-fai-quando-esci-dalla-doccia",
-      "prompt": "La prima cosa che fai quando esci dalla doccia",
+      "id": "racconta-la-tua-peggior-figuraccia-in-una-frase",
+      "prompt": "Racconta la tua peggior figuraccia in una frase",
       "openers": [
-        "Cosa fai quando perdi le chiavi?",
-        "Racconta una partita a carte in famiglia",
-        "Che cosa c'è in un museo?"
+        "Descrivi il tuo formaggio preferito",
+        "Come si monta un mobile?",
+        "Cosa si fa prima di andare a dormire?"
       ],
       "glue": [
         "il",
@@ -813,12 +638,187 @@
       ]
     },
     {
-      "id": "racconta-la-tua-peggior-figuraccia-in-una-frase",
-      "prompt": "Racconta la tua peggior figuraccia in una frase",
+      "id": "perche-non-ti-fanno-piu-entrare-in-quel-ristorante",
+      "prompt": "Perché non ti fanno più entrare in quel ristorante?",
       "openers": [
-        "Descrivi il tuo formaggio preferito",
-        "Come si monta un mobile?",
-        "Cosa si fa prima di andare a dormire?"
+        "Descrivi il tuo piatto preferito",
+        "Come si apparecchia la tavola?",
+        "Cosa ordini al bar?"
+      ],
+      "glue": [
+        "il",
+        "la",
+        "i",
+        "le",
+        "un",
+        "una",
+        "di",
+        "a",
+        "con",
+        "per",
+        "e",
+        "ma",
+        "non",
+        "che",
+        "è",
+        "sono",
+        "mio",
+        "mia",
+        "in",
+        "senza",
+        "molto",
+        "quando",
+        "perché",
+        "ho"
+      ]
+    },
+    {
+      "id": "il-discorso-che-faresti-se-vincessi-un-premio",
+      "prompt": "Il discorso che faresti se vincessi un premio",
+      "openers": [
+        "Racconta un film che ti è piaciuto",
+        "Descrivi il vestito più elegante che hai",
+        "Chi ti ha insegnato ad andare in bicicletta?"
+      ],
+      "glue": [
+        "il",
+        "la",
+        "i",
+        "le",
+        "un",
+        "una",
+        "di",
+        "a",
+        "con",
+        "per",
+        "e",
+        "ma",
+        "non",
+        "che",
+        "è",
+        "sono",
+        "mio",
+        "mia",
+        "in",
+        "senza",
+        "molto",
+        "quando",
+        "perché",
+        "ho"
+      ]
+    },
+    {
+      "id": "come-hai-rotto-il-vaso-preferito-della-nonna",
+      "prompt": "Come hai rotto il vaso preferito della nonna?",
+      "openers": [
+        "Descrivi il salotto di casa",
+        "Cosa cucina tua nonna la domenica?",
+        "Che sport facevi da piccolo?"
+      ],
+      "glue": [
+        "il",
+        "la",
+        "i",
+        "le",
+        "un",
+        "una",
+        "di",
+        "a",
+        "con",
+        "per",
+        "e",
+        "ma",
+        "non",
+        "che",
+        "è",
+        "sono",
+        "mio",
+        "mia",
+        "in",
+        "senza",
+        "molto",
+        "quando",
+        "perché",
+        "ho"
+      ]
+    },
+    {
+      "id": "il-cartello-che-metteresti-sulla-porta-di-casa",
+      "prompt": "Il cartello che metteresti sulla porta di casa",
+      "openers": [
+        "Com'è fatto il tuo quartiere?",
+        "Cosa si vede dalla tua finestra?",
+        "Descrivi il tuo divano"
+      ],
+      "glue": [
+        "il",
+        "la",
+        "i",
+        "le",
+        "un",
+        "una",
+        "di",
+        "a",
+        "con",
+        "per",
+        "e",
+        "ma",
+        "non",
+        "che",
+        "è",
+        "sono",
+        "mio",
+        "mia",
+        "in",
+        "senza",
+        "molto",
+        "quando",
+        "perché",
+        "ho"
+      ]
+    },
+    {
+      "id": "cosa-hai-scritto-nel-tema-che-ha-fatto-piangere-la-maestra",
+      "prompt": "Cosa hai scritto nel tema che ha fatto piangere la maestra?",
+      "openers": [
+        "Cosa hai fatto l'estate scorsa?",
+        "Descrivi la tua vecchia scuola",
+        "Qual era la tua materia preferita?"
+      ],
+      "glue": [
+        "il",
+        "la",
+        "i",
+        "le",
+        "un",
+        "una",
+        "di",
+        "a",
+        "con",
+        "per",
+        "e",
+        "ma",
+        "non",
+        "che",
+        "è",
+        "sono",
+        "mio",
+        "mia",
+        "in",
+        "senza",
+        "molto",
+        "quando",
+        "perché",
+        "ho"
+      ]
+    },
+    {
+      "id": "la-scusa-ufficiale-per-non-aver-risposto-ai-messaggi",
+      "prompt": "La scusa ufficiale per non aver risposto ai messaggi",
+      "openers": [
+        "Cosa fai appena ti svegli?",
+        "Descrivi il tuo telefono",
+        "Come vai al lavoro?"
       ],
       "glue": [
         "il",

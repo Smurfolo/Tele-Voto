@@ -8,7 +8,7 @@
 import type { CSSProperties } from "react";
 import type { PlayerSummary } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
-import { Avatar, Card, DoodleView, FxIn, Icon, Marker } from "@opg/ui";
+import { atMostFull, Avatar, Card, DoodleView, FxIn, Icon, Marker } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import type { DoodleGalleryEntry } from "../state";
@@ -78,9 +78,9 @@ function gridStyle(columns: number): CSSProperties {
   const columnWidth = Math.floor((TV_GRID_WIDTH - (columns - 1) * GRID_GAP) / columns);
   return {
     display: "grid",
-    // min(…, 100%) instead of a bare width: on a phone, and at 200% zoom, a column shrinks to
+    // At most the full width instead of a bare one: on a phone, and at 200% zoom, a column shrinks to
     // the grid's own width instead of forcing a sideways scroll.
-    gridTemplateColumns: `repeat(auto-fill, minmax(min(${columnWidth}px, 100%), 1fr))`,
+    gridTemplateColumns: `repeat(auto-fill, minmax(${atMostFull(columnWidth)}, 1fr))`,
     gap: GRID_GAP,
     alignContent: "start",
   };

@@ -27,7 +27,8 @@ const SLAM: FxSpec = {
     { scale: 1.35, opacity: 1, offset: 0.25 },
     { scale: 0.92, offset: 0.55 },
     { scale: 1.04, offset: 0.75 },
-    { scale: 1, offset: 1 },
+    // Opacity again: Chromium before 84 throws when the last keyframe lacks a property.
+    { scale: 1, opacity: 1, offset: 1 },
   ],
   options: { duration: 420, easing: SLAM_EASE, fill: "both" },
 };

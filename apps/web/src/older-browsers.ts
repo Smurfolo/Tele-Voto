@@ -1,8 +1,8 @@
-// A smart TV keeps the browser it was sold with: a 2022 Samsung runs Chromium 85, a 2022 LG
-// Chromium 87. The build lowers newer syntax for them (`build.target` in vite.config.ts); this file
+// A smart TV keeps the browser it was sold with: a 2020 Samsung runs Chromium 69, a 2021 one
+// 76, a 2022 one 85. The build lowers newer syntax for them (`build.target` in vite.config.ts); this file
 // adds the few functions they lack. It runs before the app's own modules: see main.tsx.
 
-type Extendable = typeof Array.prototype | typeof String.prototype | ObjectConstructor | typeof Intl | CSSStyleDeclaration;
+type Extendable = Window | typeof Array.prototype | typeof String.prototype | ObjectConstructor | PromiseConstructor | typeof Intl | CSSStyleDeclaration;
 
 function addMissing(target: Extendable, name: string, property: PropertyDescriptor): void {
   if (name in target) return;
@@ -27,6 +27,31 @@ const HAS_OWN: PropertyDescriptor = {
   writable: true,
 };
 
+/** What `Object.fromEntries(entries)` gives. */
+export function fromEntries<T>(entries: Iterable<readonly [string, T]>) {
+  return Object.assign({}, ...Array.from(entries, ([key, value]) => ({ [key]: value })));
+}
+
+/** What `Promise.allSettled(promises)` gives. */
+export function allSettled<T>(promises: Iterable<T | PromiseLike<T>>): Promise<PromiseSettledResult<T>[]> {
+  const settled = Array.from(promises, async (promise): Promise<PromiseSettledResult<T>> => {
+    try {
+      return { status: "fulfilled", value: await promise };
+    } catch (reason) {
+      return { status: "rejected", reason };
+    }
+  });
+  return Promise.all(settled);
+}
+
+/** `text.replaceAll(from, to)` for a plain `from`, the only kind the app uses. */
+const REPLACE_ALL: PropertyDescriptor = {
+  value(this: string, from: string, to: string) {
+    return this.split(from).join(to);
+  },
+  writable: true,
+};
+
 /** A character with the accents, skin tones and joined emoji that follow it. */
 const VISIBLE_CHARACTER = /.(?:\p{M}|\p{Emoji_Modifier}|\u200D.)*/gsu;
 
@@ -48,6 +73,11 @@ export const FOUR_SIDES: PropertyDescriptor = {
 };
 
 export function supportOlderBrowsers(): void {
+  addMissing(window, "globalThis", { value: window, writable: true });
+  addMissing(window, "queueMicrotask", { value: (task: () => void) => void Promise.resolve().then(task), writable: true });
+  addMissing(Object, "fromEntries", { value: fromEntries, writable: true });
+  addMissing(Promise, "allSettled", { value: allSettled, writable: true });
+  addMissing(String.prototype, "replaceAll", REPLACE_ALL);
   addMissing(Array.prototype, "at", AT_METHOD);
   addMissing(String.prototype, "at", AT_METHOD);
   addMissing(Object, "hasOwn", HAS_OWN);

@@ -61,13 +61,20 @@ La memoria vale per tutte le stanze: tabella `played_content` (migrazione `0004`
 «Tele-Voto!» è in `packages/i18n/src/*/join.ts` (`brand`), `apps/web/index.html`, nel manifest e in `keepsake-layout.ts`. Gli indirizzi e `og-image.png` sono ancora quelli originali: da cambiare alla pubblicazione.
 
 ## Smart TV meno recenti
-Una TV tiene il browser con cui è uscita: le Samsung del 2022 hanno Chromium 85, le LG del 2022 il 87. Tre punti le fanno funzionare:
+Una TV tiene il browser con cui è uscita: le Samsung del 2020 hanno Chromium 69, del 2021 il 76, del 2022 l'85; le LG del 2022 l'87. Questi punti le fanno funzionare:
 - `build.target` in `apps/web/vite.config.ts` traduce la sintassi recente.
-- `apps/web/src/older-browsers.ts` aggiunge le funzioni che mancano (`at`, `Object.hasOwn`, `Intl.Segmenter`, lo stile `inset`). `main.tsx` lo esegue e solo dopo importa `start.tsx`: un import normale partirebbe troppo tardi e la pagina resterebbe bianca.
+- `apps/web/src/older-browsers.ts` aggiunge le funzioni che mancano (`globalThis`, `Object.fromEntries`, `at`, `Intl.Segmenter`, lo stile `inset` e altre). `main.tsx` lo esegue e solo dopo importa `start.tsx`: un import normale partirebbe troppo tardi e la pagina resterebbe bianca.
 - Le righe delle tabelle «Le balle» usano la classe `opg-table-row`: `subgrid` dove esiste (Chromium 117), altrimenti le colonne fisse in `--opg-row-tracks`.
 
-Provato con Chromium 85 e 94 veri: tutti i giochi partono senza errori. Su questi browser mancano alcune animazioni (`translate`, `scale` e `rotate` separati arrivano con Chromium 104).
+- `apps/web/src/flex-gaps.ts` mette i margini al posto di `gap` tra gli elementi flex, che arriva con Chromium 84.
+- `atMostFull` (`packages/ui`) sostituisce `min(…px, 100%)`, che arriva con Chromium 79.
+- In `packages/ui/src/fx/animate.ts` il primo e l'ultimo fotogramma indicano tutte le proprietà animate: prima di Chromium 84 l'animazione dà errore e la pagina resta bianca. Lo controlla un test.
+
+Provato con Chromium 69, 76, 85 e 94 veri: tutti i giochi partono senza errori. Su questi browser mancano alcune animazioni (`translate`, `scale` e `rotate` separati arrivano con Chromium 104).
 
 ## Entrare e rientrare dalla TV
 - `JoinCorner.tsx` tiene QR e indirizzo anche nella scelta del gioco e nei risultati. Sparisce se la stanza è piena o chiusa. I controlli di impaginazione guardano solo le parole: se si sposta, il QR va guardato a occhio.
 - `last-room.ts` ricorda l'ultima stanza ospitata da quello schermo. Se è ancora aperta, la pagina iniziale offre «Riprendi la stanza».
+
+## Pacchetti piccanti
+Quattro pacchetti con `rating: "adult"`, spenti finché il VIP non li accende: `botta-secca-piccante`, `chi-potrebbe-piccante`, `domande-piccanti`, `problemi-piccanti`. In 8 persone una partita usa 16 frasi in Botta Secca e Frasi Rubate, 10 in Chi Potrebbe, 24 in Invenzioni Assurde: ogni pacchetto ne ha per almeno due partite.

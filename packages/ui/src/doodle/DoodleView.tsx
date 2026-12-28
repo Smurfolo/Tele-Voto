@@ -5,6 +5,7 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import type { ServerClock } from "../game-ui";
+import { atMostFull } from "../at-most-full";
 import { useReducedMotion } from "../reduced-motion";
 import { SR_ONLY } from "../sr-only";
 import type { ClientRectLike } from "./geometry";
@@ -166,7 +167,7 @@ export function DoodleView({
         // Fluid, not fixed: `size` is the size it would like, and the aspect ratio keeps it
         // square when the space is narrower — at 200% text a fixed 220px canvas is 440px wide
         // on a 390px phone. sizeCanvas already re-fits the backing store on resize.
-        style={{ width: `min(${size}px, 100%)`, aspectRatio: "1 / 1", height: "auto", ...style }}
+        style={{ width: atMostFull(size), aspectRatio: "1 / 1", height: "auto", ...style }}
       />
       <span style={SR_ONLY}>{label}</span>
     </>

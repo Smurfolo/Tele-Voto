@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     // Smart TVs keep the browser they were sold with: see src/older-browsers.ts.
-    target: ["chrome79", "safari14"],
+    target: ["chrome69", "safari14"],
     rollupOptions: {
       output: {
         chunkFileNames: (chunk) => chunkFileName(chunk.facadeModuleId),

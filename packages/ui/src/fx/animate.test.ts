@@ -160,6 +160,14 @@ describe("fx safety limits (plan 0002 slice 6)", () => {
 });
 
 describe("fxSpec normal motion", () => {
+  // Chromium before 84 refuses to play the animation otherwise, and the TV goes blank.
+  it.each(ALL_PRESETS)("%s starts and ends with every property it moves", (preset) => {
+    const frames = fxSpec(preset, false)?.keyframes ?? [];
+    const moved = new Set(frames.flatMap((frame) => Object.keys(frame)));
+    moved.delete("offset");
+    for (const frame of [frames[0], frames.at(-1)]) expect(Object.keys(frame ?? {})).toEqual(expect.arrayContaining([...moved]));
+  });
+
   it("has a spec for every preset and never keys a transform", () => {
     for (const preset of ALL_PRESETS) {
       const spec = normal(preset);

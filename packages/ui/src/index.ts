@@ -194,6 +194,7 @@ export { fitSquare, useFitSquare } from "./doodle/fit-square";
 export type { FitSquareInput } from "./doodle/fit-square";
 export { DoodlePad } from "./doodle/DoodlePad";
 export type { DoodlePadProps } from "./doodle/DoodlePad";
+export { atMostFull } from "./at-most-full";
 export { DoodleView } from "./doodle/DoodleView";
 export type { DoodleReplay, DoodleViewProps } from "./doodle/DoodleView";
 

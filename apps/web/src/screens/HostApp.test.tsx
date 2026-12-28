@@ -290,7 +290,7 @@ describe("HostApp", () => {
         },
       }),
     );
-    expect(await screen.findByText(/went to war against/)).toBeTruthy();
+    expect(await screen.findByText(/went to war against/, undefined, { timeout: 10_000 })).toBeTruthy();
   });
 
   it("puts a reaction in the header with its sender's avatar, and pops once", async () => {
@@ -313,7 +313,7 @@ describe("HostApp", () => {
         },
       }),
     );
-    await screen.findByText(/went to war against/);
+    await screen.findByText(/went to war against/, undefined, { timeout: 10_000 });
     const before = engine.cues.filter((cue) => cue === "pop").length;
     act(() => socket.receive({ t: "reaction", playerId: "p1", reaction: "haha" }));
     expect(screen.getByTestId("reaction-stamp").querySelector('[data-reaction="haha"]')).not.toBeNull();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CharacterSegmenter, FOUR_SIDES, itemAt, supportOlderBrowsers } from "./older-browsers";
+import { allSettled, CharacterSegmenter, FOUR_SIDES, fromEntries, itemAt, supportOlderBrowsers } from "./older-browsers";
 
 describe("itemAt", () => {
   it.each([0, 2, -1, -3, 3, -4, Number.NaN, 1.7])("reads index %s as the built-in at() does", (index) => {
@@ -16,6 +16,19 @@ describe("CharacterSegmenter", () => {
       expect(new CharacterSegmenter().segment(text).map(({ segment }) => segment)).toEqual(expected);
     },
   );
+});
+
+const oneOfEach = () => [Promise.resolve(1), Promise.reject(new Error("no"))];
+
+describe("fromEntries and allSettled", () => {
+  it("builds the object Object.fromEntries builds", () => {
+    const entries: [string, number][] = [["a", 1], ["b", 2], ["a", 3]];
+    expect(fromEntries(entries)).toEqual(Object.fromEntries(entries));
+  });
+
+  it("reports each outcome as Promise.allSettled does", async () => {
+    expect(await allSettled(oneOfEach())).toEqual(await Promise.allSettled(oneOfEach()));
+  });
 });
 
 describe("FOUR_SIDES", () => {

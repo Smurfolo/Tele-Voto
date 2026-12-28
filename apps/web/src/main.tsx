@@ -1,7 +1,6 @@
-import { createRoot } from "react-dom/client";
-import { App } from "./App";
+import { supportOlderBrowsers } from "./older-browsers";
 
-const container = document.getElementById("root");
-if (!container) throw new Error("Missing #root element");
-
-createRoot(container).render(<App defaultLocale="it" />);
+supportOlderBrowsers();
+// Imported only now: modules imported at the top would run before the line above, and some of the
+// app's need what it adds as soon as they load.
+void import("./start");

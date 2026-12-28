@@ -29,7 +29,7 @@ export const status: Dictionary["status"] = {
   comeBackHeading: "Tornate domani",
   comeBackBody: "Domani ci sarà di nuovo posto per la vostra festa.",
   runOwnCopyHeading: "Fatevi la vostra copia, gratis",
-  runOwnCopyBody: "OpenPartyGames è open source. La guida per installarlo è su",
+  runOwnCopyBody: "Tele-Voto! è open source. La guida per installarlo è su",
   roomsKeepGoing: "Le stanze già in gioco vanno avanti.",
   creditsHeading: "Crediti",
   creditsGameDesignTitle: "Ideazione e codice",

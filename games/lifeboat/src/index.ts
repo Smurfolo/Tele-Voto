@@ -390,12 +390,13 @@ export function bot(view: LifeboatPlayerView, rng: Rng): LifeboatAction | null {
 
 export function awards(state: LifeboatState): Award[] {
   const counts = (key: keyof PlayerTally) => forEach(state.playerIds, (id) => state.tallies[id]?.[key] ?? 0);
+  // The room shows the first three, so the rarer feats come first.
   return [
+    topAward("jaws", counts("bites"), 1),
+    topAward("rope-cutter", counts("sabotages"), 2),
     topAward("know-it-all", counts("right"), 3),
     topAward("cat-lives", counts("rescues"), 2),
     topAward("sea-dog", counts("dips"), 2),
-    topAward("jaws", counts("bites"), 1),
-    topAward("rope-cutter", counts("sabotages"), 2),
   ].filter((award): award is Award => award !== null);
 }
 

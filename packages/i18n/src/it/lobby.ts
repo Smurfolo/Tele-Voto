@@ -21,6 +21,7 @@ export const lobby: Dictionary["lobby"] = {
   leaveRoom: "Esci dalla stanza",
   grabYourPhone: "Telefoni alla mano!",
   goTo: "Andate su",
+  stillJoining: "Manca qualcuno?",
   scanMe: "inquadrami!",
   openSeat: "Posto libero",
   playersOfMax: "{count} di {max} posti",

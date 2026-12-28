@@ -52,9 +52,23 @@ Nella corsa finale di Si Salvi Chi Sa, `ui/Race.tsx` disegna un solo tratto di m
 - Il tempo di «trattieni il fiato» e della presa è misurato sul telefono.
 - Il VIP sceglie le domande nella stanza (`RoomOptions.topic`). «Strane» usa i pacchetti `facts` di Contaballe, con la stessa memoria delle frasi già viste; «Cultura generale» usa i pacchetti `trivia` in `packs/lifeboat`. La scelta passa da `GameDefinition.contentKindFor`.
 - Test: regole, sfide, corsa e schermate in `games/lifeboat/src`; suite di sicurezza e stanza salvata come gli altri giochi. `e2e/browser/lifeboat.spec.ts` gioca due partite vere: in otto con le domande strane, in tre veloce con la cultura generale. I telefoni leggono dai messaggi della TV che cosa c'è sullo schermo (`e2e/browser/lifeboat.ts`).
+- I pesci compaiono dopo 3 secondi di avviso (`SHOAL_LEAD_MS`), presi dai 24 della prova.
+- La stanza mostra solo i primi tre premi: in `awards` i più rari vengono per primi.
 
 ## Frasi già viste
 La memoria vale per tutte le stanze: tabella `played_content` (migrazione `0004`), letta e scritta da `apps/worker/src/played.ts`. Una frase torna solo quando i pacchetti accesi non ne hanno abbastanza di nuove. Se la lettura fallisce, vale la memoria della singola stanza. È pensata per un solo gruppo: con più gruppi andrebbe divisa.
 
 ## Nome
 «Tele-Voto!» è in `packages/i18n/src/*/join.ts` (`brand`), `apps/web/index.html`, nel manifest e in `keepsake-layout.ts`. Gli indirizzi e `og-image.png` sono ancora quelli originali: da cambiare alla pubblicazione.
+
+## Smart TV meno recenti
+Una TV tiene il browser con cui è uscita: le Samsung del 2022 hanno Chromium 85, le LG del 2022 il 87. Tre punti le fanno funzionare:
+- `build.target` in `apps/web/vite.config.ts` traduce la sintassi recente.
+- `apps/web/src/older-browsers.ts` aggiunge le funzioni che mancano (`at`, `Object.hasOwn`, `Intl.Segmenter`, lo stile `inset`). `main.tsx` lo esegue e solo dopo importa `start.tsx`: un import normale partirebbe troppo tardi e la pagina resterebbe bianca.
+- Le righe delle tabelle «Le balle» usano la classe `opg-table-row`: `subgrid` dove esiste (Chromium 117), altrimenti le colonne fisse in `--opg-row-tracks`.
+
+Provato con Chromium 85 e 94 veri: tutti i giochi partono senza errori. Su questi browser mancano alcune animazioni (`translate`, `scale` e `rotate` separati arrivano con Chromium 104).
+
+## Entrare e rientrare dalla TV
+- `JoinCorner.tsx` tiene QR e indirizzo anche nella scelta del gioco e nei risultati. Sparisce se la stanza è piena o chiusa. I controlli di impaginazione guardano solo le parole: se si sposta, il QR va guardato a occhio.
+- `last-room.ts` ricorda l'ultima stanza ospitata da quello schermo. Se è ancora aperta, la pagina iniziale offre «Riprendi la stanza».

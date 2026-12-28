@@ -6,6 +6,7 @@ export const landing = {
   tvTagline: "Free, open source, no app. This screen hosts; everyone plays on their phone.",
   joinRoom: "Join a room",
   startRoom: "Start a room",
+  resumeRoom: "Back to room {code}",
   starting: "Starting…",
   codeToReadOut: "You'll get a code to share. Games need {min} phones or more.",
   tvHint: "Playing with a TV or laptop? Open this page there for the big screen.",

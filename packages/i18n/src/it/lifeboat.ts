@@ -11,6 +11,7 @@ export const lifeboat: Dictionary["lifeboat"] = {
   inWater: "In acqua",
   boatZone: "Scialuppa",
   strokesLeft: { one: "Manca una bracciata alla scialuppa", other: "Mancano {count} bracciate alla scialuppa" },
+  shoalWatch: "Occhi qui: contate i pesci prima che spariscano",
   shoalGone: "Spariti! Quanti erano?",
   signalsWatch: "Occhi aperti…",
   signalsGo: "Ora toccateli nello stesso ordine",

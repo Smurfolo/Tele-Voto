@@ -6,6 +6,7 @@ import { ApiError, createRoom } from "../api";
 import { LANDING_GAMES, fewestPlayers, takesWholeRow } from "../games";
 import type { LandingGame } from "../games";
 import { GITHUB_URL } from "../links";
+import { rememberRoom, useLastRoom } from "../last-room";
 import { Link, navigate } from "../router";
 import {
   Avatar,
@@ -39,11 +40,15 @@ function LandingHero({
   busy,
   error,
   onStart,
+  lastRoom,
+  onResume,
   t,
 }: {
   busy: boolean;
   error: string | null;
   onStart: () => void;
+  lastRoom: string | null;
+  onResume: (code: string) => void;
   t: Dictionary["landing"];
 }) {
   return (
@@ -87,6 +92,11 @@ function LandingHero({
         </Button>
         <Avatar id="star" size={110} style={{ transform: "rotate(8deg)" }} />
       </div>
+      {lastRoom === null ? null : (
+        <Button size="xl" variant="secondary" style={{ alignSelf: "flex-start", fontSize: 34, padding: "0 32px" }} onClick={() => onResume(lastRoom)}>
+          {format(t.resumeRoom, { code: lastRoom })}
+        </Button>
+      )}
       {error ? (
         <div
           role="alert"
@@ -302,7 +312,14 @@ function LandingFooter({ t }: { t: Dictionary["landing"] }) {
   );
 }
 
-export function TvLanding({ games = LANDING_GAMES }: { games?: readonly LandingGame[] }) {
+export interface TvLandingProps {
+  games?: readonly LandingGame[];
+  /** The gallery names a room here; the page itself asks for the one this screen last hosted. */
+  resumeCode?: string;
+}
+
+export function TvLanding({ games = LANDING_GAMES, resumeCode }: TvLandingProps) {
+  const foundRoom = useLastRoom();
   const { t } = useLocale();
   const { unlock } = useSound();
   const { locale } = useLocale();
@@ -317,6 +334,7 @@ export function TvLanding({ games = LANDING_GAMES }: { games?: readonly LandingG
       const { code, hostToken } = await createRoom(true, locale);
       try {
         localStorage.setItem(`opg:host:${code}`, hostToken);
+        rememberRoom(code);
       } catch {
         setError(t.landing.errorStorageBlocked);
         return;
@@ -339,6 +357,11 @@ export function TvLanding({ games = LANDING_GAMES }: { games?: readonly LandingG
     void startRoom();
   };
 
+  const handleResume = (code: string) => {
+    unlock();
+    navigate(`/host/${code}`);
+  };
+
   if (full) return <TvFullTonight />;
 
   return (
@@ -358,7 +381,7 @@ export function TvLanding({ games = LANDING_GAMES }: { games?: readonly LandingG
           alignItems: "center",
         }}
       >
-        <LandingHero busy={busy} error={error} onStart={handleStart} t={t.landing} />
+        <LandingHero busy={busy} error={error} onStart={handleStart} lastRoom={resumeCode ?? foundRoom} onResume={handleResume} t={t.landing} />
         <GameShowcase games={games} playersRangeTemplate={t.lobby.playersRange} />
       </div>
 

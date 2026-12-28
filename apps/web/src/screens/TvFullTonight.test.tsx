@@ -33,10 +33,10 @@ describe("TvFullTonight", () => {
   it("links to the README's self-hosting section", () => {
     setup();
     const link = screen.getByRole("link", {
-      name: "github.com/asaf-shitrit/openpartygames",
+      name: "github.com/Smurfolo/Tele-Voto",
     });
     expect(link.getAttribute("href")).toBe(
-      "https://github.com/asaf-shitrit/openpartygames#self-host-on-cloudflare",
+      "https://github.com/Smurfolo/Tele-Voto#self-host-on-cloudflare",
     );
   });
 });

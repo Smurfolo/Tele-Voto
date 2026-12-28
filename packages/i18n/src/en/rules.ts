@@ -50,7 +50,7 @@ export const rules = {
     step1: "Write a silly problem. Someone else will have to solve it.",
     step2: "Invent a gadget for the problem you get: draw it and name it.",
     step3: "Sell someone else's gadget out loud, then invest your five tokens.",
-    points: "Each token on your invention: 200. Each one on the gadget you sold: 100.",
+    points: "Each token on your invention: 200. Each one on the gadget you sold: 100. Most funded: 500 extra.",
     tip: "You can't invest in your own invention, and you can't tell anyone which it is.",
   },
   stolenWords: {
@@ -64,7 +64,7 @@ export const rules = {
     step1: "Answer the quiz. Get it wrong and you fall in the water.",
     step2: "In the water, play a minigame to climb back. Those on board sabotage you.",
     step3: "In the end, race to the lifeboat: every right answer takes you closer.",
-    points: "Right answer: 100, or 50 in the water. Reaching the lifeboat: 500.",
+    points: "Right answer: 100, or 50 in the water. Climbing back or sabotaging: 50. Biting: 100. Reaching the lifeboat: 500.",
     tip: "Lose two minigames in a row and you're a shark: in the race, catch someone to take their place.",
   },
 };

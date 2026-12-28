@@ -4,11 +4,9 @@ export {
   LOCALE_DIRECTION,
   LOCALE_NAMES,
   directionFor,
-  pluralCategory,
-  pickPlural,
   pickPluralByCount,
 } from "./locale";
-export type { Locale, Direction, PluralCategory, PluralForms } from "./locale";
+export type { Locale, Direction, PluralForms } from "./locale";
 export { format } from "./format";
 export { formatNumber } from "./number";
 export { placeFor } from "./place";

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@opg/i18n";
@@ -69,6 +69,11 @@ function renderLanding(children: ReactNode = <TvLanding />) {
   return render(<LocaleProvider>{children}</LocaleProvider>);
 }
 
+function hostedBefore() {
+  localStorage.setItem("opg:last-host", "BKTZ");
+  localStorage.setItem("opg:host:BKTZ", "host-token");
+}
+
 beforeEach(() => {
   window.history.pushState(null, "", "/");
 });
@@ -100,6 +105,40 @@ describe("TvLanding", () => {
       expect(localStorage.getItem("opg:host:BKTZ")).toBe("host-token"),
     );
     expect(window.location.pathname).toBe("/host/BKTZ");
+  });
+
+  describe("a room this screen hosted before", () => {
+    const INFO = { code: "BKTZ", exists: true, locked: false, inGame: false, playerCount: 3, joinable: true };
+
+    it("is one tap away while it is still open", async () => {
+      hostedBefore();
+      stubFetch(async () => Response.json(INFO));
+      const user = userEvent.setup();
+      renderLanding();
+      await user.click(await screen.findByRole("button", { name: "Back to room BKTZ" }));
+      expect(window.location.pathname).toBe("/host/BKTZ");
+    });
+
+    it("is not offered once it is gone", async () => {
+      hostedBefore();
+      const ask = vi.fn<typeof fetch>(async () => Response.json({ ...INFO, exists: false }));
+      vi.stubGlobal("fetch", ask);
+      renderLanding();
+      await waitFor(() => expect(ask).toHaveBeenCalledOnce());
+      await act(async () => {
+        await ask.mock.results[0]?.value;
+      });
+      expect(screen.queryByRole("button", { name: /back to room/i })).toBeNull();
+    });
+
+    it("is not offered without the token that opens its stage", () => {
+      hostedBefore();
+      localStorage.removeItem("opg:host:BKTZ");
+      const ask = vi.fn<typeof fetch>();
+      vi.stubGlobal("fetch", ask);
+      renderLanding();
+      expect(ask).not.toHaveBeenCalled();
+    });
   });
 
   it("shows the full-tonight screen when the daily cap is hit", async () => {

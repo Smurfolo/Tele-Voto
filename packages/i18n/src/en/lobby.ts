@@ -19,6 +19,7 @@ export const lobby = {
   leaveRoom: "Leave room",
   grabYourPhone: "Grab your phone!",
   goTo: "Go to",
+  stillJoining: "Someone missing?",
   scanMe: "scan me!",
   openSeat: "Open seat",
   playersOfMax: "{count} of {max} players",

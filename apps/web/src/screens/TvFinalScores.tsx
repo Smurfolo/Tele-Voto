@@ -38,6 +38,7 @@ import { format, formatNumber, joinNamesAnd, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { awardCopyFor, describableAwards } from "../games";
 import { countAwardsShown, FinaleAnnouncer } from "./FinaleAnnouncer";
+import { JoinCorner } from "./JoinCorner";
 import { PointArrow, TvPage } from "./shared";
 import {
   FINALE_TIMING,
@@ -293,10 +294,12 @@ function vipName(
   return vipId ? nameOf(players, vipId, t.common.someone) : null;
 }
 
-function FinalScoresFooter({ t, vip }: { t: Dictionary; vip: string | null }) {
+function FinalScoresFooter({ t, view }: { t: Dictionary; view: HostRoomView }) {
+  const vip = vipName(t, view.players, view.vipId);
   return (
     <div
       style={{
+        position: "relative",
         display: "flex",
         alignItems: "center",
         gap: 18,
@@ -311,6 +314,10 @@ function FinalScoresFooter({ t, vip }: { t: Dictionary; vip: string | null }) {
         </Highlight>
       ) : null}
       <div>{t.results.picksNextGame}</div>
+      {/* Rises into the empty corner beside the awards: in the row, it would push the footer off the stage. */}
+      <div style={{ position: "absolute", right: 0, bottom: 0 }}>
+        <JoinCorner view={view} />
+      </div>
     </div>
   );
 }
@@ -784,7 +791,7 @@ function NotCompletedView({
         <Marker level={1} size={64}>{t.results.gameOver}</Marker>
         <ScoresList t={t} ranked={ranked} players={view.players} winners={[]} />
       </div>
-      <FinalScoresFooter t={t} vip={vipName(t, view.players, view.vipId)} />
+      <FinalScoresFooter t={t} view={view} />
     </TvPage>
   );
 }
@@ -808,7 +815,7 @@ function RemovedGameView({ t, view }: { t: Dictionary; view: HostRoomView }) {
         <Marker level={1} size={76}>{t.results.gameRemoved}</Marker>
         <div style={{ fontSize: 38, lineHeight: 1.35 }}>{t.results.gameRemovedDetail}</div>
       </div>
-      <FinalScoresFooter t={t} vip={vipName(t, view.players, view.vipId)} />
+      <FinalScoresFooter t={t} view={view} />
     </TvPage>
   );
 }
@@ -1061,7 +1068,7 @@ export function TvFinalScores({
         awards={awards}
         gameId={result.gameId}
       />
-      <FinalScoresFooter t={t} vip={vipName(t, view.players, view.vipId)} />
+      <FinalScoresFooter t={t} view={view} />
     </TvPage>
   );
 }

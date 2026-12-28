@@ -9,6 +9,8 @@ const worker = `http://127.0.0.1:${process.env.OPG_WORKER_PORT ?? 8787}`;
 export default defineConfig({
   plugins: [react()],
   build: {
+    // Smart TVs keep the browser they were sold with: see src/older-browsers.ts.
+    target: ["chrome79", "safari14"],
     rollupOptions: {
       output: {
         chunkFileNames: (chunk) => chunkFileName(chunk.facadeModuleId),

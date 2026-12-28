@@ -8,6 +8,7 @@ export const landing: Dictionary["landing"] = {
   tvTagline: "Gratis, open source, senza app. Questo schermo ospita, voi giocate dal telefono.",
   joinRoom: "Entra in una stanza",
   startRoom: "Apri una stanza",
+  resumeRoom: "Riprendi la stanza {code}",
   starting: "Si apre…",
   codeToReadOut: "Avrai un codice da condividere. Servono almeno {min} telefoni.",
   tvHint: "Giochi con una TV o un portatile? Apri lì questa pagina per il grande schermo.",

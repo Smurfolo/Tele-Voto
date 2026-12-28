@@ -88,6 +88,7 @@ describe("the app screens' games", () => {
     expect(ALL_GAMES.find((each) => each.id === game.id)).toMatchObject({
       noTv: game.noTv === true,
       hasQuick: game.quickMinutes !== undefined,
+      ...(game.contentKindFor !== undefined && { hasTopics: true }),
     });
   });
 });

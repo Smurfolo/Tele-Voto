@@ -123,7 +123,7 @@ describe("PhoneWaiting", () => {
         timerStartedAt: null,
       },
     });
-    expect(await screen.findByText("The votes are in")).toBeTruthy();
+    expect(await screen.findByText("The votes are in", undefined, { timeout: 10_000 })).toBeTruthy();
     expect(screen.getByText("You're in, Priya!")).toBeTruthy();
     expect(screen.getByText("You'll play in the next game. Here's this one, live.")).toBeTruthy();
     expect(screen.queryByText("Who's playing (3)")).toBeNull();

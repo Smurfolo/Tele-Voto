@@ -337,7 +337,6 @@ function truthCard(
   };
 }
 
-/** "3rd" in English; Hebrew names a place by number alone, so this is a no-op there. */
 function standingsCard(
   t: Dictionary,
   input: PersonalRevealInput,

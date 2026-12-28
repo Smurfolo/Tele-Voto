@@ -156,7 +156,6 @@ export const RULES_GAME_IDS: readonly string[] = [
   "lifeboat",
 ];
 
-
 /**
  * Every screen the app shell owns, rather than a game: the join flow, the avatar picker, the
  * lobby and its VIP controls, results, reconnecting/kicked, and the TV shell (landing, lobby,
@@ -321,6 +320,7 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
     label: "Phone: VIP controls, quick and relaxed with a game that has no quick version",
     surface: "phone",
   },
+  { appId: "vip-controls-topics", label: "Phone: VIP controls, a game that asks what to ask about", surface: "phone" },
   { appId: "reveal-next", label: "Phone (no-TV): the VIP's Next under a reveal", surface: "phone" },
   {
     appId: "reveal-next-worst",
@@ -335,6 +335,7 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
   { appId: "tv-final-scores-snap-back", label: "TV: final scores, Snap Back awards", surface: "host" },
   { appId: "tv-final-scores-pitch-night", label: "TV: final scores, Pitch Night awards", surface: "host" },
   { appId: "tv-final-scores-lifeboat", label: "TV: final scores, Lifeboat awards", surface: "host" },
+  { appId: "tv-final-scores-lifeboat-sharks", label: "TV: final scores, Lifeboat awards for sharks", surface: "host" },
   { appId: "join-typed", label: "Phone: join, code and name typed", surface: "phone" },
   {
     appId: "avatar-picker-taken",
@@ -400,6 +401,8 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
   // that would outgrow the stage fails here before it ships.
   { appId: "tv-landing-first-six", label: "TV: landing, our first six games", surface: "host" },
   { appId: "tv-landing-last-six", label: "TV: landing, our last six games", surface: "host" },
+  { appId: "tv-final-scores-seven", label: "TV: final scores, 7 long names and the QR code", surface: "host" },
+  { appId: "tv-landing-resume", label: "TV: landing, a room to go back to", surface: "host" },
   { appId: "tv-landing-6", label: "TV: landing, 6 games", surface: "host" },
   { appId: "tv-landing-10", label: "TV: landing, 10 games", surface: "host" },
   { appId: "tv-game-picker-6", label: "TV: game picker, 6 games", surface: "host" },

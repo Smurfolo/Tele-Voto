@@ -1,6 +1,6 @@
 // Pitch Night: pure, deterministic GameDefinition. No I/O, no Date.now, no Math.random.
 import {
-  editDoodle, everyoneDone, graceDeadline, inputMs, isQuick, pullInDeadline, restoreDeadline,
+  editDoodle, everyoneDone, graceDeadline, inputMs, isQuick, pullInDeadline, restoreDeadline, revealMs,
   type DoodleEdit, type GameContext, type GameDefinition, type PhaseWait, type ProblemContent,
 } from "@opg/sdk";
 import type { PlayerId } from "@opg/protocol";
@@ -89,7 +89,7 @@ function startResult(state: PitchState, ctx: Ctx): PitchState {
   const funding = fundingOf(state);
   const points = pointsFrom(state, funding);
   const scores = Object.fromEntries(Object.entries(state.scores).map(([id, score]) => [id, score + (points[id] ?? 0)]));
-  return { ...state, phase: "result", funding, points, scores, deadline: ctx.now + RESULT_MS };
+  return { ...state, phase: "result", funding, points, scores, deadline: ctx.now + revealMs(RESULT_MS, ctx) };
 }
 
 const NEXT_PHASE = {

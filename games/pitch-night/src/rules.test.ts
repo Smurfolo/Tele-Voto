@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_ROOM_OPTIONS } from "@opg/protocol";
-import { createRng } from "@opg/sdk";
+import { createRng, RELAXED_REVEAL_EXTRA_MS } from "@opg/sdk";
 import { minutesMatchLength } from "@opg/sdk/testing";
 import {
   DRAW_MS, INVEST_MS, onAction, onDeadline, onPlayerRemoved, onPlayersChanged, PITCH_MS, PITCH_POINTS_PER_TOKEN, pitchNight, POINTS_PER_TOKEN, PROBLEM_MS,
@@ -131,6 +131,12 @@ describe("investing", () => {
       { id: "silver-tongue", playerIds: [seller], value: 10 },
       { id: "all-in", playerIds: backers, value: 5 },
     ]);
+  });
+
+  it("leaves the results up longer at a relaxed pace", () => {
+    const relaxed = { ...ctx(), options: { ...DEFAULT_ROOM_OPTIONS, pace: "relaxed" as const } };
+    expect(onDeadline(investing(), ctx()).deadline).toBe(now + RESULT_MS);
+    expect(onDeadline(investing(), relaxed).deadline).toBe(now + RESULT_MS + RELAXED_REVEAL_EXTRA_MS);
   });
 
   it("pays nobody when nobody invests, then ends", () => {

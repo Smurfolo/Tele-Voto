@@ -1,12 +1,12 @@
 // Pitch Night: pure, deterministic GameDefinition. No I/O, no Date.now, no Math.random.
 import {
-  editDoodle, everyoneDone, graceDeadline, inputMs, isQuick, pullInDeadline, restoreDeadline, revealMs,
+  addPoints, editDoodle, everyoneDone, graceDeadline, inputMs, isQuick, pullInDeadline, restoreDeadline, revealMs, withoutKey,
   type DoodleEdit, type GameContext, type GameDefinition, type PhaseWait, type ProblemContent,
 } from "@opg/sdk";
 import type { PlayerId } from "@opg/protocol";
 import { pitchNightAwards } from "./awards";
 import { bot } from "./bot";
-import { dealInventions, fundingOf, isInvestment, isPitchable, pickPresenter, pointsFrom, withoutKey } from "./rules";
+import { dealInventions, fundingOf, isInvestment, isPitchable, pickPresenter, pointsFrom } from "./rules";
 import {
   DRAW_MS, INVEST_MS, isReactPhase, PITCH_MAX_PLAYERS, PITCH_MIN_PLAYERS, PITCH_MINUTES, PITCH_MS, PITCH_QUICK_MINUTES, pitchActionSchema,
   PROBLEM_MS, QUICK_PITCH_MS, RESULT_LANDED_MS, RESULT_MS, SUGGESTIONS_PER_PLAYER,
@@ -88,8 +88,7 @@ function startInvest(state: PitchState, ctx: Ctx): PitchState {
 function startResult(state: PitchState, ctx: Ctx): PitchState {
   const funding = fundingOf(state);
   const points = pointsFrom(state, funding);
-  const scores = Object.fromEntries(Object.entries(state.scores).map(([id, score]) => [id, score + (points[id] ?? 0)]));
-  return { ...state, phase: "result", funding, points, scores, deadline: ctx.now + revealMs(RESULT_MS, ctx) };
+  return { ...state, phase: "result", funding, points, scores: addPoints(state.scores, points), deadline: ctx.now + revealMs(RESULT_MS, ctx) };
 }
 
 const NEXT_PHASE = {

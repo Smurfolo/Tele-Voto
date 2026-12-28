@@ -20,7 +20,17 @@ function gapOf(style: CSSStyleDeclaration, direction: Direction): string {
   return direction === "column" ? style.rowGap : style.columnGap;
 }
 
-function setGap(item: HTMLElement | SVGElement, direction: Direction, gap: string): void {
+type Item = HTMLElement | SVGElement;
+
+function isItem(element: Element): element is Item {
+  return element instanceof HTMLElement || element instanceof SVGElement;
+}
+
+function isOutOfFlow({ style }: Item): boolean {
+  return style.position === "absolute" || style.position === "fixed";
+}
+
+function setGap(item: Item, direction: Direction, gap: string): void {
   if (gap === "") {
     if (item.dataset.gap !== undefined) delete item.dataset.gap;
     return;
@@ -34,9 +44,8 @@ export function spaceItems(container: HTMLElement): void {
   const direction = directionOf(container.style);
   const gap = gapOf(container.style, direction);
   let first = true;
-  for (const item of container.children) {
-    if (!(item instanceof HTMLElement) && !(item instanceof SVGElement)) continue;
-    const outOfFlow = item.style.position === "absolute" || item.style.position === "fixed";
+  for (const item of Array.from(container.children).filter(isItem)) {
+    const outOfFlow = isOutOfFlow(item);
     const needsGap = !outOfFlow && (direction === "wrap" || !first);
     setGap(item, direction, needsGap ? gap : "");
     if (!outOfFlow) first = false;

@@ -70,7 +70,7 @@ function RulesDialog({ gameId, rules, onClose }: { gameId: string; rules: GameRu
   return (
     <dialog ref={ref} className="opg-root" aria-label={t.rules.title} onCancel={onClose} style={DIALOG_STYLE}>
       <Card variant="L" style={{ maxWidth: 440, margin: "0 auto", padding: "20px 18px", display: "flex", flexDirection: "column", gap: 16 }}>
-        <Marker size={32} level={1}>{gameName(t, gameId, "")}</Marker>
+        <Marker size={32} level={1} style={{ overflowWrap: "anywhere" }}>{gameName(t, gameId, "")}</Marker>
         <div style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.35 }}>{gameBlurb(t, gameId, "")}</div>
         <Highlight style={{ alignSelf: "flex-start", padding: "0 8px" }}>
           <Marker size={24} level={2}>{t.rules.title}</Marker>

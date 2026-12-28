@@ -75,7 +75,7 @@ export function Composer({ task, number, count, onSend }: ComposerProps) {
           ),
         )}
       </fieldset>
-      <div ref={barRef} style={{ ...PINNED_BAR_STYLE, display: "flex", gap: 10 }}>
+      <div ref={barRef} style={{ ...PINNED_BAR_STYLE, display: "flex", flexWrap: "wrap", gap: 10 }}>
         <Button variant="secondary" disabled={picks.length === 0} onClick={() => setPicks([])}>{copy.clear}</Button>
         <div style={{ flex: 1 }}>
           <Button fullWidth disabled={picks.length === 0} onClick={() => onSend([...picks])}>{copy.send}</Button>

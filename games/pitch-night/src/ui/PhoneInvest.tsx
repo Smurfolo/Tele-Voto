@@ -55,7 +55,7 @@ export function PhoneInvest({ offers, onInvest }: { offers: readonly Offer[]; on
           onChange={(by) => setTokens(tokens.map((count, slot) => (slot === offer.slot ? count + by : count)))}
         />
       ))}
-      <div ref={barRef} style={{ ...PINNED_BAR_STYLE, display: "flex", alignItems: "center", gap: 14 }}>
+      <div ref={barRef} style={{ ...PINNED_BAR_STYLE, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 }}>
         <div style={{ flex: "1 1 0", fontSize: 18, fontWeight: 700 }} aria-live="polite">{format(pickPluralByCount(left, copy.tokensLeft), { count: left })}</div>
         <Button disabled={left === TOKENS} onClick={() => onInvest([...tokens])}>{copy.invest}</Button>
       </div>

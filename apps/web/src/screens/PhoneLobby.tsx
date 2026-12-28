@@ -368,7 +368,7 @@ function GameCard({ game, t }: { game: GameSummary; t: Dictionary }) {
           gap: 14,
         }}
       >
-        <Marker size={34} style={{ lineHeight: 1.1 }}>
+        <Marker size={34} style={{ lineHeight: 1.1, overflowWrap: "anywhere" }}>
           {game.name}
         </Marker>
         <GameIcon id={game.id} size={52} />

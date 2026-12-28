@@ -100,7 +100,7 @@ function Outcome({ view, phase, me }: { view: LifeboatPlayerView; phase: keyof t
   const points = view.myPoints ?? 0;
   return (
     <Card variant="L" tilt={-0.8} background={isGood ? "var(--opg-highlight-soft)" : undefined} style={{ padding: "24px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center" }}>
-      <Marker size={34} level={1}>{title}</Marker>
+      <Marker size={34} level={1} style={{ overflowWrap: "anywhere" }}>{title}</Marker>
       {answer === undefined ? null : <div style={{ fontSize: 20, fontWeight: 700, overflowWrap: "anywhere" }}>{format(t.lifeboat.itWas, { answer })}</div>}
       <div style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.35 }}>{detail}</div>
       {points > 0 ? <div style={{ fontSize: 26, fontWeight: 700, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(points) })}</div> : null}

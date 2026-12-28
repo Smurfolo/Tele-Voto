@@ -52,7 +52,7 @@ it("sends the problem somebody wrote, or the one they picked", () => {
 
 it("saves the name when its field is left, and hands the drawing in with it", () => {
   const send = show("Phone: drawing");
-  const box = screen.getByRole("textbox");
+  const box = screen.getByLabelText("Name of the invention");
   fireEvent.change(box, { target: { value: " Sock Radar " } });
   fireEvent.blur(box);
   expect(send).toHaveBeenLastCalledWith({ type: "name", name: "Sock Radar" });

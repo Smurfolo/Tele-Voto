@@ -59,4 +59,18 @@ describe("spaceFlexItems", () => {
     observer.disconnect();
     expect([gapsOf(already), gapsOf(later)]).toEqual([[null, "row"], [null, "row"]]);
   });
+
+  it("follows an item that leaves the flow, words that are added and a drawing that changes", async () => {
+    const [first, second] = [box(""), box("")];
+    const row = box("display: flex; row-gap: 8px; column-gap: 8px", first, second);
+    const drawing = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    document.body.append(row, drawing);
+    const observer = spaceFlexItems(document.body);
+    first.style.position = "absolute";
+    row.append("words");
+    drawing.style.color = "red";
+    await Promise.resolve();
+    observer.disconnect();
+    expect(gapsOf(row)).toEqual([null, null]);
+  });
 });

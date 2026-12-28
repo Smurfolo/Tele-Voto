@@ -99,7 +99,7 @@ export function EyesOnTv({
         {variant === "room" ? <RoomDoodle /> : <ScreenDoodle />}
         {/* Only the title is announced. Re-rendering `detail` on its own (e.g. "The votes are
             in…" → "Here it comes…") must not re-trigger the screen reader. */}
-        <output ref={ref} aria-live="polite">
+        <output ref={ref} aria-live="polite" style={{ maxWidth: "100%", overflowWrap: "anywhere" }}>
           <span
             className="opg-marker"
             style={{ fontSize: 34, color: "var(--opg-ink)" }}

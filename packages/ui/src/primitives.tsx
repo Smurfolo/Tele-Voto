@@ -705,6 +705,7 @@ export function TextInput({
         inputMode={inputMode}
         autoComplete={autoComplete}
         disabled={disabled}
+        aria-label={label ? undefined : placeholder}
         value={value}
         maxLength={maxLength}
         placeholder={placeholder}

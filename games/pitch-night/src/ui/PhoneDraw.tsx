@@ -13,6 +13,8 @@ import type { PhoneProps } from "./Phone";
 const GAP = 10;
 const PAD_MIN = 140;
 const PAD_MAX = 320;
+/** Typing that stops for this long is saved: often enough for the bell, not a message a letter. */
+const NAME_PAUSE_MS = 600;
 /** The last row, in flow: a screen too short scrolls its middle, and the action stays in sight. */
 const BAR: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: 8, background: "var(--opg-paper)", margin: "0 -18px -28px", padding: "8px 18px 12px" };
 const PAD_AREA: CSSProperties = { flex: "1 1 0", minHeight: 0, overflowY: "auto", display: "flex", flexDirection: "column", alignItems: "stretch" };
@@ -45,10 +47,24 @@ function useUpload(key: string, ack: number, send: (action: PitchAction) => void
   return { initialDoodle, canTruncate, upload };
 }
 
+/** Saves the name once the typing pauses: the bell can ring with the field still open. */
+function useSavedName(name: string, saved: string, send: (action: PitchAction) => void) {
+  const latestSend = useRef(send);
+  useEffect(() => {
+    latestSend.current = send;
+  }, [send]);
+  useEffect(() => {
+    if (name === saved) return undefined;
+    const pause = window.setTimeout(() => latestSend.current({ type: "name", name }), NAME_PAUSE_MS);
+    return () => window.clearTimeout(pause);
+  }, [name, saved]);
+}
+
 export function PhoneDraw({ view, room, clock, send, task, timerStartedAt }: PhoneProps & { task: DrawTask }) {
   const { t } = useLocale();
   const copy = t.pitchNight;
   const [name, setName] = useState(task.name);
+  useSavedName(name.trim(), task.name, send);
   const [startedAt] = useState(timerStartedAt);
   const barRef = useRef<HTMLDivElement>(null);
   const padRef = useRef<HTMLDivElement>(null);
@@ -69,7 +85,7 @@ export function PhoneDraw({ view, room, clock, send, task, timerStartedAt }: Pho
         <div style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.2, overflowWrap: "anywhere" }}>{task.problem}</div>
       </StickyNote>
       <div
-        // Leaving the field saves the name, so the bell never sends a gadget out without it.
+        // Leaving the field saves the name at once.
         onBlur={() => {
           if (name.trim() !== task.name) send({ type: "name", name: name.trim() });
         }}

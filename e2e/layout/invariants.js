@@ -250,8 +250,15 @@ function checkCovered(el) {
   return violation("covered", el, `${pathOf(top)} is on top at its centre`);
 }
 
+/** Whether an open modal dialog has made this control inert: nobody can tap it, covered or not. @param {HTMLElement} el */
+function isBehindModal(el) {
+  const modals = [...document.querySelectorAll("dialog:modal")];
+  return modals.length > 0 && !modals.some((modal) => modal.contains(el));
+}
+
 /** @param {HTMLElement} el @param {Limits} limits @returns {Violation[]} */
 function checkInteractive(el, limits) {
+  if (isBehindModal(el)) return [];
   el.scrollIntoView({ block: "nearest", inline: "nearest" });
   const reachable = checkReachable(el);
   const found = [reachable ?? checkCovered(el), checkTapTarget(el, limits)];

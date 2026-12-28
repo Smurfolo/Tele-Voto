@@ -656,7 +656,6 @@ class RoomImpl implements RoomCore {
     return result(out);
   }
 
-  /** Sets a game up on content the room has not played yet, and remembers what it dealt. */
   /**
    * Deals by what every room played, when the adapter keeps it, instead of by what this one
    * remembers, and says what has been played since.
@@ -669,6 +668,7 @@ class RoomImpl implements RoomCore {
     return dealt;
   }
 
+  /** Sets a game up on content the room has not played yet, and remembers what it dealt. */
   private deal(def: AnyGame, loaded: GameContent, playerIds: PlayerId[], now: number) {
     const used = this.usedItemIds[loaded.kind] ?? [];
     const needed = this.itemsNeeded(def, playerIds.length);

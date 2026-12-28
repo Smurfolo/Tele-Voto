@@ -148,7 +148,7 @@ function startDisabledReason(check: DisabledCheck): string | undefined {
     });
   }
   if (playerCount > selectedGame.maxPlayers) return t.common.errorTooManyPlayers;
-  // Nothing to turn on (an Italian room has no Real or Nah pack) is not "turn one on".
+  // Nothing to turn on (no pack for this game in the room's language) is not "turn one on".
   if (packTotal === 0) return t.picker.noPacksYet;
   if (packCount === 0) return t.picker.turnOnPack;
   return undefined;

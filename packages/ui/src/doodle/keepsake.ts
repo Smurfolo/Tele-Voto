@@ -13,7 +13,7 @@ const FONT_WAIT_MS = 1500;
 /** The download has long started by then; Safari drops one whose URL is revoked too early. */
 const REVOKE_AFTER_MS = 60_000;
 
-/** The page's own font stacks, which `<html lang>` switches for Hebrew (styles.css). */
+/** The page's own font stacks (styles.css). */
 function pageFonts(): KeepsakeFonts {
   const style = window.getComputedStyle(document.documentElement);
   const family = (name: string) => style.getPropertyValue(name).trim() || "sans-serif";

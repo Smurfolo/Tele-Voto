@@ -4,6 +4,7 @@
 import type { JSX } from "react";
 import type {
   AvatarId,
+  Award,
   GameSummary,
   PackSummary,
   PlayerRoomView,
@@ -127,6 +128,8 @@ export const ALL_GAMES: GameSummary[] = LANDING_GAMES.map((game) =>
     noTv: NO_TV_GAME_IDS.has(game.id),
     // The one game whose rounds follow its players, so it has no quick version.
     hasQuick: game.id !== "sketch-phone",
+    // The one quiz whose VIP picks what it asks about.
+    ...(game.id === "lifeboat" && { hasTopics: true as const }),
   }),
 );
 
@@ -352,6 +355,30 @@ function VipControlsQuickRelaxedScreen() {
     packs: MANY_PACKS,
     selectedGameId: "sketch-phone",
     options: { length: "quick", pace: "relaxed" },
+  });
+  return (
+    <PhoneVipControls
+      view={view}
+      onPickGame={ignore}
+      onSetPack={ignore}
+      onSetLocked={ignore}
+      onSetSharedScreen={ignore}
+      onSetOptions={ignore}
+      onKick={ignore}
+      onStartGame={ignore}
+    />
+  );
+}
+
+/** Lifeboat picked: the one game with a third row of choices. */
+function VipControlsTopicsScreen() {
+  const view = makePlayerView({
+    you: "stress-0",
+    players: stressPlayers(),
+    games: useLocalizedGames(),
+    packs: MANY_PACKS,
+    selectedGameId: "lifeboat",
+    options: { length: "quick", pace: "relaxed", topic: "culture" },
   });
   return (
     <PhoneVipControls
@@ -974,17 +1001,13 @@ function TvFinalScoresPitchNightScreen() {
   return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
 }
 
-/** Lifeboat's own awards. */
-function TvFinalScoresLifeboatScreen() {
+/** Lifeboat has more awards than one ceremony hands out, so two screens share them. */
+function LifeboatScores({ awards }: { awards: Award[] }) {
   const result = makeResultWithAwards({
     gameId: "lifeboat",
     scores: { p1: 1550, p2: 900, p3: 650 },
     winnerIds: ["p1"],
-    awards: [
-      { id: "know-it-all", playerIds: ["p1"], value: 11 },
-      { id: "cat-lives", playerIds: ["p2"], value: 3 },
-      { id: "sea-dog", playerIds: ["p3"], value: 4 },
-    ],
+    awards,
   });
   const players = [
     makePlayer({ id: "p1", name: "Priya", avatar: "drop" }),
@@ -993,6 +1016,29 @@ function TvFinalScoresLifeboatScreen() {
   ];
   const view = makeHostView({ players, games: ALL_GAMES, lastResult: result });
   return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
+}
+
+function TvFinalScoresLifeboatScreen() {
+  return (
+    <LifeboatScores
+      awards={[
+        { id: "know-it-all", playerIds: ["p1"], value: 11 },
+        { id: "cat-lives", playerIds: ["p2"], value: 3 },
+        { id: "sea-dog", playerIds: ["p3"], value: 4 },
+      ]}
+    />
+  );
+}
+
+function TvFinalScoresLifeboatSharksScreen() {
+  return (
+    <LifeboatScores
+      awards={[
+        { id: "jaws", playerIds: ["p1"], value: 2 },
+        { id: "rope-cutter", playerIds: ["p2"], value: 5 },
+      ]}
+    />
+  );
 }
 
 /** The rules a phone opens with "?", over the lobby. */
@@ -1259,6 +1305,7 @@ const APP_SCREEN_COMPONENTS = {
   "vip-controls-worst": VipControlsWorstScreen,
   "vip-controls-screen-not-open": VipControlsScreenNotOpenScreen,
   "vip-controls-quick-relaxed": VipControlsQuickRelaxedScreen,
+  "vip-controls-topics": VipControlsTopicsScreen,
   "reveal-next": RevealNextScreen,
   "reveal-next-worst": RevealNextWorstScreen,
   results: ResultsScreen,
@@ -1294,6 +1341,7 @@ const APP_SCREEN_COMPONENTS = {
   "tv-final-scores-snap-back": TvFinalScoresSnapBackScreen,
   "tv-final-scores-pitch-night": TvFinalScoresPitchNightScreen,
   "tv-final-scores-lifeboat": TvFinalScoresLifeboatScreen,
+  "tv-final-scores-lifeboat-sharks": TvFinalScoresLifeboatSharksScreen,
   "tv-final-scores-ranks": TvFinalScoresRanksScreen,
   "tv-final-scores-all-tied": TvFinalScoresAllTiedScreen,
   "tv-final-scores-all-tied-crown": TvFinalScoresAllTiedCrownScreen,

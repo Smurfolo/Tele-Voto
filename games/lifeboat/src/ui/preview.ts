@@ -1,5 +1,5 @@
 // Sample Lifeboat screens for the dev gallery and the layout suite, all of them the worst case.
-import type { PreviewMoment } from "@opg/ui";
+import type { PreviewMoment, PreviewStep } from "@opg/ui";
 import { hostPreview, phonePreview, PREVIEW_IDS, PREVIEW_NOW, PREVIEW_TOTALS } from "@opg/ui/preview";
 import { REVEAL_MS, SHOAL_SHOWN_MS, type Fish, type LifeboatHostView, type LifeboatPlayerView } from "../state";
 import { phoneChallenge } from "../views";
@@ -56,6 +56,9 @@ function phone(label: string, you: string, host: LifeboatHostView, over: Partial
   return phonePreview(label, you, { id: ID, canReact: view.myPoints !== null, view });
 }
 
+/** The breath is the one button that says what it does; the "?" above it is only labelled. */
+const UNDER_WATER: readonly PreviewStep[] = [{ press: "button:not([aria-label])" }];
+
 export const lifeboatPreviews = [
   tv("question", HOST),
   tv("question, race", RACE),
@@ -88,6 +91,7 @@ export const lifeboatPreviews = [
   phone("challenge, shoal", "p7", { ...SWIM, challenge: shoal }),
   phone("challenge, signals", "p7", { ...SWIM, challenge: signals }),
   phone("challenge, breath", "p7", { ...SWIM, challenge: breath }),
+  { ...phone("challenge, breath, under water", "p7", { ...SWIM, challenge: breath }), steps: UNDER_WATER },
   phone("challenge, ropes", "p7", { ...SWIM, challenge: ropes }),
   phone("challenge, cut a rope", "p0", { ...SWIM, challenge: ropes }),
   phone("challenge, rope cut", "p0", { ...SWIM, challenge: ropes }, { mySabotages: 1 }),

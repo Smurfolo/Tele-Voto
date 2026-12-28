@@ -23,16 +23,22 @@ function Pickers({ ids, players }: { ids: PlayerId[]; players: PlayerSummary[] }
   );
 }
 
+/** What tells the right option from the wrong ones, once the answer is out. */
+function optionLook({ correct }: LifeboatHostView, index: number) {
+  const isRight = correct === index;
+  const isWrong = correct !== null && !isRight;
+  return { isRight, background: isRight ? "var(--opg-highlight)" : undefined, border: isWrong ? "4px dashed var(--opg-muted)" : "4px solid var(--opg-ink)" };
+}
+
 function Option({ view, index, players }: { view: LifeboatHostView; index: number; players: PlayerSummary[] }) {
   const text = view.options[index] ?? "";
-  const isRight = view.correct === index;
-  const isWrong = view.correct !== null && !isRight;
+  const { isRight, background, border } = optionLook(view, index);
   const { picks } = view;
   return (
     <Card
       variant={index % 2 === 0 ? "M" : "Malt"}
-      background={isRight ? "var(--opg-highlight)" : undefined}
-      style={{ minHeight: 132, padding: "8px 26px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 20, border: isWrong ? "4px dashed var(--opg-muted)" : "4px solid var(--opg-ink)" }}
+      background={background}
+      style={{ minHeight: 132, padding: "8px 26px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 20, border }}
     >
       <Marker size={48}>{"ABCD".charAt(index)}</Marker>
       <div style={{ flex: "1 1 0", minWidth: 0, fontSize: text.length > LONG_OPTION ? 34 : 42, fontWeight: 700, lineHeight: 1.15, overflowWrap: "anywhere" }}>{text}</div>

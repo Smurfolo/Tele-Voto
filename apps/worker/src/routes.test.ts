@@ -426,6 +426,19 @@ describe("other paths", () => {
     ]);
   });
 
+  it.each([
+    ["Chrome/76.0.3809.146", "/single-file"],
+    ["Chrome/93.0.4577.82", "/single-file"],
+    ["Chrome/94.0.4606.31", null],
+    ["Version/17.4 Mobile/15E148 Safari/604.1", null],
+  ])("sends %s the page it can open", async (browser, extra) => {
+    const routes = makeRoutes();
+    await routes.request("GET", "/host/BCDF", { "user-agent": `Mozilla/5.0 ${browser}` });
+
+    const pages = ["/host/BCDF", extra].filter((path) => path !== null);
+    expect(routes.assets.requests).toEqual(pages.map((path) => `https://party.test${path}`));
+  });
+
   it.each(["/users.db", "/backup.zip", "/.env", "/old/db1.sql", "/sendgrid.env"])(
     "answers %s with a 404 when no such file exists, not the SPA",
     async (path) => {

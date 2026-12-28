@@ -116,15 +116,26 @@ async function serveAsset(
   assets: AssetFetcher,
 ): Promise<Response> {
   const response = await assets.fetch(request);
-  return isFallbackForFile(pathname, response)
-    ? new Response("Not found", { status: 404 })
-    : response;
+  if (isFallbackForFile(pathname, response)) return new Response("Not found", { status: 404 });
+  return isHtml(response) && needsSingleFile(request) ? assets.fetch(new Request(new URL("/single-file", request.url))) : response;
+}
+
+/** Chromium 93 and older, as on TVs of 2022 and before: some Cloudflare servers refuse their second
+ * request on a connection, so they get a page that needs no other file. */
+const LAST_SINGLE_FILE_CHROMIUM = 93;
+
+function needsSingleFile(request: Request): boolean {
+  const version = /Chrome\/(\d+)/.exec(request.headers.get("user-agent") ?? "")?.[1];
+  return version !== undefined && Number(version) <= LAST_SINGLE_FILE_CHROMIUM;
+}
+
+function isHtml(response: Response): boolean {
+  return (response.headers.get("content-type") ?? "").startsWith("text/html");
 }
 
 function isFallbackForFile(pathname: string, response: Response): boolean {
   const name = pathname.slice(pathname.lastIndexOf("/") + 1);
-  const isHtml = (response.headers.get("content-type") ?? "").startsWith("text/html");
-  return name.includes(".") && !name.endsWith(".html") && isHtml;
+  return name.includes(".") && !name.endsWith(".html") && isHtml(response);
 }
 
 /** Paths the Worker owns: an unknown one is a 404, never the SPA shell. */

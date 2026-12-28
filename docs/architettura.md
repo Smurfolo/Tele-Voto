@@ -71,6 +71,13 @@ Una TV tiene il browser con cui è uscita: le Samsung del 2020 hanno Chromium 69
 - `atMostFull` (`packages/ui`) sostituisce `min(…px, 100%)`, che arriva con Chromium 79.
 - In `packages/ui/src/fx/animate.ts` il primo e l'ultimo fotogramma indicano tutte le proprietà animate: prima di Chromium 84 l'animazione dà errore e la pagina resta bianca. Lo controlla un test.
 
+- **HTTP/2 di Cloudflare.** Da dicembre 2026 alcuni server, compresi quelli di `*.televoto.workers.dev`, annunciano `SETTINGS_HEADER_TABLE_SIZE = 0`. I Chromium provati fino all'85 non si adeguano: la seconda richiesta sulla stessa connessione la chiude con `COMPRESSION_ERROR`, e la pagina resta bianca. Il 94 va bene. Per questo:
+  - `pnpm build` produce anche `single-file.html` (`vite.single-file.config.ts`), con script, stili e font dentro. `routes.ts` la manda ai Chromium fino al 93.
+  - `retry-fetch.ts` ripete le richieste cadute: creazione della stanza e suoni.
+  - Il WebSocket usa una connessione a parte e non ne soffre. Ricaricare la pagina invece può fallire una volta: basta ricaricare di nuovo. Con Chromium 69 può fallire anche la prima apertura.
+  - `.dev` impone HTTPS a tutti i browser, quindi non si può ripiegare su `http://`. Un dominio proprio lo permetterebbe.
+  - In locale il difetto non si vede: va provato sul sito vero.
+
 Provato con Chromium 69, 76, 85 e 94 veri: tutti i giochi partono senza errori. Su questi browser mancano alcune animazioni (`translate`, `scale` e `rotate` separati arrivano con Chromium 104).
 
 ## Entrare e rientrare dalla TV

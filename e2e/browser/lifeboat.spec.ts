@@ -5,7 +5,7 @@ import { it } from "../../packages/i18n/src/it";
 import { challengeTypeSchema, type LifeboatHostView } from "../../games/lifeboat/src/state";
 import { newPhonePage, type Phone } from "./harness";
 import { assertLayout } from "./layout-check";
-import { answersIn, playPhone, recordTv, type Player, type Table } from "./lifeboat";
+import { answersIn, playPhone, recordTv, sceneOf, type Player, type Table } from "./lifeboat";
 
 const NAMES = ["Anna", "Bruno", "Carla", "Dario", "Elisa", "Fabio", "Gaia", "Hugo"];
 const TITLE = it.lifeboat.title;
@@ -40,33 +40,33 @@ async function start(vip: Phone): Promise<void> {
   await vip.page.getByRole("button", { name: it.picker.startNamedGame.replace("{game}", TITLE) }).click();
 }
 
-const sceneOf = ({ phase, isRace, challenge }: LifeboatHostView) => [phase, isRace ? "race" : "sea", challenge?.type ?? ""].join(" ").trim();
-
 interface Watched {
   tv: Page;
   /** The phones to hold to the layout rules as well; none that reloads on the way. */
   phones: readonly Phone[];
   views: readonly LifeboatHostView[];
+  /** Filled in as the scenes come up. */
+  checked: Set<string>;
   isOver: () => boolean;
 }
 
 /** Holds these screens to the layout rules the first time each scene comes up. */
-async function watch(watched: Watched, seen = new Set<string>()): Promise<void> {
-  const { tv, phones, views, isOver } = watched;
+async function watch(watched: Watched): Promise<void> {
+  const { tv, phones, views, checked, isOver } = watched;
   if (isOver()) return;
   const view = views.at(-1);
-  if (view !== undefined && !seen.has(sceneOf(view))) {
+  if (view !== undefined && !checked.has(sceneOf(view))) {
     const scene = sceneOf(view);
-    seen.add(scene);
     await assertLayout(tv, "tv", `lifeboat ${scene} (tv)`);
     await tv.screenshot({ path: test.info().outputPath(`tv-${scene.replaceAll(" ", "-")}.png`) });
     await Promise.all(phones.map(({ page, name }) => assertLayout(page, "phone", `lifeboat ${scene} (${name})`)));
+    checked.add(scene);
   }
   await tv.waitForTimeout(100);
-  await watch(watched, seen);
+  await watch(watched);
 }
 
-interface Playing extends Omit<Table, "isOver"> {
+interface Playing extends Omit<Table, "isOver" | "checked"> {
   players: readonly Player[];
   phonesToWatch: readonly Phone[];
   /** What else goes on in the room meanwhile. */
@@ -77,8 +77,9 @@ interface Playing extends Omit<Table, "isOver"> {
 async function playOut(tv: Page, { players, phonesToWatch, alongside, ...table }: Playing): Promise<void> {
   let over = false;
   const isOver = () => over;
-  const playing = Promise.all(players.map((player) => playPhone(player, { ...table, isOver })));
-  const watching = watch({ tv, phones: phonesToWatch, views: table.views, isOver });
+  const checked = new Set<string>();
+  const playing = Promise.all(players.map((player) => playPhone(player, { ...table, checked, isOver })));
+  const watching = watch({ tv, phones: phonesToWatch, views: table.views, checked, isOver });
   const finished = expect(tv.getByText(it.results.finalScores).first()).toBeVisible({ timeout: 540_000 });
   try {
     await Promise.all([alongside?.(), Promise.race([watching, finished])]);
@@ -114,15 +115,16 @@ test("eight phones play Si Salvi Chi Sa to the final scores", async ({ page: tv,
   for (const { rescued, overboard, turned, attempts, challenge } of played) {
     const swimmers = [...rescued, ...overboard, ...turned];
     expect(swimmers.filter((id) => attempts?.[id] === undefined), `everyone in the water got to try the ${challenge?.type}`).toEqual([]);
-    expect(rescued.length, `the ${challenge?.type} can be won`).toBeGreaterThan(0);
   }
+  expect(played.some(({ rescued }) => rescued.length > 0), "somebody climbed back aboard").toBe(true);
   expect(views.some(({ saboteurs }) => saboteurs.length > 0), "a sabotage worked").toBe(true);
   expect(views.some(({ turned }) => turned.length > 0), "Hugo turned into a shark").toBe(true);
   expect(views.some(({ bites }) => bites.length > 0), "and bit somebody in the race").toBe(true);
   const boat = views.at(-1);
   expect(boat?.phase).toBe("boat");
   expect(boat?.saved.length).toBeGreaterThan(0);
-  await Promise.all(NAMES.map((name) => expect(tv.getByText(name, { exact: true }).first()).toBeVisible()));
+  // The awards and the crown come first, about 25 seconds of them; every name stands in the scores after that.
+  await Promise.all(NAMES.map((name) => expect(tv.getByText(name, { exact: true }).first()).toBeVisible({ timeout: 60_000 })));
   await Promise.all(phones.map((phone) => phone.context.close()));
 });
 

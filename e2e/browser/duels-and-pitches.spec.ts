@@ -1,16 +1,16 @@
-// Botta Secca, Invenzioni Assurde and Frasi Rubate as our players meet them: a TV and real phones,
+// Botta Secca, Invenzioni Assurde and Frasi Rubate as our players meet them: a TV and a full room of phones,
 // in Italian, from the lobby to the final scores. Each phone does whatever its screen asks for.
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { it } from "../../packages/i18n/src/it";
 import { newPhonePage, repeat, type Phone } from "./harness";
 import { assertLayout } from "./layout-check";
 
-const NAMES = ["Anna", "Bruno", "Carla", "Dario"];
+const NAMES = ["Anna", "Bruno", "Carla", "Dario", "Elisa", "Fabio", "Gaia", "Hugo"];
 /** Coins every phone puts on the first invention it may back. */
 const COINS = 5;
 
 test.use({ storageState: { cookies: [], origins: [] } });
-test.setTimeout(420_000);
+test.setTimeout(900_000);
 
 async function join(browser: Browser, code: string, name: string): Promise<Phone> {
   const { context, page } = await newPhonePage(browser);
@@ -94,7 +94,7 @@ const GAMES = [
 ];
 
 for (const { title, screens } of GAMES) {
-  test(`four phones play ${title} to the final scores`, async ({ page: tv, browser }) => {
+  test(`eight phones play ${title} to the final scores`, async ({ page: tv, browser }) => {
     await tv.goto("/");
     await tv.getByRole("button", { name: it.landing.startRoom }).click();
     await tv.waitForURL(/\/host\/[A-Z]{4}$/);
@@ -111,7 +111,7 @@ for (const { title, screens } of GAMES) {
     const playing = Promise.all(phones.map((phone) => play(phone, () => over)));
     try {
       await watch(tv, title, screens);
-      await expect(tv.getByText(it.results.finalScores).first()).toBeVisible({ timeout: 300_000 });
+      await expect(tv.getByText(it.results.finalScores).first()).toBeVisible({ timeout: 600_000 });
     } finally {
       over = true;
       await playing;

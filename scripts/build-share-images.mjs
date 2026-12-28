@@ -69,11 +69,11 @@ function shareCardHtml() {
     .players{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:28px;font-weight:700}
     .url{font-size:30px;font-weight:700}
   </style></head><body><div class="card">
-    <div class="marker highlight" style="align-self:flex-start;font-size:40px"><span>OpenPartyGames</span></div>
+    <div class="marker highlight" style="align-self:flex-start;font-size:40px"><span>Tele-Voto!</span></div>
     <div class="body">
       <div>
-        <h1 class="marker">Party games for<br><span class="highlight"><span>your TV and phones</span></span></h1>
-        <p>Free, open source, no app. One screen hosts, everyone plays on their phone.</p>
+        <h1 class="marker">Party game per<br><span class="highlight"><span>TV e telefoni</span></span></h1>
+        <p>Gratis, open source, senza app. Uno schermo per tutti, ognuno gioca dal telefono.</p>
       </div>
       <div class="note"><div class="tape"></div>
         ${avatar({ id: "drop", size: 88, left: 22, top: 34, rotate: -8 })}
@@ -81,10 +81,10 @@ function shareCardHtml() {
         ${avatar({ id: "star", size: 140, left: 95, top: 70, rotate: 8 })}
         ${avatar({ id: "ghost", size: 84, left: 26, top: 150, rotate: 5 })}
         ${avatar({ id: "cat", size: 86, left: 222, top: 146, rotate: -6 })}
-        <div class="players">3–8 players</div>
+        <div class="players">3–8 persone</div>
       </div>
     </div>
-    <div class="url">openpartygames.org</div>
+    <div class="url">tv.televoto.workers.dev</div>
   </div></body></html>`;
 }
 

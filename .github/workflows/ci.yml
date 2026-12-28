@@ -121,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://openpartygames.org
+      url: https://tv.televoto.workers.dev
     # Never run two deploys at once, and never cancel one halfway through.
     concurrency:
       group: deploy-production
@@ -151,4 +151,4 @@ jobs:
         working-directory: apps/worker
         run: pnpm exec wrangler deploy
       - name: Check the live site
-        run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors https://openpartygames.org/api/health
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors https://tv.televoto.workers.dev/api/health

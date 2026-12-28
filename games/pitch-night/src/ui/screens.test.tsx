@@ -60,6 +60,22 @@ it("saves the name when its field is left, and hands the drawing in with it", ()
   expect(send).toHaveBeenLastCalledWith({ type: "done", name: "Sock Radar" });
 });
 
+it("saves a name still being typed when the bell may go, once the typing pauses", () => {
+  vi.useFakeTimers();
+  try {
+    const send = show("Phone: drawing");
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "Sock" } });
+    vi.advanceTimersByTime(300);
+    fireEvent.change(box, { target: { value: "Sock Radar" } });
+    vi.advanceTimersByTime(1000);
+    const names = send.mock.calls.map(([action]) => action).filter(({ type }) => type === "name");
+    expect(names).toEqual([{ type: "name", name: "Sock Radar" }]);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it("sends a squiggle for a player who cannot draw", () => {
   const send = show("Phone: drawing, blank pad");
   fireEvent.click(screen.getByRole("button", { name: "I can't draw" }));

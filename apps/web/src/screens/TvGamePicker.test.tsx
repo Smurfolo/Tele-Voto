@@ -282,12 +282,14 @@ describe("TvGamePicker", () => {
     expect(screen.getAllByText(/^Description \d$/)).toHaveLength(6);
   });
 
-  it("names all ten games and describes only the picked one, beside its packs", () => {
+  it("names all ten games and describes only the picked one, beside the list", () => {
     pickerWith(10);
-    expect(screen.getAllByText(/^Game \d$/)).toHaveLength(10);
+    const named = new Set(screen.getAllByText(/^Game \d$/).map((el) => el.textContent));
+    expect(named.size).toBe(10);
     const described = screen.getAllByText(/^Description \d$/);
     expect(described.map((el) => el.textContent)).toEqual(["Description 0"]);
-    expect(described[0]?.previousElementSibling?.textContent).toBe("Game 0 packs");
+    expect(described[0]?.previousElementSibling?.textContent).toBe("Game 0");
+    expect(screen.getByText("Packs on: Animals")).toBeTruthy();
   });
 
   it("describes nothing in a long list until a game is picked", () => {

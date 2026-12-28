@@ -70,7 +70,3 @@ export function pointsFrom(state: PitchState, funding: readonly Funding[]): Reco
     }, 0);
   return Object.fromEntries(state.playerIds.map((id) => [id, earned(id)]));
 }
-
-export function withoutKey<V>(record: Record<PlayerId, V>, playerId: PlayerId): Record<PlayerId, V> {
-  return Object.fromEntries(Object.entries(record).filter(([id]) => id !== playerId));
-}

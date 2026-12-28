@@ -32,25 +32,9 @@ export function directionFor(locale: Locale): Direction {
   return LOCALE_DIRECTION[locale];
 }
 
-/** CLDR-style plural categories, simplified to the ones English and Italian actually use here. */
-export type PluralCategory = "one" | "other";
-
-export function pluralCategory(_locale: Locale, count: number): PluralCategory {
-  const n = Math.abs(count);
-  if (n === 1) return "one";
-  return "other";
-}
-
 export type PluralForms = { one: string; other: string; two?: string };
 
-export function pickPlural(locale: Locale, count: number, forms: PluralForms): string {
-  return forms[pluralCategory(locale, count)];
-}
-
-/**
- * Picks a plural form from the count alone, for call sites that hold a `Dictionary` and no
- * `Locale`. Correct for every locale this app ships.
- */
+/** Picks a plural form from the count alone, which is enough for every locale this app ships. */
 export function pickPluralByCount(count: number, forms: PluralForms): string {
   const n = Math.abs(count);
   if (n === 2 && forms.two !== undefined) return forms.two;

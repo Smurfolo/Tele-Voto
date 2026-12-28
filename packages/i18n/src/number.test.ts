@@ -9,7 +9,6 @@ describe("formatNumber", () => {
 
   it.each([
     ["en", "1,500"],
-    ["it", "1,500"],
     ["it", "1.500"],
   ])("groups thousands the way %s does", (lang, expected) => {
     document.documentElement.lang = lang;

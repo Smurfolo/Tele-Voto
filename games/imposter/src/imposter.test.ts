@@ -421,28 +421,6 @@ describe("happy path and scoring", () => {
     expect(new Set(crewWords)).toEqual(new Set(["hotel", "hostel"]));
   });
 
-  it("caught + a Hebrew guess typed with niqqud matches the plain word", () => {
-    const pointed: WordPairContent = {
-      kind: "word-pairs",
-      items: [{ crew: "שלום", decoy: "ברכה" }],
-    };
-    const c = makeCtx({ n: 4, seed: 12, content: pointed });
-    const state = setup(c);
-    const result = playWord(state, c, votesCaught(state), "שָׁלוֹם");
-    expect(result.guessCorrect).toBe(true);
-  });
-
-  it("caught + a Hebrew guess with the article ה matches the bare word", () => {
-    const hebrew: WordPairContent = {
-      kind: "word-pairs",
-      items: [{ crew: "טסט", decoy: "בדיקה" }],
-    };
-    const c = makeCtx({ n: 4, seed: 12, content: hebrew });
-    const state = setup(c);
-    const result = playWord(state, c, votesCaught(state), "הטסט");
-    expect(result.guessCorrect).toBe(true);
-  });
-
   it("caught + missing guess counts as wrong", () => {
     const c = makeCtx({ n: 4, seed: 13, content: ONE_PAIR });
     const state = setup(c);

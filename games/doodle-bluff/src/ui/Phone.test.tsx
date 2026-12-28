@@ -145,13 +145,6 @@ describe("Phone", () => {
     expect(screen.getByText("a cat riding a skateboard")).toBeTruthy();
   });
 
-  it("renders in Hebrew when the locale is set", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderPhone(playerView({ phase: "gallery" }));
-    expect(screen.getByText("תסתכלו למעלה")).toBeTruthy();
-    expect(screen.getByText("הגלריה על הטלוויזיה.")).toBeTruthy();
-  });
-
   // Without this the phone has no clock at all, and a no-TV room has none anywhere: an
   // unsubmitted title is simply thrown away when the deadline lands.
   it.each(["draw", "title", "vote", "gallery"] as const)("shows the countdown in the %s phase", (phase) => {

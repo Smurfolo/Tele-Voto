@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./preview": "./src/fixtures/preview.ts",
     "./styles.css": "./src/styles.css"
   },
   "scripts": {

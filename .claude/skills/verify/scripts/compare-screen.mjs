@@ -43,7 +43,7 @@ function readOptions() {
   }
   const size = values.size ?? "390x844";
   if (!/^\d+x\d+$/.test(size)) fail("--size looks like 390x844");
-  if (values.locale !== undefined && !["en", "he"].includes(values.locale)) fail("--locale is en or he");
+  if (values.locale !== undefined && !["en", "it"].includes(values.locale)) fail("--locale is en or it");
   return { ...values, size, artboard };
 }
 
@@ -136,8 +136,7 @@ function targetFor(options) {
     return { id: options.screen, width, height, locale: options.locale ?? "en" };
   }
   const artboard = findArtboard(options.artboard);
-  // Hebrew artboards are named ...He or ...He360.
-  const drawnIn = /He\d*\.dc\.html$/.test(artboard.file) ? "he" : "en";
+  const drawnIn = "en";
   return {
     artboard,
     screen: artboard.screen,

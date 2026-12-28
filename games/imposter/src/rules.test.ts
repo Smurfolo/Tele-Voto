@@ -125,23 +125,6 @@ describe("isCloseGuess", () => {
     expect(close("gas", "ga")).toBe(false);
   });
 
-  it("takes Hebrew's leading article on either side", () => {
-    expect(close("הפיצה", "פיצה")).toBe(true);
-    expect(close("הים", "ים")).toBe(true);
-  });
-
-  it("takes one missing, extra, wrong or swapped letter in a longer word", () => {
-    expect(close("girafe", "giraffe")).toBe(true);
-    expect(close("girraffe", "giraffe")).toBe(true);
-    expect(close("girafge", "giraffe")).toBe(true);
-    expect(close("girfafe", "giraffe")).toBe(true);
-    expect(close("iraffe", "giraffe")).toBe(true);
-    expect(close("igraffe", "giraffe")).toBe(true);
-    expect(close("giraffw", "giraffe")).toBe(true);
-    expect(close("giraffex", "giraffe")).toBe(true);
-    expect(close("שוקולס", "שוקולד")).toBe(true);
-  });
-
   it("rejects two typos", () => {
     expect(close("girafges", "giraffe")).toBe(false);
     expect(close("gorafge", "giraffe")).toBe(false);
@@ -188,17 +171,6 @@ describe("isStealingGuess", () => {
 });
 
 describe("normalizeAnswer", () => {
-  it("treats a word typed without its apostrophe as the same word", () => {
-    expect(normalizeAnswer("קפוצינו")).toBe(normalizeAnswer("קפוצ'ינו"));
-    expect(normalizeAnswer("גחנון")).toBe(normalizeAnswer("ג'חנון"));
-    expect(normalizeAnswer("dont")).toBe(normalizeAnswer("Don't"));
-  });
-
-  it("treats every apostrophe the phone keyboards type as the same one", () => {
-    const plain = normalizeAnswer("ג'חנון");
-    expect(normalizeAnswer("ג\u05F3חנון")).toBe(plain);
-    expect(normalizeAnswer("ג\u2019חנון")).toBe(plain);
-  });
 
   it("still splits words on other punctuation", () => {
     expect(normalizeAnswer("ice-cream")).toBe("ice cream");

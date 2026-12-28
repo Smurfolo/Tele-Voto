@@ -1,0 +1,411 @@
+{
+  "id": "chi-potrebbe-tra-amici",
+  "name": "Chi potrebbe, tra amici",
+  "kind": "superlatives",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "mandare-un-vocale-di-dieci-minuti",
+      "prompt": "mandare un vocale di dieci minuti"
+    },
+    {
+      "id": "addormentarsi-al-cinema-prima-dei-titoli-di-testa",
+      "prompt": "addormentarsi al cinema prima dei titoli di testa"
+    },
+    {
+      "id": "rispondere-arrivo-dal-divano-di-casa",
+      "prompt": "rispondere «arrivo» dal divano di casa"
+    },
+    {
+      "id": "cercare-il-telefono-mentre-ci-sta-parlando",
+      "prompt": "cercare il telefono mentre ci sta parlando"
+    },
+    {
+      "id": "salutare-qualcuno-che-stava-salutando-un-altro",
+      "prompt": "salutare qualcuno che stava salutando un altro"
+    },
+    {
+      "id": "fare-amicizia-con-tutta-la-fila-alla-cassa",
+      "prompt": "fare amicizia con tutta la fila alla cassa"
+    },
+    {
+      "id": "cambiare-idea-quando-il-cameriere-e-gia-andato-via",
+      "prompt": "cambiare idea quando il cameriere è già andato via"
+    },
+    {
+      "id": "finire-le-patatine-prima-che-arrivino-gli-altri",
+      "prompt": "finire le patatine prima che arrivino gli altri"
+    },
+    {
+      "id": "dare-un-nome-all-aspirapolvere",
+      "prompt": "dare un nome all'aspirapolvere"
+    },
+    {
+      "id": "applaudire-quando-atterra-l-aereo",
+      "prompt": "applaudire quando atterra l'aereo"
+    },
+    {
+      "id": "perdersi-dentro-un-negozio-di-mobili",
+      "prompt": "perdersi dentro un negozio di mobili"
+    },
+    {
+      "id": "raccontare-la-trama-e-svelare-il-finale",
+      "prompt": "raccontare la trama e svelare il finale"
+    },
+    {
+      "id": "scoppiare-a-ridere-per-una-cosa-di-dieci-anni-fa",
+      "prompt": "scoppiare a ridere per una cosa di dieci anni fa"
+    },
+    {
+      "id": "parlare-al-gatto-come-a-un-collega",
+      "prompt": "parlare al gatto come a un collega"
+    },
+    {
+      "id": "portare-tre-maglioni-a-una-gita-di-un-giorno",
+      "prompt": "portare tre maglioni a una gita di un giorno"
+    },
+    {
+      "id": "trasformare-una-cena-veloce-in-un-banchetto",
+      "prompt": "trasformare una cena veloce in un banchetto"
+    },
+    {
+      "id": "montare-un-mobile-e-avanzare-otto-viti",
+      "prompt": "montare un mobile e avanzare otto viti"
+    },
+    {
+      "id": "sbagliare-gruppo-e-mandare-il-messaggio-al-capo",
+      "prompt": "sbagliare gruppo e mandare il messaggio al capo"
+    },
+    {
+      "id": "cantare-il-ritornello-inventando-meta-parole",
+      "prompt": "cantare il ritornello inventando metà parole"
+    },
+    {
+      "id": "spingere-una-porta-con-scritto-tirare",
+      "prompt": "spingere una porta con scritto «tirare»"
+    },
+    {
+      "id": "litigare-con-il-navigatore-ad-alta-voce",
+      "prompt": "litigare con il navigatore ad alta voce"
+    },
+    {
+      "id": "comprare-una-pianta-e-chiederle-scusa-dopo-un-mese",
+      "prompt": "comprare una pianta e chiederle scusa dopo un mese"
+    },
+    {
+      "id": "mettere-quattro-sveglie-e-ignorarle-tutte",
+      "prompt": "mettere quattro sveglie e ignorarle tutte"
+    },
+    {
+      "id": "restare-fuori-casa-in-ciabatte-e-senza-chiavi",
+      "prompt": "restare fuori casa in ciabatte e senza chiavi"
+    },
+    {
+      "id": "prendere-troppo-sul-serio-una-partita-a-carte",
+      "prompt": "prendere troppo sul serio una partita a carte"
+    },
+    {
+      "id": "inventare-una-regola-a-meta-partita",
+      "prompt": "inventare una regola a metà partita"
+    },
+    {
+      "id": "dire-ultimo-episodio-alle-due-di-notte",
+      "prompt": "dire «ultimo episodio» alle due di notte"
+    },
+    {
+      "id": "conservare-scatole-vuote-perche-possono-servire",
+      "prompt": "conservare scatole vuote perché possono servire"
+    },
+    {
+      "id": "assaggiare-dal-piatto-di-tutti",
+      "prompt": "assaggiare dal piatto di tutti"
+    },
+    {
+      "id": "fare-la-valigia-dieci-minuti-prima-di-partire",
+      "prompt": "fare la valigia dieci minuti prima di partire"
+    },
+    {
+      "id": "arrivare-in-stazione-con-due-ore-di-anticipo",
+      "prompt": "arrivare in stazione con due ore di anticipo"
+    },
+    {
+      "id": "commuoversi-per-la-pubblicita-di-un-detersivo",
+      "prompt": "commuoversi per la pubblicità di un detersivo"
+    },
+    {
+      "id": "vincere-un-premio-e-dimenticarsi-di-ritirarlo",
+      "prompt": "vincere un premio e dimenticarsi di ritirarlo"
+    },
+    {
+      "id": "rovesciare-tutto-subito-dopo-ci-penso-io",
+      "prompt": "rovesciare tutto subito dopo «ci penso io»"
+    },
+    {
+      "id": "iniziare-cinque-hobby-nello-stesso-mese",
+      "prompt": "iniziare cinque hobby nello stesso mese"
+    },
+    {
+      "id": "diventare-sindaco-di-un-paese-con-dodici-abitanti",
+      "prompt": "diventare sindaco di un paese con dodici abitanti"
+    },
+    {
+      "id": "scappare-da-una-farfalla",
+      "prompt": "scappare da una farfalla"
+    },
+    {
+      "id": "dare-da-mangiare-a-un-piccione-e-chiamarlo-gino",
+      "prompt": "dare da mangiare a un piccione e chiamarlo Gino"
+    },
+    {
+      "id": "fare-un-discorso-commovente-a-un-matrimonio-altrui",
+      "prompt": "fare un discorso commovente a un matrimonio altrui"
+    },
+    {
+      "id": "raccontare-lo-stesso-aneddoto-tre-volte-a-cena",
+      "prompt": "raccontare lo stesso aneddoto tre volte a cena"
+    },
+    {
+      "id": "imparare-un-ballo-intero-e-farlo-al-supermercato",
+      "prompt": "imparare un ballo intero e farlo al supermercato"
+    },
+    {
+      "id": "convincere-tutti-a-fare-un-bagno-a-dicembre",
+      "prompt": "convincere tutti a fare un bagno a dicembre"
+    },
+    {
+      "id": "organizzare-una-vacanza-con-un-foglio-di-calcolo",
+      "prompt": "organizzare una vacanza con un foglio di calcolo"
+    },
+    {
+      "id": "sparire-al-momento-di-lavare-i-piatti",
+      "prompt": "sparire al momento di lavare i piatti"
+    },
+    {
+      "id": "fare-cento-foto-allo-stesso-tramonto",
+      "prompt": "fare cento foto allo stesso tramonto"
+    },
+    {
+      "id": "battere-un-bambino-a-nascondino-ed-esultare",
+      "prompt": "battere un bambino a nascondino ed esultare"
+    },
+    {
+      "id": "seguire-la-persona-sbagliata-al-supermercato",
+      "prompt": "seguire la persona sbagliata al supermercato"
+    },
+    {
+      "id": "trovare-parcheggio-al-primo-colpo-e-vantarsene",
+      "prompt": "trovare parcheggio al primo colpo e vantarsene"
+    },
+    {
+      "id": "scoprire-dopo-un-ora-di-avere-la-maglia-al-rovescio",
+      "prompt": "scoprire dopo un'ora di avere la maglia al rovescio"
+    },
+    {
+      "id": "sopravvivere-su-un-isola-deserta-con-un-cucchiaio",
+      "prompt": "sopravvivere su un'isola deserta con un cucchiaio"
+    },
+    {
+      "id": "farsi-inseguire-da-un-oca-al-parco",
+      "prompt": "farsi inseguire da un'oca al parco"
+    },
+    {
+      "id": "tenere-il-broncio-per-una-partita-a-tombola",
+      "prompt": "tenere il broncio per una partita a tombola"
+    },
+    {
+      "id": "cucinare-per-quattro-e-sfamare-un-condominio",
+      "prompt": "cucinare per quattro e sfamare un condominio"
+    },
+    {
+      "id": "andare-in-cucina-e-dimenticare-il-perche",
+      "prompt": "andare in cucina e dimenticare il perché"
+    },
+    {
+      "id": "aprire-il-frigo-ogni-dieci-minuti-per-controllare",
+      "prompt": "aprire il frigo ogni dieci minuti per controllare"
+    },
+    {
+      "id": "fare-da-guida-turistica-inventando-tutto",
+      "prompt": "fare da guida turistica inventando tutto"
+    },
+    {
+      "id": "intervistare-il-tassista-per-tutto-il-viaggio",
+      "prompt": "intervistare il tassista per tutto il viaggio"
+    },
+    {
+      "id": "fondare-una-band-senza-saper-suonare-niente",
+      "prompt": "fondare una band senza saper suonare niente"
+    },
+    {
+      "id": "mettersi-a-riordinare-la-casa-degli-altri",
+      "prompt": "mettersi a riordinare la casa degli altri"
+    },
+    {
+      "id": "vestirsi-a-tema-quando-nessun-altro-lo-fa",
+      "prompt": "vestirsi a tema quando nessun altro lo fa"
+    },
+    {
+      "id": "farsi-la-doccia-con-gli-occhiali",
+      "prompt": "farsi la doccia con gli occhiali"
+    },
+    {
+      "id": "ringraziare-il-distributore-automatico",
+      "prompt": "ringraziare il distributore automatico"
+    },
+    {
+      "id": "litigare-e-dimenticare-il-perche",
+      "prompt": "litigare e dimenticare il perché"
+    },
+    {
+      "id": "tenere-in-macchina-la-spesa-di-ieri",
+      "prompt": "tenere in macchina la spesa di ieri"
+    },
+    {
+      "id": "chiedere-un-assaggio-e-finire-il-gelato",
+      "prompt": "chiedere un assaggio e finire il gelato"
+    },
+    {
+      "id": "cambiare-foto-profilo-tre-volte-in-un-giorno",
+      "prompt": "cambiare foto profilo tre volte in un giorno"
+    },
+    {
+      "id": "presentarsi-a-una-festa-il-giorno-sbagliato",
+      "prompt": "presentarsi a una festa il giorno sbagliato"
+    },
+    {
+      "id": "imparare-una-parola-nuova-e-usarla-sempre",
+      "prompt": "imparare una parola nuova e usarla sempre"
+    },
+    {
+      "id": "far-finta-di-aver-visto-un-film-famoso",
+      "prompt": "far finta di aver visto un film famoso"
+    },
+    {
+      "id": "parlare-nel-sonno-e-rivelare-un-segreto",
+      "prompt": "parlare nel sonno e rivelare un segreto"
+    },
+    {
+      "id": "aprire-un-negozio-di-sole-calze-spaiate",
+      "prompt": "aprire un negozio di sole calze spaiate"
+    },
+    {
+      "id": "trovare-un-offerta-e-comprare-dieci-scolapasta",
+      "prompt": "trovare un'offerta e comprare dieci scolapasta"
+    },
+    {
+      "id": "dire-cinque-minuti-e-sparire-un-ora",
+      "prompt": "dire «cinque minuti» e sparire un'ora"
+    },
+    {
+      "id": "chiamare-tutti-capo",
+      "prompt": "chiamare tutti «capo»"
+    },
+    {
+      "id": "incastrarsi-in-una-porta-girevole",
+      "prompt": "incastrarsi in una porta girevole"
+    },
+    {
+      "id": "fare-notizia-con-un-video-imbarazzante",
+      "prompt": "fare notizia con un video imbarazzante"
+    },
+    {
+      "id": "piangere-guardando-un-cartone-animato",
+      "prompt": "piangere guardando un cartone animato"
+    },
+    {
+      "id": "far-scattare-l-allarme-di-un-museo",
+      "prompt": "far scattare l'allarme di un museo"
+    },
+    {
+      "id": "rispondere-a-voce-alta-alla-televisione",
+      "prompt": "rispondere a voce alta alla televisione"
+    },
+    {
+      "id": "dare-indicazioni-sbagliate-con-sicurezza",
+      "prompt": "dare indicazioni sbagliate con sicurezza"
+    },
+    {
+      "id": "andare-in-vacanza-e-portarsi-il-cuscino",
+      "prompt": "andare in vacanza e portarsi il cuscino"
+    },
+    {
+      "id": "scrivere-una-canzone-su-un-panino",
+      "prompt": "scrivere una canzone su un panino"
+    },
+    {
+      "id": "inciampare-da-fermo",
+      "prompt": "inciampare da fermo"
+    },
+    {
+      "id": "farsi-adottare-dalla-nonna-di-un-amico",
+      "prompt": "farsi adottare dalla nonna di un amico"
+    },
+    {
+      "id": "fare-amicizia-con-un-fantasma",
+      "prompt": "fare amicizia con un fantasma"
+    },
+    {
+      "id": "arrivare-in-finale-a-un-gioco-a-premi-e-sbagliare",
+      "prompt": "arrivare in finale a un gioco a premi e sbagliare"
+    },
+    {
+      "id": "mangiare-l-ultima-fetta-senza-confessare",
+      "prompt": "mangiare l'ultima fetta senza confessare"
+    },
+    {
+      "id": "fare-la-spia-per-sbaglio",
+      "prompt": "fare la spia per sbaglio"
+    },
+    {
+      "id": "tenere-duemila-email-non-lette",
+      "prompt": "tenere duemila email non lette"
+    },
+    {
+      "id": "perdere-una-discussione-con-un-bambino",
+      "prompt": "perdere una discussione con un bambino"
+    },
+    {
+      "id": "salutare-tutti-e-andarsene-un-ora-dopo",
+      "prompt": "salutare tutti e andarsene un'ora dopo"
+    },
+    {
+      "id": "fingere-di-capire-il-vino",
+      "prompt": "fingere di capire il vino"
+    },
+    {
+      "id": "farsi-venire-un-idea-geniale-alle-tre-di-notte",
+      "prompt": "farsi venire un'idea geniale alle tre di notte"
+    },
+    {
+      "id": "stendere-i-panni-sulla-cyclette",
+      "prompt": "stendere i panni sulla cyclette"
+    },
+    {
+      "id": "raccontare-una-barzelletta-e-dimenticare-il-finale",
+      "prompt": "raccontare una barzelletta e dimenticare il finale"
+    },
+    {
+      "id": "fare-la-valigia-e-scordare-le-mutande",
+      "prompt": "fare la valigia e scordare le mutande"
+    },
+    {
+      "id": "uscire-a-cena-e-invitare-anche-i-camerieri",
+      "prompt": "uscire a cena e invitare anche i camerieri"
+    },
+    {
+      "id": "sopravvivere-agli-zombi-grazie-alla-fortuna",
+      "prompt": "sopravvivere agli zombi grazie alla fortuna"
+    },
+    {
+      "id": "usare-la-torcia-per-cercare-il-telefono",
+      "prompt": "usare la torcia per cercare il telefono"
+    },
+    {
+      "id": "convincere-un-gruppo-a-seguire-la-strada-sbagliata",
+      "prompt": "convincere un gruppo a seguire la strada sbagliata"
+    }
+  ]
+}

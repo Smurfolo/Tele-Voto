@@ -17,6 +17,7 @@ import {
   type SavedRoom,
   type StatsRecorder,
 } from "./room-hub";
+import { createD1PlayedStore, createPlayedLog } from "./played";
 import { recordMatch } from "./stats";
 
 function randomSeed(): number {
@@ -89,6 +90,7 @@ export class Room extends DurableObject<Env> {
     return {
       games: GAMES,
       content: createContentSource(createD1PackReader(env.DB)),
+      played: createPlayedLog(createD1PlayedStore(env.DB)),
       storage: hubStorage(ctx),
       sockets: hubSockets(ctx, (ws) => this.wrap(ws)),
       stats: hubStats(env),

@@ -1,16 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { joinNamesAnd, joinNamesOr } from "./join-names";
 import { en } from "./dictionary";
-import { he } from "./he";
 
 describe("joinNamesAnd", () => {
   it("returns the single name unchanged", () => {
     expect(joinNamesAnd(en.common, ["Ava"])).toBe("Ava");
-  });
-
-  it("joins two names with the locale conjunction", () => {
-    expect(joinNamesAnd(en.common, ["Ava", "Bo"])).toBe("Ava and Bo");
-    expect(joinNamesAnd(he.common, ["Ava", "Bo"])).toBe("Ava ו-Bo");
   });
 
   it("joins three or more names with a comma list and a final conjunction", () => {

@@ -52,6 +52,16 @@ export interface Fact {
   source: { title: string; url: string };
 }
 
+/** One general-knowledge question. Everybody may well know it, so no bluffing game deals these. */
+export interface Trivia {
+  id: string;
+  prompt: string;
+  answer: string;
+  /** The wrong options. A quiz shows three of them. */
+  decoys: string[];
+  source: { title: string; url: string };
+}
+
 /** One "Who's most likely to …?" prompt; `prompt` finishes it, e.g. "adopt a dozen cats". */
 export interface Superlative {
   id: string;
@@ -66,6 +76,28 @@ export interface DrawingPrompt {
   houseTitles: string[];
 }
 
+/** Something to answer with a joke, e.g. "The worst name for a boat". */
+export interface Quip {
+  id: string;
+  prompt: string;
+}
+
+/** An everyday problem somebody has to invent a way out of, e.g. "socks vanish in the wash". */
+export interface Problem {
+  id: string;
+  prompt: string;
+}
+
+/** Something to answer using only words other players wrote earlier. */
+export interface Scrap {
+  id: string;
+  prompt: string;
+  /** Harmless questions asked first. The answers are where the words come from. */
+  openers: string[];
+  /** Small words anyone answering may use: articles, "not", "is". */
+  glue: string[];
+}
+
 export interface WordPairContent {
   kind: "word-pairs";
   items: WordPair[];
@@ -74,6 +106,11 @@ export interface WordPairContent {
 export interface FactContent {
   kind: "facts";
   items: Fact[];
+}
+
+export interface TriviaContent {
+  kind: "trivia";
+  items: Trivia[];
 }
 
 export interface SuperlativeContent {
@@ -86,6 +123,21 @@ export interface DrawingPromptContent {
   items: DrawingPrompt[];
 }
 
+export interface QuipContent {
+  kind: "quips";
+  items: Quip[];
+}
+
+export interface ProblemContent {
+  kind: "problems";
+  items: Problem[];
+}
+
+export interface ScrapContent {
+  kind: "scraps";
+  items: Scrap[];
+}
+
 /**
  * Every content payload. Adding a kind here makes each per-kind table fail
  * typecheck until it has an entry.
@@ -93,8 +145,12 @@ export interface DrawingPromptContent {
 export type GameContent =
   | WordPairContent
   | FactContent
+  | TriviaContent
   | SuperlativeContent
-  | DrawingPromptContent;
+  | DrawingPromptContent
+  | QuipContent
+  | ProblemContent
+  | ScrapContent;
 
 export type ContentKind = GameContent["kind"];
 
@@ -111,6 +167,8 @@ export interface PackMeta {
   rating: Rating;
   language: string;
   itemCount: number;
+  /** An extra: off in a new room until the VIP turns it on. Absent in rooms saved before it existed. */
+  startsOff?: true;
 }
 
 /** Async content access, implemented by the Worker (D1) and by tests (in memory). */
@@ -175,6 +233,11 @@ export interface GameDefinition<State, Action, HostView, PlayerView, C extends G
    */
   quickMinutes?(playerCount: number): number | null;
   contentKind: C["kind"];
+  /**
+   * The kind it deals under these room options, for a game whose VIP picks what it asks about.
+   * Without it every game deals `contentKind`.
+   */
+  contentKindFor?(options: RoomOptions): C["kind"];
 
   /**
    * How many content items one game with this many players deals. RoomCore hands `setup` at
@@ -258,6 +321,8 @@ export type RoomEffect =
    * room.abortStart(now, startId) when the load fails.
    */
   | { type: "load-content"; kind: ContentKind; packIds: string[]; startId: number }
+  /** Adapter should remember these ids, in place of the ones it had, for the next `beginGame` of any room. */
+  | { type: "content-played"; kind: ContentKind; itemIds: string[] }
   /** Adapter must close every socket attached to this player. */
   | { type: "disconnect-player"; playerId: PlayerId }
   /**
@@ -299,7 +364,12 @@ export interface RoomCore {
    * room gave up on it, and the VIP may have started another), so one for any start but the
    * pending one does nothing.
    */
-  beginGame(content: GameContent, now: number, startId: number): HandleResult;
+  /**
+   * `playedIds` is what the adapter remembers of every room's games with this kind of content. Pass
+   * it and the deal goes by that instead of this room's own memory, and a "content-played" effect
+   * hands back the list to keep.
+   */
+  beginGame(content: GameContent, now: number, startId: number, playedIds?: readonly string[]): HandleResult;
   /** Content failed to load: return to lobby. Ignores an old start's failure, as `beginGame` does. */
   abortStart(now: number, startId: number): HandleResult;
   /**

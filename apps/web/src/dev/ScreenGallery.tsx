@@ -4,7 +4,7 @@
 // chrome around the screen under test, and a clock frozen at the phase start, so a
 // measurement can never race a ticking timer. Without an id it lists what is there.
 import { useEffect } from "react";
-import { Stage } from "@opg/ui";
+import { RulesProvider, Stage } from "@opg/ui";
 import type { PreviewStep, ServerClock } from "@opg/ui";
 import { gameUiFor, preloadGameUi } from "../games";
 import { LOADING_ATTRIBUTE } from "../loading";
@@ -66,7 +66,7 @@ function HostScreen({ screen, Ui }: { screen: HostCase; Ui: RegisteredUi }) {
 function PhoneScreenCase({ screen, Ui }: { screen: PhoneCase; Ui: RegisteredUi }) {
   const timing = timingOf(screen.room);
   return (
-    <>
+    <RulesProvider gameId={screen.gameId}>
       <Ui.Phone
         view={screen.view}
         room={screen.room}
@@ -77,7 +77,7 @@ function PhoneScreenCase({ screen, Ui }: { screen: PhoneCase; Ui: RegisteredUi }
         stage={timing.stage}
       />
       <GalleryReactions room={screen.room} />
-    </>
+    </RulesProvider>
   );
 }
 

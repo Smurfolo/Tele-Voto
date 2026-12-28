@@ -4,7 +4,7 @@
 import type { HapticName } from "@opg/ui";
 import type { Beat, CueId, Moment } from "@opg/ui";
 import { spacedBeats } from "@opg/ui";
-import { format, pickPluralByCount } from "@opg/i18n";
+import { format, formatNumber, pickPluralByCount } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { REVEAL_LANDED_MS } from "../state";
 
@@ -89,7 +89,7 @@ function artistReveal(t: Dictionary, input: PersonalRevealInput): PersonalReveal
   const players = format(pickPluralByCount(input.foundByCount, p.players), { count: input.foundByCount });
   return card(
     p.foundYouHeadline,
-    format(p.foundYouSub, { players, points: points.toLocaleString("en-US") }),
+    format(p.foundYouSub, { players, points: formatNumber(points) }),
     "good",
     true,
   );
@@ -99,11 +99,11 @@ function voterReveal(t: Dictionary, input: PersonalRevealInput): PersonalReveal 
   const p = t.doodleBluff.personal;
   const points = input.myPoints ?? 0;
   if (input.myVote === input.truthOptionId) {
-    return card(p.foundItHeadline, format(p.foundItSub, { points: points.toLocaleString("en-US") }), "good", true);
+    return card(p.foundItHeadline, format(p.foundItSub, { points: formatNumber(points) }), "good", true);
   }
   // A player who missed the vote but still scored fooled someone with their own title.
   if (points > 0) {
-    return card(p.fooledSomeoneHeadline, format(p.fooledSomeoneSub, { points: points.toLocaleString("en-US") }), "good", true);
+    return card(p.fooledSomeoneHeadline, format(p.fooledSomeoneSub, { points: formatNumber(points) }), "good", true);
   }
   if (input.myVote === null) return card(p.satOutHeadline, p.satOutSub, "soft");
   return card(p.notThisTimeHeadline, p.notThisTimeSub, "caught");

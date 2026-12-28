@@ -151,6 +151,7 @@ export type { ReactionBarProps, ReactionStamp } from "./reactions";
 export { ReactionIcon } from "./ReactionIcon";
 export type { ReactionIconProps } from "./ReactionIcon";
 
+export { RulesButton, RulesProvider } from "./rules";
 export { TvHeader, PhoneStrip, PlayerChip, HeaderChip } from "./chrome";
 export type {
   TvHeaderProps,
@@ -205,3 +206,14 @@ export type { KeepsakeLabelProps } from "./doodle/KeepsakeLabel";
 
 export { fitTextSize, longestWordLength, MARKER_ADVANCE } from "./text-fit";
 export type { FitOptions } from "./text-fit";
+
+export { DuelTvReveal, DuelTvVote, duelVerdict } from "./duel/DuelTv";
+export type { DuelTvProps } from "./duel/DuelTv";
+export { DuelPhoneReveal, DuelPhoneVote, duelHeadline } from "./duel/DuelPhone";
+export type { DuelPhoneProps } from "./duel/DuelPhone";
+export { playerAvatar, playerName, playerNames } from "./duel/people";
+export { WaitingTv } from "./waiting/WaitingTv";
+export type { WaitingTvProps } from "./waiting/WaitingTv";
+export { SentCard } from "./waiting/SentCard";
+export { DuelStage } from "./duel/DuelStage";
+export { DuelPhoneFrame } from "./duel/DuelPhoneFrame";

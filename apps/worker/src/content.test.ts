@@ -18,6 +18,7 @@ const packRows: PackRow[] = [
     rating: "family",
     language: "en",
     item_count: 2,
+    starts_off: 0,
   },
 ];
 
@@ -67,6 +68,20 @@ describe("createContentSource.listPacks", () => {
       },
     ]);
     expect(PACKS_SQL).toContain("FROM packs");
+  });
+
+  it("marks an extra, so a new room starts with it off", async () => {
+    const extra: PackRow = {
+      id: "extra",
+      name: "Extra",
+      kind: "facts",
+      rating: "family",
+      language: "it",
+      item_count: 9,
+      starts_off: 1,
+    };
+    const { reader: source } = reader(() => [], [extra]);
+    expect((await createContentSource(source).listPacks())[0]?.startsOff).toBe(true);
   });
 });
 

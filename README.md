@@ -1,3 +1,7 @@
+# Tele-Voto!
+
+Versione modificata di [OpenPartyGames](https://github.com/asaf-shitrit/openpartygames), a partire dal commit `a740a18` e modificata da dicembre 2026: solo in italiano, con quattro giochi, contenuti e musiche nuovi. Codice AGPL-3.0 come l'originale, contenuti con la licenza indicata in ogni pacchetto. Licenze di caratteri e librerie: [licenze.txt](apps/web/public/licenze.txt). Quello che segue è il README originale.
+
 # OpenPartyGames
 
 OpenPartyGames is a free, open-source party game platform. Everyone plays from their phone browser. No app, no account, no login.
@@ -43,60 +47,9 @@ Want your own copy? [Run it locally](#run-it-locally) or [self-host it on Cloudf
 
 ## Design
 
-Every screen is designed before it's built. The designs live in [`design/`](design): one `.dc.html` file per screen, placed on pages by [`design/canvas.json`](design/canvas.json). The pictures below are drawn from those files. Click one to see it full size.
+Every screen is designed before it's built. The designs live in [`design/`](design): one `.dc.html` file per screen, placed on pages by [`design/canvas.json`](design/canvas.json).
 
-![Setup: the TV landing, lobby and game picker, plus the phone join, doodle picker, lobby and VIP controls](design/previews/setup.jpg)
-
-<details>
-<summary><strong>Imposter</strong></summary>
-
-![Imposter on the TV and phones: check your phones, clue turns, voting, reveal, last chance and round result](design/previews/imposter.jpg)
-
-</details>
-
-<details>
-<summary><strong>Real or Nah</strong></summary>
-
-![Real or Nah on the TV and phones: write lies, vote and reveal](design/previews/real-or-nah.jpg)
-
-</details>
-
-<details>
-<summary><strong>Most Likely To</strong></summary>
-
-![Most Likely To on the TV and phones: vote, the reveal, a tie, and your own result](design/previews/most-likely-to.jpg)
-
-</details>
-
-<details>
-<summary><strong>Doodle Bluff</strong></summary>
-
-![Doodle Bluff on phones and the TV: draw, write a title, vote, reveal and the gallery](design/previews/doodle-bluff.jpg)
-
-</details>
-
-<details>
-<summary><strong>Sketch Phone</strong></summary>
-
-![Sketch Phone on the TV and phones: write, draw, describe, the chain's replay and the favourite link](design/previews/sketch-phone.jpg)
-
-</details>
-
-<details>
-<summary><strong>Phones alone</strong></summary>
-
-![Playing without a shared screen: start or join, the lobby, the VIP's game picker, Most Likely To and Imposter on phones only](design/previews/no-tv.jpg)
-
-</details>
-
-<details>
-<summary><strong>End of a game and system screens</strong></summary>
-
-![Final scores, the room-full screen, credits, waiting for the next game and reconnecting](design/previews/end-system.jpg)
-
-</details>
-
-After changing a design, run `node scripts/build-design-previews.mjs` to redraw the pictures, and commit them. To see one design on its own at full size, add `--one <artboard>`, e.g. `--one TVRealOrNahReveal`.
+To see one design at full size, run `node scripts/build-design-previews.mjs --one <artboard>`, e.g. `--one TVRealOrNahReveal`.
 
 ## Run it locally
 
@@ -241,12 +194,18 @@ games/imposter/       Imposter rules and Host/Phone UI
 games/real-or-nah/    Real or Nah rules and Host/Phone UI
 games/most-likely-to/ Most Likely To rules and Host/Phone UI
 games/doodle-bluff/   Doodle Bluff rules and Host/Phone UI
+games/snap-back/      Snap Back rules and Host/Phone UI
+games/pitch-night/    Pitch Night rules and Host/Phone UI
+games/stolen-words/   Stolen Words rules and Host/Phone UI
 packs/imposter/       word-pair packs (JSON)
 packs/real-or-nah/    fact packs (JSON)
 packs/most-likely-to/ superlative prompt packs (JSON)
 packs/doodle-bluff/   drawing-prompt packs (JSON)
-design/               screen designs (.dc.html), their canvas layout and rendered previews
-scripts/              pack validation, pack seed, pack submission, icons, share card and design previews
+packs/snap-back/      joke prompt packs (JSON)
+packs/pitch-night/    silly problem packs (JSON)
+packs/stolen-words/   awkward question packs (JSON)
+design/               screen designs (.dc.html), and their canvas layout
+scripts/              pack validation, pack seed, icons, share card and design previews
 ```
 
 ## Quality gates
@@ -261,7 +220,7 @@ Every change must pass `pnpm check`, which runs:
 - `pnpm build` — the web bundle
 
 Plus `pnpm e2e:layout`, which CI runs on every push: it renders every game screen from its
-previews at three phone sizes and on the 1920x1080 TV, in English and Hebrew, and fails if
+previews at three phone sizes and on the 1920x1080 TV, in English and Italian, and fails if
 anything readable crosses the screen edge, an action sits where nobody can reach it, a control
 is covered, or text drops below the 16px phone / 28px TV floor.
 
@@ -294,7 +253,7 @@ One honest boundary, recorded rather than implied:
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Content packs can be submitted without touching git, through a GitHub issue form.
+Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - Roadmap: [ROADMAP.md](ROADMAP.md)
 - Code license: [LICENSE](LICENSE) (AGPL-3.0)

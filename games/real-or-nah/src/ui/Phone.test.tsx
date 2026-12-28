@@ -123,14 +123,6 @@ describe("Phone write phase", () => {
     expect(screen.getByText("cane toads")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Lie for me" })).toBeNull();
   });
-
-  it("renders in Hebrew, with the plural wait count", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderPhone("Phone: lie locked in");
-    expect(screen.getByText("השקר ננעל")).toBeTruthy();
-    expect(screen.getByText("מחכים לעוד שניים")).toBeTruthy();
-    window.localStorage.removeItem("opg:locale");
-  });
 });
 
 describe("Phone vote phase", () => {

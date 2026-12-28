@@ -105,11 +105,4 @@ describe("PhoneVote", () => {
     renderVote(baseView({ myVote: "o1" }));
     expect(screen.getByText("Vote locked in")).toBeTruthy();
   });
-
-  it("renders in Hebrew when the locale is set", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderVote(baseView());
-    expect(screen.getByText("איזו כותרת אמיתית?")).toBeTruthy();
-    expect(screen.getByText("בחרו אחת. לא את שלכם.")).toBeTruthy();
-  });
 });

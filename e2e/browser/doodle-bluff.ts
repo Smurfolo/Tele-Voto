@@ -205,7 +205,7 @@ export async function playDoodleBluff(tv: Page, phones: Phone[], vip: Phone): Pr
 }
 
 /** Draws one real stroke on the active pad, for a test that then reloads to prove the
- * sessionStorage mirror. */
+ * localStorage mirror. */
 export async function drawOneStroke(page: Page): Promise<void> {
   await expect(activeCanvas(page)).toBeVisible({ timeout: 45_000 });
   await drawStroke(page);

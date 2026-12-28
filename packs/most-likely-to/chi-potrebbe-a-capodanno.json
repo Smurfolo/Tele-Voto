@@ -1,0 +1,172 @@
+{
+  "id": "chi-potrebbe-a-capodanno",
+  "name": "Chi potrebbe, a Capodanno",
+  "kind": "superlatives",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "addormentarsi-alle-undici-e-mezza",
+      "prompt": "addormentarsi alle undici e mezza"
+    },
+    {
+      "id": "sbagliare-il-conto-alla-rovescia",
+      "prompt": "sbagliare il conto alla rovescia"
+    },
+    {
+      "id": "stappare-la-bottiglia-e-centrare-il-lampadario",
+      "prompt": "stappare la bottiglia e centrare il lampadario"
+    },
+    {
+      "id": "mandare-gli-auguri-a-tutta-la-rubrica-ex-compresi",
+      "prompt": "mandare gli auguri a tutta la rubrica, ex compresi"
+    },
+    {
+      "id": "fare-gli-stessi-buoni-propositi-dell-anno-scorso",
+      "prompt": "fare gli stessi buoni propositi dell'anno scorso"
+    },
+    {
+      "id": "iscriversi-in-palestra-e-andarci-una-volta-sola",
+      "prompt": "iscriversi in palestra e andarci una volta sola"
+    },
+    {
+      "id": "guidare-il-trenino-e-far-perdere-tutti",
+      "prompt": "guidare il trenino e far perdere tutti"
+    },
+    {
+      "id": "finire-le-lenticchie-degli-altri-per-arricchirsi",
+      "prompt": "finire le lenticchie degli altri per arricchirsi"
+    },
+    {
+      "id": "indossare-le-mutande-rosse-e-dirlo-a-tutti",
+      "prompt": "indossare le mutande rosse e dirlo a tutti"
+    },
+    {
+      "id": "barare-a-tombola",
+      "prompt": "barare a tombola"
+    },
+    {
+      "id": "fare-un-discorso-commosso-con-il-bicchiere-in-mano",
+      "prompt": "fare un discorso commosso con il bicchiere in mano"
+    },
+    {
+      "id": "chiedere-che-si-mangia-dopo-il-dolce",
+      "prompt": "chiedere «che si mangia?» dopo il dolce"
+    },
+    {
+      "id": "arrivare-a-mezzanotte-e-un-minuto",
+      "prompt": "arrivare a mezzanotte e un minuto"
+    },
+    {
+      "id": "baciare-il-cane-allo-scoccare-della-mezzanotte",
+      "prompt": "baciare il cane allo scoccare della mezzanotte"
+    },
+    {
+      "id": "rimanere-a-dormire-e-fermarsi-fino-alla-befana",
+      "prompt": "rimanere a dormire e fermarsi fino alla Befana"
+    },
+    {
+      "id": "piangere-per-i-fuochi-d-artificio",
+      "prompt": "piangere per i fuochi d'artificio"
+    },
+    {
+      "id": "fare-trecento-foto-tutte-mosse",
+      "prompt": "fare trecento foto, tutte mosse"
+    },
+    {
+      "id": "scegliere-una-canzone-e-svuotare-la-pista",
+      "prompt": "scegliere una canzone e svuotare la pista"
+    },
+    {
+      "id": "ballare-sul-tavolo-e-chiedere-scusa-al-tavolo",
+      "prompt": "ballare sul tavolo e chiedere scusa al tavolo"
+    },
+    {
+      "id": "portare-un-antipasto-e-mangiarselo-in-macchina",
+      "prompt": "portare un antipasto e mangiarselo in macchina"
+    },
+    {
+      "id": "dire-non-esco-e-tornare-a-casa-alle-sei",
+      "prompt": "dire «non esco» e tornare a casa alle sei"
+    },
+    {
+      "id": "perdere-il-cappotto-nel-mucchio-sul-letto",
+      "prompt": "perdere il cappotto nel mucchio sul letto"
+    },
+    {
+      "id": "voler-cambiare-vita-e-cambiare-solo-pettinatura",
+      "prompt": "voler cambiare vita e cambiare solo pettinatura"
+    },
+    {
+      "id": "fare-gli-auguri-al-vicino-sbagliato",
+      "prompt": "fare gli auguri al vicino sbagliato"
+    },
+    {
+      "id": "nascondersi-in-bagno-quando-c-e-da-lavare-i-piatti",
+      "prompt": "nascondersi in bagno quando c'è da lavare i piatti"
+    },
+    {
+      "id": "giurare-che-la-dieta-comincia-domani",
+      "prompt": "giurare che la dieta comincia domani"
+    },
+    {
+      "id": "raccontare-ogni-anno-lo-stesso-capodanno",
+      "prompt": "raccontare ogni anno lo stesso Capodanno"
+    },
+    {
+      "id": "mettere-i-coriandoli-nel-letto-degli-altri",
+      "prompt": "mettere i coriandoli nel letto degli altri"
+    },
+    {
+      "id": "rispondere-agli-auguri-il-15-gennaio",
+      "prompt": "rispondere agli auguri il 15 gennaio"
+    },
+    {
+      "id": "fare-amicizia-con-tutti-i-vicini-dal-balcone",
+      "prompt": "fare amicizia con tutti i vicini dal balcone"
+    },
+    {
+      "id": "aprire-lo-spumante-alle-nove-di-sera",
+      "prompt": "aprire lo spumante alle nove di sera"
+    },
+    {
+      "id": "portare-un-gioco-di-societa-con-trenta-regole",
+      "prompt": "portare un gioco di società con trenta regole"
+    },
+    {
+      "id": "chiedere-silenzio-per-fare-un-brindisi-infinito",
+      "prompt": "chiedere silenzio per fare un brindisi infinito"
+    },
+    {
+      "id": "assaggiare-tutti-i-dolci-per-educazione",
+      "prompt": "assaggiare tutti i dolci «per educazione»"
+    },
+    {
+      "id": "addormentarsi-sul-mucchio-dei-cappotti",
+      "prompt": "addormentarsi sul mucchio dei cappotti"
+    },
+    {
+      "id": "cantare-al-karaoke-senza-conoscere-la-canzone",
+      "prompt": "cantare al karaoke senza conoscere la canzone"
+    },
+    {
+      "id": "giurare-di-smettere-con-il-telefono-e-postarlo",
+      "prompt": "giurare di smettere con il telefono e postarlo"
+    },
+    {
+      "id": "vestirsi-elegante-e-tenere-le-pantofole",
+      "prompt": "vestirsi elegante e tenere le pantofole"
+    },
+    {
+      "id": "finire-l-anno-litigando-per-una-tombola",
+      "prompt": "finire l'anno litigando per una tombola"
+    },
+    {
+      "id": "chiamare-la-mamma-a-mezzanotte-in-punto",
+      "prompt": "chiamare la mamma a mezzanotte in punto"
+    }
+  ]
+}

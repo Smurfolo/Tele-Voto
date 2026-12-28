@@ -29,11 +29,6 @@ describe("LetterTiles direction", () => {
     expect(screen.getByRole("figure").getAttribute("dir")).toBe("ltr");
   });
 
-  it("lays Hebrew letters out right to left", () => {
-    render(<LetterTiles length={4} letters="זברה" revealed={4} live={false} />);
-    expect(screen.getByRole("figure").getAttribute("dir")).toBe("rtl");
-  });
-
   it("follows the page when it is only told a length", () => {
     render(<LetterTiles length={4} live={false} />);
     expect(screen.getByRole("figure").hasAttribute("dir")).toBe(false);

@@ -8,7 +8,7 @@
 // A third pass, text at 200%, reuses the layout invariants themselves, zoomed. It ran parked
 // behind describe.skip while the repair it asked for was made (issue #31); it is live now.
 //
-// pnpm e2e:layout runs this project alongside "en" and "he"; OPG_LAYOUT_PORT picks the port.
+// pnpm e2e:layout runs this project alongside "en" and "it"; OPG_LAYOUT_PORT picks the port.
 import { expect, test } from "@playwright/test";
 import { expectScreenUp } from "./screen-ready";
 import type { Page } from "@playwright/test";
@@ -67,7 +67,6 @@ const ZOOM_VIEWPORTS: Viewport[] = VIEWPORTS.filter((viewport) => viewport.surfa
 
 const INVARIANTS_PATH = fileURLToPath(new URL("./invariants.js", import.meta.url));
 
-const HEBREW_STORAGE = [{ name: "opg:locale", value: "he" }];
 
 /**
  * Known, narrow gaps the contrast pass does not resolve — each one a design call, not a bug in
@@ -116,15 +115,13 @@ async function openScreen(
   page: Page,
   viewport: Viewport,
   screen: ScreenCase,
-  locale: "en" | "he",
+  locale: "en" | "it",
 ): Promise<void> {
   await page.setViewportSize({ width: viewport.width, height: viewport.height });
   await page.addInitScript({ path: INVARIANTS_PATH });
-  if (locale === "he") {
-    await page.addInitScript((entries) => {
-      for (const entry of entries) localStorage.setItem(entry.name, entry.value);
-    }, HEBREW_STORAGE);
-  }
+  await page.addInitScript((value) => {
+    localStorage.setItem("opg:locale", value);
+  }, locale);
   await page.goto(`/dev/screens?id=${encodeURIComponent(screen.id)}`);
   await page.waitForFunction((id) => document.body.dataset.screen === id, screen.id, {
     timeout: 15_000,
@@ -163,7 +160,7 @@ for (const viewport of ZOOM_VIEWPORTS) {
   // omission: intent/0001-platform-mvp.md commits to AA contrast on phones, and this is the
   // boundary of that commitment.
   test.describe(`text at 200% — ${viewport.name}`, () => {
-    for (const locale of ["en", "he"] as const) {
+    for (const locale of ["en", "it"] as const) {
       for (const screen of screens) {
         test(`${screen.id} "${screen.label}" (${locale})`, async ({ page }) => {
           await openScreen(page, viewport, screen, locale);

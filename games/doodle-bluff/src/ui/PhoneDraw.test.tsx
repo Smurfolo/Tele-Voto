@@ -27,7 +27,7 @@ function sentCursorsRef(initial: SentCursors = {}): MutableRefObject<SentCursors
 
 afterEach(() => {
   cleanup();
-  window.sessionStorage.clear();
+  window.localStorage.clear();
   window.localStorage.clear();
 });
 
@@ -218,7 +218,7 @@ describe("PhoneDraw", () => {
   });
 
   it("the squiggle replaces what was already drawn rather than keeping part of it", () => {
-    window.sessionStorage.setItem(
+    window.localStorage.setItem(
       storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"),
       JSON.stringify({ v: 1, s: [stroke(2), stroke(2), stroke(2)] }),
     );
@@ -259,19 +259,12 @@ describe("PhoneDraw", () => {
     fireEvent.click(doneButton);
     expect(send).toHaveBeenCalledWith({ type: "doodle-done", drawingId: "p1:0" });
   });
-
-  it("renders in Hebrew when the locale is set", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderDraw(baseView());
-    expect(screen.getByRole("button", { name: "ציור 1" })).toBeTruthy();
-    expect(screen.getByText("לצייר את זה — בלי מילים")).toBeTruthy();
-  });
 });
 
 describe("PhoneDraw in a second game of the same room", () => {
   it("does not bring back the last game's stroke for the same player and slot", () => {
     // The previous game's mirror: same room, same drawing id, a different prompt.
-    window.sessionStorage.setItem(
+    window.localStorage.setItem(
       storageKey(mirrorScope("BKTZ", "a whale on a bicycle", GAME_START), "p1:0"),
       JSON.stringify({ v: 1, s: [stroke(2)] }),
     );
@@ -286,7 +279,7 @@ describe("PhoneDraw when a later game brings the same prompt back", () => {
   const MIRROR = JSON.stringify({ v: 1, s: [stroke(2)] });
 
   it("does not restore the earlier game's stroke for the same player, slot and prompt", () => {
-    window.sessionStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
+    window.localStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
     const send = vi.fn<(action: DoodleAction) => void>();
     renderDraw(baseView(), send, GAME_START + 600_000);
     expect(screen.getByText(`Your drawing for ${FIRST_PROMPT}: 0 strokes so far`)).toBeTruthy();
@@ -294,7 +287,7 @@ describe("PhoneDraw when a later game brings the same prompt back", () => {
   });
 
   it("still restores it within the same game, across a reload", () => {
-    window.sessionStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
+    window.localStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
     renderDraw(baseView(), vi.fn<(action: DoodleAction) => void>(), GAME_START);
     expect(screen.getByText(`Your drawing for ${FIRST_PROMPT}: 1 stroke so far`)).toBeTruthy();
   });
@@ -306,13 +299,13 @@ describe("PhoneDraw when the draw timer is pulled in mid-game", () => {
   it("still restores the mirror: the game's own start, not the re-anchored timer, files it", () => {
     // The left-player grace shortens the draw deadline, so RoomCore re-anchors timerStartedAt
     // mid-phase. The mirror must not be filed under that moving value.
-    window.sessionStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
+    window.localStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
     renderDraw(baseView({ gameStartedAt: GAME_START }), vi.fn<(action: DoodleAction) => void>(), GAME_START + 100_000);
     expect(screen.getByText(`Your drawing for ${FIRST_PROMPT}: 1 stroke so far`)).toBeTruthy();
   });
 
   it("still keeps one game's mirror out of the next game", () => {
-    window.sessionStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
+    window.localStorage.setItem(storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), "p1:0"), MIRROR);
     renderDraw(baseView({ gameStartedAt: GAME_START + 600_000 }), vi.fn<(action: DoodleAction) => void>(), GAME_START + 600_000);
     expect(screen.getByText(`Your drawing for ${FIRST_PROMPT}: 0 strokes so far`)).toBeTruthy();
   });
@@ -326,7 +319,7 @@ describe("PhoneDraw after a remount", () => {
   }
 
   function withMirror(strokes: number): void {
-    window.sessionStorage.setItem(
+    window.localStorage.setItem(
       storageKey(mirrorScope("BKTZ", FIRST_PROMPT, GAME_START), DRAWING),
       JSON.stringify(mirror(strokes)),
     );
@@ -374,18 +367,18 @@ describe("PhoneDraw after a remount", () => {
 describe("restoreMirror", () => {
   it("restores a mirror level with the ack — the ordinary reconnect", () => {
     const doodle = { v: 1 as const, s: [stroke(2), stroke(2)] };
-    window.sessionStorage.setItem(storageKey("BKTZ", "p1:0"), JSON.stringify(doodle));
+    window.localStorage.setItem(storageKey("BKTZ", "p1:0"), JSON.stringify(doodle));
     expect(restoreMirror("BKTZ", "p1:0", 2)).toEqual(doodle);
   });
 
   it("restores a mirror ahead of the ack", () => {
     const doodle = { v: 1 as const, s: [stroke(2), stroke(2)] };
-    window.sessionStorage.setItem(storageKey("BKTZ", "p1:0"), JSON.stringify(doodle));
+    window.localStorage.setItem(storageKey("BKTZ", "p1:0"), JSON.stringify(doodle));
     expect(restoreMirror("BKTZ", "p1:0", 1)).toEqual(doodle);
   });
 
   it("drops a mirror behind the ack", () => {
-    window.sessionStorage.setItem(storageKey("BKTZ", "p1:0"), JSON.stringify({ v: 1, s: [stroke(2)] }));
+    window.localStorage.setItem(storageKey("BKTZ", "p1:0"), JSON.stringify({ v: 1, s: [stroke(2)] }));
     expect(restoreMirror("BKTZ", "p1:0", 2)).toBeUndefined();
   });
 
@@ -429,17 +422,17 @@ describe("readMirror", () => {
 
   it("returns the parsed doodle when it validates", () => {
     const doodle = { v: 1, s: [stroke(2)] };
-    window.sessionStorage.setItem(KEY, JSON.stringify(doodle));
+    window.localStorage.setItem(KEY, JSON.stringify(doodle));
     expect(readMirror("BKTZ", "p1:0")).toEqual(doodle);
   });
 
   it("returns null for invalid JSON", () => {
-    window.sessionStorage.setItem(KEY, "{not json");
+    window.localStorage.setItem(KEY, "{not json");
     expect(readMirror("BKTZ", "p1:0")).toBeNull();
   });
 
   it("returns null for JSON that doesn't validate as a doodle", () => {
-    window.sessionStorage.setItem(KEY, JSON.stringify({ v: 1, s: "nope" }));
+    window.localStorage.setItem(KEY, JSON.stringify({ v: 1, s: "nope" }));
     expect(readMirror("BKTZ", "p1:0")).toBeNull();
   });
 });
@@ -452,7 +445,7 @@ describe("commitDrawingChange", () => {
     commitDrawingChange({ roomCode: "BKTZ", drawingId: "p1:0", doodle, sentRef, send });
     expect(send).toHaveBeenCalledWith({ type: "strokes", drawingId: "p1:0", from: 0, strokes: [doodle.s[0]] });
     expect(sentRef.current["p1:0"]).toBe(1);
-    expect(JSON.parse(window.sessionStorage.getItem(storageKey("BKTZ", "p1:0")) ?? "null")).toEqual(doodle);
+    expect(JSON.parse(window.localStorage.getItem(storageKey("BKTZ", "p1:0")) ?? "null")).toEqual(doodle);
   });
 
   it("sends only the strokes past the cursor", () => {

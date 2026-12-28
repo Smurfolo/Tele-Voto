@@ -6,13 +6,13 @@ import type { CSSProperties } from "react";
 import type { PlayerSummary } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
 import { anchorAt, Card, LetterTiles, Marker, phaseLengthMs, Suspense, Timer } from "@opg/ui";
-import { format, useLocale } from "@opg/i18n";
+import { format, formatNumber, useLocale } from "@opg/i18n";
 import { lettersLabel } from "../letters-label";
 import { LAST_CHANCE_MS, POINTS_LAST_CHANCE_STEAL, type ImposterHostView } from "../../state";
 import { nameOf } from "./common";
 
 function money(value: number): string {
-  return value.toLocaleString("en-US");
+  return formatNumber(value);
 }
 
 const CARD_STYLE: CSSProperties = {

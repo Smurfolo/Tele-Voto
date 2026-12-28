@@ -1,5 +1,5 @@
 // The draw phase: one or two prompts (a bigger room draws one each), one phase. Wraps the shared DoodlePad, batches new strokes to the
-// "strokes" action, and mirrors each drawing to sessionStorage so a reload doesn't lose it
+// "strokes" action, and mirrors each drawing to localStorage so a reload doesn't lose it
 // (plan/0003-doodle-bluff.md, "The phone drawing pad").
 //
 // The cursor per drawing is where the room's own copy ends, and it is the whole correctness
@@ -162,7 +162,7 @@ export interface CommitDrawingChangeParams {
   canTruncate?: boolean;
 }
 
-/** Runs on every DoodlePad commit: mirror to sessionStorage, then send whatever the room does
+/** Runs on every DoodlePad commit: mirror to localStorage, then send whatever the room does
  * not have yet, or, when `canTruncate` says this pad's starting point can be trusted, a truncate
  * for whatever it has lost. The mirror is written first so a blip between the two leaves the pad
  * able to pick up exactly where the room did. */
@@ -250,7 +250,7 @@ function OneDrawing({ prompt, active, ack, done, clock, roomCode, startedAt, sen
         {/* `display: contents`: the pad's controls join this bar's own rows. Inert once the
             drawing is handed in, like the canvas, which this slot sits outside of. */}
         <div ref={setControlsSlot} inert={done} style={{ display: "contents" }} />
-        <div style={{ order: 4, flex: "1 1 160px", display: "flex" }}>
+        <div style={{ order: 4, flex: "1 1 130px", display: "flex" }}>
           <DoneButton drawingId={drawingId} done={done} send={send} />
         </div>
       </div>

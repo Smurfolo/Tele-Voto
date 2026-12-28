@@ -1,5 +1,5 @@
 export const join = {
-  brand: "OpenPartyGames",
+  brand: "Tele-Voto!",
   roomCodeLabel: "Room code",
   askSomeone: "Ask someone in the room",
   yourNameLabel: "Your name",

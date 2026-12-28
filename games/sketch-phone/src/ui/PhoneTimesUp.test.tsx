@@ -23,7 +23,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  window.sessionStorage.clear();
+  window.localStorage.clear();
   vi.useRealTimers();
 });
 
@@ -63,7 +63,7 @@ function pass(ms: number) {
 describe("Time's up", () => {
   it("shows at 0:00 with the drawing as it stood, then gives way to the next round", () => {
     const key = mirrorKey(DRAWING.room.code, DRAWING.view.myLinkId ?? "", DRAWING.view.gameStartedAt ?? START);
-    window.sessionStorage.setItem(key, JSON.stringify(PIG_ON_PANCAKE));
+    window.localStorage.setItem(key, JSON.stringify(PIG_ON_PANCAKE));
     const drawn = { ...DRAWING.view, myStrokeCount: PIG_ON_PANCAKE.s.length };
     const { rerender } = render(screenOf(drawn, START + ROUND_MS));
     expect(screen.queryByText(en.sketchPhone.timesUp)).toBeNull();

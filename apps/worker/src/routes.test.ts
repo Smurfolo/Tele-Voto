@@ -98,17 +98,17 @@ describe("POST /api/rooms", () => {
     ]);
   });
 
-  it("creates a Hebrew-content room when the body says so", async () => {
+  it("creates an Italian-content room when the body says so", async () => {
     const routes = makeRoutes({ codes: ["BCDF"] });
     await routes.request(
       "POST",
       "/api/rooms",
       IP,
-      JSON.stringify({ contentLanguage: "he" }),
+      JSON.stringify({ contentLanguage: "it" }),
     );
 
     expect(routes.rooms.initCalls).toEqual([
-      { code: "BCDF", hostToken: "host-1", sharedScreen: true, contentLanguage: "he" },
+      { code: "BCDF", hostToken: "host-1", sharedScreen: true, contentLanguage: "it" },
     ]);
   });
 

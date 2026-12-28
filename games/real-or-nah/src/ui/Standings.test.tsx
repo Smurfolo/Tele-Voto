@@ -138,24 +138,4 @@ describe("Standings", () => {
     );
     expect(screen.getByText("▲1")).toBeTruthy();
   });
-
-  it("labels each avatar in Hebrew when the locale is he", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    render(
-      <LocaleProvider>
-        <Standings
-          players={PLAYERS}
-          playerIds={playerIds}
-          totals={TOTALS}
-          pointsThisFact={POINTS_THIS_FACT}
-          countReached={false}
-          countLive={false}
-          reorderReached={false}
-        />
-      </LocaleProvider>,
-    );
-    expect(screen.getByText("הדירוג")).toBeTruthy();
-    expect(screen.getByRole("img", { name: "האווטאר של Maya" })).toBeTruthy();
-    window.localStorage.removeItem("opg:locale");
-  });
 });

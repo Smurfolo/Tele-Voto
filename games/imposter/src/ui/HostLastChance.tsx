@@ -16,7 +16,7 @@ import {
   useCue,
   useMusic,
 } from "@opg/ui";
-import { format, useLocale } from "@opg/i18n";
+import { format, formatNumber, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { lettersLabel } from "./letters-label";
 import { LAST_CHANCE_MS, POINTS_LAST_CHANCE_STEAL, type ImposterHostView } from "../state";
@@ -42,7 +42,7 @@ function avatarLabel(t: Dictionary, players: PlayerSummary[], id: PlayerId | nul
 }
 
 function money(value: number): string {
-  return value.toLocaleString("en-US");
+  return formatNumber(value);
 }
 
 const SECONDARY: CSSProperties = {

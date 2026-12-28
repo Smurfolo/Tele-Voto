@@ -36,14 +36,4 @@ describe("PhoneKicked", () => {
     setup();
     expect(screen.getByText("Join a new room")).toBeTruthy();
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup({ name: "Priya" });
-    expect(screen.getByText("הוצאתם מהחדר")).toBeTruthy();
-    expect(
-      screen.getByText("Priya, ה-VIP הוציא אתכם מהחדר."),
-    ).toBeTruthy();
-    expect(screen.getByText("הצטרפו לחדר חדש")).toBeTruthy();
-  });
 });

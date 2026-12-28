@@ -31,7 +31,7 @@ import {
   useCue,
   useMoment,
 } from "@opg/ui";
-import { format, joinNamesAnd, useLocale } from "@opg/i18n";
+import { format, formatNumber, joinNamesAnd, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { revealDurationMs, revealPlan } from "../reveal-plan";
 import type { RevealSegment } from "../reveal-plan";
@@ -105,7 +105,7 @@ const LABEL: CSSProperties = {
  * Lie, its NAH stamp, who wrote it, who it fooled, what it paid. Every row is a `subgrid` of
  * these tracks rather than a grid of its own, so the columns line up down the table however
  * long one row's lie or name runs. A grid per row cannot do that, and fixed pixel widths only
- * do it until a 40-character lie, eight fooled avatars or a Hebrew heading turns up.
+ * do it until a 40-character lie, eight fooled avatars or an Italian heading turns up.
  */
 function liesGrid(density: TableDensity): CSSProperties {
   return {
@@ -326,7 +326,7 @@ function FindersRow({
           color="var(--opg-marker)"
           style={{ transform: "rotate(-3deg)", whiteSpace: "nowrap" }}
         >
-          {format(t.realOrNah.pointsEach, { points: (POINTS_TRUTH * multiplier).toLocaleString("en-US") })}
+          {format(t.realOrNah.pointsEach, { points: formatNumber(POINTS_TRUTH * multiplier) })}
         </Marker>
       </div>
       <FinderNames reveal={reveal} players={players} t={t} />
@@ -507,7 +507,7 @@ function PointsCell({
       color={points === 0 ? "var(--opg-ink-secondary)" : undefined}
       style={{ justifySelf: "end" }}
     >
-      <bdi dir="ltr">+{points.toLocaleString("en-US")}</bdi>
+      <bdi dir="ltr">+{formatNumber(points)}</bdi>
     </Marker>
   );
 }

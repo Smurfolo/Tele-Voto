@@ -1,0 +1,108 @@
+{
+  "id": "botta-secca-capodanno",
+  "name": "Capodanno senza pietà",
+  "kind": "quips",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "startsOff": true,
+  "items": [
+    {
+      "id": "il-peggior-buon-proposito-per-l-anno-nuovo",
+      "prompt": "Il peggior buon proposito per l'anno nuovo"
+    },
+    {
+      "id": "cosa-non-lanciare-dalla-finestra-a-mezzanotte",
+      "prompt": "Cosa NON lanciare dalla finestra a mezzanotte"
+    },
+    {
+      "id": "il-brindisi-che-rovina-la-serata-a-tutti",
+      "prompt": "Il brindisi che rovina la serata a tutti"
+    },
+    {
+      "id": "la-vera-ragione-per-cui-si-mangiano-le-lenticchie",
+      "prompt": "La vera ragione per cui si mangiano le lenticchie"
+    },
+    {
+      "id": "una-previsione-dell-oroscopo-che-nessuno-vuole-leggere",
+      "prompt": "Una previsione dell'oroscopo che nessuno vuole leggere"
+    },
+    {
+      "id": "il-messaggio-di-auguri-piu-imbarazzante-delle-00-01",
+      "prompt": "Il messaggio di auguri più imbarazzante delle 00:01"
+    },
+    {
+      "id": "cosa-rispondere-a-chi-chiede-che-fai-a-capodanno",
+      "prompt": "Cosa rispondere a chi chiede «Che fai a Capodanno?»"
+    },
+    {
+      "id": "il-nome-di-un-botto-di-capodanno-che-non-scoppia-mai",
+      "prompt": "Il nome di un botto di Capodanno che non scoppia mai"
+    },
+    {
+      "id": "la-peggior-cosa-da-dire-durante-il-conto-alla-rovescia",
+      "prompt": "La peggior cosa da dire durante il conto alla rovescia"
+    },
+    {
+      "id": "un-capo-di-biancheria-portafortuna-che-non-sia-rosso",
+      "prompt": "Un capo di biancheria portafortuna che non sia rosso"
+    },
+    {
+      "id": "cosa-pensa-il-cotechino-a-mezzanotte-meno-cinque",
+      "prompt": "Cosa pensa il cotechino a mezzanotte meno cinque"
+    },
+    {
+      "id": "il-titolo-dell-anno-che-sta-finendo-se-fosse-un-film",
+      "prompt": "Il titolo dell'anno che sta finendo, se fosse un film"
+    },
+    {
+      "id": "il-primo-pensiero-del-primo-gennaio",
+      "prompt": "Il primo pensiero del primo gennaio"
+    },
+    {
+      "id": "un-alternativa-al-trenino-di-capodanno",
+      "prompt": "Un'alternativa al trenino di Capodanno"
+    },
+    {
+      "id": "il-peggior-ospite-da-avere-a-casa-la-notte-di-capodanno",
+      "prompt": "Il peggior ospite da avere a casa la notte di Capodanno"
+    },
+    {
+      "id": "cosa-succede-davvero-a-chi-si-addormenta-prima-di-mezzanotte",
+      "prompt": "Cosa succede davvero a chi si addormenta prima di mezzanotte"
+    },
+    {
+      "id": "una-tradizione-di-capodanno-da-inventare-stasera",
+      "prompt": "Una tradizione di Capodanno da inventare stasera"
+    },
+    {
+      "id": "l-ultima-cosa-che-si-vuole-trovare-nel-panettone",
+      "prompt": "L'ultima cosa che si vuole trovare nel panettone"
+    },
+    {
+      "id": "cosa-racconta-lo-spumante-quando-lo-stappi",
+      "prompt": "Cosa racconta lo spumante quando lo stappi"
+    },
+    {
+      "id": "la-scusa-per-andare-via-alle-00-15",
+      "prompt": "La scusa per andare via alle 00:15"
+    },
+    {
+      "id": "il-buon-proposito-che-il-tuo-divano-spera-tu-dimentichi",
+      "prompt": "Il buon proposito che il tuo divano spera tu dimentichi"
+    },
+    {
+      "id": "il-peggior-posto-dove-aspettare-la-mezzanotte",
+      "prompt": "Il peggior posto dove aspettare la mezzanotte"
+    },
+    {
+      "id": "una-canzone-vietata-per-legge-a-capodanno",
+      "prompt": "Una canzone vietata per legge a Capodanno"
+    },
+    {
+      "id": "cosa-si-promettono-i-calzini-rossi-il-due-gennaio",
+      "prompt": "Cosa si promettono i calzini rossi il due gennaio"
+    }
+  ]
+}

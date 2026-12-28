@@ -9,7 +9,7 @@ import { sketchPhonePlayerPreviews } from "./preview";
 
 afterEach(() => {
   cleanup();
-  window.sessionStorage.clear();
+  window.localStorage.clear();
 });
 
 const CLOCK: ServerClock = { now: () => 1_735_689_600_000 };

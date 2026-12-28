@@ -56,16 +56,3 @@ describe("StageClues laps", () => {
     expect(screen.getByText("Lap 1 of 2")).toBeTruthy();
   });
 });
-
-describe("StageClues in Hebrew", () => {
-  it("shows the clue order label in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      const view = hostCluesView();
-      render(<StageClues view={view} players={[]} />, { wrapper: LocaleProvider });
-      expect(screen.getByText("סדר הרמזים")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});

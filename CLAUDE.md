@@ -9,7 +9,7 @@ Open-source party games. Two ways to play: a host screen (TV/laptop) plus phones
 - Lint: `pnpm lint` (Oxlint, type-aware, anti-slop plugin; warnings fail). One folder: `pnpm exec oxlint --type-aware --deny-warnings <dir>`
 - Typecheck: `pnpm typecheck` (every workspace; the worker runs `wrangler types` first)
 - Test: `pnpm test` (Vitest projects, one per workspace). One package: `cd <dir> && pnpm exec vitest run`
-- Layout invariants: `pnpm e2e:layout` (every game screen at three phone sizes and the TV, in English and Hebrew; needs `pnpm exec playwright install chromium` once). One screen: open `/dev/screens?id=<game>/<index>` under `pnpm dev`
+- Layout invariants: `pnpm e2e:layout` (every game screen at three phone sizes and the TV, in English and Italian; needs `pnpm exec playwright install chromium` once). One screen: open `/dev/screens?id=<game>/<index>` under `pnpm dev`
 - CRAP gate: `pnpm crap` (threshold 8; runs coverage per package). One folder: `pnpm exec crap-typescript --format text --failures-only --threshold 8 <dir>`
 - Packs: `pnpm validate:packs`
 - Saved rooms: `pnpm saved-rooms` after changing what a game or the room saves. It adds a file; never edit or delete an older one
@@ -41,7 +41,7 @@ Reviewing a diff: apply every rule in `CODING_STANDARDS.md`.
 - `apps/worker`: Worker routes + `Room` Durable Object adapter around RoomCore; D1 migrations.
 - `apps/web`: host stage (1920×1080 scaled) and phone UI.
 - `packages/ui`: Doodle Notebook UI kit, and the drawing pad with its upload (`src/doodle/`).
-- `packages/i18n`: `LocaleProvider`, the `en`/`he` dictionaries, and the plural helpers.
+- `packages/i18n`: `LocaleProvider`, the `en`/`it` dictionaries, and the plural helpers.
 - `packs/`: JSON content packs, validated in CI.
 
 ## Conventions
@@ -53,7 +53,7 @@ Reviewing a diff: apply every rule in `CODING_STANDARDS.md`.
 - Every game in `GAMES` keeps the rules of the shared safety suite (`packages/sdk/src/safety/`, run by `apps/worker/src/game-safety.test.ts`): secrets, returns, departures, restores, timers, bad input, scores, sizes. A new game joins with one entry; see "The safety suite" in `CONTRIBUTING.md`.
 - New code opens rooms that older releases saved: `scripts/saved-rooms.test.ts` plays on from every one in `apps/worker/saved-rooms/`. If an older room fails, fix the code, not the file; see "Changing what a room saves" in `CONTRIBUTING.md`.
 - Don't add or upgrade dependencies without asking.
-- Player-visible copy: short, warm, plain. Never color alone for meaning (pair with icon/text). Copy comes from `packages/i18n`, not hardcoded English; a new key goes in both `en/` and `he/` with the same `{placeholders}` in each, enforced by `packages/i18n/src/placeholder-parity.test.ts`.
+- Player-visible copy: short, warm, plain. Never color alone for meaning (pair with icon/text). Copy comes from `packages/i18n`, not hardcoded English; a new key goes in both `en/` and `it/` with the same `{placeholders}` in each, enforced by `packages/i18n/src/italian-parity.test.ts`.
 - A screen a player cannot read or tap is a release blocker: nothing with words or a tap target may cross the screen edge, sit past the bottom of a screen that does not scroll, or be covered by anything else. `e2e/layout/` measures this in a real browser on every push; happy-dom reports every rect as zero, so no unit test can.
 - Each artboard in `design/canvas.json` names the preview that renders it: `"screen": { "game": <game id or "app">, "label": <preview label> }`, or `null` when nothing renders it yet. Renaming a preview label means updating its artboard; `apps/web/src/dev/design-map.test.ts` fails until you do. A new artboard needs the field too.
 - Each game's `preview.ts` carries worst-case fixtures: the longest content its packs ship, eight players, names at `NAME_MAX_LENGTH`. Add content longer than `STRESS_TEXT` and `scripts/content-stress.test.ts` fails until the fixture catches up.

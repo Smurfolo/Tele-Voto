@@ -54,7 +54,7 @@ describe("renderKeepsake", () => {
     stub(document, "fonts", { load });
     const { newSurface, sizes, png } = surfaces(order);
     expect(await renderKeepsake(PICTURE, newSurface)).toBe(png);
-    expect(load.mock.calls.map(([, text]) => text)).toEqual(["a duck", "Game · openpartygames.org"]);
+    expect(load.mock.calls.map(([, text]) => text)).toEqual(["a duck", "Game · Tele-Voto!"]);
     expect(order).toEqual(["font", "font", "text", "text"]);
     expect(sizes[1]?.[0]).toBe(1080);
   });

@@ -1,0 +1,251 @@
+{
+  "id": "problemi-quotidiani",
+  "name": "Problemi di tutti i giorni",
+  "kind": "problems",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "mi-cade-sempre-il-telefono-in-faccia-a-letto",
+      "prompt": "Mi cade sempre il telefono in faccia a letto"
+    },
+    {
+      "id": "il-vicino-suona-la-tromba-all-alba",
+      "prompt": "Il vicino suona la tromba all'alba"
+    },
+    {
+      "id": "non-trovo-mai-l-altro-calzino",
+      "prompt": "Non trovo mai l'altro calzino"
+    },
+    {
+      "id": "il-gatto-mi-sveglia-alle-cinque",
+      "prompt": "Il gatto mi sveglia alle cinque"
+    },
+    {
+      "id": "finisco-le-patatine-prima-che-inizi-il-film",
+      "prompt": "Finisco le patatine prima che inizi il film"
+    },
+    {
+      "id": "dimentico-i-nomi-appena-me-li-dicono",
+      "prompt": "Dimentico i nomi appena me li dicono"
+    },
+    {
+      "id": "le-zanzare-pungono-solo-me",
+      "prompt": "Le zanzare pungono solo me"
+    },
+    {
+      "id": "il-caffe-si-raffredda-mentre-rispondo-alle-email",
+      "prompt": "Il caffè si raffredda mentre rispondo alle email"
+    },
+    {
+      "id": "la-zia-chiede-sempre-quando-mi-sposo",
+      "prompt": "La zia chiede sempre quando mi sposo"
+    },
+    {
+      "id": "nessuno-vuole-mai-lavare-i-piatti",
+      "prompt": "Nessuno vuole mai lavare i piatti"
+    },
+    {
+      "id": "il-piccione-del-balcone-mi-odia",
+      "prompt": "Il piccione del balcone mi odia"
+    },
+    {
+      "id": "mi-addormento-in-ogni-riunione",
+      "prompt": "Mi addormento in ogni riunione"
+    },
+    {
+      "id": "la-pizza-arriva-sempre-fredda",
+      "prompt": "La pizza arriva sempre fredda"
+    },
+    {
+      "id": "non-so-mai-cosa-cucinare",
+      "prompt": "Non so mai cosa cucinare"
+    },
+    {
+      "id": "le-chiavi-si-nascondono-quando-ho-fretta",
+      "prompt": "Le chiavi si nascondono quando ho fretta"
+    },
+    {
+      "id": "il-cane-mangia-i-compiti-di-tutti",
+      "prompt": "Il cane mangia i compiti di tutti"
+    },
+    {
+      "id": "il-gelato-si-scioglie-sulla-mano",
+      "prompt": "Il gelato si scioglie sulla mano"
+    },
+    {
+      "id": "parcheggiare-in-centro-e-impossibile",
+      "prompt": "Parcheggiare in centro è impossibile"
+    },
+    {
+      "id": "il-cuscino-diventa-subito-caldo",
+      "prompt": "Il cuscino diventa subito caldo"
+    },
+    {
+      "id": "le-piante-mi-muoiono-appena-mi-giro",
+      "prompt": "Le piante mi muoiono appena mi giro"
+    },
+    {
+      "id": "mi-perdo-anche-con-il-navigatore",
+      "prompt": "Mi perdo anche con il navigatore"
+    },
+    {
+      "id": "in-coda-scelgo-sempre-la-fila-piu-lenta",
+      "prompt": "In coda scelgo sempre la fila più lenta"
+    },
+    {
+      "id": "il-letto-e-troppo-comodo-per-alzarsi",
+      "prompt": "Il letto è troppo comodo per alzarsi"
+    },
+    {
+      "id": "rido-nei-momenti-sbagliati",
+      "prompt": "Rido nei momenti sbagliati"
+    },
+    {
+      "id": "gli-spaghetti-schizzano-sulla-camicia-bianca",
+      "prompt": "Gli spaghetti schizzano sulla camicia bianca"
+    },
+    {
+      "id": "la-sabbia-resta-ovunque-fino-a-dicembre",
+      "prompt": "La sabbia resta ovunque fino a dicembre"
+    },
+    {
+      "id": "il-gruppo-della-classe-manda-trecento-messaggi",
+      "prompt": "Il gruppo della classe manda trecento messaggi"
+    },
+    {
+      "id": "mi-si-impiglia-sempre-la-giacca-nelle-maniglie",
+      "prompt": "Mi si impiglia sempre la giacca nelle maniglie"
+    },
+    {
+      "id": "il-coperchio-giusto-non-si-trova-mai",
+      "prompt": "Il coperchio giusto non si trova mai"
+    },
+    {
+      "id": "ho-freddo-ai-piedi-anche-in-agosto",
+      "prompt": "Ho freddo ai piedi anche in agosto"
+    },
+    {
+      "id": "il-bambino-fa-domande-a-cui-non-so-rispondere",
+      "prompt": "Il bambino fa domande a cui non so rispondere"
+    },
+    {
+      "id": "le-cuffie-si-annodano-da-sole",
+      "prompt": "Le cuffie si annodano da sole"
+    },
+    {
+      "id": "parlo-nel-sonno-e-svelo-i-miei-segreti",
+      "prompt": "Parlo nel sonno e svelo i miei segreti"
+    },
+    {
+      "id": "il-nonno-alza-il-volume-al-massimo",
+      "prompt": "Il nonno alza il volume al massimo"
+    },
+    {
+      "id": "il-semaforo-diventa-rosso-appena-arrivo",
+      "prompt": "Il semaforo diventa rosso appena arrivo"
+    },
+    {
+      "id": "mi-vergogno-a-ballare-davanti-agli-altri",
+      "prompt": "Mi vergogno a ballare davanti agli altri"
+    },
+    {
+      "id": "la-valigia-non-si-chiude-mai",
+      "prompt": "La valigia non si chiude mai"
+    },
+    {
+      "id": "il-formaggio-fila-troppo",
+      "prompt": "Il formaggio fila troppo"
+    },
+    {
+      "id": "il-citofono-suona-solo-quando-sono-in-doccia",
+      "prompt": "Il citofono suona solo quando sono in doccia"
+    },
+    {
+      "id": "saluto-persone-che-non-conosco",
+      "prompt": "Saluto persone che non conosco"
+    },
+    {
+      "id": "le-formiche-hanno-invaso-la-cucina",
+      "prompt": "Le formiche hanno invaso la cucina"
+    },
+    {
+      "id": "non-riesco-a-tenere-un-segreto",
+      "prompt": "Non riesco a tenere un segreto"
+    },
+    {
+      "id": "il-fantasma-di-casa-sposta-i-telecomandi",
+      "prompt": "Il fantasma di casa sposta i telecomandi"
+    },
+    {
+      "id": "gli-occhiali-si-appannano-sempre",
+      "prompt": "Gli occhiali si appannano sempre"
+    },
+    {
+      "id": "mi-scade-tutto-in-fondo-al-frigo",
+      "prompt": "Mi scade tutto in fondo al frigo"
+    },
+    {
+      "id": "la-bilancia-dice-solo-cattiverie",
+      "prompt": "La bilancia dice solo cattiverie"
+    },
+    {
+      "id": "l-ombrello-si-gira-al-primo-soffio",
+      "prompt": "L'ombrello si gira al primo soffio"
+    },
+    {
+      "id": "non-so-dire-di-no-ai-venditori",
+      "prompt": "Non so dire di no ai venditori"
+    },
+    {
+      "id": "il-mio-pesce-rosso-si-annoia",
+      "prompt": "Il mio pesce rosso si annoia"
+    },
+    {
+      "id": "le-stelle-sono-troppo-lontane-per-salutarle",
+      "prompt": "Le stelle sono troppo lontane per salutarle"
+    },
+    {
+      "id": "il-lunedi-arriva-troppo-in-fretta",
+      "prompt": "Il lunedì arriva troppo in fretta"
+    },
+    {
+      "id": "mi-mangio-le-unghie-quando-guardo-le-partite",
+      "prompt": "Mi mangio le unghie quando guardo le partite"
+    },
+    {
+      "id": "la-nonna-cucina-per-venti-persone",
+      "prompt": "La nonna cucina per venti persone"
+    },
+    {
+      "id": "il-pennarello-finisce-sempre-sul-piu-bello",
+      "prompt": "Il pennarello finisce sempre sul più bello"
+    },
+    {
+      "id": "i-capelli-decidono-da-soli-dove-andare",
+      "prompt": "I capelli decidono da soli dove andare"
+    },
+    {
+      "id": "le-scale-sono-troppe-e-l-ascensore-e-rotto",
+      "prompt": "Le scale sono troppe e l'ascensore è rotto"
+    },
+    {
+      "id": "mi-cadono-i-biscotti-nel-latte",
+      "prompt": "Mi cadono i biscotti nel latte"
+    },
+    {
+      "id": "il-telecomando-e-sempre-troppo-lontano",
+      "prompt": "Il telecomando è sempre troppo lontano"
+    },
+    {
+      "id": "i-vicini-sentono-tutto-quello-che-dico",
+      "prompt": "I vicini sentono tutto quello che dico"
+    },
+    {
+      "id": "perdo-sempre-a-carta-forbice-e-sasso",
+      "prompt": "Perdo sempre a carta, forbice e sasso"
+    }
+  ]
+}

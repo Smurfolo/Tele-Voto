@@ -16,11 +16,6 @@ function renderDoodlePad(ui: ReactElement) {
   return render(<LocaleProvider>{ui}</LocaleProvider>);
 }
 
-function renderHebrewDoodlePad(ui: ReactElement) {
-  window.localStorage.setItem("opg:locale", "he");
-  return render(<LocaleProvider>{ui}</LocaleProvider>);
-}
-
 const RECT: ClientRectLike = { left: 0, top: 0, width: 300, height: 300 };
 
 function stubRectOf(): (el: Element) => ClientRectLike {
@@ -346,27 +341,6 @@ describe("DoodlePad, from the keyboard", () => {
   });
 });
 
-describe("DoodlePad, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("speaks the prompt and pen names in Hebrew", () => {
-    renderHebrewDoodlePad(
-      <DoodlePad
-        prompt="חתול על סקייטבורד"
-        clock={steppingClock(0, 100)}
-        rectOf={stubRectOf()}
-        getContext={recordingContext()}
-      />,
-    );
-    expect(spokenLabel()).toBe("הציור שלכם עבור חתול על סקייטבורד: 0 קווים עד כה");
-    expect(screen.getByRole("radio", { name: "עט אדום" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "בטלו" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "נקו" })).toBeTruthy();
-  });
-});
-
 describe("DoodlePad, at the room's limits", () => {
   const fullDoodle: Doodle = {
     v: 1,
@@ -440,12 +414,5 @@ describe("DoodlePad, at the room's limits", () => {
       { clientX: 200, clientY: 200 },
     ]);
     expect(onChange).toHaveBeenCalledTimes(2);
-  });
-
-  it("says the page is full in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderPad({ initialDoodle: fullDoodle });
-    expect(screen.getByRole("status").textContent).toBe("הדף מלא. בטלו קו כדי להמשיך לצייר.");
-    window.localStorage.removeItem("opg:locale");
   });
 });

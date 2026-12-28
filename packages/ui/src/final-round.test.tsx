@@ -35,13 +35,6 @@ describe("the final-round badge", () => {
     expect(screen.getByText("Final Rounds!")).toBeTruthy();
     expect(screen.queryByText("Final Round!")).toBeNull();
   });
-
-  it("keeps 2× left to right inside the Hebrew badge", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    render(phone(1));
-    expect(screen.getByText("סיבוב אחרון!")).toBeTruthy();
-    expect(screen.getByText("2×").getAttribute("dir")).toBe("ltr");
-  });
 });
 
 describe("the final-round beat on a phone", () => {

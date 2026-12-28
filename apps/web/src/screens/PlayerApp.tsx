@@ -9,7 +9,7 @@ import type {
 } from "@opg/protocol";
 import { NAME_MAX_LENGTH } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
-import { PhaseEnter, ReactionBar, useScreenWakeLock } from "@opg/ui";
+import { PhaseEnter, ReactionBar, RulesProvider, useScreenWakeLock } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import type { z } from "zod";
@@ -75,7 +75,7 @@ function readSavedName(): string {
 /**
  * Every code the server can send, in the player's own language. The seven `common` keys came
  * first; the eight `status` ones are the codes that used to fall through to `message` — server
- * prose, always English, which a Hebrew player could not read. The `satisfies` is the point of
+ * prose, always English, which an Italian player could not read. The `satisfies` is the point of
  * the map: a code added to the protocol cannot reach a phone without copy of its own. `message`
  * is now only ever a debugging aid on the wire.
  */
@@ -465,7 +465,16 @@ interface GameStageProps {
   clock: ServerClock;
 }
 
-function GameStage({ view, socket, clock }: GameStageProps) {
+/** The rules open over any screen of the game, and stay open while the game moves on under them. */
+function GameStage(props: GameStageProps) {
+  return (
+    <RulesProvider gameId={activeGame(props.view)?.id ?? props.view.selectedGameId}>
+      <GameScene {...props} />
+    </RulesProvider>
+  );
+}
+
+function GameScene({ view, socket, clock }: GameStageProps) {
   const me = findMe(view);
   // The one phone that really is sitting this one out: it joined after the deal.
   if (waitingForNextGame(me)) {

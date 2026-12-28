@@ -13,7 +13,7 @@ import { mirrorKey, pendingChunks, restoreMirror, sendChunks } from "./PhoneDraw
 
 afterEach(() => {
   cleanup();
-  window.sessionStorage.clear();
+  window.localStorage.clear();
 });
 
 const CLOCK: ServerClock = { now: () => 1_735_689_600_000 };
@@ -86,17 +86,17 @@ describe("sendChunks", () => {
   });
 });
 
-describe("the sessionStorage mirror", () => {
+describe("the localStorage mirror", () => {
   it("is picked up again only when it holds everything the room accepted", () => {
     const key = mirrorKey("BKTZ", "c0s1", 5000);
-    window.sessionStorage.setItem(key, JSON.stringify(doodleOf([stroke(3), stroke(3)])));
+    window.localStorage.setItem(key, JSON.stringify(doodleOf([stroke(3), stroke(3)])));
     expect(restoreMirror(key, 2)).toBeDefined();
     expect(restoreMirror(key, 3)).toBeUndefined();
   });
 
   it("ignores a mirror that is not a doodle", () => {
     const key = mirrorKey("BKTZ", "c0s1", 5000);
-    window.sessionStorage.setItem(key, "{oops");
+    window.localStorage.setItem(key, "{oops");
     expect(restoreMirror(key, 0)).toBeUndefined();
   });
 
@@ -156,7 +156,7 @@ describe("the draw screen", () => {
     const preview = sketchPhonePlayerPreviews.find((each) => each.label === "Phone: Sam drawing");
     if (preview === undefined || preview.view.myLinkId === null) throw new Error("no drawing preview");
     const startedAt = preview.view.gameStartedAt ?? 0;
-    window.sessionStorage.setItem(
+    window.localStorage.setItem(
       mirrorKey(preview.room.code, preview.view.myLinkId, startedAt),
       JSON.stringify(doodleOf([stroke(3), stroke(3)])),
     );

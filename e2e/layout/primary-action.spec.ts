@@ -13,6 +13,7 @@
 import { expect, test } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 import { DICTIONARIES } from "../../packages/i18n/src/dictionaries";
+import { LOCALES } from "../../packages/i18n/src/locale";
 import type { Dictionary } from "../../packages/i18n/src/dictionary";
 import type { Locale } from "../../packages/i18n/src/locale";
 import { SCREENS } from "../../apps/web/src/dev/screens";
@@ -148,7 +149,7 @@ for (const action of ACTIONS) {
         await page.waitForFunction((id) => document.body.dataset.screen === id, screen.id);
         await page.evaluate(() => document.fonts.ready);
         const stored = await page.evaluate(() => localStorage.getItem("opg:locale"));
-        const locale: Locale = stored === "he" ? "he" : "en";
+        const locale: Locale = LOCALES.find((known) => known === stored) ?? "it";
         const name = action.name(DICTIONARIES[locale]);
         const targets = [
           { role: "button" as const, name },

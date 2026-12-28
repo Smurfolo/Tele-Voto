@@ -1,0 +1,331 @@
+{
+  "id": "botta-secca",
+  "name": "Risposte cattive",
+  "kind": "quips",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "la-peggior-frase-da-dire-a-un-colloquio-di-lavoro",
+      "prompt": "La peggior frase da dire a un colloquio di lavoro"
+    },
+    {
+      "id": "il-nome-peggiore-per-un-ristorante-di-pesce",
+      "prompt": "Il nome peggiore per un ristorante di pesce"
+    },
+    {
+      "id": "cosa-non-scrivere-su-un-biglietto-di-auguri-per-una-nonna",
+      "prompt": "Cosa NON scrivere su un biglietto di auguri per una nonna"
+    },
+    {
+      "id": "il-vero-motivo-per-cui-il-gatto-ti-fissa",
+      "prompt": "Il vero motivo per cui il gatto ti fissa"
+    },
+    {
+      "id": "una-scusa-pessima-per-arrivare-tardi-al-proprio-matrimonio",
+      "prompt": "Una scusa pessima per arrivare tardi al proprio matrimonio"
+    },
+    {
+      "id": "la-cosa-peggiore-da-trovare-in-fondo-alla-borsa-del-mare",
+      "prompt": "La cosa peggiore da trovare in fondo alla borsa del mare"
+    },
+    {
+      "id": "un-nuovo-sport-olimpico-in-cui-l-italia-vincerebbe-sempre",
+      "prompt": "Un nuovo sport olimpico in cui l'Italia vincerebbe sempre"
+    },
+    {
+      "id": "il-titolo-della-tua-autobiografia-scritto-dal-tuo-ex",
+      "prompt": "Il titolo della tua autobiografia, scritto dal tuo ex"
+    },
+    {
+      "id": "cosa-pensa-davvero-il-tuo-telefono-di-te",
+      "prompt": "Cosa pensa davvero il tuo telefono di te"
+    },
+    {
+      "id": "il-peggior-gusto-di-gelato-mai-inventato",
+      "prompt": "Il peggior gusto di gelato mai inventato"
+    },
+    {
+      "id": "una-frase-da-non-dire-mai-al-dentista",
+      "prompt": "Una frase da non dire mai al dentista"
+    },
+    {
+      "id": "il-superpotere-piu-inutile-del-mondo",
+      "prompt": "Il superpotere più inutile del mondo"
+    },
+    {
+      "id": "cosa-c-e-davvero-nella-gioconda-dietro-il-sorriso",
+      "prompt": "Cosa c'è davvero nella Gioconda, dietro il sorriso"
+    },
+    {
+      "id": "il-messaggio-peggiore-da-mandare-per-sbaglio-al-capo",
+      "prompt": "Il messaggio peggiore da mandare per sbaglio al capo"
+    },
+    {
+      "id": "un-modo-creativo-per-finire-una-telefonata-con-tua-zia",
+      "prompt": "Un modo creativo per finire una telefonata con tua zia"
+    },
+    {
+      "id": "la-recensione-a-una-stella-di-una-gita-in-gondola",
+      "prompt": "La recensione a una stella di una gita in gondola"
+    },
+    {
+      "id": "il-nome-di-una-discoteca-per-soli-pensionati",
+      "prompt": "Il nome di una discoteca per soli pensionati"
+    },
+    {
+      "id": "cosa-urla-un-fantasma-quando-sbatte-il-mignolino",
+      "prompt": "Cosa urla un fantasma quando sbatte il mignolino"
+    },
+    {
+      "id": "il-peggior-regalo-da-portare-a-una-cena-elegante",
+      "prompt": "Il peggior regalo da portare a una cena elegante"
+    },
+    {
+      "id": "una-legge-assurda-che-faresti-approvare-subito",
+      "prompt": "Una legge assurda che faresti approvare subito"
+    },
+    {
+      "id": "il-motto-di-una-compagnia-aerea-di-cui-non-fidarsi",
+      "prompt": "Il motto di una compagnia aerea di cui non fidarsi"
+    },
+    {
+      "id": "la-prima-cosa-che-direbbe-il-tuo-cane-se-parlasse",
+      "prompt": "La prima cosa che direbbe il tuo cane, se parlasse"
+    },
+    {
+      "id": "un-cartello-che-non-vorresti-vedere-in-ospedale",
+      "prompt": "Un cartello che non vorresti vedere in ospedale"
+    },
+    {
+      "id": "la-frase-piu-inquietante-da-sentire-dal-parrucchiere",
+      "prompt": "La frase più inquietante da sentire dal parrucchiere"
+    },
+    {
+      "id": "un-ingrediente-segreto-che-rovina-ogni-carbonara",
+      "prompt": "Un ingrediente segreto che rovina ogni carbonara"
+    },
+    {
+      "id": "il-nome-di-una-band-formata-da-idraulici",
+      "prompt": "Il nome di una band formata da idraulici"
+    },
+    {
+      "id": "cosa-fanno-i-piccioni-quando-nessuno-li-guarda",
+      "prompt": "Cosa fanno i piccioni quando nessuno li guarda"
+    },
+    {
+      "id": "la-peggior-suoneria-per-un-funerale",
+      "prompt": "La peggior suoneria per un funerale"
+    },
+    {
+      "id": "una-nuova-emoji-di-cui-il-mondo-ha-bisogno",
+      "prompt": "Una nuova emoji di cui il mondo ha bisogno"
+    },
+    {
+      "id": "il-vero-segreto-delle-piramidi",
+      "prompt": "Il vero segreto delle piramidi"
+    },
+    {
+      "id": "cosa-c-e-scritto-nelle-clausole-che-nessuno-legge",
+      "prompt": "Cosa c'è scritto nelle clausole che nessuno legge"
+    },
+    {
+      "id": "il-peggior-tatuaggio-da-farsi-in-fronte",
+      "prompt": "Il peggior tatuaggio da farsi in fronte"
+    },
+    {
+      "id": "un-app-che-non-scaricherebbe-nessuno",
+      "prompt": "Un'app che non scaricherebbe nessuno"
+    },
+    {
+      "id": "la-frase-meno-romantica-per-un-primo-appuntamento",
+      "prompt": "La frase meno romantica per un primo appuntamento"
+    },
+    {
+      "id": "cosa-risponderebbe-il-navigatore-se-perdesse-la-pazienza",
+      "prompt": "Cosa risponderebbe il navigatore, se perdesse la pazienza"
+    },
+    {
+      "id": "il-peggior-slogan-per-un-agenzia-matrimoniale",
+      "prompt": "Il peggior slogan per un'agenzia matrimoniale"
+    },
+    {
+      "id": "il-nome-di-un-profumo-che-sa-di-spogliatoio",
+      "prompt": "Il nome di un profumo che sa di spogliatoio"
+    },
+    {
+      "id": "una-scoperta-scientifica-di-cui-si-poteva-fare-a-meno",
+      "prompt": "Una scoperta scientifica di cui si poteva fare a meno"
+    },
+    {
+      "id": "cosa-dire-quando-il-cameriere-chiede-se-e-tutto-buono-e-non",
+      "prompt": "Cosa dire quando il cameriere chiede se è tutto buono, e non lo è"
+    },
+    {
+      "id": "il-titolo-di-un-film-horror-ambientato-in-un-condominio",
+      "prompt": "Il titolo di un film horror ambientato in un condominio"
+    },
+    {
+      "id": "l-ultima-cosa-da-dire-a-un-vigile-che-ti-sta-multando",
+      "prompt": "L'ultima cosa da dire a un vigile che ti sta multando"
+    },
+    {
+      "id": "il-peggior-consiglio-mai-dato-da-un-nonno",
+      "prompt": "Il peggior consiglio mai dato da un nonno"
+    },
+    {
+      "id": "una-materia-che-andrebbe-insegnata-a-scuola",
+      "prompt": "Una materia che andrebbe insegnata a scuola"
+    },
+    {
+      "id": "il-nome-di-un-cane-che-imbarazza-chiamare-al-parco",
+      "prompt": "Il nome di un cane che imbarazza chiamare al parco"
+    },
+    {
+      "id": "cosa-nascondono-davvero-gli-gnomi-da-giardino",
+      "prompt": "Cosa nascondono davvero gli gnomi da giardino"
+    },
+    {
+      "id": "il-talento-segreto-del-presidente-della-repubblica",
+      "prompt": "Il talento segreto del Presidente della Repubblica"
+    },
+    {
+      "id": "la-peggior-sorpresa-dentro-un-uovo-di-pasqua",
+      "prompt": "La peggior sorpresa dentro un uovo di Pasqua"
+    },
+    {
+      "id": "un-motivo-valido-per-rapinare-un-panificio",
+      "prompt": "Un motivo valido per rapinare un panificio"
+    },
+    {
+      "id": "la-domanda-piu-stupida-da-fare-a-un-astronauta",
+      "prompt": "La domanda più stupida da fare a un astronauta"
+    },
+    {
+      "id": "la-vera-ragione-per-cui-i-dinosauri-si-sono-estinti",
+      "prompt": "La vera ragione per cui i dinosauri si sono estinti"
+    },
+    {
+      "id": "il-peggior-nome-per-una-barca",
+      "prompt": "Il peggior nome per una barca"
+    },
+    {
+      "id": "cosa-dice-un-pesce-rosso-al-suo-psicologo",
+      "prompt": "Cosa dice un pesce rosso al suo psicologo"
+    },
+    {
+      "id": "un-servizio-di-lusso-che-nessuno-chiederebbe-in-hotel",
+      "prompt": "Un servizio di lusso che nessuno chiederebbe in hotel"
+    },
+    {
+      "id": "il-piatto-forte-di-un-ristorante-gestito-da-bambini",
+      "prompt": "Il piatto forte di un ristorante gestito da bambini"
+    },
+    {
+      "id": "cosa-non-dire-mai-dopo-fidati-di-me",
+      "prompt": "Cosa non dire mai dopo «Fidati di me»"
+    },
+    {
+      "id": "il-peggior-modo-di-scoprire-che-hai-la-telecamera-accesa",
+      "prompt": "Il peggior modo di scoprire che hai la telecamera accesa"
+    },
+    {
+      "id": "un-attrazione-da-non-mettere-mai-in-un-parco-giochi",
+      "prompt": "Un'attrazione da non mettere mai in un parco giochi"
+    },
+    {
+      "id": "il-segreto-che-la-tua-lavatrice-racconterebbe-a-tutti",
+      "prompt": "Il segreto che la tua lavatrice racconterebbe a tutti"
+    },
+    {
+      "id": "il-peggior-modo-di-chiedere-un-aumento",
+      "prompt": "Il peggior modo di chiedere un aumento"
+    },
+    {
+      "id": "la-didascalia-perfetta-per-una-foto-in-cui-vieni-malissimo",
+      "prompt": "La didascalia perfetta per una foto in cui vieni malissimo"
+    },
+    {
+      "id": "una-nuova-regola-per-rendere-il-calcio-piu-divertente",
+      "prompt": "Una nuova regola per rendere il calcio più divertente"
+    },
+    {
+      "id": "cosa-farebbe-dante-se-avesse-uno-smartphone",
+      "prompt": "Cosa farebbe Dante se avesse uno smartphone"
+    },
+    {
+      "id": "il-nome-di-una-crema-antirughe-troppo-sincera",
+      "prompt": "Il nome di una crema antirughe troppo sincera"
+    },
+    {
+      "id": "la-cosa-piu-strana-da-portare-al-banco-dei-pegni",
+      "prompt": "La cosa più strana da portare al banco dei pegni"
+    },
+    {
+      "id": "il-peggior-discorso-per-un-testimone-di-nozze",
+      "prompt": "Il peggior discorso per un testimone di nozze"
+    },
+    {
+      "id": "cosa-si-dicono-i-carrelli-del-supermercato-di-notte",
+      "prompt": "Cosa si dicono i carrelli del supermercato di notte"
+    },
+    {
+      "id": "una-frase-da-biscotto-della-fortuna-che-porta-sfortuna",
+      "prompt": "Una frase da biscotto della fortuna che porta sfortuna"
+    },
+    {
+      "id": "il-titolo-di-un-corso-serale-a-cui-non-va-nessuno",
+      "prompt": "Il titolo di un corso serale a cui non va nessuno"
+    },
+    {
+      "id": "la-peggior-cosa-da-sentire-dall-altoparlante-in-aereo",
+      "prompt": "La peggior cosa da sentire dall'altoparlante in aereo"
+    },
+    {
+      "id": "una-scusa-per-non-andare-in-palestra-valida-da-anni",
+      "prompt": "Una scusa per non andare in palestra, valida da anni"
+    },
+    {
+      "id": "il-nome-di-un-cocktail-che-ti-fa-perdere-gli-amici",
+      "prompt": "Il nome di un cocktail che ti fa perdere gli amici"
+    },
+    {
+      "id": "cosa-c-e-davvero-sotto-il-letto",
+      "prompt": "Cosa c'è davvero sotto il letto"
+    },
+    {
+      "id": "la-peggiore-password-possibile",
+      "prompt": "La peggiore password possibile"
+    },
+    {
+      "id": "il-cartello-sulla-porta-del-bagno-di-un-supercattivo",
+      "prompt": "Il cartello sulla porta del bagno di un supercattivo"
+    },
+    {
+      "id": "un-nuovo-modo-di-dire-ti-amo-che-non-piace-a-nessuno",
+      "prompt": "Un nuovo modo di dire «Ti amo» che non piace a nessuno"
+    },
+    {
+      "id": "cosa-gridare-quando-finisce-la-carta-igienica",
+      "prompt": "Cosa gridare quando finisce la carta igienica"
+    },
+    {
+      "id": "il-premio-di-consolazione-piu-umiliante",
+      "prompt": "Il premio di consolazione più umiliante"
+    },
+    {
+      "id": "la-peggior-idea-per-un-reality-show",
+      "prompt": "La peggior idea per un reality show"
+    },
+    {
+      "id": "come-convinceresti-un-alieno-a-non-invadere-la-terra",
+      "prompt": "Come convinceresti un alieno a non invadere la Terra"
+    },
+    {
+      "id": "la-vera-causa-di-tutti-i-ritardi-dei-treni",
+      "prompt": "La vera causa di tutti i ritardi dei treni"
+    }
+  ]
+}

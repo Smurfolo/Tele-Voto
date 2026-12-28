@@ -1,0 +1,60 @@
+# Architettura della nostra versione
+
+Che cosa cambia rispetto a OpenPartyGames (commit `a740a18`). Per il resto valgono `CLAUDE.md` e `CONTRIBUTING.md`.
+
+## Italiano
+- Testi in `packages/i18n/src/it/`. `LOCALES` contiene en e it (l'ebraico dell'originale è stato tolto); `OFFERED_LOCALES` solo it. Con una sola lingua offerta il selettore non compare.
+- `apps/web/src/main.tsx` apre l'app in italiano. `?lang=en` mostra ancora l'inglese. La stanza usa i contenuti della lingua di chi la crea.
+- Un pacchetto con `"startsOff": true` è un extra: in una stanza nuova parte spento. Il dato passa dalla colonna `starts_off` di D1 (migrazione `0003`) a `PackMeta.startsOff`; `RoomCore` conserva poi la scelta del VIP. Dopo aver cambiato i pacchetti: `db:migrate:local`, `db:seed:local` e riavvio.
+- `formatNumber` (`packages/i18n/src/number.ts`) scrive i punteggi: 1.000 in italiano, 1,000 altrove.
+- `answersMatch` (`packages/sdk/src/text.ts`) ignora articoli italiani e accenti.
+- Contenuti: `curiosita-italiane`, `capodanno-nel-mondo`, `animali-fuori-di-testa`, `storie-incredibili`, `strano-ma-vero`, `cultura-generale`, `scarabocchi-di-capodanno`, `chi-potrebbe-a-capodanno`, `scarabocchi-assurdi`, `vita-da-italiani`, `chi-potrebbe-tra-amici`, `parole-di-casa`, `cibo-e-luoghi`.
+
+## Disegni
+La copia del disegno sul telefono sta in `localStorage` (ultimi 8), non più in `sessionStorage`: chi chiude la scheda e la riapre ritrova i tratti. Prima il foglio appariva vuoto mentre la stanza li conservava.
+
+## Prova in casa
+`pnpm prova` (`scripts/prova.mjs`) avvia il server, apre la porta 5173 alla rete locale, manda `localhost` all'indirizzo di rete, così il QR è valido, e aggiunge giocatori finti a ogni stanza. Non fa parte del gioco pubblicato e non cambia il minimo di 3 giocatori.
+
+## Windows
+`scripts/child-processes.mjs` avvia pnpm e chiude i processi nei test; `scripts/windows-coverage.mjs` prepara la copertura per `pnpm crap`. Serve `npm_config_script_shell` con il percorso di Git Bash. Le suite vanno lanciate con gli script pnpm e una alla volta: a PC carico alcuni test scadono.
+
+## Test aggiunti
+`e2e/browser/italian.spec.ts` (partita in 8 in italiano), `e2e/browser/eight-players.spec.ts` e il progetto `it` di `e2e:layout`.
+
+### Robo e VIP
+I giocatori finti si alzano se per 20 secondi non c'è nessuna persona collegata, o se uno di loro diventa VIP, e tornano quando un telefono rientra. I loro posti sono salvati in `apps/worker/.wrangler/prova-tables.json`, così ritrovano la stanza dopo un riavvio.
+
+## Musica
+`lobby.mp3` (attesa), `tension.mp3` (voto) e `fanfare.mp3` (corona, 2,9 secondi: la musica di attesa riparte dopo 3) sono originali e nascono da `node scripts/make-music.mjs`, che richiede ffmpeg. Le note sono nello script. Il giro è la zona `loopStartSec`–`loopEndSec` in `packages/ui/src/audio/credits.ts`: il file ha mezzo secondo in più ai lati, perché l'MP3 aggiunge silenzio ai bordi. Quando il nostro repository avrà un indirizzo, va messo in `assetUrl`.
+
+## Tre giochi nostri
+Solo con TV, da 3 a 8 giocatori. Superano la stessa suite di sicurezza degli altri.
+- **Botta Secca** (`games/snap-back`): due spunti a testa, ogni spunto è un duello. Due giri, il secondo vale doppio.
+- **Invenzioni Assurde** (`games/pitch-night`): si scrive un problema, si disegna l'invenzione per il problema di un altro e si vende quella di un terzo. Poi cinque gettoni a testa, mai sulla propria.
+- **Frasi Rubate** (`games/stolen-words`): tre domande innocue, poi due scomode a cui si risponde solo con parole scritte dagli altri.
+- I duelli dei due giochi stanno in `packages/sdk/src/duel.ts`; schermate comuni in `packages/ui/src/duel` e `waiting`.
+- Prova in stanza vera: `e2e/browser/duels-and-pitches.spec.ts`.
+- `useArrivals` vuole la lista della vista così com'è: una copia nuova a ogni disegno manda la TV in ciclo e la svuota.
+
+## Regole dei giochi
+
+I testi stanno in `packages/i18n/src/{it,en}/rules.ts` (tre passi, punti, un consiglio) e si leggono con `gameRules(t, id)`. Sulla TV, `AboutPanel` in `TvGamePicker.tsx` mostra descrizione, tre passi e pacchetti accesi del gioco scelto. Sul telefono, `RulesProvider` e `RulesButton` (`packages/ui/src/rules.tsx`) mettono il «?» in ogni `PhoneStrip`, in attesa e nei comandi del VIP. La finestra vive nel provider: resta aperta se il gioco cambia fase. Un gioco nuovo va aggiunto a `rules.ts`, a `game-copy.ts` e a `RULES_GAME_IDS` in `apps/web/src/dev/screens.ts`.
+
+Nella corsa finale di Si Salvi Chi Sa, `ui/Race.tsx` disegna un solo tratto di mare: boe che contano quanto manca, scialuppa in fondo, facce che si spostano quando esce la risposta.
+
+## Si Salvi Chi Sa
+`games/lifeboat`, solo con TV, 3–8 giocatori. Otto domande a quattro opzioni (cinque nella partita veloce): chi sbaglia cade in acqua, ma continua a rispondere per metà punti. Dopo ogni domanda con naufraghi c'è un minigioco per risalire. Alla fine si corre alla scialuppa.
+- Sei minigiochi, uno per tipo a turno. Da soli contro il mare: conta i pesci, ripeti i segnali, trattieni il fiato. Contro chi è all'asciutto, che agisce con l'azione `sabotage`: cime (se ne taglia una), casse (due squali, e ognuna regge due persone), presa (si tiene il dito sul salvagente mentre gli altri mandano onde).
+- Due minigiochi persi di fila e si diventa squali (`sharks`): si risponde per metà punti, si sabota e nella corsa si parte dal fondo. Uno squalo che risponde bene e raggiunge qualcuno lo morde: i due si scambiano di ruolo.
+- Le battute del capitano sono in `games/lifeboat/src/ui/captain-lines.ts`, fuori dai dizionari: sono un mazzo intercambiabile. `mood` decide da quale si parte.
+- La nave si inclina e l'acqua sale con le domande (`ui/Ship.tsx`); dal 60% del naufragio la musica passa da `tension` a `panic`, creata da `make-music.mjs`.
+- Il tempo di «trattieni il fiato» e della presa è misurato sul telefono.
+- Il VIP sceglie le domande nella stanza (`RoomOptions.topic`). «Strane» usa i pacchetti `facts` di Contaballe, con la stessa memoria delle frasi già viste; «Cultura generale» usa i pacchetti `trivia` in `packs/lifeboat`. La scelta passa da `GameDefinition.contentKindFor`.
+- Mancano ancora i test del gioco e la sua stanza salvata (`pnpm saved-rooms`).
+
+## Frasi già viste
+La memoria vale per tutte le stanze: tabella `played_content` (migrazione `0004`), letta e scritta da `apps/worker/src/played.ts`. Una frase torna solo quando i pacchetti accesi non ne hanno abbastanza di nuove. Se la lettura fallisce, vale la memoria della singola stanza. È pensata per un solo gruppo: con più gruppi andrebbe divisa.
+
+## Nome
+«Tele-Voto!» è in `packages/i18n/src/*/join.ts` (`brand`), `apps/web/index.html`, nel manifest e in `keepsake-layout.ts`. Gli indirizzi e `og-image.png` sono ancora quelli originali: da cambiare alla pubblicazione.

@@ -90,7 +90,7 @@ function buildCards(t: Dictionary): CreditCard[] {
     },
     {
       title: t.status.creditsFactsTitle,
-      lines: [t.status.creditsFactsWikipedia, t.status.creditsFactsOpenTrivia],
+      lines: [t.status.creditsFactsWikipedia],
       note: "CC BY-SA 4.0",
       variant: "Malt",
       tilt: 1,

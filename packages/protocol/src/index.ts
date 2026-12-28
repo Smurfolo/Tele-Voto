@@ -29,8 +29,8 @@ export const RATINGS: readonly Rating[] = ["family", "teen", "adult"];
  * UI language (`@opg/i18n`'s `Locale`) — the secret word is shared state, so it is a
  * property of the room, not of a player.
  */
-export type ContentLanguage = "en" | "he";
-export const CONTENT_LANGUAGES: readonly ContentLanguage[] = ["en", "he"];
+export type ContentLanguage = "en" | "it";
+export const CONTENT_LANGUAGES: readonly ContentLanguage[] = ["en", "it"];
 
 /** How many rounds a game plays: its normal count, or about half of it. */
 export const GAME_LENGTHS = ["standard", "quick"] as const;
@@ -40,10 +40,16 @@ export type GameLength = (typeof GAME_LENGTHS)[number];
 export const GAME_PACES = ["normal", "relaxed"] as const;
 export type GamePace = (typeof GAME_PACES)[number];
 
+/** What a quiz asks about: little-known oddities, or general knowledge. */
+export const QUESTION_TOPICS = ["odd", "culture"] as const;
+export type QuestionTopic = (typeof QUESTION_TOPICS)[number];
+
 /** The house rules the VIP picks in the lobby. They belong to the room and outlast each game. */
 export interface RoomOptions {
   length: GameLength;
   pace: GamePace;
+  /** Absent until a VIP picks one, and in rooms saved before it existed: odd questions. */
+  topic?: QuestionTopic;
 }
 
 /** What a room plays by until its VIP says otherwise, and what one saved before options had. */
@@ -106,6 +112,8 @@ export interface GameSummary {
   minutes: number;
   /** False when "quick" changes nothing for this game with the players here now. */
   hasQuick: boolean;
+  /** True when the VIP picks what it asks about. Absent for every other game. */
+  hasTopics?: true;
   /** True when the game plays with no shared screen. */
   noTv: boolean;
   /**
@@ -234,6 +242,7 @@ export const clientMessageSchema = z.discriminatedUnion("t", [
     t: z.literal("set-room-options"),
     length: z.enum(GAME_LENGTHS).optional(),
     pace: z.enum(GAME_PACES).optional(),
+    topic: z.enum(QUESTION_TOPICS).optional(),
   }),
   z.object({ t: z.literal("kick"), playerId: shortText() }),
   z.object({ t: z.literal("start-game") }),

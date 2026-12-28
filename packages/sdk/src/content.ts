@@ -9,6 +9,7 @@ import type {
   Fact,
   GameContent,
   Superlative,
+  Trivia,
   WordPair,
 } from "./types";
 
@@ -27,10 +28,16 @@ function wordPairIdentity(item: WordPair): string {
 function factIdentity(item: Fact): string {
   return normalizeAnswer(item.prompt);
 }
+function triviaIdentity(item: Trivia): string {
+  return normalizeAnswer(item.prompt);
+}
 function superlativeIdentity(item: Superlative): string {
   return normalizeAnswer(item.prompt);
 }
 function drawingPromptIdentity(item: DrawingPrompt): string {
+  return normalizeAnswer(item.prompt);
+}
+function promptIdentity(item: { prompt: string }): string {
   return normalizeAnswer(item.prompt);
 }
 
@@ -53,6 +60,10 @@ const CONTENT_FILTERS = {
     kind: "facts",
     items: content.kind === "facts" ? content.items.filter(keep) : [],
   }),
+  trivia: (content, keep) => ({
+    kind: "trivia",
+    items: content.kind === "trivia" ? content.items.filter(keep) : [],
+  }),
   superlatives: (content, keep) => ({
     kind: "superlatives",
     items: content.kind === "superlatives" ? content.items.filter(keep) : [],
@@ -60,6 +71,18 @@ const CONTENT_FILTERS = {
   "drawing-prompts": (content, keep) => ({
     kind: "drawing-prompts",
     items: content.kind === "drawing-prompts" ? content.items.filter(keep) : [],
+  }),
+  quips: (content, keep) => ({
+    kind: "quips",
+    items: content.kind === "quips" ? content.items.filter(keep) : [],
+  }),
+  problems: (content, keep) => ({
+    kind: "problems",
+    items: content.kind === "problems" ? content.items.filter(keep) : [],
+  }),
+  scraps: (content, keep) => ({
+    kind: "scraps",
+    items: content.kind === "scraps" ? content.items.filter(keep) : [],
   }),
 } satisfies { [K in ContentKind]: (content: GameContent, keep: Keep) => ContentOf<K> };
 
@@ -96,6 +119,13 @@ const CONTENT_MERGERS = {
       factIdentity,
     ),
   }),
+  trivia: (contents) => ({
+    kind: "trivia",
+    items: dedupeItems(
+      contents.flatMap((c) => (c.kind === "trivia" ? c.items : [])),
+      triviaIdentity,
+    ),
+  }),
   superlatives: (contents) => ({
     kind: "superlatives",
     items: dedupeItems(
@@ -108,6 +138,27 @@ const CONTENT_MERGERS = {
     items: dedupeItems(
       contents.flatMap((c) => (c.kind === "drawing-prompts" ? c.items : [])),
       drawingPromptIdentity,
+    ),
+  }),
+  quips: (contents) => ({
+    kind: "quips",
+    items: dedupeItems(
+      contents.flatMap((c) => (c.kind === "quips" ? c.items : [])),
+      promptIdentity,
+    ),
+  }),
+  problems: (contents) => ({
+    kind: "problems",
+    items: dedupeItems(
+      contents.flatMap((c) => (c.kind === "problems" ? c.items : [])),
+      promptIdentity,
+    ),
+  }),
+  scraps: (contents) => ({
+    kind: "scraps",
+    items: dedupeItems(
+      contents.flatMap((c) => (c.kind === "scraps" ? c.items : [])),
+      promptIdentity,
     ),
   }),
 } satisfies { [K in ContentKind]: Merger<K> };

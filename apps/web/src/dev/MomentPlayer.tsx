@@ -13,7 +13,11 @@ import {
   mostLikelyToMoments,
   mostLikelyToPreviews,
 } from "@opg/game-most-likely-to/preview";
+import { pitchNightMoments, pitchNightPreviews } from "@opg/game-pitch-night/preview";
 import { realOrNahMoments, realOrNahPreviews } from "@opg/game-real-or-nah/preview";
+import { snapBackMoments, snapBackPreviews } from "@opg/game-snap-back/preview";
+import { lifeboatMoments, lifeboatPreviews } from "@opg/game-lifeboat/preview";
+import { stolenWordsMoments, stolenWordsPreviews } from "@opg/game-stolen-words/preview";
 import { gameUiFor } from "../games";
 import { TvPage } from "../screens/shared";
 import { casesFor } from "./screens";
@@ -31,6 +35,10 @@ export const MOMENT_SOURCES: readonly MomentSource[] = [
   { gameId: "real-or-nah", previews: realOrNahPreviews, moments: realOrNahMoments },
   { gameId: "most-likely-to", previews: mostLikelyToPreviews, moments: mostLikelyToMoments },
   { gameId: "doodle-bluff", previews: doodleBluffPreviews, moments: doodleBluffMoments },
+  { gameId: "snap-back", previews: snapBackPreviews, moments: snapBackMoments },
+  { gameId: "pitch-night", previews: pitchNightPreviews, moments: pitchNightMoments },
+  { gameId: "stolen-words", previews: stolenWordsPreviews, moments: stolenWordsMoments },
+  { gameId: "lifeboat", previews: lifeboatPreviews, moments: lifeboatMoments },
 ];
 
 export interface DevMoment {

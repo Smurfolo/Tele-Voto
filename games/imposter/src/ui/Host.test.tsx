@@ -283,16 +283,3 @@ describe("Host sound cues", () => {
     expect(engine.cues).toEqual(["whoosh"]);
   });
 });
-
-describe("Host in Hebrew", () => {
-  it("renders the word-check heading and clue order in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      renderHost("Host: check your phones");
-      expect(screen.getByText("תבדקו בטלפונים!")).toBeTruthy();
-      expect(screen.getByText("סדר הרמזים")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});

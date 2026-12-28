@@ -1,0 +1,35 @@
+import type { Dictionary } from "../dictionary";
+
+export const lobby: Dictionary["lobby"] = {
+  youreIn: "Ci sei!",
+  room: "Stanza {code}",
+  changeDoodle: "Cambia disegno",
+  you: "Tu",
+  youSuffix: " (tu)",
+  vip: "VIP",
+  vipYouNote: "Hai il ruolo di VIP: scegli tu il gioco.",
+  vipPicksNote: "{name} è VIP e sceglie il gioco.",
+  watchTv: "Guarda la TV.",
+  theVip: "Il VIP",
+  picked: "{name} ha scelto",
+  playersRange: "{min}–{max} persone · circa {minutes} min",
+  playsOnSharedScreen: "Serve uno schermo condiviso.",
+  escapeNoAlt: "{name} può aggiungere uno schermo condiviso.",
+  escapeWithAlt: "{name} può scegliere {names}, o aggiungere uno schermo condiviso.",
+  whosHere: "Chi c'è ({count})",
+  whosHereTv: "Chi c'è",
+  leaveRoom: "Esci dalla stanza",
+  grabYourPhone: "Telefoni alla mano!",
+  goTo: "Andate su",
+  scanMe: "inquadrami!",
+  openSeat: "Posto libero",
+  playersOfMax: "{count} di {max} posti",
+  waitingForFirst: "Vi aspettiamo. Per giocare servono almeno {min} telefoni.",
+  morePhonesToPlay: {
+    one: "Ancora 1 telefono e si gioca!",
+    other: "Ancora {count} telefoni e si gioca!",
+  },
+  copyInviteLink: "Copia link",
+  // Follows the VIP's highlighted name: "Priya, scegli un gioco sul telefono!"
+  vipPickNow: ", scegli un gioco sul telefono!",
+};

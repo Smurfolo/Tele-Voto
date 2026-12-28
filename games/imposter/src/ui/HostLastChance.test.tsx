@@ -141,16 +141,3 @@ describe("HostLastChance", () => {
     ]);
   });
 });
-
-describe("HostLastChance in Hebrew", () => {
-  it("names the imposter and says thinking in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      const { view } = hostSample("Host: last chance");
-      renderLastChance({ ...view, guessLength: 0 }, recordingEngine());
-      expect(screen.getByText("Priya בהתלבטות…")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});

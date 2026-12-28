@@ -55,7 +55,7 @@ describe("avatarOf", () => {
 });
 
 describe("PromptText", () => {
-  it("lets the prompt's own language set its direction, so an English fact keeps its full stop in a Hebrew room", () => {
+  it("lets the prompt's own language set its direction, so an English fact keeps its full stop in an Italian room", () => {
     const { container } = render(<PromptText prompt="In 1932, emus won ____." answer="emus" />);
     expect(container.firstElementChild?.getAttribute("dir")).toBe("auto");
   });

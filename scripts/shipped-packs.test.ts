@@ -1,6 +1,6 @@
 // One evening in one room: every game the Worker serves, one after another, on the packs we ship, in
 // each language. The safety suite plays each game alone on made-up packs, so this is what notices a
-// pack no game can play, a game with nothing to play in Hebrew, and a game that leaves the room in a
+// pack no game can play, a game with nothing to play in Italian, and a game that leaves the room in a
 // state the next one trips over. The room is restored between games, as a deploy would.
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -20,8 +20,8 @@ interface ShippedPack {
 }
 
 const PACKS: ShippedPack[] = loadPacks(fileURLToPath(new URL("..", import.meta.url))).map(({ pack }) => {
-  const { id, name, kind, rating, language, items } = pack;
-  return { meta: { id, name, kind, rating, language, itemCount: items.length }, content: { kind, items } };
+  const { id, name, kind, rating, language, items, startsOff } = pack;
+  return { meta: { id, name, kind, rating, language, itemCount: items.length, ...(startsOff === true && { startsOff }) }, content: { kind, items } };
 });
 
 /** What the Worker loads for a start: the packs the room asked for, merged. */
@@ -79,7 +79,7 @@ class Evening {
   }
 }
 
-describe.each(["en", "he"] as const)("an evening on the shipped packs, in %s", (language) => {
+describe.each(["en", "it"] as const)("an evening on the shipped packs, in %s", (language) => {
   it.each([
     ["three players, in the order of GAMES", 3, GAMES],
     ["a full room, the other way round", 8, GAMES.toReversed()],

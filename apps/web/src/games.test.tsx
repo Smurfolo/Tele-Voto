@@ -1,4 +1,4 @@
-import { en, he, LocaleProvider } from "@opg/i18n";
+import { en, LocaleProvider } from "@opg/i18n";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
@@ -106,16 +106,6 @@ describe("registry", () => {
         en,
       ),
     ).toEqual({ title: "Crowd reader", detail: "Read the room 4 times" });
-  });
-
-  it("describes them in the reader's language", () => {
-    expect(
-      awardCopyFor(
-        "most-likely-to",
-        { id: "crowd-reader", playerIds: ["maya"], value: 4 },
-        he,
-      ),
-    ).toEqual({ title: "קריאת קהל", detail: "קריאת החדר הצליחה 4 פעמים" });
   });
 });
 
@@ -243,18 +233,6 @@ describe("registerGame's lazy screens", () => {
     expect(document.body.textContent).toBe(en.status.gameUpdating);
     arrive();
     expect(await screen.findByTestId("stage")).toBeTruthy();
-  });
-
-  it("says it in the player's language", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderPendingPhone();
-    expect(document.body.textContent).toBe(he.status.gameUpdating);
-  });
-
-  it("says the same when a view arrives that this build cannot read", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderPendingPhone({ notMyWord: 1 });
-    expect(document.body.textContent).toBe(he.status.gameUpdating);
   });
 
   it("loads a game's screens once, however often preload is called", async () => {

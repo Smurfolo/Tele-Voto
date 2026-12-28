@@ -27,6 +27,7 @@ import { AwakeMeter, type AwakeTally } from "./awake-meter";
 import { newBudget, spend, type Budget } from "./message-budget";
 import { takeReaction, type ReactionTimes } from "./reaction-cooldown";
 import { CROWDED, MAX_SOCKETS_PER_ROOM, MAX_SOCKETS_PER_SEAT } from "./socket-limits";
+import type { PlayedLog } from "./played";
 import type { MatchStats } from "./stats";
 
 /** Snapshot key inside Durable Object storage. */
@@ -114,6 +115,8 @@ export interface StatsRecorder {
 export interface HubOptions {
   games: AnyGame[];
   content: ContentSource;
+  /** What every room has played so far. */
+  played: PlayedLog;
   storage: HubStorage;
   sockets: HubSockets;
   stats: StatsRecorder;
@@ -644,13 +647,17 @@ export class RoomHub {
         const room = this.room;
         if (!room) return;
         this.meter.begin();
-        const content = await this.options.content.loadContent(
-          effect.kind,
-          effect.packIds,
-        );
+        const [content, playedIds] = await Promise.all([
+          this.options.content.loadContent(effect.kind, effect.packIds),
+          this.options.played.recall(effect.kind),
+        ]);
         await this.apply(
-          room.beginGame(content, this.options.now(), effect.startId),
+          room.beginGame(content, this.options.now(), effect.startId, playedIds),
         );
+        return;
+      }
+      case "content-played": {
+        await this.options.played.remember(effect.kind, effect.itemIds);
         return;
       }
       case "disconnect-player": {

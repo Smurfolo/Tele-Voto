@@ -41,7 +41,7 @@ const PHONE_LIMITS: Limits = { minFontSize: 16, minTapTarget: 44 };
  * inline-end side. Measured in both locales — in LTR a box 300px past the left edge leaves
  * `scrollWidth` at the viewport width, and in RTL a box past the right edge does the same. The
  * browser simply clips that side. So a test that always pushed right would pass in English and
- * quietly measure nothing in Hebrew.
+ * quietly measure nothing in Italian.
  */
 function hangDecorationOffTheEdge(): void {
   const host = document.querySelector("#root > *") ?? document.body;

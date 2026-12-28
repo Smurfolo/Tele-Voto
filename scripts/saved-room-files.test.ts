@@ -36,7 +36,7 @@ function release(day: number, files: Record<string, string>): void {
 
 function filesHere(): string[] {
   const names = fs.readdirSync(path.join(root, SAVED_ROOMS), { recursive: true }).map(String);
-  return names.filter((name) => name.endsWith(".json")).toSorted();
+  return names.filter((name) => name.endsWith(".json")).map((name) => name.replaceAll(path.sep, "/")).toSorted();
 }
 
 beforeEach(() => {

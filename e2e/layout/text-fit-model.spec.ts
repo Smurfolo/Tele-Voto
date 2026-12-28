@@ -50,7 +50,7 @@ function packWords(): string[] {
     // SAFETY: pnpm validate:packs gates every pack here against the content schema ahead of
     // this test, so the shape read here already matches; every field is optional regardless.
     const pack: PackFile = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
-    if (pack.language !== "en") continue;
+    if (pack.language !== "en" && pack.language !== "it") continue;
     for (const item of pack.items ?? []) {
       for (const value of [item.crew, item.decoy]) {
         if (!value) continue;

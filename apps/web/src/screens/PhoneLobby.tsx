@@ -9,6 +9,8 @@ import {
   Marker,
   PhoneScreen,
   PRESSABLE_CLASS,
+  RulesButton,
+  RulesProvider,
   StickyNote,
   Tally,
   Tape,
@@ -385,6 +387,7 @@ function GameCard({ game, t }: { game: GameSummary; t: Dictionary }) {
           minutes: game.minutes,
         })}
       </div>
+      <RulesButton withLabel />
     </Card>
   );
 }
@@ -405,7 +408,9 @@ function SelectedGameSection({
       <Marker level={2} size={22} style={{ lineHeight: 1.15 }}>
         {format(t.lobby.picked, { name: vipName })}
       </Marker>
-      <GameCard game={game} t={t} />
+      <RulesProvider gameId={game.id}>
+        <GameCard game={game} t={t} />
+      </RulesProvider>
       {game.noTv ? null : (
         <>
           <BlockedReason t={t} />
@@ -513,6 +518,7 @@ function LobbyHeader({ view, t }: { view: PlayerRoomView; t: Dictionary }) {
 export function PhoneLobby({ view, onChangeAvatar, onLeave }: PhoneLobbyProps) {
   const { t } = useLocale();
   const vip = findVip(view);
+  const picked = selectedGame(view);
   const youCard = <YouCard me={findMe(view)} onChangeAvatar={onChangeAvatar} t={t} />;
 
   return (
@@ -535,6 +541,12 @@ export function PhoneLobby({ view, onChangeAvatar, onLeave }: PhoneLobbyProps) {
           {youCard}
         </>
       )}
+
+      {view.sharedScreen && picked ? (
+        <RulesProvider gameId={picked.id}>
+          <GameCard game={picked} t={t} />
+        </RulesProvider>
+      ) : null}
 
       <Marker level={2} size={28} style={{ lineHeight: 1.15 }}>
         {format(t.lobby.whosHere, { count: connectedCount(view.players) })}

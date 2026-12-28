@@ -3,6 +3,7 @@
 // the later suites, so one run says everything that is red. Exits non-zero if anything failed.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, openSync, readFileSync } from "node:fs";
+import { pnpmCommand } from "./child-processes.mjs";
 
 const LOG_DIR = ".verify";
 // Fastest first.
@@ -14,7 +15,7 @@ function run(suite) {
   const log = `${LOG_DIR}/${suite.replace(":", "-")}.log`;
   console.log(`▶ ${suite} (log: ${log})`);
   const out = openSync(log, "w");
-  const { status } = spawnSync("pnpm", [suite], {
+  const { status } = spawnSync(...pnpmCommand([suite]), {
     stdio: ["ignore", out, out],
     env: { ...process.env, CI: "true" },
   });

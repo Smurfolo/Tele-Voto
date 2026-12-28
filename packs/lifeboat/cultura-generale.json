@@ -1,0 +1,2215 @@
+{
+  "id": "cultura-generale",
+  "name": "Cultura generale",
+  "kind": "trivia",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Domande scritte a partire da voci di Wikipedia in italiano (CC BY-SA 4.0); ogni voce riporta il link alla sua fonte.",
+  "items": [
+    {
+      "id": "capitale-australia",
+      "prompt": "Qual è la capitale dell'Australia?",
+      "answer": "Canberra",
+      "decoys": [
+        "Sydney",
+        "Melbourne",
+        "Perth",
+        "Brisbane"
+      ],
+      "source": {
+        "title": "Canberra",
+        "url": "https://it.wikipedia.org/wiki/Canberra"
+      }
+    },
+    {
+      "id": "capitale-canada",
+      "prompt": "Qual è la capitale del Canada?",
+      "answer": "Ottawa",
+      "decoys": [
+        "Toronto",
+        "Montréal",
+        "Vancouver",
+        "Québec"
+      ],
+      "source": {
+        "title": "Ottawa",
+        "url": "https://it.wikipedia.org/wiki/Ottawa"
+      }
+    },
+    {
+      "id": "capitale-turchia",
+      "prompt": "Qual è la capitale della Turchia?",
+      "answer": "Ankara",
+      "decoys": [
+        "Istanbul",
+        "Smirne",
+        "Antalya",
+        "Bursa"
+      ],
+      "source": {
+        "title": "Ankara",
+        "url": "https://it.wikipedia.org/wiki/Ankara"
+      }
+    },
+    {
+      "id": "capitale-nuova-zelanda",
+      "prompt": "Qual è la capitale della Nuova Zelanda?",
+      "answer": "Wellington",
+      "decoys": [
+        "Auckland",
+        "Christchurch",
+        "Hamilton",
+        "Dunedin"
+      ],
+      "source": {
+        "title": "Wellington",
+        "url": "https://it.wikipedia.org/wiki/Wellington"
+      }
+    },
+    {
+      "id": "capitale-marocco",
+      "prompt": "Qual è la capitale del Marocco?",
+      "answer": "Rabat",
+      "decoys": [
+        "Casablanca",
+        "Marrakech",
+        "Fès",
+        "Tangeri"
+      ],
+      "source": {
+        "title": "Rabat",
+        "url": "https://it.wikipedia.org/wiki/Rabat"
+      }
+    },
+    {
+      "id": "capitale-kazakistan",
+      "prompt": "Quale città è la capitale del Kazakistan?",
+      "answer": "Astana",
+      "decoys": [
+        "Almaty",
+        "Tashkent",
+        "Biškek",
+        "Baku"
+      ],
+      "source": {
+        "title": "Astana",
+        "url": "https://it.wikipedia.org/wiki/Astana"
+      }
+    },
+    {
+      "id": "lago-garda",
+      "prompt": "Qual è il lago più grande d'Italia?",
+      "answer": "Il lago di Garda",
+      "decoys": [
+        "Il lago Maggiore",
+        "Il lago di Como",
+        "Il lago Trasimeno",
+        "Il lago di Bolsena"
+      ],
+      "source": {
+        "title": "Lago di Garda",
+        "url": "https://it.wikipedia.org/wiki/Lago_di_Garda"
+      }
+    },
+    {
+      "id": "lago-baikal",
+      "prompt": "Quale lago è il più profondo del mondo?",
+      "answer": "Il Bajkal",
+      "decoys": [
+        "Il Tanganica",
+        "Il lago Superiore",
+        "Il Titicaca",
+        "Il lago Vittoria"
+      ],
+      "source": {
+        "title": "Lago Bajkal",
+        "url": "https://it.wikipedia.org/wiki/Lago_Bajkal"
+      }
+    },
+    {
+      "id": "sicilia-isola",
+      "prompt": "Qual è l'isola più grande del Mediterraneo?",
+      "answer": "La Sicilia",
+      "decoys": [
+        "La Sardegna",
+        "Cipro",
+        "Creta",
+        "La Corsica"
+      ],
+      "source": {
+        "title": "Sicilia",
+        "url": "https://it.wikipedia.org/wiki/Sicilia"
+      }
+    },
+    {
+      "id": "monte-kilimangiaro",
+      "prompt": "In quale Paese si trova il Kilimangiaro?",
+      "answer": "Tanzania",
+      "decoys": [
+        "Kenya",
+        "Uganda",
+        "Etiopia",
+        "Ruanda"
+      ],
+      "source": {
+        "title": "Kilimangiaro",
+        "url": "https://it.wikipedia.org/wiki/Kilimangiaro"
+      }
+    },
+    {
+      "id": "machu-picchu",
+      "prompt": "In quale Paese si trova Machu Picchu?",
+      "answer": "Perù",
+      "decoys": [
+        "Bolivia",
+        "Messico",
+        "Ecuador",
+        "Cile"
+      ],
+      "source": {
+        "title": "Machu Picchu",
+        "url": "https://it.wikipedia.org/wiki/Machu_Picchu"
+      }
+    },
+    {
+      "id": "petra",
+      "prompt": "In quale Paese si trova l'antica città di Petra?",
+      "answer": "Giordania",
+      "decoys": [
+        "Egitto",
+        "Siria",
+        "Israele",
+        "Turchia"
+      ],
+      "source": {
+        "title": "Petra (Giordania)",
+        "url": "https://it.wikipedia.org/wiki/Petra_(Giordania)"
+      }
+    },
+    {
+      "id": "angkor-wat",
+      "prompt": "In quale Paese si trova il tempio di Angkor Wat?",
+      "answer": "Cambogia",
+      "decoys": [
+        "Thailandia",
+        "Vietnam",
+        "Birmania",
+        "Indonesia"
+      ],
+      "source": {
+        "title": "Angkor Wat",
+        "url": "https://it.wikipedia.org/wiki/Angkor_Wat"
+      }
+    },
+    {
+      "id": "stretto-bering",
+      "prompt": "Quale stretto separa l'Asia dal Nord America?",
+      "answer": "Lo stretto di Bering",
+      "decoys": [
+        "Lo stretto di Magellano",
+        "Lo stretto di Gibilterra",
+        "Il Bosforo",
+        "Lo stretto di Drake"
+      ],
+      "source": {
+        "title": "Stretto di Bering",
+        "url": "https://it.wikipedia.org/wiki/Stretto_di_Bering"
+      }
+    },
+    {
+      "id": "danubio-mare",
+      "prompt": "In quale mare sfocia il Danubio?",
+      "answer": "Mar Nero",
+      "decoys": [
+        "Mare Adriatico",
+        "Mar Baltico",
+        "Mare del Nord",
+        "Mar Caspio"
+      ],
+      "source": {
+        "title": "Danubio",
+        "url": "https://it.wikipedia.org/wiki/Danubio"
+      }
+    },
+    {
+      "id": "tevere-sorgente",
+      "prompt": "Da quale monte nasce il Tevere?",
+      "answer": "Il monte Fumaiolo",
+      "decoys": [
+        "Il Monviso",
+        "Il Gran Sasso",
+        "Il monte Falterona",
+        "Il monte Vettore"
+      ],
+      "source": {
+        "title": "Tevere",
+        "url": "https://it.wikipedia.org/wiki/Tevere"
+      }
+    },
+    {
+      "id": "po-sorgente",
+      "prompt": "Alle pendici di quale monte nasce il Po?",
+      "answer": "Il Monviso",
+      "decoys": [
+        "Il Monte Rosa",
+        "Il Cervino",
+        "Il Gran Paradiso",
+        "L'Adamello"
+      ],
+      "source": {
+        "title": "Po",
+        "url": "https://it.wikipedia.org/wiki/Po"
+      }
+    },
+    {
+      "id": "lesotho",
+      "prompt": "Quale Stato è interamente circondato dal Sudafrica?",
+      "answer": "Il Lesotho",
+      "decoys": [
+        "Il Botswana",
+        "La Namibia",
+        "Lo Zimbabwe",
+        "Il Malawi"
+      ],
+      "source": {
+        "title": "Lesotho",
+        "url": "https://it.wikipedia.org/wiki/Lesotho"
+      }
+    },
+    {
+      "id": "citta-ponte-continenti",
+      "prompt": "Quale città si estende su due continenti, Europa e Asia?",
+      "answer": "Istanbul",
+      "decoys": [
+        "Atene",
+        "Sofia",
+        "Gerusalemme",
+        "Odessa"
+      ],
+      "source": {
+        "title": "Istanbul",
+        "url": "https://it.wikipedia.org/wiki/Istanbul"
+      }
+    },
+    {
+      "id": "fossa-marianne",
+      "prompt": "In quale oceano si trova la fossa delle Marianne?",
+      "answer": "Pacifico",
+      "decoys": [
+        "Atlantico",
+        "Indiano",
+        "Artico",
+        "Antartico"
+      ],
+      "source": {
+        "title": "Fossa delle Marianne",
+        "url": "https://it.wikipedia.org/wiki/Fossa_delle_Marianne"
+      }
+    },
+    {
+      "id": "lingua-brasile",
+      "prompt": "Qual è la lingua ufficiale del Brasile?",
+      "answer": "Il portoghese",
+      "decoys": [
+        "Lo spagnolo",
+        "Il brasiliano",
+        "L'inglese",
+        "Il francese"
+      ],
+      "source": {
+        "title": "Brasile",
+        "url": "https://it.wikipedia.org/wiki/Brasile"
+      }
+    },
+    {
+      "id": "moneta-giappone",
+      "prompt": "Quale moneta si usa in Giappone?",
+      "answer": "Lo yen",
+      "decoys": [
+        "Lo yuan",
+        "Il won",
+        "Il baht",
+        "Il ringgit"
+      ],
+      "source": {
+        "title": "Yen",
+        "url": "https://it.wikipedia.org/wiki/Yen"
+      }
+    },
+    {
+      "id": "regioni-italia",
+      "prompt": "Quante sono le regioni italiane?",
+      "answer": "20",
+      "decoys": [
+        "18",
+        "19",
+        "21",
+        "22"
+      ],
+      "source": {
+        "title": "Regioni d'Italia",
+        "url": "https://it.wikipedia.org/wiki/Regioni_d'Italia"
+      }
+    },
+    {
+      "id": "regione-trulli",
+      "prompt": "In quale regione si trova Alberobello, il paese dei trulli?",
+      "answer": "Puglia",
+      "decoys": [
+        "Basilicata",
+        "Calabria",
+        "Campania",
+        "Molise"
+      ],
+      "source": {
+        "title": "Alberobello",
+        "url": "https://it.wikipedia.org/wiki/Alberobello"
+      }
+    },
+    {
+      "id": "regione-sassi",
+      "prompt": "In quale regione si trova Matera, la città dei Sassi?",
+      "answer": "Basilicata",
+      "decoys": [
+        "Puglia",
+        "Calabria",
+        "Campania",
+        "Abruzzo"
+      ],
+      "source": {
+        "title": "Matera",
+        "url": "https://it.wikipedia.org/wiki/Matera"
+      }
+    },
+    {
+      "id": "stromboli-arcipelago",
+      "prompt": "A quale arcipelago appartiene l'isola di Stromboli?",
+      "answer": "Eolie",
+      "decoys": [
+        "Egadi",
+        "Pelagie",
+        "Tremiti",
+        "Pontine"
+      ],
+      "source": {
+        "title": "Isola di Stromboli",
+        "url": "https://it.wikipedia.org/wiki/Isola_di_Stromboli"
+      }
+    },
+    {
+      "id": "unita-italia",
+      "prompt": "In quale anno fu proclamato il Regno d'Italia?",
+      "answer": "1861",
+      "decoys": [
+        "1848",
+        "1870",
+        "1859",
+        "1866"
+      ],
+      "source": {
+        "title": "Proclamazione del Regno d'Italia",
+        "url": "https://it.wikipedia.org/wiki/Proclamazione_del_Regno_d'Italia"
+      }
+    },
+    {
+      "id": "repubblica-1946",
+      "prompt": "In quale anno gli italiani scelsero la repubblica con un referendum?",
+      "answer": "1946",
+      "decoys": [
+        "1943",
+        "1945",
+        "1948",
+        "1950"
+      ],
+      "source": {
+        "title": "Festa della Repubblica Italiana",
+        "url": "https://it.wikipedia.org/wiki/Festa_della_Repubblica_Italiana"
+      }
+    },
+    {
+      "id": "muro-berlino",
+      "prompt": "In quale anno cadde il Muro di Berlino?",
+      "answer": "1989",
+      "decoys": [
+        "1985",
+        "1987",
+        "1991",
+        "1993"
+      ],
+      "source": {
+        "title": "Muro di Berlino",
+        "url": "https://it.wikipedia.org/wiki/Muro_di_Berlino"
+      }
+    },
+    {
+      "id": "vesuvio-pompei",
+      "prompt": "In quale anno dopo Cristo il Vesuvio distrusse Pompei?",
+      "answer": "79",
+      "decoys": [
+        "14",
+        "64",
+        "117",
+        "212"
+      ],
+      "source": {
+        "title": "Pompei (città antica)",
+        "url": "https://it.wikipedia.org/wiki/Pompei_(citt%C3%A0_antica)"
+      }
+    },
+    {
+      "id": "primo-re-italia",
+      "prompt": "Chi fu il primo re d'Italia?",
+      "answer": "Vittorio Emanuele II",
+      "decoys": [
+        "Umberto I",
+        "Carlo Alberto",
+        "Vittorio Emanuele III",
+        "Camillo Benso"
+      ],
+      "source": {
+        "title": "Vittorio Emanuele II di Savoia",
+        "url": "https://it.wikipedia.org/wiki/Vittorio_Emanuele_II_di_Savoia"
+      }
+    },
+    {
+      "id": "capitale-dopo-torino",
+      "prompt": "Quale città fu capitale d'Italia dopo Torino e prima di Roma?",
+      "answer": "Firenze",
+      "decoys": [
+        "Milano",
+        "Napoli",
+        "Bologna",
+        "Genova"
+      ],
+      "source": {
+        "title": "Firenze Capitale",
+        "url": "https://it.wikipedia.org/wiki/Firenze_Capitale"
+      }
+    },
+    {
+      "id": "primo-imperatore",
+      "prompt": "Chi fu il primo imperatore romano?",
+      "answer": "Augusto",
+      "decoys": [
+        "Giulio Cesare",
+        "Nerone",
+        "Tiberio",
+        "Romolo"
+      ],
+      "source": {
+        "title": "Augusto",
+        "url": "https://it.wikipedia.org/wiki/Augusto"
+      }
+    },
+    {
+      "id": "ultimo-faraone",
+      "prompt": "A quale dinastia apparteneva Cleopatra, la regina d'Egitto?",
+      "answer": "Quella tolemaica",
+      "decoys": [
+        "Quella ramesside",
+        "Quella severa",
+        "Quella merovingia",
+        "Quella omayyade"
+      ],
+      "source": {
+        "title": "Cleopatra",
+        "url": "https://it.wikipedia.org/wiki/Cleopatra"
+      }
+    },
+    {
+      "id": "rubicone",
+      "prompt": "Quale fiume attraversò Cesare quando disse «il dado è tratto»?",
+      "answer": "Il Rubicone",
+      "decoys": [
+        "Il Tevere",
+        "Il Po",
+        "L'Arno",
+        "Il Reno"
+      ],
+      "source": {
+        "title": "Rubicone",
+        "url": "https://it.wikipedia.org/wiki/Rubicone"
+      }
+    },
+    {
+      "id": "annibale-elefanti",
+      "prompt": "Annibale, che passò le Alpi con gli elefanti, era il generale di quale città?",
+      "answer": "Cartagine",
+      "decoys": [
+        "Atene",
+        "Sparta",
+        "Troia",
+        "Alessandria"
+      ],
+      "source": {
+        "title": "Annibale",
+        "url": "https://it.wikipedia.org/wiki/Annibale"
+      }
+    },
+    {
+      "id": "colombo-anno-navi",
+      "prompt": "Quale di queste era una delle tre navi di Colombo nel 1492?",
+      "answer": "La Santa María",
+      "decoys": [
+        "La Mayflower",
+        "La Victoria",
+        "Il Beagle",
+        "L'Endeavour"
+      ],
+      "source": {
+        "title": "Santa María (nave)",
+        "url": "https://it.wikipedia.org/wiki/Santa_Mar%C3%ADa_(nave)"
+      }
+    },
+    {
+      "id": "mayflower",
+      "prompt": "Con quale nave i Padri Pellegrini raggiunsero l'America nel 1620?",
+      "answer": "Mayflower",
+      "decoys": [
+        "Endeavour",
+        "Bounty",
+        "Victory",
+        "Santa María"
+      ],
+      "source": {
+        "title": "Mayflower",
+        "url": "https://it.wikipedia.org/wiki/Mayflower"
+      }
+    },
+    {
+      "id": "circumnavigazione",
+      "prompt": "Magellano morì in viaggio: chi completò il primo giro del mondo?",
+      "answer": "Elcano",
+      "decoys": [
+        "Vespucci",
+        "Vasco da Gama",
+        "Caboto",
+        "Cortés"
+      ],
+      "source": {
+        "title": "Juan Sebastián Elcano",
+        "url": "https://it.wikipedia.org/wiki/Juan_Sebasti%C3%A1n_Elcano"
+      }
+    },
+    {
+      "id": "primo-uomo-spazio",
+      "prompt": "Chi fu il primo uomo a volare nello spazio?",
+      "answer": "Jurij Gagarin",
+      "decoys": [
+        "Neil Armstrong",
+        "Alan Shepard",
+        "Buzz Aldrin",
+        "John Glenn"
+      ],
+      "source": {
+        "title": "Jurij Gagarin",
+        "url": "https://it.wikipedia.org/wiki/Jurij_Gagarin"
+      }
+    },
+    {
+      "id": "prima-donna-spazio",
+      "prompt": "Chi fu la prima donna nello spazio?",
+      "answer": "Valentina Tereškova",
+      "decoys": [
+        "Sally Ride",
+        "Samantha Cristoforetti",
+        "Svetlana Savickaja",
+        "Christa McAuliffe"
+      ],
+      "source": {
+        "title": "Valentina Tereškova",
+        "url": "https://it.wikipedia.org/wiki/Valentina_Tere%C5%A1kova"
+      }
+    },
+    {
+      "id": "laika",
+      "prompt": "Di quale animale si parla quando si cita Laika, lanciata in orbita nel 1957?",
+      "answer": "Un cane",
+      "decoys": [
+        "Una scimmia",
+        "Un gatto",
+        "Un topo",
+        "Un coniglio"
+      ],
+      "source": {
+        "title": "Laika",
+        "url": "https://it.wikipedia.org/wiki/Laika"
+      }
+    },
+    {
+      "id": "sbarco-luna",
+      "prompt": "Con quale missione l'uomo arrivò per la prima volta sulla Luna?",
+      "answer": "Apollo 11",
+      "decoys": [
+        "Apollo 13",
+        "Gemini 8",
+        "Sojuz 1",
+        "Voyager 1"
+      ],
+      "source": {
+        "title": "Apollo 11",
+        "url": "https://it.wikipedia.org/wiki/Apollo_11"
+      }
+    },
+    {
+      "id": "titanic-anno",
+      "prompt": "In quale anno affondò il Titanic?",
+      "answer": "1912",
+      "decoys": [
+        "1898",
+        "1905",
+        "1915",
+        "1921"
+      ],
+      "source": {
+        "title": "RMS Titanic",
+        "url": "https://it.wikipedia.org/wiki/RMS_Titanic"
+      }
+    },
+    {
+      "id": "titanic-porto",
+      "prompt": "Da quale porto inglese salpò il Titanic?",
+      "answer": "Southampton",
+      "decoys": [
+        "Liverpool",
+        "Dover",
+        "Plymouth",
+        "Bristol"
+      ],
+      "source": {
+        "title": "RMS Titanic",
+        "url": "https://it.wikipedia.org/wiki/RMS_Titanic"
+      }
+    },
+    {
+      "id": "mandela",
+      "prompt": "Di quale Paese fu presidente Nelson Mandela?",
+      "answer": "Sudafrica",
+      "decoys": [
+        "Nigeria",
+        "Kenya",
+        "Zimbabwe",
+        "Ghana"
+      ],
+      "source": {
+        "title": "Nelson Mandela",
+        "url": "https://it.wikipedia.org/wiki/Nelson_Mandela"
+      }
+    },
+    {
+      "id": "rivoluzione-bastiglia",
+      "prompt": "In quale giorno fu presa la Bastiglia, nel 1789?",
+      "answer": "14 luglio",
+      "decoys": [
+        "4 luglio",
+        "1 maggio",
+        "5 maggio",
+        "25 aprile"
+      ],
+      "source": {
+        "title": "Presa della Bastiglia",
+        "url": "https://it.wikipedia.org/wiki/Presa_della_Bastiglia"
+      }
+    },
+    {
+      "id": "napoleone-nascita",
+      "prompt": "In quale isola nacque Napoleone?",
+      "answer": "Corsica",
+      "decoys": [
+        "Elba",
+        "Sant'Elena",
+        "Sardegna",
+        "Sicilia"
+      ],
+      "source": {
+        "title": "Napoleone Bonaparte",
+        "url": "https://it.wikipedia.org/wiki/Napoleone_Bonaparte"
+      }
+    },
+    {
+      "id": "waterloo",
+      "prompt": "In quale Paese di oggi si trova Waterloo, dove fu sconfitto Napoleone?",
+      "answer": "Belgio",
+      "decoys": [
+        "Francia",
+        "Regno Unito",
+        "Germania",
+        "Paesi Bassi"
+      ],
+      "source": {
+        "title": "Battaglia di Waterloo",
+        "url": "https://it.wikipedia.org/wiki/Battaglia_di_Waterloo"
+      }
+    },
+    {
+      "id": "gioconda-museo",
+      "prompt": "In quale museo si trova la Gioconda?",
+      "answer": "Louvre",
+      "decoys": [
+        "Uffizi",
+        "Prado",
+        "Museo d'Orsay",
+        "British Museum"
+      ],
+      "source": {
+        "title": "Gioconda",
+        "url": "https://it.wikipedia.org/wiki/Gioconda"
+      }
+    },
+    {
+      "id": "venere-botticelli",
+      "prompt": "Chi dipinse la «Nascita di Venere»?",
+      "answer": "Sandro Botticelli",
+      "decoys": [
+        "Tiziano",
+        "Raffaello",
+        "Caravaggio",
+        "Giotto"
+      ],
+      "source": {
+        "title": "Nascita di Venere",
+        "url": "https://it.wikipedia.org/wiki/Nascita_di_Venere"
+      }
+    },
+    {
+      "id": "ultima-cena",
+      "prompt": "In quale città si trova l'«Ultima Cena» di Leonardo?",
+      "answer": "Milano",
+      "decoys": [
+        "Firenze",
+        "Roma",
+        "Parigi",
+        "Venezia"
+      ],
+      "source": {
+        "title": "Ultima Cena (Leonardo)",
+        "url": "https://it.wikipedia.org/wiki/Ultima_Cena_(Leonardo)"
+      }
+    },
+    {
+      "id": "guernica",
+      "prompt": "Chi dipinse «Guernica»?",
+      "answer": "Pablo Picasso",
+      "decoys": [
+        "Salvador Dalí",
+        "Joan Miró",
+        "Francisco Goya",
+        "Diego Velázquez"
+      ],
+      "source": {
+        "title": "Guernica (Picasso)",
+        "url": "https://it.wikipedia.org/wiki/Guernica_(Picasso)"
+      }
+    },
+    {
+      "id": "notte-stellata",
+      "prompt": "Chi dipinse la «Notte stellata» oggi al MoMA di New York?",
+      "answer": "Vincent van Gogh",
+      "decoys": [
+        "Claude Monet",
+        "Paul Gauguin",
+        "Paul Cézanne",
+        "Edvard Munch"
+      ],
+      "source": {
+        "title": "Notte stellata",
+        "url": "https://it.wikipedia.org/wiki/Notte_stellata"
+      }
+    },
+    {
+      "id": "urlo-munch",
+      "prompt": "Chi è l'autore del quadro «L'urlo»?",
+      "answer": "Edvard Munch",
+      "decoys": [
+        "Gustav Klimt",
+        "Egon Schiele",
+        "Vasilij Kandinskij",
+        "Paul Klee"
+      ],
+      "source": {
+        "title": "L'urlo",
+        "url": "https://it.wikipedia.org/wiki/L'urlo"
+      }
+    },
+    {
+      "id": "bacio-klimt",
+      "prompt": "Chi dipinse «Il bacio» coperto di foglia d'oro?",
+      "answer": "Gustav Klimt",
+      "decoys": [
+        "Francesco Hayez",
+        "Marc Chagall",
+        "Henri Matisse",
+        "Egon Schiele"
+      ],
+      "source": {
+        "title": "Il bacio (Klimt)",
+        "url": "https://it.wikipedia.org/wiki/Il_bacio_(Klimt)"
+      }
+    },
+    {
+      "id": "cupola-brunelleschi",
+      "prompt": "Chi progettò la cupola del duomo di Firenze?",
+      "answer": "Filippo Brunelleschi",
+      "decoys": [
+        "Michelangelo",
+        "Leon Battista Alberti",
+        "Giotto",
+        "Donatello"
+      ],
+      "source": {
+        "title": "Cupola del Brunelleschi",
+        "url": "https://it.wikipedia.org/wiki/Cupola_del_Brunelleschi"
+      }
+    },
+    {
+      "id": "david-michelangelo",
+      "prompt": "Di che materiale è fatto il David di Michelangelo?",
+      "answer": "Marmo",
+      "decoys": [
+        "Bronzo",
+        "Gesso",
+        "Terracotta",
+        "Alabastro"
+      ],
+      "source": {
+        "title": "David (Michelangelo)",
+        "url": "https://it.wikipedia.org/wiki/David_(Michelangelo)"
+      }
+    },
+    {
+      "id": "sagrada-gaudi",
+      "prompt": "Quale architetto è legato alla Sagrada Família di Barcellona?",
+      "answer": "Antoni Gaudí",
+      "decoys": [
+        "Santiago Calatrava",
+        "Le Corbusier",
+        "Renzo Piano",
+        "Gustave Eiffel"
+      ],
+      "source": {
+        "title": "Sagrada Família",
+        "url": "https://it.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+      }
+    },
+    {
+      "id": "sistina-giudizio",
+      "prompt": "Dove si trova il «Giudizio universale» di Michelangelo?",
+      "answer": "Nella Cappella Sistina",
+      "decoys": [
+        "Agli Uffizi",
+        "Nel duomo di Milano",
+        "Nella basilica di Assisi",
+        "Al Louvre"
+      ],
+      "source": {
+        "title": "Giudizio universale (Michelangelo)",
+        "url": "https://it.wikipedia.org/wiki/Giudizio_universale_(Michelangelo)"
+      }
+    },
+    {
+      "id": "persistenza-memoria",
+      "prompt": "Chi dipinse gli orologi molli della «Persistenza della memoria»?",
+      "answer": "Salvador Dalí",
+      "decoys": [
+        "René Magritte",
+        "Pablo Picasso",
+        "Joan Miró",
+        "Giorgio de Chirico"
+      ],
+      "source": {
+        "title": "La persistenza della memoria",
+        "url": "https://it.wikipedia.org/wiki/La_persistenza_della_memoria"
+      }
+    },
+    {
+      "id": "divina-guida",
+      "prompt": "Chi guida Dante attraverso l'Inferno?",
+      "answer": "Virgilio",
+      "decoys": [
+        "Omero",
+        "Ovidio",
+        "Caronte",
+        "San Pietro"
+      ],
+      "source": {
+        "title": "Divina Commedia",
+        "url": "https://it.wikipedia.org/wiki/Divina_Commedia"
+      }
+    },
+    {
+      "id": "divina-canti",
+      "prompt": "Da quanti canti è composta la Divina Commedia?",
+      "answer": "100",
+      "decoys": [
+        "33",
+        "66",
+        "99",
+        "144"
+      ],
+      "source": {
+        "title": "Divina Commedia",
+        "url": "https://it.wikipedia.org/wiki/Divina_Commedia"
+      }
+    },
+    {
+      "id": "promessi-sposi",
+      "prompt": "Come si chiama la promessa sposa di Renzo Tramaglino?",
+      "answer": "Lucia Mondella",
+      "decoys": [
+        "Agnese Mondella",
+        "Gertrude",
+        "Perpetua",
+        "Beatrice Portinari"
+      ],
+      "source": {
+        "title": "I promessi sposi",
+        "url": "https://it.wikipedia.org/wiki/I_promessi_sposi"
+      }
+    },
+    {
+      "id": "infinito-leopardi",
+      "prompt": "Chi scrisse la poesia «L'infinito»?",
+      "answer": "Giacomo Leopardi",
+      "decoys": [
+        "Giovanni Pascoli",
+        "Ugo Foscolo",
+        "Giuseppe Ungaretti",
+        "Alessandro Manzoni"
+      ],
+      "source": {
+        "title": "L'infinito",
+        "url": "https://it.wikipedia.org/wiki/L'infinito"
+      }
+    },
+    {
+      "id": "gattopardo",
+      "prompt": "Chi scrisse «Il Gattopardo»?",
+      "answer": "Tomasi di Lampedusa",
+      "decoys": [
+        "Leonardo Sciascia",
+        "Luigi Pirandello",
+        "Giovanni Verga",
+        "Italo Calvino"
+      ],
+      "source": {
+        "title": "Il Gattopardo",
+        "url": "https://it.wikipedia.org/wiki/Il_Gattopardo"
+      }
+    },
+    {
+      "id": "nome-rosa",
+      "prompt": "Chi scrisse «Il nome della rosa»?",
+      "answer": "Umberto Eco",
+      "decoys": [
+        "Italo Calvino",
+        "Primo Levi",
+        "Alberto Moravia",
+        "Andrea Camilleri"
+      ],
+      "source": {
+        "title": "Il nome della rosa",
+        "url": "https://it.wikipedia.org/wiki/Il_nome_della_rosa"
+      }
+    },
+    {
+      "id": "frankenstein",
+      "prompt": "Chi scrisse «Frankenstein»?",
+      "answer": "Mary Shelley",
+      "decoys": [
+        "Bram Stoker",
+        "Edgar Allan Poe",
+        "Emily Brontë",
+        "Oscar Wilde"
+      ],
+      "source": {
+        "title": "Frankenstein o il moderno Prometeo",
+        "url": "https://it.wikipedia.org/wiki/Frankenstein_o_il_moderno_Prometeo"
+      }
+    },
+    {
+      "id": "don-chisciotte",
+      "prompt": "Chi scrisse il «Don Chisciotte»?",
+      "answer": "Miguel de Cervantes",
+      "decoys": [
+        "Lope de Vega",
+        "García Lorca",
+        "Molière",
+        "Jorge Luis Borges"
+      ],
+      "source": {
+        "title": "Don Chisciotte della Mancia",
+        "url": "https://it.wikipedia.org/wiki/Don_Chisciotte_della_Mancia"
+      }
+    },
+    {
+      "id": "ronzinante",
+      "prompt": "Come si chiama il cavallo di Don Chisciotte?",
+      "answer": "Ronzinante",
+      "decoys": [
+        "Bucefalo",
+        "Pegaso",
+        "Baiardo",
+        "Sancho"
+      ],
+      "source": {
+        "title": "Don Chisciotte della Mancia",
+        "url": "https://it.wikipedia.org/wiki/Don_Chisciotte_della_Mancia"
+      }
+    },
+    {
+      "id": "orwell-1984",
+      "prompt": "In quale romanzo il Grande Fratello controlla tutti?",
+      "answer": "1984",
+      "decoys": [
+        "Fahrenheit 451",
+        "Il mondo nuovo",
+        "La fattoria degli animali",
+        "Il processo"
+      ],
+      "source": {
+        "title": "1984 (romanzo)",
+        "url": "https://it.wikipedia.org/wiki/1984_(romanzo)"
+      }
+    },
+    {
+      "id": "moby-dick",
+      "prompt": "Come si chiama il capitano che dà la caccia a Moby Dick?",
+      "answer": "Achab",
+      "decoys": [
+        "Nemo",
+        "Uncino",
+        "Ismaele",
+        "Flint"
+      ],
+      "source": {
+        "title": "Moby Dick",
+        "url": "https://it.wikipedia.org/wiki/Moby_Dick"
+      }
+    },
+    {
+      "id": "capitano-nemo",
+      "prompt": "Come si chiama il sottomarino del capitano Nemo?",
+      "answer": "Nautilus",
+      "decoys": [
+        "Pequod",
+        "Hispaniola",
+        "Argo",
+        "Calypso"
+      ],
+      "source": {
+        "title": "Ventimila leghe sotto i mari",
+        "url": "https://it.wikipedia.org/wiki/Ventimila_leghe_sotto_i_mari"
+      }
+    },
+    {
+      "id": "sherlock-indirizzo",
+      "prompt": "In quale via di Londra abita Sherlock Holmes?",
+      "answer": "Baker Street",
+      "decoys": [
+        "Oxford Street",
+        "Abbey Road",
+        "Downing Street",
+        "Fleet Street"
+      ],
+      "source": {
+        "title": "Sherlock Holmes",
+        "url": "https://it.wikipedia.org/wiki/Sherlock_Holmes"
+      }
+    },
+    {
+      "id": "amleto-paese",
+      "prompt": "Di quale Paese è principe Amleto?",
+      "answer": "Danimarca",
+      "decoys": [
+        "Inghilterra",
+        "Scozia",
+        "Norvegia",
+        "Svezia"
+      ],
+      "source": {
+        "title": "Amleto",
+        "url": "https://it.wikipedia.org/wiki/Amleto"
+      }
+    },
+    {
+      "id": "romeo-citta",
+      "prompt": "In quale città è ambientato quasi tutto «Romeo e Giulietta»?",
+      "answer": "Verona",
+      "decoys": [
+        "Venezia",
+        "Padova",
+        "Firenze",
+        "Mantova"
+      ],
+      "source": {
+        "title": "Romeo e Giulietta",
+        "url": "https://it.wikipedia.org/wiki/Romeo_e_Giulietta"
+      }
+    },
+    {
+      "id": "itaca-ulisse",
+      "prompt": "Di quale isola è re Ulisse?",
+      "answer": "Itaca",
+      "decoys": [
+        "Creta",
+        "Rodi",
+        "Delfi",
+        "Corfù"
+      ],
+      "source": {
+        "title": "Ulisse",
+        "url": "https://it.wikipedia.org/wiki/Ulisse"
+      }
+    },
+    {
+      "id": "minotauro",
+      "prompt": "Chi uccise il Minotauro?",
+      "answer": "Teseo",
+      "decoys": [
+        "Ercole",
+        "Achille",
+        "Perseo",
+        "Giasone"
+      ],
+      "source": {
+        "title": "Minotauro",
+        "url": "https://it.wikipedia.org/wiki/Minotauro"
+      }
+    },
+    {
+      "id": "dio-mare",
+      "prompt": "Chi è il dio del mare nella mitologia greca?",
+      "answer": "Poseidone",
+      "decoys": [
+        "Ade",
+        "Ares",
+        "Efesto",
+        "Ermes"
+      ],
+      "source": {
+        "title": "Poseidone",
+        "url": "https://it.wikipedia.org/wiki/Poseidone"
+      }
+    },
+    {
+      "id": "thor-martello",
+      "prompt": "Che cos'è il Mjöllnir del dio Thor?",
+      "answer": "Un martello",
+      "decoys": [
+        "Una spada",
+        "Un cavallo",
+        "Una nave",
+        "Un anello"
+      ],
+      "source": {
+        "title": "Mjöllnir",
+        "url": "https://it.wikipedia.org/wiki/Mj%C3%B6llnir"
+      }
+    },
+    {
+      "id": "elemento-au",
+      "prompt": "Quale elemento chimico ha il simbolo Au?",
+      "answer": "L'oro",
+      "decoys": [
+        "L'argento",
+        "Il rame",
+        "L'alluminio",
+        "L'uranio"
+      ],
+      "source": {
+        "title": "Oro",
+        "url": "https://it.wikipedia.org/wiki/Oro"
+      }
+    },
+    {
+      "id": "elemento-na",
+      "prompt": "Quale elemento chimico ha il simbolo Na?",
+      "answer": "Il sodio",
+      "decoys": [
+        "L'azoto",
+        "Il nichel",
+        "Il neon",
+        "Il potassio"
+      ],
+      "source": {
+        "title": "Sodio",
+        "url": "https://it.wikipedia.org/wiki/Sodio"
+      }
+    },
+    {
+      "id": "elemento-fe",
+      "prompt": "Quale elemento chimico ha il simbolo Fe?",
+      "answer": "Il ferro",
+      "decoys": [
+        "Il fluoro",
+        "Il fosforo",
+        "Il fermio",
+        "Il francio"
+      ],
+      "source": {
+        "title": "Ferro",
+        "url": "https://it.wikipedia.org/wiki/Ferro"
+      }
+    },
+    {
+      "id": "mercurio-liquido",
+      "prompt": "Quale metallo è liquido a temperatura ambiente?",
+      "answer": "Il mercurio",
+      "decoys": [
+        "Lo stagno",
+        "Il piombo",
+        "Lo zinco",
+        "L'argento"
+      ],
+      "source": {
+        "title": "Mercurio (elemento chimico)",
+        "url": "https://it.wikipedia.org/wiki/Mercurio_(elemento_chimico)"
+      }
+    },
+    {
+      "id": "gas-atmosfera",
+      "prompt": "Qual è il gas più abbondante nell'aria che respiriamo?",
+      "answer": "L'azoto",
+      "decoys": [
+        "L'ossigeno",
+        "L'anidride carbonica",
+        "L'argon",
+        "L'idrogeno"
+      ],
+      "source": {
+        "title": "Atmosfera terrestre",
+        "url": "https://it.wikipedia.org/wiki/Atmosfera_terrestre"
+      }
+    },
+    {
+      "id": "diamante-carbonio",
+      "prompt": "Di quale elemento è fatto il diamante?",
+      "answer": "Carbonio",
+      "decoys": [
+        "Silicio",
+        "Calcio",
+        "Zirconio",
+        "Boro"
+      ],
+      "source": {
+        "title": "Diamante",
+        "url": "https://it.wikipedia.org/wiki/Diamante"
+      }
+    },
+    {
+      "id": "pianeta-grande",
+      "prompt": "Qual è il pianeta più grande del Sistema solare?",
+      "answer": "Giove",
+      "decoys": [
+        "Saturno",
+        "Nettuno",
+        "Urano",
+        "La Terra"
+      ],
+      "source": {
+        "title": "Giove (astronomia)",
+        "url": "https://it.wikipedia.org/wiki/Giove_(astronomia)"
+      }
+    },
+    {
+      "id": "pianeta-vicino-sole",
+      "prompt": "Qual è il pianeta più vicino al Sole?",
+      "answer": "Mercurio",
+      "decoys": [
+        "Venere",
+        "Marte",
+        "La Terra",
+        "Plutone"
+      ],
+      "source": {
+        "title": "Mercurio (astronomia)",
+        "url": "https://it.wikipedia.org/wiki/Mercurio_(astronomia)"
+      }
+    },
+    {
+      "id": "pianeta-caldo",
+      "prompt": "Qual è il pianeta più caldo del Sistema solare?",
+      "answer": "Venere",
+      "decoys": [
+        "Mercurio",
+        "Marte",
+        "Giove",
+        "Saturno"
+      ],
+      "source": {
+        "title": "Venere (astronomia)",
+        "url": "https://it.wikipedia.org/wiki/Venere_(astronomia)"
+      }
+    },
+    {
+      "id": "plutone-anno",
+      "prompt": "In quale anno Plutone è stato riclassificato come pianeta nano?",
+      "answer": "2006",
+      "decoys": [
+        "1996",
+        "1999",
+        "2012",
+        "2015"
+      ],
+      "source": {
+        "title": "Plutone (astronomia)",
+        "url": "https://it.wikipedia.org/wiki/Plutone_(astronomia)"
+      }
+    },
+    {
+      "id": "osso-lungo",
+      "prompt": "Qual è l'osso più lungo del corpo umano?",
+      "answer": "Il femore",
+      "decoys": [
+        "La tibia",
+        "L'omero",
+        "Il perone",
+        "La colonna vertebrale"
+      ],
+      "source": {
+        "title": "Femore",
+        "url": "https://it.wikipedia.org/wiki/Femore"
+      }
+    },
+    {
+      "id": "osso-piccolo",
+      "prompt": "Dove si trova la staffa, l'osso più piccolo del corpo umano?",
+      "answer": "Nell'orecchio",
+      "decoys": [
+        "Nel naso",
+        "Nel mignolo",
+        "Nel polso",
+        "Nella caviglia"
+      ],
+      "source": {
+        "title": "Staffa (anatomia)",
+        "url": "https://it.wikipedia.org/wiki/Staffa_(anatomia)"
+      }
+    },
+    {
+      "id": "cuore-camere",
+      "prompt": "In quante cavità è diviso il cuore umano?",
+      "answer": "4",
+      "decoys": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "source": {
+        "title": "Cuore umano",
+        "url": "https://it.wikipedia.org/wiki/Cuore_umano"
+      }
+    },
+    {
+      "id": "insulina-organo",
+      "prompt": "Quale organo produce l'insulina?",
+      "answer": "Il pancreas",
+      "decoys": [
+        "Il fegato",
+        "La milza",
+        "I reni",
+        "La tiroide"
+      ],
+      "source": {
+        "title": "Insulina",
+        "url": "https://it.wikipedia.org/wiki/Insulina"
+      }
+    },
+    {
+      "id": "penicillina",
+      "prompt": "Chi scoprì la penicillina nel 1928?",
+      "answer": "Alexander Fleming",
+      "decoys": [
+        "Louis Pasteur",
+        "Robert Koch",
+        "Edward Jenner",
+        "Jonas Salk"
+      ],
+      "source": {
+        "title": "Penicillina",
+        "url": "https://it.wikipedia.org/wiki/Penicillina"
+      }
+    },
+    {
+      "id": "curie-elementi",
+      "prompt": "Quali elementi scoprirono Marie e Pierre Curie?",
+      "answer": "Polonio e radio",
+      "decoys": [
+        "Uranio e torio",
+        "Elio e neon",
+        "Iodio e cesio",
+        "Cobalto e nichel"
+      ],
+      "source": {
+        "title": "Marie Curie",
+        "url": "https://it.wikipedia.org/wiki/Marie_Curie"
+      }
+    },
+    {
+      "id": "montalcini",
+      "prompt": "In quale campo vinse il Nobel Rita Levi-Montalcini?",
+      "answer": "Medicina",
+      "decoys": [
+        "Chimica",
+        "Fisica",
+        "Letteratura",
+        "Pace"
+      ],
+      "source": {
+        "title": "Rita Levi-Montalcini",
+        "url": "https://it.wikipedia.org/wiki/Rita_Levi-Montalcini"
+      }
+    },
+    {
+      "id": "fermi-nobel",
+      "prompt": "Per quale disciplina Enrico Fermi vinse il Nobel nel 1938?",
+      "answer": "Fisica",
+      "decoys": [
+        "Chimica",
+        "Matematica",
+        "Medicina",
+        "Economia"
+      ],
+      "source": {
+        "title": "Enrico Fermi",
+        "url": "https://it.wikipedia.org/wiki/Enrico_Fermi"
+      }
+    },
+    {
+      "id": "marconi-nobel",
+      "prompt": "Quale inventore bolognese vinse il Nobel per la fisica nel 1909?",
+      "answer": "Guglielmo Marconi",
+      "decoys": [
+        "Alessandro Volta",
+        "Luigi Galvani",
+        "Antonio Meucci",
+        "Enrico Fermi"
+      ],
+      "source": {
+        "title": "Guglielmo Marconi",
+        "url": "https://it.wikipedia.org/wiki/Guglielmo_Marconi"
+      }
+    },
+    {
+      "id": "volta-pila",
+      "prompt": "Quale invenzione si deve ad Alessandro Volta?",
+      "answer": "La pila elettrica",
+      "decoys": [
+        "La lampadina",
+        "Il telefono",
+        "La radio",
+        "Il parafulmine"
+      ],
+      "source": {
+        "title": "Alessandro Volta",
+        "url": "https://it.wikipedia.org/wiki/Alessandro_Volta"
+      }
+    },
+    {
+      "id": "darwin-nave",
+      "prompt": "Su quale nave viaggiò Charles Darwin?",
+      "answer": "Beagle",
+      "decoys": [
+        "Endeavour",
+        "Bounty",
+        "Mayflower",
+        "Victory"
+      ],
+      "source": {
+        "title": "HMS Beagle",
+        "url": "https://it.wikipedia.org/wiki/HMS_Beagle"
+      }
+    },
+    {
+      "id": "galileo-lune",
+      "prompt": "Intorno a quale pianeta girano i quattro satelliti scoperti da Galileo?",
+      "answer": "Giove",
+      "decoys": [
+        "Marte",
+        "Saturno",
+        "Venere",
+        "Urano"
+      ],
+      "source": {
+        "title": "Satelliti medicei",
+        "url": "https://it.wikipedia.org/wiki/Satelliti_medicei"
+      }
+    },
+    {
+      "id": "balena-azzurra",
+      "prompt": "Qual è l'animale più grande del mondo?",
+      "answer": "La balenottera azzurra",
+      "decoys": [
+        "Il capodoglio",
+        "L'elefante africano",
+        "Lo squalo balena",
+        "Il calamaro gigante"
+      ],
+      "source": {
+        "title": "Balaenoptera musculus",
+        "url": "https://it.wikipedia.org/wiki/Balaenoptera_musculus"
+      }
+    },
+    {
+      "id": "ghepardo",
+      "prompt": "Qual è l'animale terrestre più veloce?",
+      "answer": "Il ghepardo",
+      "decoys": [
+        "Il leone",
+        "L'antilope",
+        "Il levriero",
+        "Lo struzzo"
+      ],
+      "source": {
+        "title": "Acinonyx jubatus",
+        "url": "https://it.wikipedia.org/wiki/Acinonyx_jubatus"
+      }
+    },
+    {
+      "id": "zampe-ragno",
+      "prompt": "Quante zampe ha un ragno?",
+      "answer": "8",
+      "decoys": [
+        "6",
+        "10",
+        "12",
+        "14"
+      ],
+      "source": {
+        "title": "Araneae",
+        "url": "https://it.wikipedia.org/wiki/Araneae"
+      }
+    },
+    {
+      "id": "pinguini-emisfero",
+      "prompt": "In quale emisfero vivono quasi tutti i pinguini?",
+      "answer": "Emisfero sud",
+      "decoys": [
+        "Emisfero nord",
+        "In entrambi allo stesso modo",
+        "Solo in Artico"
+      ],
+      "source": {
+        "title": "Spheniscidae",
+        "url": "https://it.wikipedia.org/wiki/Spheniscidae"
+      }
+    },
+    {
+      "id": "quattro-stagioni",
+      "prompt": "Chi compose «Le quattro stagioni»?",
+      "answer": "Antonio Vivaldi",
+      "decoys": [
+        "Johann Sebastian Bach",
+        "Gioachino Rossini",
+        "Arcangelo Corelli",
+        "Giuseppe Verdi"
+      ],
+      "source": {
+        "title": "Le quattro stagioni",
+        "url": "https://it.wikipedia.org/wiki/Le_quattro_stagioni"
+      }
+    },
+    {
+      "id": "aida-verdi",
+      "prompt": "Chi compose l'«Aida»?",
+      "answer": "Giuseppe Verdi",
+      "decoys": [
+        "Giacomo Puccini",
+        "Gioachino Rossini",
+        "Vincenzo Bellini",
+        "Gaetano Donizetti"
+      ],
+      "source": {
+        "title": "Aida",
+        "url": "https://it.wikipedia.org/wiki/Aida"
+      }
+    },
+    {
+      "id": "nessun-dorma",
+      "prompt": "Di quale opera fa parte «Nessun dorma»?",
+      "answer": "Turandot",
+      "decoys": [
+        "Tosca",
+        "La bohème",
+        "Aida",
+        "Madama Butterfly"
+      ],
+      "source": {
+        "title": "Nessun dorma",
+        "url": "https://it.wikipedia.org/wiki/Nessun_dorma"
+      }
+    },
+    {
+      "id": "barbiere-rossini",
+      "prompt": "Quale opera di Rossini ha per protagonista Figaro?",
+      "answer": "Il barbiere di Siviglia",
+      "decoys": [
+        "La gazza ladra",
+        "Guglielmo Tell",
+        "La Cenerentola",
+        "L'italiana in Algeri"
+      ],
+      "source": {
+        "title": "Il barbiere di Siviglia (Rossini)",
+        "url": "https://it.wikipedia.org/wiki/Il_barbiere_di_Siviglia_(Rossini)"
+      }
+    },
+    {
+      "id": "flauto-magico",
+      "prompt": "Chi compose «Il flauto magico»?",
+      "answer": "Wolfgang Amadeus Mozart",
+      "decoys": [
+        "Ludwig van Beethoven",
+        "Franz Schubert",
+        "Richard Wagner",
+        "Joseph Haydn"
+      ],
+      "source": {
+        "title": "Il flauto magico",
+        "url": "https://it.wikipedia.org/wiki/Il_flauto_magico"
+      }
+    },
+    {
+      "id": "inno-gioia",
+      "prompt": "In quale sinfonia di Beethoven c'è l'«Inno alla gioia»?",
+      "answer": "La nona",
+      "decoys": [
+        "La terza",
+        "La quinta",
+        "La sesta",
+        "La settima"
+      ],
+      "source": {
+        "title": "Sinfonia n. 9 (Beethoven)",
+        "url": "https://it.wikipedia.org/wiki/Sinfonia_n._9_(Beethoven)"
+      }
+    },
+    {
+      "id": "inno-mameli",
+      "prompt": "Goffredo Mameli scrisse le parole dell'inno d'Italia. E la musica?",
+      "answer": "Michele Novaro",
+      "decoys": [
+        "Giuseppe Verdi",
+        "Gioachino Rossini",
+        "Arrigo Boito",
+        "Pietro Mascagni"
+      ],
+      "source": {
+        "title": "Il Canto degli Italiani",
+        "url": "https://it.wikipedia.org/wiki/Il_Canto_degli_Italiani"
+      }
+    },
+    {
+      "id": "violino-corde",
+      "prompt": "Quante corde ha un violino?",
+      "answer": "4",
+      "decoys": [
+        "3",
+        "5",
+        "6",
+        "8"
+      ],
+      "source": {
+        "title": "Violino",
+        "url": "https://it.wikipedia.org/wiki/Violino"
+      }
+    },
+    {
+      "id": "beatles-citta",
+      "prompt": "Da quale città inglese venivano i Beatles?",
+      "answer": "Liverpool",
+      "decoys": [
+        "Manchester",
+        "Londra",
+        "Birmingham",
+        "Bristol"
+      ],
+      "source": {
+        "title": "The Beatles",
+        "url": "https://it.wikipedia.org/wiki/The_Beatles"
+      }
+    },
+    {
+      "id": "queen-cantante",
+      "prompt": "Come si chiamava il cantante dei Queen?",
+      "answer": "Freddie Mercury",
+      "decoys": [
+        "David Bowie",
+        "Brian May",
+        "Mick Jagger",
+        "Robert Plant"
+      ],
+      "source": {
+        "title": "Queen",
+        "url": "https://it.wikipedia.org/wiki/Queen"
+      }
+    },
+    {
+      "id": "volare-modugno",
+      "prompt": "Chi portò al successo «Nel blu, dipinto di blu»?",
+      "answer": "Domenico Modugno",
+      "decoys": [
+        "Adriano Celentano",
+        "Renato Carosone",
+        "Claudio Villa",
+        "Fred Buscaglione"
+      ],
+      "source": {
+        "title": "Nel blu, dipinto di blu",
+        "url": "https://it.wikipedia.org/wiki/Nel_blu,_dipinto_di_blu"
+      }
+    },
+    {
+      "id": "dolce-vita",
+      "prompt": "Chi diresse «La dolce vita»?",
+      "answer": "Federico Fellini",
+      "decoys": [
+        "Vittorio De Sica",
+        "Luchino Visconti",
+        "Roberto Rossellini",
+        "Sergio Leone"
+      ],
+      "source": {
+        "title": "La dolce vita",
+        "url": "https://it.wikipedia.org/wiki/La_dolce_vita"
+      }
+    },
+    {
+      "id": "leone-dollari",
+      "prompt": "Chi diresse «Per un pugno di dollari»?",
+      "answer": "Sergio Leone",
+      "decoys": [
+        "Dino Risi",
+        "Mario Monicelli",
+        "Clint Eastwood",
+        "Dario Argento"
+      ],
+      "source": {
+        "title": "Per un pugno di dollari",
+        "url": "https://it.wikipedia.org/wiki/Per_un_pugno_di_dollari"
+      }
+    },
+    {
+      "id": "vita-bella",
+      "prompt": "Quale film diede l'Oscar a Roberto Benigni come miglior attore?",
+      "answer": "La vita è bella",
+      "decoys": [
+        "Johnny Stecchino",
+        "Il mostro",
+        "Pinocchio",
+        "Il piccolo diavolo"
+      ],
+      "source": {
+        "title": "La vita è bella",
+        "url": "https://it.wikipedia.org/wiki/La_vita_%C3%A8_bella"
+      }
+    },
+    {
+      "id": "psycho",
+      "prompt": "Chi diresse «Psyco»?",
+      "answer": "Alfred Hitchcock",
+      "decoys": [
+        "Stanley Kubrick",
+        "Orson Welles",
+        "Billy Wilder",
+        "Roman Polański"
+      ],
+      "source": {
+        "title": "Psyco",
+        "url": "https://it.wikipedia.org/wiki/Psyco"
+      }
+    },
+    {
+      "id": "totoro-regista",
+      "prompt": "Chi diresse «Il mio vicino Totoro»?",
+      "answer": "Hayao Miyazaki",
+      "decoys": [
+        "Akira Kurosawa",
+        "Isao Takahata",
+        "Satoshi Kon",
+        "Osamu Tezuka"
+      ],
+      "source": {
+        "title": "Il mio vicino Totoro",
+        "url": "https://it.wikipedia.org/wiki/Il_mio_vicino_Totoro"
+      }
+    },
+    {
+      "id": "primo-lungometraggio-disney",
+      "prompt": "Quale fu il primo lungometraggio animato di Walt Disney?",
+      "answer": "Biancaneve e i sette nani",
+      "decoys": [
+        "Pinocchio",
+        "Dumbo",
+        "Bambi",
+        "Fantasia"
+      ],
+      "source": {
+        "title": "Biancaneve e i sette nani (film 1937)",
+        "url": "https://it.wikipedia.org/wiki/Biancaneve_e_i_sette_nani_(film_1937)"
+      }
+    },
+    {
+      "id": "giochi-1896",
+      "prompt": "In quale città si tennero le prime Olimpiadi moderne, nel 1896?",
+      "answer": "Atene",
+      "decoys": [
+        "Parigi",
+        "Londra",
+        "Roma",
+        "Olimpia"
+      ],
+      "source": {
+        "title": "Giochi della I Olimpiade",
+        "url": "https://it.wikipedia.org/wiki/Giochi_della_I_Olimpiade"
+      }
+    },
+    {
+      "id": "olimpiadi-roma",
+      "prompt": "In quale anno Roma ospitò le Olimpiadi estive?",
+      "answer": "1960",
+      "decoys": [
+        "1952",
+        "1956",
+        "1964",
+        "1972"
+      ],
+      "source": {
+        "title": "Giochi della XVII Olimpiade",
+        "url": "https://it.wikipedia.org/wiki/Giochi_della_XVII_Olimpiade"
+      }
+    },
+    {
+      "id": "cerchi-olimpici",
+      "prompt": "Quanti cerchi ha il simbolo delle Olimpiadi?",
+      "answer": "5",
+      "decoys": [
+        "4",
+        "6",
+        "7",
+        "8"
+      ],
+      "source": {
+        "title": "Simboli olimpici",
+        "url": "https://it.wikipedia.org/wiki/Simboli_olimpici"
+      }
+    },
+    {
+      "id": "maratona-km",
+      "prompt": "Quanto è lunga una maratona?",
+      "answer": "42,195 km",
+      "decoys": [
+        "40 km",
+        "38,5 km",
+        "45,2 km",
+        "50 km"
+      ],
+      "source": {
+        "title": "Maratona (atletica leggera)",
+        "url": "https://it.wikipedia.org/wiki/Maratona_(atletica_leggera)"
+      }
+    },
+    {
+      "id": "giocatori-pallavolo",
+      "prompt": "Quanti giocatori per squadra stanno in campo nella pallavolo?",
+      "answer": "6",
+      "decoys": [
+        "5",
+        "7",
+        "8",
+        "11"
+      ],
+      "source": {
+        "title": "Pallavolo",
+        "url": "https://it.wikipedia.org/wiki/Pallavolo"
+      }
+    },
+    {
+      "id": "giocatori-rugby",
+      "prompt": "Quanti giocatori per squadra ci sono in campo nel rugby classico?",
+      "answer": "15",
+      "decoys": [
+        "11",
+        "12",
+        "13",
+        "18"
+      ],
+      "source": {
+        "title": "Rugby a 15",
+        "url": "https://it.wikipedia.org/wiki/Rugby_a_15"
+      }
+    },
+    {
+      "id": "wimbledon-erba",
+      "prompt": "Su quale superficie si gioca il torneo di Wimbledon?",
+      "answer": "Erba",
+      "decoys": [
+        "Terra rossa",
+        "Cemento",
+        "Sintetico",
+        "Parquet"
+      ],
+      "source": {
+        "title": "Torneo di Wimbledon",
+        "url": "https://it.wikipedia.org/wiki/Torneo_di_Wimbledon"
+      }
+    },
+    {
+      "id": "mondiali-1982",
+      "prompt": "In quale Paese l'Italia vinse i Mondiali di calcio del 1982?",
+      "answer": "Spagna",
+      "decoys": [
+        "Messico",
+        "Argentina",
+        "Germania",
+        "Francia"
+      ],
+      "source": {
+        "title": "Campionato mondiale di calcio 1982",
+        "url": "https://it.wikipedia.org/wiki/Campionato_mondiale_di_calcio_1982"
+      }
+    },
+    {
+      "id": "primo-mondiale",
+      "prompt": "Quale Paese vinse il primo Mondiale di calcio, nel 1930?",
+      "answer": "Uruguay",
+      "decoys": [
+        "Brasile",
+        "Argentina",
+        "Italia",
+        "Francia"
+      ],
+      "source": {
+        "title": "Campionato mondiale di calcio 1930",
+        "url": "https://it.wikipedia.org/wiki/Campionato_mondiale_di_calcio_1930"
+      }
+    },
+    {
+      "id": "maglia-giro",
+      "prompt": "Di che colore è la maglia del primo in classifica al Giro d'Italia?",
+      "answer": "Rosa",
+      "decoys": [
+        "Gialla",
+        "Verde",
+        "Rossa",
+        "Azzurra"
+      ],
+      "source": {
+        "title": "Maglia rosa",
+        "url": "https://it.wikipedia.org/wiki/Maglia_rosa"
+      }
+    },
+    {
+      "id": "scacchi-caselle",
+      "prompt": "Quante caselle ha una scacchiera?",
+      "answer": "64",
+      "decoys": [
+        "49",
+        "72",
+        "81",
+        "100"
+      ],
+      "source": {
+        "title": "Scacchiera",
+        "url": "https://it.wikipedia.org/wiki/Scacchiera"
+      }
+    },
+    {
+      "id": "pesto-ingrediente",
+      "prompt": "Quali semi si pestano nel pesto alla genovese?",
+      "answer": "I pinoli",
+      "decoys": [
+        "I pistacchi",
+        "I semi di sesamo",
+        "Le mandorle",
+        "Le nocciole"
+      ],
+      "source": {
+        "title": "Pesto alla genovese",
+        "url": "https://it.wikipedia.org/wiki/Pesto_alla_genovese"
+      }
+    },
+    {
+      "id": "guacamole",
+      "prompt": "Qual è l'ingrediente principale del guacamole?",
+      "answer": "L'avocado",
+      "decoys": [
+        "Il pomodoro verde",
+        "Il cetriolo",
+        "I piselli",
+        "Il lime"
+      ],
+      "source": {
+        "title": "Guacamole",
+        "url": "https://it.wikipedia.org/wiki/Guacamole"
+      }
+    },
+    {
+      "id": "zafferano",
+      "prompt": "Da quale parte del fiore si ricava lo zafferano?",
+      "answer": "Dagli stimmi",
+      "decoys": [
+        "Dai petali",
+        "Dalle foglie",
+        "Dal bulbo",
+        "Dal gambo"
+      ],
+      "source": {
+        "title": "Crocus sativus",
+        "url": "https://it.wikipedia.org/wiki/Crocus_sativus"
+      }
+    },
+    {
+      "id": "tofu-soia",
+      "prompt": "Da cosa si ricava il tofu?",
+      "answer": "Dalla soia",
+      "decoys": [
+        "Dal riso",
+        "Dal latte di capra",
+        "Dal cocco",
+        "Dal mais"
+      ],
+      "source": {
+        "title": "Tofu",
+        "url": "https://it.wikipedia.org/wiki/Tofu"
+      }
+    },
+    {
+      "id": "sushi-wasabi",
+      "prompt": "Il wasabi si ottiene da quale parte della pianta?",
+      "answer": "Dal rizoma",
+      "decoys": [
+        "Dalle foglie",
+        "Dai semi",
+        "Dai fiori",
+        "Dai frutti"
+      ],
+      "source": {
+        "title": "Eutrema japonicum",
+        "url": "https://it.wikipedia.org/wiki/Eutrema_japonicum"
+      }
+    },
+    {
+      "id": "paella-citta",
+      "prompt": "Di quale zona della Spagna è originaria la paella?",
+      "answer": "Valencia",
+      "decoys": [
+        "Madrid",
+        "Siviglia",
+        "Bilbao",
+        "Santiago"
+      ],
+      "source": {
+        "title": "Paella",
+        "url": "https://it.wikipedia.org/wiki/Paella"
+      }
+    },
+    {
+      "id": "robot-parola",
+      "prompt": "Da quale lingua arriva la parola «robot»?",
+      "answer": "Dal ceco",
+      "decoys": [
+        "Dal russo",
+        "Dal tedesco",
+        "Dal giapponese",
+        "Dall'inglese"
+      ],
+      "source": {
+        "title": "Robot",
+        "url": "https://it.wikipedia.org/wiki/Robot"
+      }
+    },
+    {
+      "id": "esperanto",
+      "prompt": "Come si chiama la lingua artificiale creata da Zamenhof?",
+      "answer": "Esperanto",
+      "decoys": [
+        "Volapük",
+        "Klingon",
+        "Interlingua",
+        "Dothraki"
+      ],
+      "source": {
+        "title": "Esperanto",
+        "url": "https://it.wikipedia.org/wiki/Esperanto"
+      }
+    },
+    {
+      "id": "braille",
+      "prompt": "Chi usa di solito l'alfabeto Braille?",
+      "answer": "Chi non vede",
+      "decoys": [
+        "Chi non sente",
+        "I marinai",
+        "I telegrafisti",
+        "Gli stenografi"
+      ],
+      "source": {
+        "title": "Braille",
+        "url": "https://it.wikipedia.org/wiki/Braille"
+      }
+    },
+    {
+      "id": "sos-morse",
+      "prompt": "Nel codice Morse, SOS è tre punti, tre linee e poi?",
+      "answer": "Tre punti",
+      "decoys": [
+        "Tre linee",
+        "Due punti",
+        "Un punto e una linea",
+        "Sei punti"
+      ],
+      "source": {
+        "title": "SOS",
+        "url": "https://it.wikipedia.org/wiki/SOS"
+      }
+    },
+    {
+      "id": "numero-pi",
+      "prompt": "Il pi greco è il rapporto tra la circonferenza e che cosa?",
+      "answer": "Il diametro",
+      "decoys": [
+        "Il raggio",
+        "L'area",
+        "La corda",
+        "Il perimetro"
+      ],
+      "source": {
+        "title": "Pi greco",
+        "url": "https://it.wikipedia.org/wiki/Pi_greco"
+      }
+    },
+    {
+      "id": "esagono-api",
+      "prompt": "Quanti lati ha un esagono?",
+      "answer": "6",
+      "decoys": [
+        "5",
+        "7",
+        "8",
+        "9"
+      ],
+      "source": {
+        "title": "Esagono",
+        "url": "https://it.wikipedia.org/wiki/Esagono"
+      }
+    },
+    {
+      "id": "triangolo-angoli",
+      "prompt": "Quanto misura la somma degli angoli di un triangolo?",
+      "answer": "180 gradi",
+      "decoys": [
+        "90 gradi",
+        "270 gradi",
+        "360 gradi",
+        "150 gradi"
+      ],
+      "source": {
+        "title": "Triangolo",
+        "url": "https://it.wikipedia.org/wiki/Triangolo"
+      }
+    }
+  ]
+}

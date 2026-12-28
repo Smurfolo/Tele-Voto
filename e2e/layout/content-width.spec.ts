@@ -13,10 +13,10 @@
 //
 // Scope: only the games' English-language packs. The preview fixtures every game ships (and
 // that layout.spec.ts renders) are fixed English strings; there is currently no preview fixture
-// that carries a game's Hebrew pack content, in either the "en" or "he" project, so Hebrew (and
+// that carries a game's Italian pack content, in either the "en" or "it" project, so Italian (and
 // any other non-Latin) pack content is not exercised by the layout suite at all today — a real
 // gap, but a different one (missing coverage, not a wrong proxy), and out of scope here: closing
-// it means giving each game a Hebrew fixture in its own preview.ts, which this task does not own.
+// it means giving each game an Italian fixture in its own preview.ts, which this task does not own.
 //
 // Imposter is measured word by word, every other game value by value — matching
 // scripts/content-stress.test.ts's own word/value split, for the same reason: imposter's
@@ -33,10 +33,10 @@ import type { Page } from "@playwright/test";
 import { GAME_CONTENT, measuredText, packTexts } from "../../scripts/pack-content";
 import type { GameContent, PackText } from "../../scripts/pack-content";
 
-/** Every English-language string a game's packs put in front of a player, deduplicated. */
-function englishCandidates(game: GameContent): PackText[] {
-  const english = packTexts(game).filter((each) => each.language === "en");
-  return [...new Map(english.map((each) => [each.text, each])).values()];
+/** Every Latin-script string (English and Italian) a game's packs put in front of a player, deduplicated. */
+function latinCandidates(game: GameContent): PackText[] {
+  const latin = packTexts(game);
+  return [...new Map(latin.map((each) => [each.text, each])).values()];
 }
 
 /**
@@ -89,14 +89,14 @@ async function measureWidths(page: Page, face: GameContent["face"], texts: strin
 
 test.describe("worst-case fixtures are at least as wide as the packs", () => {
   for (const game of GAME_CONTENT) {
-    test(`${game.id}: STRESS_TEXT covers every English pack string by rendered width`, async ({
+    test(`${game.id}: STRESS_TEXT covers every English and Italian pack string by rendered width`, async ({
       page,
     }) => {
       await page.goto("/dev/screens");
       await ensureFontsLoaded(page);
 
-      const candidates = englishCandidates(game);
-      expect(candidates.length, `no English pack content found for ${game.id}`).toBeGreaterThan(
+      const candidates = latinCandidates(game);
+      expect(candidates.length, `no Latin-script pack content found for ${game.id}`).toBeGreaterThan(
         0,
       );
 

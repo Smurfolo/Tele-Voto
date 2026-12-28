@@ -1,3 +1,4 @@
+import type { MusicId } from "./types";
 import { describe, expect, it, vi } from "vitest";
 import { createMusicSampleStore, createSampleStore } from "./loader";
 import { AUDIO_CREDITS, MUSIC_CREDITS } from "./credits";
@@ -75,7 +76,7 @@ describe("createSampleStore", () => {
 describe("createMusicSampleStore", () => {
   it("notifies onLoaded once a music bed finishes decoding", async () => {
     const backend = new FakeAudioBackend();
-    const onLoaded = vi.fn<(music: "lobby" | "tension") => void>();
+    const onLoaded = vi.fn<(music: MusicId) => void>();
     const store = createMusicSampleStore(backend, onLoaded);
     store.load("lobby");
     expect(backend.loaded).toEqual(["/audio/lobby.mp3"]);

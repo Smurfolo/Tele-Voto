@@ -1,0 +1,701 @@
+{
+  "id": "strano-ma-vero",
+  "name": "Strano ma vero",
+  "kind": "facts",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Curiosità parafrasate da voci di Wikipedia in inglese (CC BY-SA 4.0); ogni voce riporta il link alla sua fonte.",
+  "items": [
+    {
+      "id": "guerra-emu",
+      "prompt": "Nel 1932 l'esercito australiano usò le mitragliatrici, con scarsi risultati, contro ____.",
+      "answer": "gli emù",
+      "alternates": [
+        "emù",
+        "degli emù"
+      ],
+      "decoys": [
+        "i canguri",
+        "i conigli",
+        "i cammelli",
+        "i dingo",
+        "i pipistrelli"
+      ],
+      "source": {
+        "title": "Emu War",
+        "url": "https://en.wikipedia.org/wiki/Emu_War"
+      }
+    },
+    {
+      "id": "melassa-boston",
+      "prompt": "Nel 1919 una zona di Boston fu travolta da un'enorme ondata di ____.",
+      "answer": "melassa",
+      "alternates": [
+        "la melassa"
+      ],
+      "decoys": [
+        "cioccolata",
+        "latte",
+        "zuppa di vongole",
+        "vernice",
+        "marmellata"
+      ],
+      "source": {
+        "title": "Great Molasses Flood",
+        "url": "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+      }
+    },
+    {
+      "id": "birra-londra",
+      "prompt": "Nel 1814 una strada di Londra fu inondata da un'ondata di ____.",
+      "answer": "birra",
+      "alternates": [
+        "la birra"
+      ],
+      "decoys": [
+        "tè",
+        "inchiostro",
+        "aceto",
+        "latte",
+        "zuppa"
+      ],
+      "source": {
+        "title": "London Beer Flood",
+        "url": "https://en.wikipedia.org/wiki/London_Beer_Flood"
+      }
+    },
+    {
+      "id": "fune-olimpica",
+      "prompt": "Dal 1900 al 1920 alle Olimpiadi si vincevano medaglie anche nel ____.",
+      "answer": "tiro alla fune",
+      "alternates": [],
+      "decoys": [
+        "braccio di ferro",
+        "salto della corda",
+        "lancio della torta",
+        "nascondino",
+        "gioco delle bocce"
+      ],
+      "source": {
+        "title": "Tug of war",
+        "url": "https://en.wikipedia.org/wiki/Tug_of_war"
+      }
+    },
+    {
+      "id": "nintendo-carte",
+      "prompt": "Quando nacque, nel 1889, la Nintendo produceva ____.",
+      "answer": "carte da gioco",
+      "alternates": [
+        "carte",
+        "le carte da gioco"
+      ],
+      "decoys": [
+        "ventagli",
+        "bambole",
+        "ombrelli",
+        "orologi",
+        "biciclette"
+      ],
+      "source": {
+        "title": "Nintendo",
+        "url": "https://en.wikipedia.org/wiki/Nintendo"
+      }
+    },
+    {
+      "id": "lamborghini-trattori",
+      "prompt": "Prima delle auto sportive, Ferruccio Lamborghini fabbricava ____.",
+      "answer": "trattori",
+      "alternates": [
+        "i trattori"
+      ],
+      "decoys": [
+        "frigoriferi",
+        "macchine da cucire",
+        "gelati",
+        "ascensori",
+        "biciclette"
+      ],
+      "source": {
+        "title": "Lamborghini Trattori",
+        "url": "https://en.wikipedia.org/wiki/Lamborghini_Trattori"
+      }
+    },
+    {
+      "id": "nokia-carta",
+      "prompt": "Nel 1865 la Nokia nacque come fabbrica di ____.",
+      "answer": "pasta di legno per la carta",
+      "alternates": [
+        "carta",
+        "pasta di legno",
+        "cellulosa",
+        "una cartiera"
+      ],
+      "decoys": [
+        "candele",
+        "campanelli",
+        "slitte",
+        "caramelle",
+        "fiammiferi"
+      ],
+      "source": {
+        "title": "Nokia",
+        "url": "https://en.wikipedia.org/wiki/Nokia"
+      }
+    },
+    {
+      "id": "gomma-rosa",
+      "prompt": "La prima gomma per fare i palloncini era rosa perché il rosa era ____.",
+      "answer": "l'unico colorante disponibile",
+      "alternates": [
+        "l'unico colore disponibile",
+        "l'unico colorante che c'era"
+      ],
+      "decoys": [
+        "il colore preferito della moglie",
+        "il colore della confezione",
+        "il più economico da stampare",
+        "il colore delle gengive",
+        "un errore di etichetta"
+      ],
+      "source": {
+        "title": "Dubble Bubble",
+        "url": "https://en.wikipedia.org/wiki/Dubble_Bubble"
+      }
+    },
+    {
+      "id": "ebay-laser",
+      "prompt": "Uno dei primi oggetti venduti su eBay fu un puntatore laser ____.",
+      "answer": "rotto",
+      "alternates": [
+        "guasto",
+        "non funzionante"
+      ],
+      "decoys": [
+        "d'oro",
+        "rubato",
+        "a manovella",
+        "di Elvis",
+        "a forma di pesce"
+      ],
+      "source": {
+        "title": "EBay",
+        "url": "https://en.wikipedia.org/wiki/EBay"
+      }
+    },
+    {
+      "id": "webcam-caffe",
+      "prompt": "La prima webcam della storia fu puntata, a Cambridge, su ____.",
+      "answer": "una caffettiera",
+      "alternates": [
+        "la macchina del caffè",
+        "una macchina del caffè",
+        "la caffettiera"
+      ],
+      "decoys": [
+        "un acquario",
+        "un parcheggio",
+        "un semaforo",
+        "la porta del bagno",
+        "un criceto"
+      ],
+      "source": {
+        "title": "Trojan Room coffee pot",
+        "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+      }
+    },
+    {
+      "id": "hell-norvegia",
+      "prompt": "In Norvegia c'è un paesino che d'inverno gela, e si chiama ____.",
+      "answer": "Hell, come l'inferno",
+      "alternates": [
+        "Hell",
+        "Inferno"
+      ],
+      "decoys": [
+        "Frigo",
+        "Caldo",
+        "Nowhere",
+        "Zero",
+        "Tropici"
+      ],
+      "source": {
+        "title": "Hell, Norway",
+        "url": "https://en.wikipedia.org/wiki/Hell,_Norway"
+      }
+    },
+    {
+      "id": "monowi",
+      "prompt": "Nel 2010 gli abitanti ufficiali di Monowi, un paese del Nebraska, erano ____.",
+      "answer": "1",
+      "alternates": [
+        "uno",
+        "una",
+        "uno solo",
+        "una sola"
+      ],
+      "decoys": [
+        "3",
+        "7",
+        "13",
+        "49",
+        "101"
+      ],
+      "source": {
+        "title": "Monowi, Nebraska",
+        "url": "https://en.wikipedia.org/wiki/Monowi,_Nebraska"
+      }
+    },
+    {
+      "id": "whittier",
+      "prompt": "A Whittier, in Alaska, quasi tutti gli abitanti vivono ____.",
+      "answer": "nello stesso palazzo",
+      "alternates": [
+        "in un solo palazzo",
+        "in un unico edificio",
+        "nello stesso edificio"
+      ],
+      "decoys": [
+        "su una nave",
+        "in case sugli alberi",
+        "dentro una miniera",
+        "in un ex aeroporto",
+        "in roulotte"
+      ],
+      "source": {
+        "title": "Whittier, Alaska",
+        "url": "https://en.wikipedia.org/wiki/Whittier,_Alaska"
+      }
+    },
+    {
+      "id": "ornitorinco-uv",
+      "prompt": "Sotto la luce ultravioletta il pelo dell'ornitorinco ____.",
+      "answer": "brilla",
+      "alternates": [
+        "si illumina",
+        "è fluorescente",
+        "brilla di verde",
+        "diventa fluorescente"
+      ],
+      "decoys": [
+        "cade",
+        "diventa trasparente",
+        "si arriccia",
+        "si scalda",
+        "diventa nero"
+      ],
+      "source": {
+        "title": "Platypus",
+        "url": "https://en.wikipedia.org/wiki/Platypus"
+      }
+    },
+    {
+      "id": "gambero-pistola",
+      "prompt": "Il gambero pistola stordisce le prede schioccando la chela e creando ____.",
+      "answer": "una bolla",
+      "alternates": [
+        "bolle",
+        "una bolla d'aria",
+        "delle bolle"
+      ],
+      "decoys": [
+        "una scossa",
+        "una nuvola d'inchiostro",
+        "un vortice",
+        "una scintilla",
+        "un nodo"
+      ],
+      "source": {
+        "title": "Alpheidae",
+        "url": "https://en.wikipedia.org/wiki/Alpheidae"
+      }
+    },
+    {
+      "id": "cetriolo-organi",
+      "prompt": "Per difendersi, alcuni cetrioli di mare lanciano addosso al nemico ____.",
+      "answer": "i propri organi",
+      "alternates": [
+        "gli organi interni",
+        "le proprie viscere",
+        "l'intestino",
+        "le budella"
+      ],
+      "decoys": [
+        "sabbia",
+        "le proprie uova",
+        "piccole pietre",
+        "i propri denti",
+        "schiuma"
+      ],
+      "source": {
+        "title": "Sea cucumber",
+        "url": "https://en.wikipedia.org/wiki/Sea_cucumber"
+      }
+    },
+    {
+      "id": "rondone-volo",
+      "prompt": "Senza mai posarsi, un rondone può restare in volo per ____.",
+      "answer": "dieci mesi",
+      "alternates": [
+        "10 mesi",
+        "quasi un anno"
+      ],
+      "decoys": [
+        "due giorni",
+        "una settimana",
+        "un mese",
+        "dodici ore",
+        "tre anni"
+      ],
+      "source": {
+        "title": "Common swift",
+        "url": "https://en.wikipedia.org/wiki/Common_swift"
+      }
+    },
+    {
+      "id": "farfalle-zampe",
+      "prompt": "Per capire se una foglia è buona, le farfalle la assaggiano con ____.",
+      "answer": "le zampe",
+      "alternates": [
+        "i piedi",
+        "zampe"
+      ],
+      "decoys": [
+        "le ali",
+        "gli occhi",
+        "la pancia",
+        "la schiena",
+        "la coda"
+      ],
+      "source": {
+        "title": "Butterfly",
+        "url": "https://en.wikipedia.org/wiki/Butterfly"
+      }
+    },
+    {
+      "id": "canocchia-vetro",
+      "prompt": "In acquario la canocchia pavone, con un pugno, può rompere ____.",
+      "answer": "il vetro",
+      "alternates": [
+        "vetro",
+        "il vetro dell'acquario"
+      ],
+      "decoys": [
+        "il filtro",
+        "il guscio di una tartaruga",
+        "una moneta",
+        "una lampadina",
+        "un cucchiaio"
+      ],
+      "source": {
+        "title": "Mantis shrimp",
+        "url": "https://en.wikipedia.org/wiki/Mantis_shrimp"
+      }
+    },
+    {
+      "id": "pagliaccio-femmina",
+      "prompt": "Se nel gruppo muore la femmina, il pesce pagliaccio maschio più grande ____.",
+      "answer": "diventa femmina",
+      "alternates": [
+        "cambia sesso",
+        "si trasforma in femmina"
+      ],
+      "decoys": [
+        "smette di mangiare",
+        "cambia anemone",
+        "perde le strisce",
+        "cambia colore",
+        "si addormenta"
+      ],
+      "source": {
+        "title": "Clownfish",
+        "url": "https://en.wikipedia.org/wiki/Clownfish"
+      }
+    },
+    {
+      "id": "geim-rana",
+      "prompt": "Il fisico Andre Geim, premio Nobel, è famoso anche per aver fatto levitare ____.",
+      "answer": "una rana",
+      "alternates": [
+        "la rana",
+        "una rana viva"
+      ],
+      "decoys": [
+        "un criceto",
+        "una pizza",
+        "la suocera",
+        "un pianoforte",
+        "un gatto"
+      ],
+      "source": {
+        "title": "Andre Geim",
+        "url": "https://en.wikipedia.org/wiki/Andre_Geim"
+      }
+    },
+    {
+      "id": "einstein-israele",
+      "prompt": "Nel 1952 ad Albert Einstein fu proposto di diventare ____.",
+      "answer": "presidente di Israele",
+      "alternates": [
+        "il presidente di Israele",
+        "presidente d'Israele"
+      ],
+      "decoys": [
+        "un attore",
+        "allenatore di scacchi",
+        "ministro francese",
+        "direttore d'orchestra",
+        "un astronauta"
+      ],
+      "source": {
+        "title": "Albert Einstein",
+        "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+      }
+    },
+    {
+      "id": "van-halen",
+      "prompt": "Per contratto, i Van Halen chiedevano in camerino delle M&M's, ma senza quelle ____.",
+      "answer": "marroni",
+      "alternates": [
+        "marrone",
+        "di colore marrone"
+      ],
+      "decoys": [
+        "gialle",
+        "rosse",
+        "rotte",
+        "verdi",
+        "con la nocciolina"
+      ],
+      "source": {
+        "title": "Van Halen",
+        "url": "https://en.wikipedia.org/wiki/Van_Halen"
+      }
+    },
+    {
+      "id": "seuss-50",
+      "prompt": "Per vincere una scommessa, Dr. Seuss scrisse un libro usando soltanto ____ parole diverse.",
+      "answer": "50",
+      "alternates": [
+        "cinquanta"
+      ],
+      "decoys": [
+        "7",
+        "300",
+        "26",
+        "1.000",
+        "150"
+      ],
+      "source": {
+        "title": "Green Eggs and Ham",
+        "url": "https://en.wikipedia.org/wiki/Green_Eggs_and_Ham"
+      }
+    },
+    {
+      "id": "esercito-gonfiabile",
+      "prompt": "Nel 1944 un reparto speciale americano ingannava i tedeschi con carri armati ____.",
+      "answer": "gonfiabili",
+      "alternates": [
+        "di gomma",
+        "finti"
+      ],
+      "decoys": [
+        "di cartapesta",
+        "di ghiaccio",
+        "disegnati sull'asfalto",
+        "di legno di balsa",
+        "a pedali"
+      ],
+      "source": {
+        "title": "Ghost Army",
+        "url": "https://en.wikipedia.org/wiki/Ghost_Army"
+      }
+    },
+    {
+      "id": "cheval-sassi",
+      "prompt": "Un postino francese passò 33 anni a costruire un palazzo con ____ durante il giro.",
+      "answer": "i sassi raccolti",
+      "alternates": [
+        "le pietre raccolte",
+        "i sassi",
+        "le pietre",
+        "pietre raccolte"
+      ],
+      "decoys": [
+        "le lettere non consegnate",
+        "i francobolli usati",
+        "le bottiglie vuote",
+        "i tappi trovati",
+        "le conchiglie raccolte"
+      ],
+      "source": {
+        "title": "Ferdinand Cheval",
+        "url": "https://en.wikipedia.org/wiki/Ferdinand_Cheval"
+      }
+    },
+    {
+      "id": "jessop-navi",
+      "prompt": "Violet Jessop, hostess di bordo, sopravvisse al Titanic e poi al naufragio del ____.",
+      "answer": "Britannic",
+      "alternates": [
+        "Britannic, la nave gemella"
+      ],
+      "decoys": [
+        "Lusitania",
+        "Bounty",
+        "Mary Celeste",
+        "Bismarck",
+        "Vasa"
+      ],
+      "source": {
+        "title": "Violet Jessop",
+        "url": "https://en.wikipedia.org/wiki/Violet_Jessop"
+      }
+    },
+    {
+      "id": "caligola-conchiglie",
+      "prompt": "Si racconta che Caligola, sulla riva della Manica, ordinò ai soldati di raccogliere ____.",
+      "answer": "conchiglie",
+      "alternates": [
+        "le conchiglie",
+        "delle conchiglie"
+      ],
+      "decoys": [
+        "alghe",
+        "granchi",
+        "sabbia",
+        "legnetti",
+        "meduse"
+      ],
+      "source": {
+        "title": "Caligula",
+        "url": "https://en.wikipedia.org/wiki/Caligula"
+      }
+    },
+    {
+      "id": "karaoke-vuota",
+      "prompt": "In giapponese la parola «karaoke» significa, più o meno, «orchestra ____».",
+      "answer": "vuota",
+      "alternates": [
+        "che non c'è",
+        "assente"
+      ],
+      "decoys": [
+        "ubriaca",
+        "stonata",
+        "notturna",
+        "di casa",
+        "pazza"
+      ],
+      "source": {
+        "title": "Karaoke",
+        "url": "https://en.wikipedia.org/wiki/Karaoke"
+      }
+    },
+    {
+      "id": "orango-foresta",
+      "prompt": "In malese la parola «orango» significa ____.",
+      "answer": "uomo della foresta",
+      "alternates": [
+        "persona della foresta",
+        "uomo del bosco"
+      ],
+      "decoys": [
+        "braccia lunghe",
+        "nonno rosso",
+        "re degli alberi",
+        "ladro di frutta",
+        "faccia triste"
+      ],
+      "source": {
+        "title": "Orangutan",
+        "url": "https://en.wikipedia.org/wiki/Orangutan"
+      }
+    },
+    {
+      "id": "cuori-infranti",
+      "prompt": "A Zagabria c'è un museo dedicato agli oggetti rimasti dopo ____.",
+      "answer": "la fine di un amore",
+      "alternates": [
+        "un amore finito",
+        "gli amori finiti",
+        "una rottura",
+        "le relazioni finite"
+      ],
+      "decoys": [
+        "un trasloco",
+        "un naufragio",
+        "un matrimonio",
+        "un incendio",
+        "una festa"
+      ],
+      "source": {
+        "title": "Museum of Broken Relationships",
+        "url": "https://en.wikipedia.org/wiki/Museum_of_Broken_Relationships"
+      }
+    },
+    {
+      "id": "falena-computer",
+      "prompt": "Nel 1947, dentro un computer di Harvard che faceva le bizze, trovarono ____.",
+      "answer": "una falena",
+      "alternates": [
+        "una farfalla notturna",
+        "un insetto",
+        "una tarma"
+      ],
+      "decoys": [
+        "un topo",
+        "un panino",
+        "una forcina",
+        "un serpente",
+        "una dentiera"
+      ],
+      "source": {
+        "title": "Grace Hopper",
+        "url": "https://en.wikipedia.org/wiki/Grace_Hopper"
+      }
+    },
+    {
+      "id": "fenicottero-grigio",
+      "prompt": "I fenicotteri non nascono rosa: i piccoli sono di colore ____.",
+      "answer": "grigio",
+      "alternates": [
+        "grigi",
+        "grigiastro"
+      ],
+      "decoys": [
+        "verde",
+        "blu",
+        "giallo",
+        "nero",
+        "arancione"
+      ],
+      "source": {
+        "title": "Flamingo",
+        "url": "https://en.wikipedia.org/wiki/Flamingo"
+      }
+    },
+    {
+      "id": "venere-giorno",
+      "prompt": "Su Venere, per girare una volta su sé stesso, il pianeta impiega più di ____.",
+      "answer": "un suo anno",
+      "alternates": [
+        "un anno",
+        "un anno di Venere",
+        "un anno venusiano"
+      ],
+      "decoys": [
+        "un secolo",
+        "mille anni",
+        "un'eclissi",
+        "un minuto",
+        "dieci secondi"
+      ],
+      "source": {
+        "title": "Venus",
+        "url": "https://en.wikipedia.org/wiki/Venus"
+      }
+    }
+  ]
+}

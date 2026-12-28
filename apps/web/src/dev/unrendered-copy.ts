@@ -11,6 +11,8 @@
 // new string a preview. The one exception is a string no gallery screen can ever reach, and that
 // entry carries a comment saying why.
 export const NOT_YET_RENDERED: readonly string[] = [
+  // Out of the gallery's reach: LanguagePicker renders nothing while Italian is the only language.
+  "common.languageLabel",
   "common.errorGeneric",
   "common.errorInvalidAction",
   "common.errorNameInvalid",

@@ -1,0 +1,71 @@
+import type { Dictionary } from "../dictionary";
+
+export const rules: Dictionary["rules"] = {
+  title: "Come si gioca",
+  points: "Punti",
+  tip: "Buono a sapersi",
+  close: "Ho capito",
+  imposter: {
+    step1: "Ognuno riceve una parola segreta. Uno di voi ne ha una finta, e lo sa.",
+    step2: "A turno, date un indizio ad alta voce senza svelare la parola.",
+    step3: "Discutetene, poi votate chi è l'impostore.",
+    points: "Voti l'impostore: 500. L'impostore che la fa franca: 1.000.",
+    tip: "Se lo scoprite ha un'ultima chance: se indovina la parola vera, ruba punti.",
+  },
+  realOrNah: {
+    step1: "Leggete un fatto strano ma vero, con una parola mancante.",
+    step2: "Inventate una risposta falsa che sembri vera.",
+    step3: "Le risposte escono tutte insieme: votate quella vera.",
+    points: "Trovi la verità: 1.000. Ogni persona che casca nella tua balla: 500.",
+    tip: "Niente idee? La balla possiamo scriverla noi, ma vale metà punti.",
+  },
+  mostLikelyTo: {
+    step1: "Leggete la domanda: chi di voi potrebbe farlo?",
+    step2: "Votate in segreto. Vale anche votare sé stessi.",
+    step3: "Scoprite chi ha scelto il gruppo, e sentite le sue scuse.",
+    points: "Voti come il gruppo: 500.",
+    tip: "Perché una scelta conti servono almeno due voti.",
+  },
+  doodleBluff: {
+    step1: "Disegnate sul telefono lo spunto segreto. Vietato scrivere parole.",
+    step2: "Inventate un titolo falso per i disegni degli altri.",
+    step3: "Votate il titolo che vi sembra quello vero.",
+    points: "Trovi il titolo vero: 1.000. Ogni persona che inganni: 500.",
+    tip: "Il tuo disegno ti dà 500 punti per ogni persona che trova il titolo vero: fallo capire.",
+  },
+  sketchPhone: {
+    step1: "Scrivete una frase. Chi viene dopo dovrà disegnarla.",
+    step2: "Descrivete il disegno che vi arriva. Le parole verranno ridisegnate.",
+    step3: "Guardate come è finita ogni catena e votate il passaggio migliore.",
+    points: "Ogni voto a una cosa scritta o disegnata da te: 100.",
+    tip: "Da dove è partita una catena si scopre solo alla fine. Acqua in bocca.",
+  },
+  snapBack: {
+    step1: "Arrivano due frasi sul telefono. Rispondete in modo divertente.",
+    step2: "Qualcun altro ha la stessa frase: le risposte si sfidano in TV.",
+    step3: "Tutti gli altri votano la risposta che preferiscono.",
+    points: "Ogni duello vale 1.000, divisi in base ai voti. Se li prendi tutti: altri 250.",
+    tip: "I nomi escono solo dopo il voto: faccia seria.",
+  },
+  pitchNight: {
+    step1: "Scrivete un problema assurdo. Qualcun altro dovrà risolverlo.",
+    step2: "Inventate un aggeggio per il problema ricevuto: disegno e nome.",
+    step3: "Vendete a voce l'aggeggio di un altro, poi investite cinque gettoni.",
+    points: "Ogni gettone sulla tua invenzione: 200. Su quella che hai venduto: 100.",
+    tip: "Non puoi investire sulla tua invenzione, né dire agli altri qual è.",
+  },
+  stolenWords: {
+    step1: "Rispondete a qualche domanda innocua, con frasi intere.",
+    step2: "Ora quelle scomode: rispondete solo con le parole scritte dagli altri.",
+    step3: "Due risposte si sfidano, e tutti gli altri votano.",
+    points: "Ogni duello vale 1.000, divisi in base ai voti. Ogni parola prestata a chi vince: 50.",
+    tip: "Più scrivi all'inizio, più c'è da rubare.",
+  },
+  lifeboat: {
+    step1: "Rispondete al quiz. Chi sbaglia finisce in acqua.",
+    step2: "In acqua c'è un minigioco per risalire. Chi è a bordo vi sabota.",
+    step3: "Alla fine si corre alla scialuppa: ogni risposta giusta avvicina.",
+    points: "Risposta giusta: 100, o 50 in acqua. Arrivare alla scialuppa: 500.",
+    tip: "Due minigiochi persi di fila e sei uno squalo: nella corsa, raggiungi qualcuno e gli rubi il posto.",
+  },
+};

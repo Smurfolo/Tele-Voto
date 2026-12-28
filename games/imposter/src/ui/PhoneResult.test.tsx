@@ -208,18 +208,3 @@ describe("PhoneResult, mounted late", () => {
     expect(rendered.container.querySelector("canvas")).toBeNull();
   });
 });
-
-describe("PhoneResult in Hebrew", () => {
-  it("teases the steal and lands it in Hebrew", () => {
-    vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      const { advanceTo } = setup(priyaStole, 0);
-      expect(screen.getByText("הניחוש שלכם בפנים…")).toBeTruthy();
-      advanceTo(3900);
-      expect(screen.getByText("גנבתם את המילה!")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});

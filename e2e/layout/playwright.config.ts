@@ -54,6 +54,14 @@ const DEFAULT_SKIPS = [
 ];
 const BASE_URL = `http://localhost:${PORT}`;
 
+/** The app reads its locale from storage and falls back to Italian, so each project names its own. */
+function storageFor(locale: "en" | "it") {
+  return {
+    cookies: [],
+    origins: [{ origin: BASE_URL, localStorage: [{ name: "opg:locale", value: locale }] }],
+  };
+}
+
 export default defineConfig({
   testDir: fileURLToPath(new URL(".", import.meta.url)),
   // Namespaced by the same run id as the port, so a second concurrent run also can't clobber
@@ -68,40 +76,26 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: BASE_URL,
+    storageState: storageFor("en"),
     // Screens animate in; measuring a half-played transition measures nothing.
     reducedMotion: "reduce",
     deviceScaleFactor: 1,
   },
   projects: [
-    // en/he run every default spec: the layout invariants and the content-width, font-fallback
+    // en/it run every default spec: the layout invariants and the content-width, font-fallback
     // and model checks beside them. They skip the two suites that are projects of their own —
     // a11y (different sizes, different rules) and visual (opt-in, platform-specific baselines).
     { name: "en", testIgnore: DEFAULT_SKIPS },
-    {
-      name: "he",
-      testIgnore: DEFAULT_SKIPS,
-      use: {
-        // The app reads its locale from storage, so the whole suite runs in Hebrew too:
-        // different faces, different word lengths, right-to-left.
-        storageState: {
-          cookies: [],
-          origins: [
-            {
-              origin: BASE_URL,
-              localStorage: [{ name: "opg:locale", value: "he" }],
-            },
-          ],
-        },
-      },
-    },
+    // The language players see: its words run longer than English ones.
+    { name: "it", testIgnore: DEFAULT_SKIPS, use: { storageState: storageFor("it") } },
     // Accessibility passes: 200% text, contrast and accessible names. Kept as their own
-    // project rather than folded into "en"/"he" because they check a different thing at a
+    // project rather than folded into "en"/"it" because they check a different thing at a
     // different (smaller) set of sizes — see a11y.spec.ts for what and why.
     { name: "a11y", testMatch: /a11y\.spec\.ts$/ },
     // Asks whether each preview renders the screen it claims, rather than whether that screen
     // is laid out correctly. Its own project for the same reason a11y is: it walks every
     // preview once at one size, and running it per locale would ask the same question twice —
-    // two fixtures that collide in English collide in Hebrew as well.
+    // two fixtures that collide in English collide in Italian as well.
     { name: "previews", testMatch: /distinct-previews\.spec\.ts$/ },
     // The pixel-comparison suite (visual.spec.ts) is opt-in, not a default project: a bare
     // `pnpm e2e:layout` must keep passing on any platform, with no snapshots at all. e2e:visual

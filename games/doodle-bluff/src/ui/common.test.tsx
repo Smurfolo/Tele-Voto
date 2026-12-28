@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from "vitest";
 import type { PlayerSummary } from "@opg/protocol";
-import { en, he } from "@opg/i18n";
+import { en } from "@opg/i18n";
 import { avatarOf, drawingLabel, findPlayer, nameOf } from "./common";
 
 const PLAYERS: PlayerSummary[] = [
@@ -70,9 +70,5 @@ describe("avatarOf", () => {
 describe("drawingLabel", () => {
   it("names whose drawing it is, in English", () => {
     expect(drawingLabel(en, "Dov")).toBe("Dov's drawing");
-  });
-
-  it("names whose drawing it is, in Hebrew", () => {
-    expect(drawingLabel(he, "דוב")).toBe("הציור של דוב");
   });
 });

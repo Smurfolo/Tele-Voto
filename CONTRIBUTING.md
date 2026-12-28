@@ -6,7 +6,7 @@ By contributing you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
-- **Content packs.** Add word pairs, facts, superlatives or drawing prompts without touching git. Open the "Add word pairs", "Add facts", "Add superlatives" or "Add a drawing prompt" issue form and pick a pack. Packs are grouped by language, English first, then Hebrew; a Hebrew fact goes into a Hebrew pack. An Action validates the submission and opens a pull request. You can also edit `packs/` and open a PR yourself.
+- **Content packs.** Add a JSON file under `packs/`; the format is described below.
 - **New games.** A game is a workspace package under `games/<id>/` built on the Game SDK. Read the SDK section below and mirror an MVP game.
 - **Bugs and ideas.** Open a GitHub issue. For a new game idea, include a working name, one paragraph of rules, player count, the SDK capabilities it needs, and where its content comes from. See [ROADMAP.md](ROADMAP.md).
 
@@ -21,18 +21,18 @@ Set up as in the [README](README.md#run-it-locally), then run `pnpm check` and m
 - `pnpm crap`: a CRAP score of at most 8 per function.
 - `pnpm build`: the web bundle.
 
-CI also runs the browser suites on every pull request: `pnpm e2e:layout` (every game screen at three phone sizes and the TV, in English and Hebrew), `pnpm e2e:api` and `pnpm e2e:browser` (real rooms against the Worker and a local D1). You do not have to run them locally. To try one, install the browser once with `pnpm exec playwright install chromium`. Run `pnpm e2e:layout` if you change what a screen draws: `pnpm check` stays green on a screen that overflows.
+CI also runs the browser suites on every pull request: `pnpm e2e:layout` (every game screen at three phone sizes and the TV, in English and Italian), `pnpm e2e:api` and `pnpm e2e:browser` (real rooms against the Worker and a local D1). You do not have to run them locally. To try one, install the browser once with `pnpm exec playwright install chromium`. Run `pnpm e2e:layout` if you change what a screen draws: `pnpm check` stays green on a screen that overflows.
 
 Never add `oxlint-disable` comments, edit `.oxlintrc.json`, or loosen coverage settings to make a check pass. Fix findings at the root.
 
 A few rules are enforced by tests, so `pnpm test` fails when you break them:
 
-- Every key in the `en` dictionary has a `he` twin with the same `{placeholders}` (`packages/i18n/src/placeholder-parity.test.ts`). Player-visible copy comes from `packages/i18n`, never hardcoded.
+- Every key in the `en` dictionary has an `it` twin with the same `{placeholders}` (`packages/i18n/src/italian-parity.test.ts`). Player-visible copy comes from `packages/i18n`, never hardcoded.
 - Every `en` string is rendered by some gallery screen, so the layout suite measures it (`apps/web/src/i18n-render-coverage.test.tsx`). Give a new string a preview. `apps/web/src/dev/unrendered-copy.ts` may only shrink.
 - Every list of games holds the games the Worker serves (`scripts/game-registry.test.ts`). A new game fails it until it has screens, a landing entry, previews and copy, and until `scripts/pack-content.ts` says how its screens show its packs.
 - Every artboard in `design/canvas.json` names the preview that renders it, or `null` (`apps/web/src/dev/design-map.test.ts`). Renaming a preview label means updating its artboard.
 
-A new screen needs an accepted design in `design/` before it is built, and it has to work at phone sizes in English and in Hebrew (right to left). See [CLAUDE.md](CLAUDE.md) for the rest of the project's rules.
+A new screen needs an accepted design in `design/` before it is built, and it has to work at phone sizes in English and in Italian. See [CLAUDE.md](CLAUDE.md) for the rest of the project's rules.
 
 ## The Game SDK in brief
 
@@ -147,14 +147,18 @@ Packs are JSON files under `packs/`. The rules live in `scripts/pack-rules.mjs`;
 - `packs/real-or-nah/*.json` holds fact packs (`kind: "facts"`).
 - `packs/most-likely-to/*.json` holds superlative prompt packs (`kind: "superlatives"`).
 - `packs/doodle-bluff/*.json` holds drawing-prompt packs (`kind: "drawing-prompts"`).
+- `packs/snap-back/*.json` holds prompts to answer with a joke (`kind: "quips"`).
+- `packs/pitch-night/*.json` holds silly problems to solve (`kind: "problems"`).
+- `packs/stolen-words/*.json` holds awkward questions with their harmless ones (`kind: "scraps"`).
 
 Every pack declares:
 
 - `id` — kebab-case, and it must match the filename.
 - `name`, `attribution`. `attribution` must be non-empty for `CC-BY-4.0` and `CC-BY-SA-4.0` packs.
-- `kind` — `word-pairs` in `packs/imposter/`, `facts` in `packs/real-or-nah/`, `superlatives` in `packs/most-likely-to/`, `drawing-prompts` in `packs/doodle-bluff/`.
+- `kind` — `word-pairs` in `packs/imposter/`, `facts` in `packs/real-or-nah/`, `superlatives` in `packs/most-likely-to/`, `drawing-prompts` in `packs/doodle-bluff/`, `quips` in `packs/snap-back/`, `problems` in `packs/pitch-night/`, `scraps` in `packs/stolen-words/`.
 - `rating` — `family`, `teen` or `adult`.
-- `language` — `en` or `he`. A Hebrew room lists only Hebrew packs, so a `he` pack's `name` must be written in Hebrew and an `en` pack's `name` must not contain Hebrew.
+- `startsOff` — `true` for an extra: a new room starts with it off, until the VIP turns it on. Leave it out otherwise.
+- `language` — `en` or `it`. An Italian room lists only Italian packs.
 - `license` — `CC0-1.0`, `CC-BY-4.0` or `CC-BY-SA-4.0`.
 - `items` — a non-empty array.
 
@@ -179,6 +183,8 @@ Superlatives are `{ id, prompt }`, where `prompt` finishes "Who's most likely to
 - `prompt` — at most 80 characters, starts lowercase, no ending `?`, `.` or `!` (the game adds the question mark)
 - no prompt may start with "most likely", "who" or "to", or repeat another prompt in the pack or in another superlatives pack
 - keep it playful: habits, quirks, harmless hypotheticals. Nothing about looks, bodies, intelligence, money, dating, alcohol or drugs, crime, health or protected traits. Family and teen packs are on by default, so every prompt has to be fine in a classroom.
+
+Quips and problems are `{ id, prompt }`, with a prompt of at most 80 and 60 characters. Scraps are `{ id, prompt, openers, glue }`: at least 3 `openers` (harmless questions, at most 60 characters) and at least 10 `glue` words (at most 12 characters) to hold a sentence together.
 
 Drawing prompts are `{ id, prompt, houseTitles }`:
 

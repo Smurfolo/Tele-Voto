@@ -39,15 +39,4 @@ describe("TvFullTonight", () => {
       "https://github.com/asaf-shitrit/openpartygames#self-host-on-cloudflare",
     );
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup();
-    expect(screen.getByText("התמלאנו הערב")).toBeTruthy();
-    expect(screen.getByText("חזרו מחר")).toBeTruthy();
-    expect(screen.getByText("הריצו עותק משלכם, בחינם")).toBeTruthy();
-    expect(
-      screen.getByText("חדרים שכבר משחקים ממשיכים כרגיל."),
-    ).toBeTruthy();
-  });
 });

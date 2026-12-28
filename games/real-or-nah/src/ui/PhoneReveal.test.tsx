@@ -125,19 +125,6 @@ describe("PhoneReveal, sticker layering", () => {
   });
 });
 
-describe("PhoneReveal, Hebrew locale", () => {
-  it("renders the settled personal cards in Hebrew, with a plain-number rank", () => {
-    vi.useFakeTimers();
-    stubVibrate();
-    window.localStorage.setItem("opg:locale", "he");
-    setup("Phone: reveal", 21999);
-    expect(screen.getByText("השקר של Maya תפס אתכם")).toBeTruthy();
-    expect(screen.getByText("רימיתם את Sam ו-Noa!")).toBeTruthy();
-    expect(screen.getByText(/^האמת: emus$/)).toBeTruthy();
-    window.localStorage.removeItem("opg:locale");
-  });
-});
-
 describe("PhoneReveal, mounted late", () => {
   it("shows every reached card settled with no buzz", () => {
     vi.useFakeTimers();

@@ -474,22 +474,6 @@ function noTvRevealPreview(
 /** The clock stands 6s into the reveal: every mark drawn, the verdict still to land. */
 const SUSPENSE_DEADLINE = SERVER_NOW + REVEAL_MS - 6000;
 
-/** A prompt from the Hebrew packs and Hebrew names, for reading the TV right to left. */
-const HEBREW_PROMPT = "לשכוח את הסיסמה לחשבון";
-const HEBREW_PLAYERS: PlayerSummary[] = [
-  player(MAYA, "מאיה", "star", { isVip: true }),
-  player(DOV, "דב", "toast", { crowns: 2 }),
-  player(PRIYA, "פריה", "drop", { crowns: 1 }),
-  player(SAM, "סם", "cloud"),
-  player(NOA, "נועה", "cat"),
-  player(LEO, "ליאו", "mushroom"),
-];
-
-function hebrewHostPreview(label: string, base: MltHostView, deadline: number): MltPreview {
-  const view: MltHostView = { ...base, prompt: HEBREW_PROMPT };
-  return { label, surface: "host", view, room: hostRoom(view, deadline, null, HEBREW_PLAYERS) };
-}
-
 export const mostLikelyToPreviews: MltPreview[] = [
   {
     label: "Host: vote",
@@ -668,8 +652,6 @@ export const mostLikelyToPreviews: MltPreview[] = [
     stage: hostVote,
     steps: PICK_DOV,
   },
-  hebrewHostPreview("Host: vote, Hebrew prompt", hostVote, VOTE_DEADLINE),
-  hebrewHostPreview("Host: reveal picked, Hebrew prompt", hostReveal(PICKED_REVEAL), REVEAL_DEADLINE),
   {
     label: "Host: final rounds, vote",
     surface: "host",

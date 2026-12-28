@@ -9,8 +9,12 @@ import path from "node:path";
 export const KIND_BY_FOLDER = Object.freeze({
   imposter: "word-pairs",
   "real-or-nah": "facts",
+  lifeboat: "trivia",
   "most-likely-to": "superlatives",
   "doodle-bluff": "drawing-prompts",
+  "snap-back": "quips",
+  "pitch-night": "problems",
+  "stolen-words": "scraps",
 });
 
 export const ALLOWED_RATINGS = Object.freeze(["family", "teen", "adult"]);
@@ -30,12 +34,19 @@ export const LICENSES_NEEDING_ATTRIBUTION = Object.freeze([
   "CC-BY-SA-4.0",
 ]);
 
-export const ALLOWED_LANGUAGES = Object.freeze(["en", "he"]);
+export const ALLOWED_LANGUAGES = Object.freeze(["en", "it"]);
 
 export const MAX_WORD_LENGTH = 24;
 export const MAX_ANSWER_LENGTH = 40;
+export const MAX_TRIVIA_LENGTH = 110;
+export const MIN_TRIVIA_DECOYS = 3;
 export const MAX_SUPERLATIVE_LENGTH = 80;
 export const MAX_DRAWING_PROMPT_LENGTH = 60;
+export const MAX_QUIP_LENGTH = 80;
+export const MAX_PROBLEM_LENGTH = 60;
+export const MAX_GLUE_LENGTH = 12;
+export const MIN_OPENERS = 3;
+export const MIN_GLUE_WORDS = 10;
 export const MIN_HOUSE_TITLES = 4;
 
 const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -56,21 +67,16 @@ const codePoints = (text) => Array.from(text);
 
 // A copy of packages/sdk/src/text.ts: this file cannot import TypeScript, and
 // scripts/pack-rules.test.ts fails if the two ever give different answers.
-const HEBREW_POINTS = /[\u0591-\u05BD\u05BF-\u05C2\u05C4\u05C5\u05C7]/g;
-const APOSTROPHES = /['\u2018\u2019\u02BC\u05F3\u05F4`]/g;
-/** An ASCII quote between two Hebrew letters is a gershayim ("צה\"ל"), so it joins like one. */
-const GERSHAYIM_QUOTE = /(?<=[\u05D0-\u05EA])"(?=[\u05D0-\u05EA])/g;
+const APOSTROPHES = /['\u2018\u2019\u02BC`]/g;
 
-/** NFC, lowercase, drop Hebrew points and apostrophes, strip punctuation, drop a leading article, collapse whitespace. */
+/** NFC, lowercase, drop apostrophes, strip punctuation, drop a leading article, collapse whitespace. */
 export function normalizeAnswer(text) {
   if (!isText(text)) return "";
   return text
     .normalize("NFC")
     .toLowerCase()
     .trim()
-    .replace(HEBREW_POINTS, "")
     .replace(APOSTROPHES, "")
-    .replace(GERSHAYIM_QUOTE, "")
     .replace(/[^\p{L}\p{N}\s]+/gu, " ")
     .replace(/\s+/gu, " ")
     .trim()
@@ -149,8 +155,12 @@ export function validatePack(pack, opts = {}) {
 const ITEM_ERRORS_BY_KIND = Object.freeze({
   "word-pairs": wordPairErrors,
   facts: factErrors,
+  trivia: triviaErrors,
   superlatives: superlativeErrors,
   "drawing-prompts": drawingPromptErrors,
+  quips: quipErrors,
+  problems: problemErrors,
+  scraps: scrapErrors,
 });
 
 function idErrors(pack, filename) {
@@ -173,27 +183,8 @@ function kindErrors(pack, folder) {
     : [`kind "${pack.kind}" must be "${expectedKind}" in packs/${folder}/`];
 }
 
-const HEBREW = /[\u0590-\u05FF]/;
-
-/**
- * A pack's own name is shown in the pack picker, and the catalog a room sees is scoped to
- * its content language — so a Hebrew room only ever lists Hebrew packs, and their names are
- * the one part of that list a Hebrew reader cannot skip. The name belongs in the pack's own
- * language, not in English with Hebrew items behind it.
- */
-function nameLanguageErrors(pack) {
-  const hasHebrew = HEBREW.test(pack.name);
-  if (pack.language === "he" && !hasHebrew) {
-    return [`name ${JSON.stringify(pack.name)} is not written in Hebrew, but the pack is`];
-  }
-  if (pack.language === "en" && hasHebrew) {
-    return [`name ${JSON.stringify(pack.name)} is not written in English, but the pack is`];
-  }
-  return [];
-}
-
 function vocabularyErrors(pack) {
-  const errors = [...nameLanguageErrors(pack)];
+  const errors = [];
   if (!ALLOWED_RATINGS.includes(pack.rating)) {
     errors.push(
       `rating ${JSON.stringify(pack.rating)} must be one of ${ALLOWED_RATINGS.join(", ")}`,
@@ -208,6 +199,9 @@ function vocabularyErrors(pack) {
     errors.push(
       `license ${JSON.stringify(pack.license)} must be one of ${ALLOWED_LICENSES.join(", ")}`,
     );
+  }
+  if (pack.startsOff !== undefined && pack.startsOff !== true) {
+    errors.push("startsOff must be true, or left out");
   }
   errors.push(...attributionErrors(pack));
   return errors;
@@ -290,6 +284,41 @@ function factItemErrors(item, index, seenIds) {
     ...decoyErrors(item, at),
     ...sourceErrors(item.source, at),
   ];
+}
+
+// ---------- trivia (a question with one right answer among the options) ----------
+
+function triviaErrors(items) {
+  const seenIds = new Set();
+  return items.flatMap((item, index) => triviaItemErrors(item, `items[${index}]`, seenIds));
+}
+
+function triviaItemErrors(item, at, seenIds) {
+  if (!isRecord(item)) return [`${at}: item must be an object`];
+  return [
+    ...itemIdErrors(item.id, at, seenIds),
+    ...questionErrors(item.prompt, at),
+    ...answerErrors(item.answer, at),
+    ...decoyErrors(item, at),
+    ...optionErrors(item.decoys, at),
+    ...sourceErrors(item.source, at),
+  ];
+}
+
+function questionErrors(prompt, at) {
+  if (!isText(prompt) || prompt.trim() === "") return [`${at}.prompt: must be a non-empty string`];
+  const length = codePoints(prompt).length;
+  return length > MAX_TRIVIA_LENGTH ? [`${at}.prompt: is ${length} characters (max ${MAX_TRIVIA_LENGTH})`] : [];
+}
+
+/** Every option is drawn at the size of an answer, and a question needs enough of them, all different. */
+function optionErrors(decoys, at) {
+  if (!isArray(decoys)) return [];
+  const errors = decoys.flatMap((decoy, index) => answerErrors(decoy, `${at}.decoys[${index}]`));
+  if (new Set(decoys.map(normalizeAnswer)).size < Math.max(decoys.length, MIN_TRIVIA_DECOYS)) {
+    errors.push(`${at}.decoys: must be at least ${MIN_TRIVIA_DECOYS}, all different`);
+  }
+  return errors;
 }
 
 /** Shared `id` check: non-empty string, unique within the pack. */
@@ -465,7 +494,14 @@ function promptDuplicateErrors(prompt, at, seenPrompts) {
 // word for word-pairs, the normalized prompt for facts, superlatives and drawing prompts (their
 // `id` is only unique within one pack, so it can't be the identity here).
 
+const promptIdentity = (item) =>
+  isText(item.prompt) ? { key: normalizeAnswer(item.prompt), value: item.prompt, field: "prompt" } : null;
+
 const CROSS_PACK_IDENTITY = Object.freeze({
+  quips: promptIdentity,
+  problems: promptIdentity,
+  trivia: promptIdentity,
+  scraps: promptIdentity,
   "word-pairs": (item) =>
     isText(item.crew) && item.crew.trim() !== ""
       ? { key: item.crew, value: item.crew, field: "crew" }
@@ -526,6 +562,56 @@ function crossPackItemErrors(entry, item, identityOf, seen) {
   }
   return [
     `packs/${entry.folder}/${entry.filename}: ${identity.field} "${identity.value}" also appears in pack "${prior.pack}" (as "${prior.value}")`,
+  ];
+}
+
+// ---------- quips, problems and scraps ----------
+
+/** Checks a list whose items have an id, a prompt of at most `maxLength`, and whatever `extra` asks. */
+function promptItemErrors(items, maxLength, extra = () => []) {
+  const seenIds = new Set();
+  const seenPrompts = new Set();
+  return items.flatMap((item, index) => {
+    const at = `items[${index}]`;
+    if (!isRecord(item)) return [`${at}: item must be an object`];
+    return [...itemIdErrors(item.id, at, seenIds), ...plainPromptErrors(item.prompt, at, maxLength, seenPrompts), ...extra(item, at)];
+  });
+}
+
+function plainPromptErrors(prompt, at, maxLength, seenPrompts) {
+  if (!isText(prompt) || prompt.trim() === "") return [`${at}.prompt: must be a non-empty string`];
+  return [
+    ...promptWhitespaceErrors(prompt, at),
+    ...promptLengthErrors(prompt, at, maxLength),
+    ...promptPlaceholderErrors(prompt, at),
+    ...promptDuplicateErrors(prompt, at, seenPrompts),
+  ];
+}
+
+function quipErrors(items) {
+  return promptItemErrors(items, MAX_QUIP_LENGTH);
+}
+
+/** A problem is also offered to players as their own words, so it is as short as theirs. */
+function problemErrors(items) {
+  return promptItemErrors(items, MAX_PROBLEM_LENGTH);
+}
+
+function scrapErrors(items) {
+  return promptItemErrors(items, MAX_QUIP_LENGTH, (item, at) => [
+    ...textListErrors(item.openers, `${at}.openers`, MIN_OPENERS, MAX_PROBLEM_LENGTH),
+    ...textListErrors(item.glue, `${at}.glue`, MIN_GLUE_WORDS, MAX_GLUE_LENGTH),
+  ]);
+}
+
+/** A list of at least `minCount` different texts, each at most `maxLength` characters. */
+function textListErrors(list, at, minCount, maxLength) {
+  if (!isArray(list)) return [`${at}: must be an array`];
+  const bad = list.filter((text) => !isText(text) || text.trim() === "" || codePoints(text).length > maxLength);
+  return [
+    ...bad.map((text) => `${at}: ${JSON.stringify(text)} must be 1 to ${maxLength} characters`),
+    ...(new Set(list).size < list.length ? [`${at}: has the same entry twice`] : []),
+    ...(list.length < minCount ? [`${at}: must have at least ${minCount} entries (found ${list.length})`] : []),
   ];
 }
 

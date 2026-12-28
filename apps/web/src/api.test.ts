@@ -35,11 +35,11 @@ describe("createRoom", () => {
 
   it("sends a JSON body with contentLanguage when it is given explicitly", async () => {
     const mock = stubFetch(Response.json({ code: "BKTZ", hostToken: "tok" }));
-    await createRoom(true, "he");
+    await createRoom(true, "it");
     expect(mock).toHaveBeenCalledWith("/api/rooms", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sharedScreen: true, contentLanguage: "he" }),
+      body: JSON.stringify({ sharedScreen: true, contentLanguage: "it" }),
     });
   });
 

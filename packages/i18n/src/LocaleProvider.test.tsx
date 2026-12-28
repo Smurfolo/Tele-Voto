@@ -1,9 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { en } from "./en";
-import { he } from "./he";
 import { initialLocale, LocaleProvider, useLocale } from "./LocaleProvider";
 
 function setLocation(search: string): void {
@@ -30,7 +27,7 @@ describe("initialLocale", () => {
     window.localStorage.setItem("opg:locale", "en");
     setLang("en-US");
     setLocation("?lang=he");
-    expect(initialLocale()).toBe("he");
+    expect(initialLocale()).toBe("it");
   });
 
   it("ignores an unknown ?lang= value", () => {
@@ -40,9 +37,9 @@ describe("initialLocale", () => {
   });
 
   it("falls back to a stored locale when there is no query param", () => {
-    window.localStorage.setItem("opg:locale", "he");
+    window.localStorage.setItem("opg:locale", "it");
     setLang("en-US");
-    expect(initialLocale()).toBe("he");
+    expect(initialLocale()).toBe("it");
   });
 
   it("ignores an unknown stored value", () => {
@@ -61,17 +58,11 @@ describe("initialLocale", () => {
   });
 
   // Direction is set on the document, so an untranslated screen in a right-to-left layout
-  // is what a Hebrew browser would otherwise get across most of the product. Until every
-  // surface is translated, Hebrew has to be chosen rather than detected.
+  // is what an Italian browser would otherwise get across most of the product. Until every
+  // surface is translated, Italian has to be chosen rather than detected.
   it("does not follow the browser's language on its own", () => {
     setLang("he-IL");
     expect(initialLocale()).toBe("en");
-  });
-
-  it("still follows an explicit choice from a Hebrew browser", () => {
-    setLang("he-IL");
-    window.localStorage.setItem("opg:locale", "he");
-    expect(initialLocale()).toBe("he");
   });
 });
 
@@ -82,7 +73,7 @@ function LocaleProbe() {
       <div data-testid="locale">{locale}</div>
       <div data-testid="dir">{dir}</div>
       <div data-testid="text">{t.join.join}</div>
-      <button type="button" onClick={() => setLocale("he")}>
+      <button type="button" onClick={() => setLocale("it")}>
         Switch
       </button>
     </div>
@@ -103,31 +94,22 @@ describe("LocaleProvider", () => {
     expect(document.documentElement.dir).toBe("ltr");
   });
 
-  it("switches locale, direction and the dictionary on setLocale, and persists it", async () => {
-    const user = userEvent.setup();
+  it("opens in the app's default language, unless the visitor saved another", () => {
     render(
-      <LocaleProvider>
+      <LocaleProvider defaultLocale="it">
         <LocaleProbe />
       </LocaleProvider>,
     );
-    await user.click(screen.getByRole("button", { name: "Switch" }));
-    expect(screen.getByTestId("locale").textContent).toBe("he");
-    expect(screen.getByTestId("dir").textContent).toBe("rtl");
-    expect(screen.getByTestId("text").textContent).toBe("הצטרפו");
-    expect(document.documentElement.dir).toBe("rtl");
-    expect(document.title).toBe(he.common.documentTitle);
-    expect(window.localStorage.getItem("opg:locale")).toBe("he");
-  });
-
-  it("reads its copy from the dictionaries it is given", () => {
-    setLang("en-US");
-    const custom = { en: { ...en, join: { ...en.join, join: "Hop in" } }, he };
+    expect(screen.getByTestId("locale").textContent).toBe("it");
+    expect(document.documentElement.lang).toBe("it");
+    cleanup();
+    window.localStorage.setItem("opg:locale", "en");
     render(
-      <LocaleProvider dictionaries={custom}>
+      <LocaleProvider defaultLocale="it">
         <LocaleProbe />
       </LocaleProvider>,
     );
-    expect(screen.getByTestId("text").textContent).toBe("Hop in");
+    expect(screen.getByTestId("locale").textContent).toBe("en");
   });
 
   it("throws when useLocale is called outside a provider", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { directionOf, KEEPSAKE_BODY_WIDTH, KEEPSAKE_WIDTH, layoutKeepsake, wrapText } from "./keepsake-layout";
+import { KEEPSAKE_BODY_WIDTH, KEEPSAKE_WIDTH, layoutKeepsake, wrapText } from "./keepsake-layout";
 import type { KeepsakeBlock, PlacedItem, PlacedText } from "./keepsake-layout";
 
 const FONTS = { marker: "Marker", body: "Body" };
@@ -18,15 +18,6 @@ function isText(item: PlacedItem): item is PlacedText {
 const characters = (text: string) => text.length;
 
 describe("directionOf", () => {
-  it("follows the first letter, past digits and punctuation", () => {
-    expect(directionOf("3 ברווזים!", "ltr")).toBe("rtl");
-    expect(directionOf("“Maya” ודב", "rtl")).toBe("ltr");
-  });
-
-  it("falls back when there is no letter to go by", () => {
-    expect(directionOf("123!", "rtl")).toBe("rtl");
-    expect(directionOf("", "ltr")).toBe("ltr");
-  });
 });
 
 describe("wrapText", () => {
@@ -58,17 +49,8 @@ describe("layoutKeepsake", () => {
     expect(tops.every((top, i) => i === 0 || top >= (tops[i - 1] ?? 0))).toBe(true);
     const texts = items.filter(isText);
     const footer = texts[texts.length - 1];
-    expect(footer?.lines).toEqual(["Game · openpartygames.org"]);
+    expect(footer?.lines).toEqual(["Game · Tele-Voto!"]);
     expect(height).toBeGreaterThan(footer?.y ?? Infinity);
-  });
-
-  it("runs players' words in their own direction and the game's in the reader's", () => {
-    const texts = layout([
-      { kind: "title", text: "חתול" },
-      { kind: "words", text: "ברווז" },
-      { kind: "note", text: "דנה's words" },
-    ]).items.filter(isText);
-    expect(texts.map((text) => text.direction)).toEqual(["rtl", "rtl", "ltr", "ltr"]);
   });
 
   it("grows a card to hold every line of its words, inside the page's margins", () => {

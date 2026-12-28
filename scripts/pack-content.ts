@@ -14,6 +14,10 @@ import { STRESS_TEXT as imposterStress } from "../games/imposter/src/ui/preview"
 import { STRESS_TEXT as mostLikelyToStress } from "../games/most-likely-to/src/ui/preview";
 import { STRESS_TEXT as realOrNahStress } from "../games/real-or-nah/src/ui/preview";
 import { STRESS_TEXT as sketchPhoneStress } from "../games/sketch-phone/src/ui/preview";
+import { STRESS_TEXT as snapBackStress } from "../games/snap-back/src/ui/preview";
+import { STRESS_TEXT as pitchNightStress } from "../games/pitch-night/src/ui/preview";
+import { STRESS_TEXT as stolenWordsStress } from "../games/stolen-words/src/ui/preview";
+import { STRESS_TEXT as lifeboatStress } from "../games/lifeboat/src/ui/preview";
 import { KIND_BY_FOLDER } from "./pack-rules.mjs";
 
 const PACKS_DIR = fileURLToPath(new URL("../packs", import.meta.url));
@@ -27,6 +31,7 @@ interface PackItem {
   alternates?: string[];
   decoys?: string[];
   houseTitles?: string[];
+  openers?: string[];
 }
 
 interface PackFile {
@@ -106,6 +111,22 @@ const RULES = new Map<string, ContentRule>([
       // It offers the prompts as phrases to start from. The house titles are Doodle Bluff's alone.
       visibleTexts: (item) => [item.prompt],
     },
+  ],
+  [
+    "snap-back",
+    { stress: snapBackStress, face: "marker", metric: "value", visibleTexts: (item) => [item.prompt] },
+  ],
+  [
+    "pitch-night",
+    { stress: pitchNightStress, face: "body", metric: "value", visibleTexts: (item) => [item.prompt] },
+  ],
+  [
+    "lifeboat",
+    { stress: lifeboatStress, face: "body", metric: "value", visibleTexts: (item) => [item.prompt, item.answer, ...(item.decoys ?? [])] },
+  ],
+  [
+    "stolen-words",
+    { stress: stolenWordsStress, face: "marker", metric: "value", visibleTexts: (item) => [item.prompt, ...(item.openers ?? [])] },
   ],
 ]);
 

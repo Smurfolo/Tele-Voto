@@ -33,6 +33,14 @@ import {
   ronHostViewSchema,
   ronPlayerViewSchema,
 } from "@opg/game-real-or-nah/views";
+import { snapBackAwardCopy } from "@opg/game-snap-back/award-copy";
+import { snapHostViewSchema, snapPlayerViewSchema } from "@opg/game-snap-back/views";
+import { pitchNightAwardCopy } from "@opg/game-pitch-night/award-copy";
+import { pitchHostViewSchema, pitchPlayerViewSchema } from "@opg/game-pitch-night/views";
+import { lifeboatAwardCopy } from "@opg/game-lifeboat/award-copy";
+import { lifeboatHostViewSchema, lifeboatPlayerViewSchema } from "@opg/game-lifeboat/views";
+import { stolenWordsAwardCopy } from "@opg/game-stolen-words/award-copy";
+import { stolenHostViewSchema, stolenPlayerViewSchema } from "@opg/game-stolen-words/views";
 import type { Award, AvatarId } from "@opg/protocol";
 import { Icon } from "@opg/ui";
 import type { GameUi, IconName, WatchProps } from "@opg/ui";
@@ -119,6 +127,50 @@ export const LANDING_GAMES: LandingGame[] = [
     icon: "pencil",
     iconFill: "#FFA8A8",
     avatar: "star",
+  },
+  {
+    id: "snap-back",
+    name: "Snap Back",
+    blurb: "Two answers face off. The room picks the funnier one.",
+    minPlayers: 3,
+    maxPlayers: 8,
+    minutes: 10,
+    icon: "cards",
+    iconFill: "#FFBE7A",
+    avatar: "robot",
+  },
+  {
+    id: "pitch-night",
+    name: "Pitch Night",
+    blurb: "Invent a daft gadget, then sell somebody else's.",
+    minPlayers: 3,
+    maxPlayers: 8,
+    minutes: 10,
+    icon: "pencil",
+    iconFill: "#B8E6B0",
+    avatar: "mushroom",
+  },
+  {
+    id: "stolen-words",
+    name: "Stolen Words",
+    blurb: "Answer awkward questions with words stolen from your friends.",
+    minPlayers: 3,
+    maxPlayers: 8,
+    minutes: 14,
+    icon: "mask",
+    iconFill: "#CDB8FF",
+    avatar: "cloud",
+  },
+  {
+    id: "lifeboat",
+    name: "Lifeboat",
+    blurb: "A quiz on a sinking ship. Get it wrong and you swim.",
+    minPlayers: 3,
+    maxPlayers: 8,
+    minutes: 10,
+    icon: "point",
+    iconFill: "#A3CCFF",
+    avatar: "drop",
   },
 ];
 
@@ -328,6 +380,42 @@ const GAME_REGISTRY = new Map<string, RegisteredGame>([
       awardCopy: doodleBluffAwardCopy,
       hostViewSchema: doodleHostViewSchema,
       playerViewSchema: doodlePlayerViewSchema,
+    }),
+  ],
+  [
+    "snap-back",
+    registerGame({
+      loadScreens: () => import("@opg/game-snap-back/ui").then((m) => m.snapBackUi),
+      awardCopy: snapBackAwardCopy,
+      hostViewSchema: snapHostViewSchema,
+      playerViewSchema: snapPlayerViewSchema,
+    }),
+  ],
+  [
+    "pitch-night",
+    registerGame({
+      loadScreens: () => import("@opg/game-pitch-night/ui").then((m) => m.pitchNightUi),
+      awardCopy: pitchNightAwardCopy,
+      hostViewSchema: pitchHostViewSchema,
+      playerViewSchema: pitchPlayerViewSchema,
+    }),
+  ],
+  [
+    "lifeboat",
+    registerGame({
+      loadScreens: () => import("@opg/game-lifeboat/ui").then((m) => m.lifeboatUi),
+      awardCopy: lifeboatAwardCopy,
+      hostViewSchema: lifeboatHostViewSchema,
+      playerViewSchema: lifeboatPlayerViewSchema,
+    }),
+  ],
+  [
+    "stolen-words",
+    registerGame({
+      loadScreens: () => import("@opg/game-stolen-words/ui").then((m) => m.stolenWordsUi),
+      awardCopy: stolenWordsAwardCopy,
+      hostViewSchema: stolenHostViewSchema,
+      playerViewSchema: stolenPlayerViewSchema,
     }),
   ],
 ]);

@@ -1,6 +1,6 @@
 // "Lie for me" (#215): one tap in the write phase locks in an unused house decoy, for half points.
 import { describe, expect, it } from "vitest";
-import { answersMatch, createRng } from "@opg/sdk";
+import { createRng } from "@opg/sdk";
 import type { Fact, FactContent, GameContext } from "@opg/sdk";
 import type { PlayerId } from "@opg/protocol";
 import {
@@ -122,18 +122,6 @@ describe("tapping Lie for me", () => {
     expect(buildPlayerView(state, "p4").canAutoLie).toBe(false);
     expect(auto(state, "p4", ctx)).toBe(state);
   });
-
-  it("never hands out a decoy matching the truth, a typed lie or another decoy handed out", () => {
-    const items = [fact("he", "כלב", ["הכלב", "החתול", "סוס", "הסוס", "The Cow!"], ["כלבלב"])];
-    for (let seed = 1; seed <= 20; seed += 1) {
-      const ctx = makeCtx({ n: 5, items, seed });
-      let state = type(setup(ctx), "p1", "חתול", ctx);
-      state = type(state, "p2", "cow", ctx);
-      state = auto(state, "p3", ctx);
-      expect(["סוס", "הסוס"]).toContain(state.lies.p3);
-      expect(auto(state, "p4", ctx)).toBe(state);
-    }
-  });
 });
 
 describe("a typed lie that meets an auto-lie", () => {
@@ -146,14 +134,6 @@ describe("a typed lie that meets an auto-lie", () => {
     expect(next.lieErrors.p2).toBe("duplicate");
     const typed = type({ ...firstFact(ctx), lies: { p1: lieOf(state, "p1") } }, "p2", clash, ctx);
     expect(buildPlayerView(next, "p2")).toEqual(buildPlayerView(typed, "p2"));
-  });
-
-  it("is rejected across Hebrew's article, whether the first lie was typed or not", () => {
-    const ctx = makeCtx({ items: [fact("he", "כלב", ["חתול"])] });
-    const autoFirst = auto(setup(ctx), "p1", ctx);
-    const typedFirst = type(setup(ctx), "p1", "חתול", ctx);
-    expect(type(autoFirst, "p2", "החתול", ctx).lieErrors.p2).toBe("duplicate");
-    expect(type(typedFirst, "p2", "החתול", ctx).lieErrors.p2).toBe("duplicate");
   });
 
   it("leaves a decoy nobody was handed free to type", () => {
@@ -175,12 +155,6 @@ describe("the ballot", () => {
       expect(mine?.text).toBe(state.lies.p1);
       expect(mine?.isDecoy).toBeUndefined();
     }
-  });
-
-  it("does not top up with a decoy that matches a lie but for Hebrew's article", () => {
-    const ctx = makeCtx({ n: 3, items: [fact("he", "כלב", ["החתול", "סוס", "פרה"])] });
-    const state = onDeadline(type(setup(ctx), "p1", "חתול", ctx), ctx);
-    expect(ballot(state).filter((text) => answersMatch(text, "חתול"))).toEqual(["חתול"]);
   });
 
   it("does not let the author vote for it", () => {

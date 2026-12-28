@@ -10,6 +10,7 @@ import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { OWN_GROUP, pnpmCommand, signalTree } from "../../scripts/child-processes.mjs";
 
 export const ROOT_DIR = fileURLToPath(new URL("../..", import.meta.url));
 export const WORKER_DIR = path.join(ROOT_DIR, "apps", "worker");
@@ -97,7 +98,7 @@ export function runStep(
 
 /** Builds apps/web/dist, which wrangler dev serves as the production-like assets. */
 export function prepareWeb(): void {
-  runStep("pnpm", ["build"], "building the web app");
+  runStep(...pnpmCommand(["build"]), "building the web app");
 }
 
 /** Resets the local D1 and seeds the content packs the suite plays with. */
@@ -123,8 +124,7 @@ export function startServer(): ServerHandle {
   fs.mkdirSync(path.dirname(LOG_PATH), { recursive: true });
   const log = fs.openSync(LOG_PATH, "a");
   const child = spawn(
-    "pnpm",
-    [
+    ...pnpmCommand([
       "exec",
       "wrangler",
       "dev",
@@ -136,10 +136,10 @@ export function startServer(): ServerHandle {
       HOST,
       "--persist-to",
       PERSIST_DIR,
-    ],
+    ]),
     {
       cwd: WORKER_DIR,
-      detached: true,
+      detached: OWN_GROUP,
       stdio: ["ignore", log, log],
       env: {
         ...process.env,
@@ -205,15 +205,7 @@ export async function stopServer(
   pid: number,
   exit: Promise<void>,
 ): Promise<void> {
-  try {
-    process.kill(-pid, "SIGTERM");
-  } catch {
-    // Already gone.
-  }
+  signalTree(pid, "SIGTERM");
   await Promise.race([exit, sleep(STOP_GRACE_MS)]);
-  try {
-    process.kill(-pid, "SIGKILL");
-  } catch {
-    // Already gone.
-  }
+  signalTree(pid, "SIGKILL");
 }

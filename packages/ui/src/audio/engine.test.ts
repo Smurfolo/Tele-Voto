@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createSoundEngine } from "./engine";
+import { musicSampleFor } from "./manifest";
 import { recipeDurationMs, recipeFor } from "./synth";
 import { SILENT_HANDLE } from "./types";
 import { FakeAudioBackend } from "../fixtures/audio";
@@ -197,8 +198,8 @@ describe("music", () => {
     engine.unlock();
     await flush();
     expect(backend.loopSources).toHaveLength(1);
-    expect(backend.loopSources[0]?.loopStart).toBe(0);
-    expect(backend.loopSources[0]?.loopEnd).toBeCloseTo(44.91, 5);
+    expect(backend.loopSources[0]?.loopStart).toBe(musicSampleFor("lobby")?.loopStartSec);
+    expect(backend.loopSources[0]?.loopEnd).toBe(musicSampleFor("lobby")?.loopEndSec);
   });
 
   it("does nothing when the same id is already playing", async () => {
@@ -219,7 +220,7 @@ describe("music", () => {
     await flush();
     expect(backend.loopSources).toHaveLength(2);
     expect(first?.stoppedAt).not.toBeNull();
-    expect(backend.loopSources[1]?.loopEnd).toBeCloseTo(40, 5);
+    expect(backend.loopSources[1]?.loopEnd).toBe(musicSampleFor("tension")?.loopEndSec);
   });
 
   it("fades out and stops the active bed on null", async () => {

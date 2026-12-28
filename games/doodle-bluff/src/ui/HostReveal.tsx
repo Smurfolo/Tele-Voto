@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
 import type { PlayerId, PlayerSummary } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
 import { anchorAt, Avatar, Card, Icon, Marker, reached, useBeatEntries, useCue, useMoment } from "@opg/ui";
-import { format, useLocale } from "@opg/i18n";
+import { format, formatNumber, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { REVEAL_MS, type DoodleFooledTitle, type DoodleHostView } from "../state";
 import { avatarOf, nameOf } from "./common";
@@ -102,7 +102,7 @@ function LieRow({ title, players, look, t }: { title: DoodleFooledTitle; players
       <FooledAvatars ids={title.fooledIds} players={players} look={look} t={t} />
       {title.points > 0 ? (
         <Marker size={look.text} color="var(--opg-marker)">
-          <bdi dir="ltr">+{title.points.toLocaleString("en-US")}</bdi>
+          <bdi dir="ltr">+{formatNumber(title.points)}</bdi>
         </Marker>
       ) : null}
     </Card>

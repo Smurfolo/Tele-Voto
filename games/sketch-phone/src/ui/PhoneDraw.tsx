@@ -1,5 +1,5 @@
 // The draw phase: one link, one prompt. Batches new strokes into "strokes" actions and mirrors
-// the drawing to sessionStorage so a reload doesn't lose it. The cursor is where the room's own
+// the drawing to localStorage so a reload doesn't lose it. The cursor is where the room's own
 // copy ends, and the rules append a chunk only when its `from` is exactly that number — so the
 // cursor is seeded from `view.myStrokeCount`, moved on what we send, and pulled back only to the
 // room's count when it has run ahead.

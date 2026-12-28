@@ -154,16 +154,6 @@ describe("PhoneVipControls", () => {
     expect(handlers.onSetLocked).toHaveBeenCalledWith(true);
   });
 
-  it("lays the room code out left to right, so a Hebrew room does not read it backwards", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      setup({ sharedScreen: false });
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-    expect(screen.getByText("B").closest("[dir]")?.getAttribute("dir")).toBe("ltr");
-  });
-
   it("gives an odd game out the whole row and its player range", () => {
     setup({
       games: [
@@ -602,34 +592,5 @@ describe("PhoneVipControls, players who are away", () => {
     setup();
     expect(screen.queryByText("Away")).toBeNull();
     expect(screen.getByText("3–8 players · 3 here")).toBeTruthy();
-  });
-});
-
-describe("PhoneVipControls, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("renders the VIP heading and start button in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup();
-    expect(screen.getByText("אתם ה-VIP")).toBeTruthy();
-    expect(screen.getByText("בחרו משחק")).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: /התחילו את/ }),
-    ).toBeTruthy();
-  });
-
-  it("labels every switch in Hebrew, not the kit's English On/Off", () => {
-    window.history.replaceState(null, "", "/?lang=he");
-    try {
-      setup();
-      expect(screen.queryByText("On")).toBeNull();
-      expect(screen.queryByText("Off")).toBeNull();
-      expect(screen.getAllByText("פועל").length).toBeGreaterThan(0);
-      expect(screen.getAllByText("כבוי").length).toBeGreaterThan(0);
-    } finally {
-      window.history.replaceState(null, "", "/");
-    }
   });
 });

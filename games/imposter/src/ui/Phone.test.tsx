@@ -506,18 +506,6 @@ describe("reveal, last chance and result", () => {
   });
 });
 
-describe("Phone in Hebrew", () => {
-  it("renders the word card in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      renderPhone("Phone: Maya crew card", mockSend());
-      expect(screen.getByText("החזיקו כדי להציץ")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});
-
 describe("room code in the strip", () => {
   function noTvPhases(): Set<string> {
     const phases = new Set<string>();

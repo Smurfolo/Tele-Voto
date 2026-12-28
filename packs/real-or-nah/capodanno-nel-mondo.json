@@ -1,0 +1,518 @@
+{
+  "id": "capodanno-nel-mondo",
+  "name": "Capodanno nel mondo",
+  "kind": "facts",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Curiosità parafrasate da voci di Wikipedia in italiano e in inglese (CC BY-SA 4.0); ogni voce riporta il link alla sua fonte.",
+  "items": [
+    {
+      "id": "cile-valigia",
+      "prompt": "A Capodanno, i cileni che sognano di viaggiare camminano per strada con ____.",
+      "answer": "una valigia",
+      "alternates": [
+        "valigia",
+        "le valigie",
+        "una valigia in mano"
+      ],
+      "decoys": [
+        "un ombrello aperto",
+        "il passaporto in bocca",
+        "le scarpe spaiate",
+        "un mappamondo",
+        "due cappelli in testa"
+      ],
+      "source": {
+        "title": "New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+      }
+    },
+    {
+      "id": "danimarca-sedia",
+      "prompt": "Allo scoccare della mezzanotte di Capodanno, molti danesi saltano giù da ____.",
+      "answer": "una sedia",
+      "alternates": [
+        "sedia",
+        "le sedie",
+        "dalla sedia"
+      ],
+      "decoys": [
+        "un muretto",
+        "una scala",
+        "un tavolo",
+        "una bicicletta",
+        "un letto a castello"
+      ],
+      "source": {
+        "title": "New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+      }
+    },
+    {
+      "id": "filippine-pois",
+      "prompt": "Per attirare soldi nell'anno nuovo, nelle Filippine molti si vestono a ____.",
+      "answer": "pois",
+      "alternates": [
+        "puntini",
+        "pallini",
+        "con i pois",
+        "con i pallini"
+      ],
+      "decoys": [
+        "quadri",
+        "strisce",
+        "fiori",
+        "lutto",
+        "rovescio"
+      ],
+      "source": {
+        "title": "New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+      }
+    },
+    {
+      "id": "ungheria-animali",
+      "prompt": "Un tempo alcuni ungheresi credevano che a San Silvestro gli animali potessero ____.",
+      "answer": "parlare",
+      "alternates": [
+        "parlano",
+        "parlare tra loro",
+        "parlare come gli uomini"
+      ],
+      "decoys": [
+        "volare",
+        "diventare invisibili",
+        "prevedere il tempo",
+        "ballare",
+        "scegliersi il padrone"
+      ],
+      "source": {
+        "title": "New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+      }
+    },
+    {
+      "id": "salvador-fantocci",
+      "prompt": "In El Salvador, a Capodanno, si dà fuoco a migliaia di ____.",
+      "answer": "fantocci",
+      "alternates": [
+        "pupazzi",
+        "manichini",
+        "fantocci a grandezza naturale"
+      ],
+      "decoys": [
+        "calendari",
+        "vecchie scarpe",
+        "cappelli di paglia",
+        "scope",
+        "lettere d'amore"
+      ],
+      "source": {
+        "title": "New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+      }
+    },
+    {
+      "id": "montevideo-calendari",
+      "prompt": "A Montevideo, l'ultimo giorno di lavoro dell'anno, dagli uffici si lanciano fuori ____.",
+      "answer": "calendari strappati",
+      "alternates": [
+        "calendari",
+        "i calendari",
+        "agende",
+        "le agende",
+        "calendari e agende",
+        "pezzi di calendario"
+      ],
+      "decoys": [
+        "cravatte",
+        "sedie rotte",
+        "aeroplanini di carta",
+        "tazze da caffè",
+        "scarpe vecchie"
+      ],
+      "source": {
+        "title": "New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+      }
+    },
+    {
+      "id": "giappone-campana",
+      "prompt": "Per salutare l'anno vecchio, molti templi giapponesi suonano la campana ____ volte.",
+      "answer": "108",
+      "alternates": [
+        "centootto",
+        "cento otto"
+      ],
+      "decoys": [
+        "12",
+        "365",
+        "77",
+        "1.000",
+        "31"
+      ],
+      "source": {
+        "title": "Joya no Kane",
+        "url": "https://en.wikipedia.org/wiki/Joya_no_Kane"
+      }
+    },
+    {
+      "id": "samoa-giorno",
+      "prompt": "Alla fine del 2011, per cambiare fuso orario, le Samoa cancellarono dal calendario ____.",
+      "answer": "il 30 dicembre",
+      "alternates": [
+        "30 dicembre",
+        "venerdì 30 dicembre",
+        "il venerdì",
+        "un venerdì"
+      ],
+      "decoys": [
+        "il 31 dicembre",
+        "il giorno di Natale",
+        "il primo gennaio",
+        "l'Epifania",
+        "un'intera settimana"
+      ],
+      "source": {
+        "title": "Time in Samoa",
+        "url": "https://en.wikipedia.org/wiki/Time_in_Samoa"
+      }
+    },
+    {
+      "id": "germania-tigre",
+      "prompt": "Nello sketch che la TV tedesca ripete ogni San Silvestro, un maggiordomo inciampa su ____.",
+      "answer": "una testa di tigre",
+      "alternates": [
+        "tigre",
+        "una tigre",
+        "la testa della tigre",
+        "una pelle di tigre",
+        "un tappeto di tigre",
+        "la pelle di tigre"
+      ],
+      "decoys": [
+        "il gatto di casa",
+        "una bottiglia vuota",
+        "i propri lacci",
+        "il cagnolino",
+        "uno sgabello"
+      ],
+      "source": {
+        "title": "Dinner for One",
+        "url": "https://en.wikipedia.org/wiki/Dinner_for_One"
+      }
+    },
+    {
+      "id": "scozia-bruno",
+      "prompt": "In Scozia porta fortuna se il primo ospite dell'anno nuovo è un uomo alto e ____.",
+      "answer": "bruno",
+      "alternates": [
+        "moro",
+        "scuro di capelli",
+        "con i capelli scuri",
+        "castano",
+        "mora"
+      ],
+      "decoys": [
+        "calvo",
+        "con la barba",
+        "biondo",
+        "scalzo",
+        "rosso di capelli"
+      ],
+      "source": {
+        "title": "Hogmanay",
+        "url": "https://en.wikipedia.org/wiki/Hogmanay"
+      }
+    },
+    {
+      "id": "dundee-aringa",
+      "prompt": "A Dundee, in Scozia, il primo ospite dell'anno portava in dono, tutta decorata, ____.",
+      "answer": "un'aringa",
+      "alternates": [
+        "aringa",
+        "una aringa",
+        "un pesce",
+        "pesce"
+      ],
+      "decoys": [
+        "una zucca",
+        "una pigna",
+        "una cornamusa",
+        "una rapa",
+        "una candela"
+      ],
+      "source": {
+        "title": "Hogmanay",
+        "url": "https://en.wikipedia.org/wiki/Hogmanay"
+      }
+    },
+    {
+      "id": "finlandia-stagno",
+      "prompt": "A Capodanno i finlandesi leggono il futuro gettando nell'acqua fredda ____.",
+      "answer": "stagno fuso",
+      "alternates": [
+        "stagno",
+        "piombo fuso",
+        "piombo",
+        "metallo fuso",
+        "dello stagno fuso"
+      ],
+      "decoys": [
+        "un uovo crudo",
+        "chicchi di caffè",
+        "cera di candela",
+        "una moneta",
+        "la fede nuziale"
+      ],
+      "source": {
+        "title": "Molybdomancy",
+        "url": "https://en.wikipedia.org/wiki/Molybdomancy"
+      }
+    },
+    {
+      "id": "grecia-moneta",
+      "prompt": "Nel dolce greco di Capodanno si nasconde, per chi la trova, ____.",
+      "answer": "una moneta",
+      "alternates": [
+        "moneta",
+        "una monetina",
+        "monetina",
+        "un soldo"
+      ],
+      "decoys": [
+        "una mandorla",
+        "un'oliva",
+        "un anello",
+        "un biglietto",
+        "una fava"
+      ],
+      "source": {
+        "title": "Vasilopita",
+        "url": "https://en.wikipedia.org/wiki/Vasilopita"
+      }
+    },
+    {
+      "id": "mount-olive-cetriolo",
+      "prompt": "A Mount Olive, negli Stati Uniti, a Capodanno si fa scendere da un'asta ____.",
+      "answer": "un cetriolo sottaceto",
+      "alternates": [
+        "cetriolo",
+        "un cetriolo",
+        "un cetriolino",
+        "cetriolino",
+        "un cetriolo gigante"
+      ],
+      "decoys": [
+        "un'oliva gigante",
+        "un prosciutto",
+        "un orologio a cucù",
+        "una mongolfiera",
+        "un tacchino"
+      ],
+      "source": {
+        "title": "List of objects dropped on New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/List_of_objects_dropped_on_New_Year's_Eve"
+      }
+    },
+    {
+      "id": "eastport-sardina",
+      "prompt": "A Eastport, nel Maine, il nuovo anno arriva quando si cala giù la statua di ____.",
+      "answer": "una sardina",
+      "alternates": [
+        "sardina",
+        "un pesce",
+        "pesce"
+      ],
+      "decoys": [
+        "un'aragosta",
+        "un alce",
+        "un marinaio",
+        "una balena",
+        "un gabbiano"
+      ],
+      "source": {
+        "title": "List of objects dropped on New Year's Eve",
+        "url": "https://en.wikipedia.org/wiki/List_of_objects_dropped_on_New_Year's_Eve"
+      }
+    },
+    {
+      "id": "romani-gufo",
+      "prompt": "Contro i postumi della sbornia gli antichi Romani consigliavano uova crude di ____.",
+      "answer": "gufo",
+      "alternates": [
+        "civetta",
+        "di gufo",
+        "di civetta"
+      ],
+      "decoys": [
+        "struzzo",
+        "oca",
+        "serpente",
+        "quaglia",
+        "tartaruga"
+      ],
+      "source": {
+        "title": "Hangover",
+        "url": "https://en.wikipedia.org/wiki/Hangover"
+      }
+    },
+    {
+      "id": "coriandoli-zucchero",
+      "prompt": "Prima di essere di carta, i coriandoli erano semi ricoperti di ____.",
+      "answer": "zucchero",
+      "alternates": [
+        "zucchero colorato",
+        "glassa",
+        "caramello",
+        "di zucchero"
+      ],
+      "decoys": [
+        "miele",
+        "farina",
+        "gesso",
+        "oro",
+        "cioccolato"
+      ],
+      "source": {
+        "title": "Confetti",
+        "url": "https://en.wikipedia.org/wiki/Confetti"
+      }
+    },
+    {
+      "id": "uva-raccolto",
+      "prompt": "I viticoltori spagnoli lanciarono la moda dei 12 chicchi a mezzanotte perché avevano ____.",
+      "answer": "troppa uva",
+      "alternates": [
+        "uva in eccesso",
+        "troppa uva da vendere",
+        "un raccolto eccezionale",
+        "uva da smaltire",
+        "tanta uva",
+        "un raccolto abbondante"
+      ],
+      "decoys": [
+        "perso una scommessa",
+        "un re goloso",
+        "finito il vino",
+        "poco pane",
+        "paura della sfortuna"
+      ],
+      "source": {
+        "title": "Twelve Grapes",
+        "url": "https://en.wikipedia.org/wiki/Twelve_Grapes"
+      }
+    },
+    {
+      "id": "pisa-marzo",
+      "prompt": "Per l'antico calendario di Pisa, ancora festeggiato in città, l'anno comincia il ____.",
+      "answer": "25 marzo",
+      "alternates": [
+        "25/3",
+        "venticinque marzo"
+      ],
+      "decoys": [
+        "1º aprile",
+        "6 gennaio",
+        "17 giugno",
+        "1º settembre",
+        "24 dicembre"
+      ],
+      "source": {
+        "title": "Calendario pisano",
+        "url": "https://it.wikipedia.org/wiki/Calendario_pisano"
+      }
+    },
+    {
+      "id": "silvestro-drago",
+      "prompt": "La leggenda dice che papa Silvestro, il santo del 31 dicembre, legò con un filo ____.",
+      "answer": "un drago",
+      "alternates": [
+        "drago",
+        "la bocca di un drago",
+        "le fauci di un drago",
+        "il drago"
+      ],
+      "decoys": [
+        "un leone",
+        "il diavolo",
+        "un lupo",
+        "una cometa",
+        "l'imperatore"
+      ],
+      "source": {
+        "title": "Papa Silvestro I",
+        "url": "https://it.wikipedia.org/wiki/Papa_Silvestro_I"
+      }
+    },
+    {
+      "id": "cina-bambu",
+      "prompt": "Prima della polvere da sparo, in Cina si facevano i botti gettando nel fuoco ____.",
+      "answer": "canne di bambù",
+      "alternates": [
+        "bambù",
+        "il bambù",
+        "del bambù",
+        "pezzi di bambù",
+        "fusti di bambù"
+      ],
+      "decoys": [
+        "castagne",
+        "gusci di tartaruga",
+        "chicchi di riso",
+        "sale grosso",
+        "vasi di terracotta"
+      ],
+      "source": {
+        "title": "Fireworks",
+        "url": "https://en.wikipedia.org/wiki/Fireworks"
+      }
+    },
+    {
+      "id": "galles-cavallo",
+      "prompt": "Durante le feste, in Galles, si girava di casa in casa con il teschio di ____.",
+      "answer": "un cavallo",
+      "alternates": [
+        "cavallo",
+        "cavalla",
+        "una cavalla"
+      ],
+      "decoys": [
+        "una pecora",
+        "un cervo",
+        "un toro",
+        "un drago",
+        "un antenato"
+      ],
+      "source": {
+        "title": "Mari Lwyd",
+        "url": "https://en.wikipedia.org/wiki/Mari_Lwyd"
+      }
+    },
+    {
+      "id": "scheveningen-mare",
+      "prompt": "Ogni primo gennaio, sulla costa olandese di Scheveningen, una folla ____.",
+      "answer": "si tuffa in mare",
+      "alternates": [
+        "si tuffa",
+        "fa il bagno",
+        "fa il bagno in mare",
+        "si butta in mare",
+        "si tuffa nel mare gelato"
+      ],
+      "decoys": [
+        "vola con gli aquiloni",
+        "bacia un'aringa",
+        "corre all'indietro",
+        "dorme in spiaggia",
+        "pattina in costume"
+      ],
+      "source": {
+        "title": "Polar bear plunge",
+        "url": "https://en.wikipedia.org/wiki/Polar_bear_plunge"
+      }
+    }
+  ]
+}

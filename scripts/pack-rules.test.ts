@@ -22,6 +22,7 @@ interface WordPackFields {
   language: string;
   license: string;
   attribution: string;
+  startsOff?: boolean;
   items: WordPairFields[];
 }
 
@@ -213,18 +214,14 @@ describe("normalizeAnswer matches the SDK's", () => {
     "theater",
     "the an apple",
     "laser-pointer!",
-    "שָׁלוֹם",
-    "שלום",
-    "קפוצ'ינו",
-    "ג\u05F3חנון",
+    "perché no?",
+    "l'elefante",
     "Don\u2019t Stop",
     "\u2018quoted\u2019",
     "cafe\u0301",
     "caf\u00e9",
     "a\u00a0b",
-    "צה\u05F4ל",
-    'צה"ל',
-    'say "שלום" now',
+    'say "ciao" now',
     "",
   ];
 
@@ -274,6 +271,11 @@ describe("validatePack word pairs", () => {
     ).toMatch(/language/);
   });
 
+  it("takes startsOff as true or not at all", () => {
+    expect(validatePack(validWordPack({ startsOff: true }), wordOpts)).toEqual([]);
+    expect(validatePack(validWordPack({ startsOff: false }), wordOpts).join()).toMatch(/startsOff/);
+  });
+
   it("requires an attribution when the license asks for one", () => {
     // CC-BY and CC-BY-SA oblige the pack to credit whose work it is, so shipping one with no
     // credit is a license violation rather than an untidy field. Every pack in the repo has
@@ -303,26 +305,6 @@ describe("validatePack word pairs", () => {
     // inventing a rule the license does not have.
     const pack = validWordPack({ license: "CC0-1.0", attribution: "" });
     expect(validatePack(pack, wordOpts)).toEqual([]);
-  });
-
-  it("requires a pack to name itself in its own language", () => {
-    // The catalog a room sees is scoped to its content language, so a Hebrew room lists
-    // only Hebrew packs — and their names are the one part of that list it cannot skip.
-    expect(
-      validatePack(
-        validWordPack({ language: "he", name: "Israeli Snacks" }),
-        wordOpts,
-      ).join(),
-    ).toMatch(/not written in Hebrew/);
-    expect(
-      validatePack(validWordPack({ name: "אוכל ישראלי" }), wordOpts).join(),
-    ).toMatch(/not written in English/);
-    expect(
-      validatePack(
-        validWordPack({ language: "he", name: "אוכל ישראלי" }),
-        wordOpts,
-      ),
-    ).toEqual([]);
   });
 
   it("rejects empty items", () => {

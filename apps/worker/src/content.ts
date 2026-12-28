@@ -8,7 +8,11 @@ import type {
   Fact,
   GameContent,
   PackMeta,
+  Problem,
+  Quip,
+  Scrap,
   Superlative,
+  Trivia,
   WordPair,
 } from "@opg/sdk";
 
@@ -20,6 +24,8 @@ export interface PackRow {
   rating: Rating;
   language: string;
   item_count: number;
+  /** 1 for an extra, which a new room starts with turned off. */
+  starts_off: 0 | 1;
 }
 
 /** A row of `pack_items`, as selected by itemsSql. */
@@ -27,8 +33,9 @@ export interface ItemRow {
   data: string;
 }
 
+/** The packs a room starts with come first, then the extras. */
 export const PACKS_SQL =
-  "SELECT id, name, kind, rating, language, item_count FROM packs ORDER BY id";
+  "SELECT id, name, kind, rating, language, item_count, starts_off FROM packs ORDER BY starts_off, id";
 
 /** Item query for the enabled packs of one game kind, in a stable order. */
 export function itemsSql(packIds: string[]): string {
@@ -80,6 +87,7 @@ function toPackMeta(row: PackRow): PackMeta {
     rating: row.rating,
     language: row.language,
     itemCount: row.item_count,
+    ...(row.starts_off === 1 && { startsOff: true }),
   };
 }
 
@@ -87,6 +95,7 @@ function toPackMeta(row: PackRow): PackMeta {
 const CONTENT_FROM_ROWS = {
   "word-pairs": (rows) => ({ kind: "word-pairs", items: rows.map(wordPairFromRow) }),
   facts: (rows) => ({ kind: "facts", items: rows.map(factFromRow) }),
+  trivia: (rows) => ({ kind: "trivia", items: rows.map(triviaFromRow) }),
   superlatives: (rows) => ({
     kind: "superlatives",
     items: rows.map(superlativeFromRow),
@@ -95,6 +104,9 @@ const CONTENT_FROM_ROWS = {
     kind: "drawing-prompts",
     items: rows.map(drawingPromptFromRow),
   }),
+  quips: (rows) => ({ kind: "quips", items: rows.map(quipFromRow) }),
+  problems: (rows) => ({ kind: "problems", items: rows.map(quipFromRow) }),
+  scraps: (rows) => ({ kind: "scraps", items: rows.map(scrapFromRow) }),
 } satisfies { [K in ContentKind]: (rows: ItemRow[]) => ContentOf<K> };
 
 function contentFromRows(kind: ContentKind, rows: ItemRow[]): GameContent {
@@ -109,13 +121,37 @@ function wordPairFromRow(row: ItemRow): WordPair {
 
 function factFromRow(row: ItemRow): Fact {
   const item = parseItem(row.data);
-  if ("answer" in item) return item;
+  if ("alternates" in item) return item;
   throw new Error("pack item is not a fact");
+}
+
+function triviaFromRow(row: ItemRow): Trivia {
+  const item = parseItem(row.data);
+  if ("answer" in item) return item;
+  throw new Error("pack item is not a question");
+}
+
+/** True for an item that is a prompt and nothing else: a superlative, a quip or a problem. */
+function isBarePrompt(item: PackItem): item is Superlative {
+  return "prompt" in item && !("answer" in item) && !("houseTitles" in item) && !("openers" in item);
+}
+
+/** A quip or a problem: both are a prompt and nothing else. */
+function quipFromRow(row: ItemRow): Quip & Problem {
+  const item = parseItem(row.data);
+  if (isBarePrompt(item)) return item;
+  throw new Error("pack item is not a prompt");
+}
+
+function scrapFromRow(row: ItemRow): Scrap {
+  const item = parseItem(row.data);
+  if ("openers" in item) return item;
+  throw new Error("pack item is not a scrap");
 }
 
 function superlativeFromRow(row: ItemRow): Superlative {
   const item = parseItem(row.data);
-  if ("prompt" in item && !("answer" in item) && !("houseTitles" in item)) return item;
+  if (isBarePrompt(item)) return item;
   throw new Error("pack item is not a superlative");
 }
 
@@ -125,10 +161,12 @@ function drawingPromptFromRow(row: ItemRow): DrawingPrompt {
   throw new Error("pack item is not a drawing prompt");
 }
 
+type PackItem = WordPair | Fact | Superlative | DrawingPrompt | Scrap;
+
 /** Parses one pack item; malformed JSON aborts the game start (fail loudly). */
-function parseItem(data: string): WordPair | Fact | Superlative | DrawingPrompt {
+function parseItem(data: string): PackItem {
   try {
-    const item: WordPair | Fact | Superlative | DrawingPrompt = JSON.parse(data);
+    const item: PackItem = JSON.parse(data);
     return item;
   } catch {
     throw new Error("pack item is not valid JSON");

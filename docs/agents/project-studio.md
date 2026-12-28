@@ -48,7 +48,7 @@ Handoff labels say who holds an item:
 The goals that shape what the agents propose and in which order (set in `studio.yaml`, most important first). An issue or roadmap line that serves none of them needs a reason.
 
 1. A room of friends starts and finishes a game from their phones in under a minute, no app and no account, with or without a shared screen.
-2. Grow the library of games and licensed content while every screen is designed before it is built and works at phone sizes in English and Hebrew.
+2. Grow the library of games and licensed content while every screen is designed before it is built and works at phone sizes in English and Italian.
 
 ## Roadmap
 

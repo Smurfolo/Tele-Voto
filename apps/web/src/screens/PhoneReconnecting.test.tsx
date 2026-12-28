@@ -34,16 +34,6 @@ describe("PhoneReconnecting", () => {
     setup();
     expect(screen.getByText("You")).toBeTruthy();
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup({ name: "Priya" });
-    expect(screen.getByText("מתחברים מחדש…")).toBeTruthy();
-    expect(
-      screen.getByText("המקום והניקוד שלכם שמורים. רגע אחד."),
-    ).toBeTruthy();
-    expect(screen.getByText("רענון")).toBeTruthy();
-  });
 });
 
 describe("PhoneReconnectingBanner", () => {
@@ -58,17 +48,5 @@ describe("PhoneReconnectingBanner", () => {
     const live = document.querySelector("output");
     expect(live?.getAttribute("aria-live")).toBe("polite");
     expect(live?.style.pointerEvents).toBe("none");
-  });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    render(
-      <LocaleProvider>
-        <PhoneReconnectingBanner />
-      </LocaleProvider>,
-    );
-    expect(
-      screen.getByText("מתחברים מחדש… הלחיצות שלכם נשמרות."),
-    ).toBeTruthy();
   });
 });

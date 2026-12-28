@@ -373,7 +373,7 @@ class RoomImpl implements RoomCore {
   }
 
   /**
-   * The catalog restricted to the room's content language: a Hebrew room never sees an
+   * The catalog restricted to the room's content language: an Italian room never sees an
    * English pack, so it can never enable one, toggle one, or fall back to one.
    */
   private packsInLanguage(kind: ContentKind): PackMeta[] {
@@ -386,6 +386,16 @@ class RoomImpl implements RoomCore {
     return this.packsInLanguage(kind)
       .filter((p) => this.packEnabled[p.id] === true)
       .map((p) => p.id);
+  }
+
+  /** The kind of content a game deals under the options this room has now. */
+  private kindOf(def: AnyGame): ContentKind {
+    return def.contentKindFor?.(this.options) ?? def.contentKind;
+  }
+
+  private selectedKind(): ContentKind | undefined {
+    const def = this.selectedGame();
+    return def && this.kindOf(def);
   }
 
   private hasConnection(): boolean {
@@ -504,11 +514,11 @@ class RoomImpl implements RoomCore {
     return result(out);
   }
 
-  /** A pack keeps the room's explicit choice; a newly seen pack defaults on unless it is adult-only. */
+  /** A pack keeps the room's explicit choice; a newly seen pack defaults on unless it is an extra or adult-only. */
   private enabledAfterCatalogRefresh(pack: PackMeta): boolean {
     return Object.hasOwn(this.packEnabled, pack.id)
       ? this.packEnabled[pack.id] === true
-      : pack.rating !== "adult";
+      : pack.startsOff !== true && pack.rating !== "adult";
   }
 
   canReact(playerId: PlayerId): boolean {
@@ -610,7 +620,7 @@ class RoomImpl implements RoomCore {
     }
   }
 
-  beginGame(content: GameContent, now: number, startId: number): HandleResult {
+  beginGame(content: GameContent, now: number, startId: number, playedIds?: readonly string[]): HandleResult {
     const out = newOut();
     const pending = this.startingPending();
     if (!pending || pendingStartId(pending) !== startId) return result(out);
@@ -627,7 +637,7 @@ class RoomImpl implements RoomCore {
       this.abortStartNow(out, problem);
       return result(out);
     }
-    const { state, content: dealt } = this.deal(def, content, playerIds, now);
+    const { state, content: dealt } = this.dealAfter(playedIds, () => this.deal(def, content, playerIds, now), content.kind, out);
     const deadline = def.nextDeadline(state);
     this.game = {
       gameId: def.id,
@@ -647,6 +657,18 @@ class RoomImpl implements RoomCore {
   }
 
   /** Sets a game up on content the room has not played yet, and remembers what it dealt. */
+  /**
+   * Deals by what every room played, when the adapter keeps it, instead of by what this one
+   * remembers, and says what has been played since.
+   */
+  private dealAfter<Dealt>(playedIds: readonly string[] | undefined, deal: () => Dealt, kind: GameContent["kind"], out: Out): Dealt {
+    if (playedIds === undefined) return deal();
+    this.usedItemIds[kind] = [...playedIds];
+    const dealt = deal();
+    out.effects.push({ type: "content-played", kind, itemIds: this.usedItemIds[kind] ?? [] });
+    return dealt;
+  }
+
   private deal(def: AnyGame, loaded: GameContent, playerIds: PlayerId[], now: number) {
     const used = this.usedItemIds[loaded.kind] ?? [];
     const needed = this.itemsNeeded(def, playerIds.length);
@@ -655,7 +677,7 @@ class RoomImpl implements RoomCore {
     const dealtIds = def.usedContentIds?.(state) ?? [];
     // Nothing dealt (a game with no hook, or one that found too little content) teaches nothing.
     if (dealtIds.length > 0) {
-      this.usedItemIds[loaded.kind] = usedAfterDeal(used, dealtIds, recycled);
+      this.usedItemIds[loaded.kind] = usedAfterDeal(used, dealtIds, recycled ? loaded : null);
     }
     return { state, content };
   }
@@ -672,7 +694,7 @@ class RoomImpl implements RoomCore {
   private beginProblem(def: AnyGame, content: GameContent, playerIds: PlayerId[]): StartNotice | null {
     if (playerIds.length < def.minPlayers) return SHORT_OF_PLAYERS;
     if (playerIds.length > def.maxPlayers) return TOO_MANY_PLAYERS;
-    if (content.kind !== def.contentKind || content.items.length === 0) return START_FAILED;
+    if (content.kind !== this.kindOf(def) || content.items.length === 0) return START_FAILED;
     const fewest = def.requiresAllItems === true ? this.itemsNeeded(def, playerIds.length) : 1;
     return content.items.length < fewest ? SHORT_OF_PROMPTS : null;
   }
@@ -691,7 +713,7 @@ class RoomImpl implements RoomCore {
     const pending = this.startingPending();
     if (!pending) return result(out);
     const def = this.gameDef(pending.gameId);
-    const packIds = def ? this.enabledPackIds(def.contentKind) : [];
+    const packIds = def ? this.enabledPackIds(this.kindOf(def)) : [];
     // Never restart a doomed load: one already out of time, or one whose game or packs
     // are not in this build's catalog any more.
     if (this.startExpired(now) || !def || packIds.length === 0) {
@@ -700,7 +722,7 @@ class RoomImpl implements RoomCore {
     }
     out.effects.push({
       type: "load-content",
-      kind: def.contentKind,
+      kind: this.kindOf(def),
       packIds,
       startId: pendingStartId(pending),
     });
@@ -1170,13 +1192,13 @@ class RoomImpl implements RoomCore {
   /**
    * Asked of the language-filtered catalog, not the whole one. Every other path — the lobby
    * view, the pack list, the content a start actually loads — goes through `packsInLanguage`,
-   * so checking only `kind` here let a VIP in a Hebrew room enable an English pack's id by
+   * so checking only `kind` here let a VIP in an Italian room enable an English pack's id by
    * sending it directly. Nothing downstream ever showed or loaded it, which is exactly what
    * makes it worth closing now: the flag sat in `packEnabled` as a fact about the room that no
    * other code agreed with, waiting for the first path that read it without filtering.
    */
   private packFitsSelectedGame(packId: string): boolean {
-    const kind = this.selectedGame()?.contentKind;
+    const kind = this.selectedKind();
     if (kind === undefined) return false;
     return this.packsInLanguage(kind).some((p) => p.id === packId);
   }
@@ -1232,9 +1254,10 @@ class RoomImpl implements RoomCore {
       this.fail(out, "invalid-action", "That is not available right now.");
       return;
     }
-    const { length = this.options.length, pace = this.options.pace } = message;
-    if (length !== this.options.length || pace !== this.options.pace) {
-      this.options = { length, pace };
+    const { t: _, ...changed } = message;
+    const next = { ...this.options, ...changed };
+    if (JSON.stringify(next) !== JSON.stringify(this.options)) {
+      this.options = next;
       out.changed = true;
     }
     // The picker is where the shared screen shows what this changes, as for a game or a pack.
@@ -1322,7 +1345,7 @@ class RoomImpl implements RoomCore {
    * room's language" (the VIP has nothing to turn on) from "the VIP turned every pack off".
    */
   private failToStart(def: AnyGame, out: Out): void {
-    if (this.packsInLanguage(def.contentKind).length === 0) {
+    if (this.packsInLanguage(this.kindOf(def)).length === 0) {
       this.fail(out, "no-language-packs", `${def.name} plays in a different language than this room.`);
       return;
     }
@@ -1381,7 +1404,7 @@ class RoomImpl implements RoomCore {
     }
     if (!this.requireStartableMode(def, out)) return;
     if (!this.requireRoster(def, now, out)) return;
-    const packIds = this.enabledPackIds(def.contentKind);
+    const packIds = this.enabledPackIds(this.kindOf(def));
     if (packIds.length === 0) {
       this.failToStart(def, out);
       return;
@@ -1400,7 +1423,7 @@ class RoomImpl implements RoomCore {
       startedAt: now,
       startId,
     };
-    out.effects.push({ type: "load-content", kind: def.contentKind, packIds, startId });
+    out.effects.push({ type: "load-content", kind: this.kindOf(def), packIds, startId });
     out.changed = true;
   }
 
@@ -1642,7 +1665,8 @@ class RoomImpl implements RoomCore {
         maxPlayers: g.maxPlayers,
         ...this.lengthOf(g, now),
         noTv: g.noTv === true,
-        hasContentInLanguage: this.packsInLanguage(g.contentKind).length > 0,
+        ...(g.contentKindFor !== undefined && { hasTopics: true as const }),
+        hasContentInLanguage: this.packsInLanguage(this.kindOf(g)).length > 0,
       })),
       selectedGameId: this.selectedGameId,
       packs: this.packSummaries(),
@@ -1678,7 +1702,7 @@ class RoomImpl implements RoomCore {
   }
 
   private packSummaries(): PackSummary[] {
-    const kind = this.selectedGame()?.contentKind;
+    const kind = this.selectedKind();
     if (kind === undefined) return [];
     return this.packsInLanguage(kind)
       .map((p) => ({

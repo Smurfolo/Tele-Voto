@@ -145,14 +145,3 @@ describe("PhoneReveal, no-TV mode", () => {
     expect(screen.getByText("a dog on a scooter")).toBeTruthy();
   });
 });
-
-describe("PhoneReveal in Hebrew", () => {
-  it("shows the personal card's Hebrew copy", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    vi.useFakeTimers();
-    const { advanceTo } = setup(playerView(), null, 0);
-    advanceTo(7500);
-    expect(screen.getByText("מצאתם את זה!")).toBeTruthy();
-    expect(screen.getByText("סה\"כ 1,000")).toBeTruthy();
-  });
-});

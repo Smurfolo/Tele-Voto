@@ -341,7 +341,7 @@ export function Icon({
   const spec: IconSpec = ICONS[name];
   return (
     <svg
-      // Lets styles.css mirror reading-order arrows under [dir="rtl"] without a useLocale()
+      // Lets a stylesheet single an icon out without a useLocale()
       // call here — an icon must render fine outside a LocaleProvider.
       data-icon={name}
       width={size}

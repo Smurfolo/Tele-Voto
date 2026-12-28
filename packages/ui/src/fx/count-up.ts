@@ -1,4 +1,5 @@
 // Pure math for score count-ups: no DOM, no React, safe to unit test directly.
+import { formatNumber } from "@opg/i18n";
 
 /** Cubic ease-out: fast start, gentle landing. */
 export function easeOutCubic(t: number): number {
@@ -14,5 +15,5 @@ export function countAt(from: number, to: number, t: number): number {
 
 /** Formats a point value with thousands separators, e.g. 1500 -> "1,500". */
 export function formatPoints(value: number): string {
-  return value.toLocaleString("en-US");
+  return formatNumber(value);
 }

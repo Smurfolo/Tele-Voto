@@ -132,25 +132,3 @@ describe("VipGameBar", () => {
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
 });
-
-describe("VipGameBar, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("renders the VIP controls in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderLocalized(
-      <VipGameBar
-        settledBy={CLUES}
-        onSkip={vi.fn<() => void>()}
-        onEnd={vi.fn<() => void>()}
-      />,
-    );
-    expect(screen.getByText("אתם ה-VIP")).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: "דלגו על החלק הזה" }),
-    ).toBeTruthy();
-    expect(screen.getByRole("button", { name: "סיימו משחק" })).toBeTruthy();
-  });
-});

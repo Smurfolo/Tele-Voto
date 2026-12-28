@@ -1,0 +1,597 @@
+{
+  "id": "vita-da-italiani",
+  "name": "Vita da italiani",
+  "kind": "drawing-prompts",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "una-nonna-che-lancia-le-polpette",
+      "prompt": "una nonna che lancia le polpette",
+      "houseTitles": [
+        "una nonna che gioca a bocce in cucina",
+        "una nonna che fa la giocoliera",
+        "una signora che difende il sugo",
+        "una cuoca che bombarda i nipoti",
+        "una nonna che perde le perle"
+      ]
+    },
+    {
+      "id": "un-gatto-che-dorme-sulle-lasagne",
+      "prompt": "un gatto che dorme sulle lasagne",
+      "houseTitles": [
+        "un gatto che si è mangiato la cena",
+        "un gatto che fa il bagno nel sugo",
+        "un gatto sopra un materasso a strati",
+        "un gatto che aspetta il forno",
+        "un cane nascosto nella parmigiana"
+      ]
+    },
+    {
+      "id": "un-ombrellone-che-vola-via-dal-mare",
+      "prompt": "un ombrellone che vola via dal mare",
+      "houseTitles": [
+        "un ombrellone inseguito dal bagnino",
+        "un fungo gigante che scappa col vento",
+        "un paracadute atterrato in spiaggia",
+        "un ombrellone rapito dai gabbiani",
+        "una medusa che vola sul mare"
+      ]
+    },
+    {
+      "id": "una-moka-che-esplode-in-cucina",
+      "prompt": "una moka che esplode in cucina",
+      "houseTitles": [
+        "una moka che parte per lo spazio",
+        "una caffettiera che fa il vulcano",
+        "una moka che starnutisce",
+        "una teiera arrabbiata con il soffitto",
+        "una moka che dipinge le pareti"
+      ]
+    },
+    {
+      "id": "un-auto-con-mezza-casa-sul-tetto",
+      "prompt": "un'auto con mezza casa sul tetto",
+      "houseTitles": [
+        "un'auto schiacciata dai regali",
+        "una famiglia che trasloca il divano",
+        "un'auto che traina una montagna",
+        "un'auto con un cappello enorme",
+        "una torre di valigie con le ruote"
+      ]
+    },
+    {
+      "id": "due-vicini-che-litigano-dai-balconi",
+      "prompt": "due vicini che litigano dai balconi",
+      "houseTitles": [
+        "due vicini che cantano l'opera",
+        "due signore che si scambiano ricette",
+        "due vicini che giocano a tennis",
+        "due attori che provano una scena",
+        "due vicini che tirano lo stesso filo"
+      ]
+    },
+    {
+      "id": "un-piccione-che-ruba-un-cornetto",
+      "prompt": "un piccione che ruba un cornetto",
+      "houseTitles": [
+        "un piccione che mangia la luna",
+        "un gabbiano con i baffi enormi",
+        "un piccione che porta la colazione",
+        "una gallina che fa il barista",
+        "un piccione che trova una banana"
+      ]
+    },
+    {
+      "id": "un-nonno-che-controlla-un-cantiere",
+      "prompt": "un nonno che controlla un cantiere",
+      "houseTitles": [
+        "un nonno che ha perso le chiavi nel buco",
+        "un nonno che guida una ruspa",
+        "un signore che cerca un tesoro",
+        "un nonno che sgrida un operaio",
+        "un archeologo che trova un tubo"
+      ]
+    },
+    {
+      "id": "una-fila-che-esce-dalle-poste",
+      "prompt": "una fila che esce dalle poste",
+      "houseTitles": [
+        "una fila per un gelato gratis",
+        "una fila di pinguini in città",
+        "un serpente fatto di persone",
+        "una fila che non finisce mai",
+        "un trenino che balla per strada"
+      ]
+    },
+    {
+      "id": "una-zia-che-canta-nel-mestolo",
+      "prompt": "una zia che canta nel mestolo",
+      "houseTitles": [
+        "una zia che assaggia la zuppa",
+        "una cuoca che si pettina con un mestolo",
+        "una zia che parla con il cucchiaio",
+        "una strega che prova la pozione",
+        "una zia che lecca un gelato enorme"
+      ]
+    },
+    {
+      "id": "una-pizza-attaccata-al-soffitto",
+      "prompt": "una pizza attaccata al soffitto",
+      "houseTitles": [
+        "una pizza che fa il lampadario",
+        "una pizza lanciata troppo in alto",
+        "un disco volante al salame",
+        "una pizza che gocciola sul tavolo",
+        "un sole che entra in cucina"
+      ]
+    },
+    {
+      "id": "una-zanzara-che-sveglia-una-famiglia",
+      "prompt": "una zanzara che sveglia una famiglia",
+      "houseTitles": [
+        "una zanzara che racconta una favola",
+        "un drago sopra il lettone",
+        "una famiglia che dorme con un uccello",
+        "una zanzara che canta la ninnananna",
+        "una mosca inseguita da quattro ciabatte"
+      ]
+    },
+    {
+      "id": "un-cane-che-aspetta-sotto-il-tavolo",
+      "prompt": "un cane che aspetta sotto il tavolo",
+      "houseTitles": [
+        "un cane che annoda i lacci",
+        "un cane che ha paura dei parenti",
+        "un cane che si nasconde dal bagno",
+        "una volpe invitata a pranzo",
+        "un cane che ruba una ciabatta"
+      ]
+    },
+    {
+      "id": "un-papa-sepolto-nella-sabbia",
+      "prompt": "un papà sepolto nella sabbia",
+      "houseTitles": [
+        "un papà travestito da montagna",
+        "una tartaruga con la faccia da signore",
+        "un papà che dorme sotto una coperta",
+        "una testa trovata in spiaggia",
+        "un papà che fa il castello di sabbia"
+      ]
+    },
+    {
+      "id": "un-carrello-della-spesa-che-scappa",
+      "prompt": "un carrello della spesa che scappa",
+      "houseTitles": [
+        "un carrello che partecipa a un rally",
+        "una signora trascinata dal carrello",
+        "un carrello che semina le arance",
+        "un passeggino pieno di verdure",
+        "un carrello che scende con gli sci"
+      ]
+    },
+    {
+      "id": "un-pallone-sul-balcone-della-vicina",
+      "prompt": "un pallone sul balcone della vicina",
+      "houseTitles": [
+        "un pallone nella minestra della vicina",
+        "una vicina che gioca in porta",
+        "un pallone nascosto tra i gerani",
+        "una luna caduta sul terrazzo",
+        "una vicina che para un rigore"
+      ]
+    },
+    {
+      "id": "una-torre-di-piatti-sporchi",
+      "prompt": "una torre di piatti sporchi",
+      "houseTitles": [
+        "una torre di Pisa in cucina",
+        "una pila di piatti che tocca il cielo",
+        "un cuoco nascosto dai cappelli",
+        "una montagna di frittelle",
+        "un lavandino che chiede aiuto"
+      ]
+    },
+    {
+      "id": "un-calzino-che-cade-su-un-passante",
+      "prompt": "un calzino che cade su un passante",
+      "houseTitles": [
+        "un signore con un cappello strano",
+        "un uccello che atterra su un signore",
+        "un serpente che scende dal balcone",
+        "un signore colpito da una banana",
+        "un calzino che cerca il suo gemello"
+      ]
+    },
+    {
+      "id": "un-gelato-che-cola-fino-al-gomito",
+      "prompt": "un gelato che cola fino al gomito",
+      "houseTitles": [
+        "un gelato che perde la testa",
+        "una torcia che si scioglie",
+        "un bambino con un guanto di panna",
+        "un gelato che piange al sole",
+        "un braccio ingessato al cioccolato"
+      ]
+    },
+    {
+      "id": "un-nonno-che-russa-sotto-il-giornale",
+      "prompt": "un nonno che russa sotto il giornale",
+      "houseTitles": [
+        "un nonno che si crede una tenda",
+        "un nonno con un tetto in faccia",
+        "un signore che legge troppo da vicino",
+        "un nonno che gioca a nascondino",
+        "una farfalla posata su un nonno"
+      ]
+    },
+    {
+      "id": "una-vespa-che-rovina-il-picnic",
+      "prompt": "una vespa che rovina il picnic",
+      "houseTitles": [
+        "una vespa che mangia il panino",
+        "un'ape che ha invitato gli amici",
+        "una famiglia che balla sull'erba",
+        "una vespa che ruba l'anguria",
+        "un elicottero sopra la tovaglia"
+      ]
+    },
+    {
+      "id": "un-autobus-pieno-fino-a-scoppiare",
+      "prompt": "un autobus pieno fino a scoppiare",
+      "houseTitles": [
+        "un autobus con troppe braccia",
+        "una scatola di sardine con le ruote",
+        "un autobus pieno di polpi",
+        "un millepiedi vestito da autobus",
+        "una gita scolastica finita male"
+      ]
+    },
+    {
+      "id": "una-signora-che-salta-sulla-valigia",
+      "prompt": "una signora che salta sulla valigia",
+      "houseTitles": [
+        "una signora che fa surf sulla valigia",
+        "una signora su un panino gigante",
+        "una ballerina che schiaccia un baule",
+        "una signora che doma un coccodrillo",
+        "una signora che prova il trampolino"
+      ]
+    },
+    {
+      "id": "un-auto-parcheggiata-in-poco-spazio",
+      "prompt": "un'auto parcheggiata in poco spazio",
+      "houseTitles": [
+        "un'auto schiacciata come un panino",
+        "un'auto minuscola tra due giganti",
+        "tre auto che si danno un bacio",
+        "un'auto che ha paura delle altre",
+        "un'auto che spinge le vicine"
+      ]
+    },
+    {
+      "id": "una-zia-che-pizzica-le-guance-al-nipote",
+      "prompt": "una zia che pizzica le guance al nipote",
+      "houseTitles": [
+        "una zia che impasta una faccia",
+        "un bambino che perde un dente",
+        "una zia che toglie una maschera",
+        "una zia che gonfia un palloncino",
+        "un dentista senza strumenti"
+      ]
+    },
+    {
+      "id": "un-bambino-con-uno-spaghetto-infinito",
+      "prompt": "un bambino con uno spaghetto infinito",
+      "houseTitles": [
+        "un bambino con la barba lunghissima",
+        "un bambino con un gomitolo in bocca",
+        "un bambino che suona una corda",
+        "un pescatore seduto a tavola",
+        "un bambino che sputa un serpente"
+      ]
+    },
+    {
+      "id": "un-gatto-in-cima-all-albero-di-natale",
+      "prompt": "un gatto in cima all'albero di Natale",
+      "houseTitles": [
+        "un gatto che si crede una stella",
+        "un gatto che ruba le palline",
+        "un gufo su un abete decorato",
+        "un gatto che accende le lucine",
+        "una tigre nella foresta di Natale"
+      ]
+    },
+    {
+      "id": "un-nonno-che-gioca-a-carte-con-il-cane",
+      "prompt": "un nonno che gioca a carte con il cane",
+      "houseTitles": [
+        "un nonno che perde contro il cane",
+        "un nonno che legge la mano al cane",
+        "un mago che fa un trucco a un cane",
+        "un nonno che offre un biscotto",
+        "un cane che vende francobolli"
+      ]
+    },
+    {
+      "id": "una-partita-di-calcetto-nel-fango",
+      "prompt": "una partita di calcetto nel fango",
+      "houseTitles": [
+        "una partita di calcio tra ippopotami",
+        "una squadra che cerca le scarpe",
+        "una partita con il pallone di cioccolato",
+        "una lotta per un'anguria",
+        "una squadra che nuota verso la porta"
+      ]
+    },
+    {
+      "id": "un-materassino-portato-via-dal-mare",
+      "prompt": "un materassino portato via dal mare",
+      "houseTitles": [
+        "un materasso che va in crociera",
+        "un signore che dorme sull'isola",
+        "un surfista molto pigro",
+        "un coccodrillo con un signore sopra",
+        "un naufrago che prende il sole"
+      ]
+    },
+    {
+      "id": "un-pandoro-sotto-lo-zucchero-a-velo",
+      "prompt": "un pandoro sotto lo zucchero a velo",
+      "houseTitles": [
+        "un vulcano spento in inverno",
+        "un albero di Natale senza rami",
+        "una stella caduta nella farina",
+        "un cappello sotto la bufera",
+        "una montagna con il cappello di neve"
+      ]
+    },
+    {
+      "id": "due-cugini-che-si-contendono-la-pizza",
+      "prompt": "due cugini che si contendono la pizza",
+      "houseTitles": [
+        "due cugini che tirano un aquilone",
+        "due topi con lo stesso formaggio",
+        "due pirati con mezza mappa",
+        "due cugini che piegano una bandiera",
+        "due cugini che aprono un ombrello"
+      ]
+    },
+    {
+      "id": "un-termosifone-coperto-di-calzini",
+      "prompt": "un termosifone coperto di calzini",
+      "houseTitles": [
+        "un termosifone che va in montagna",
+        "un camino di Natale in salotto",
+        "un termosifone con troppi piedi",
+        "una fisarmonica con le orecchie",
+        "un cancello pieno di pipistrelli"
+      ]
+    },
+    {
+      "id": "un-cane-sommerso-dai-coriandoli",
+      "prompt": "un cane sommerso dai coriandoli",
+      "houseTitles": [
+        "un cane che ha distrutto un cuscino",
+        "un dalmata che perde le macchie",
+        "un cane sotto una nevicata colorata",
+        "un cane che scava tra le caramelle",
+        "un cane al suo compleanno"
+      ]
+    },
+    {
+      "id": "un-signore-che-rincorre-l-autobus",
+      "prompt": "un signore che rincorre l'autobus",
+      "houseTitles": [
+        "un signore che si allena di notte",
+        "un signore che spinge l'autobus",
+        "un autista che ha perso il lavoro",
+        "un sonnambulo in mezzo alla strada",
+        "un maratoneta che sfida il pullman"
+      ]
+    },
+    {
+      "id": "una-nonna-che-misura-la-pasta-a-occhio",
+      "prompt": "una nonna che misura la pasta a occhio",
+      "houseTitles": [
+        "una maga in cucina",
+        "una nonna che pesca spaghetti",
+        "una signora con la bilancia rotta",
+        "una cuoca ipnotizzata"
+      ]
+    },
+    {
+      "id": "un-turista-che-taglia-gli-spaghetti",
+      "prompt": "un turista che taglia gli spaghetti",
+      "houseTitles": [
+        "un parrucchiere goloso",
+        "un delitto in cucina",
+        "un cameriere che sviene",
+        "un sarto al ristorante"
+      ]
+    },
+    {
+      "id": "un-cane-che-guida-l-ape-car",
+      "prompt": "un cane che guida l'ape car",
+      "houseTitles": [
+        "un gatto al volante",
+        "un postino peloso",
+        "una mucca in motorino",
+        "un cane che consegna meloni"
+      ]
+    },
+    {
+      "id": "una-mamma-che-telefona-per-la-decima-volta",
+      "prompt": "una mamma che telefona per la decima volta",
+      "houseTitles": [
+        "una centralinista stanca",
+        "una mamma con otto orecchie",
+        "un telefono che piange",
+        "una zia che ordina la pizza"
+      ]
+    },
+    {
+      "id": "un-condominio-che-discute-per-un-vaso",
+      "prompt": "un condominio che discute per un vaso",
+      "houseTitles": [
+        "una riunione di fiorai",
+        "un vaso in tribunale",
+        "una festa sulle scale",
+        "un cactus contro tutti"
+      ]
+    },
+    {
+      "id": "un-barista-che-disegna-sul-cappuccino",
+      "prompt": "un barista che disegna sul cappuccino",
+      "houseTitles": [
+        "un pittore con la schiuma",
+        "un caffè con i baffi",
+        "un barista che cerca un anello",
+        "una tazza molto artistica"
+      ]
+    },
+    {
+      "id": "un-nipote-sepolto-dai-maglioni",
+      "prompt": "un nipote sepolto dai maglioni",
+      "houseTitles": [
+        "una pecora in salotto",
+        "un armadio esploso",
+        "un bambino di lana",
+        "una montagna con i piedi"
+      ]
+    },
+    {
+      "id": "un-autovelox-nascosto-in-un-cespuglio",
+      "prompt": "un autovelox nascosto in un cespuglio",
+      "houseTitles": [
+        "un cespuglio fotografo",
+        "un robot timido",
+        "un vigile in letargo",
+        "un gufo di metallo"
+      ]
+    },
+    {
+      "id": "un-signore-che-dorme-in-spiaggia-rosso",
+      "prompt": "un signore che dorme in spiaggia, rosso",
+      "houseTitles": [
+        "un'aragosta in vacanza",
+        "un pomodoro sulla sabbia",
+        "un peperone con gli occhiali",
+        "un granchio gigante"
+      ]
+    },
+    {
+      "id": "una-caccia-al-parcheggio",
+      "prompt": "una caccia al parcheggio",
+      "houseTitles": [
+        "un labirinto di auto",
+        "una giostra senza cavalli",
+        "una gara di lumache",
+        "un'auto che gira in tondo"
+      ]
+    },
+    {
+      "id": "una-nonna-su-un-motorino",
+      "prompt": "una nonna su un motorino",
+      "houseTitles": [
+        "una pilota di corse",
+        "una consegna di lasagne",
+        "una signora in fuga",
+        "una nonna in ritardo a messa"
+      ]
+    },
+    {
+      "id": "un-piatto-di-pasta-alto-due-metri",
+      "prompt": "un piatto di pasta alto due metri",
+      "houseTitles": [
+        "una montagna di corda",
+        "una parrucca bionda",
+        "una torre pendente",
+        "un nido gigantesco"
+      ]
+    },
+    {
+      "id": "un-gatto-seduto-sul-cruciverba",
+      "prompt": "un gatto seduto sul cruciverba",
+      "houseTitles": [
+        "un gatto che bara",
+        "un quaderno peloso",
+        "un gatto professore",
+        "un giornale con la coda"
+      ]
+    },
+    {
+      "id": "una-sedia-messa-per-tenere-il-posto",
+      "prompt": "una sedia messa per tenere il posto",
+      "houseTitles": [
+        "una sedia abbandonata",
+        "un trono in strada",
+        "un'auto a quattro gambe",
+        "un ospite invisibile"
+      ]
+    },
+    {
+      "id": "un-telecomando-perso-nel-divano",
+      "prompt": "un telecomando perso nel divano",
+      "houseTitles": [
+        "un divano affamato",
+        "un pesce tra i cuscini",
+        "un tesoro in salotto",
+        "una famiglia di archeologi"
+      ]
+    },
+    {
+      "id": "un-bidello-che-insegue-un-pallone",
+      "prompt": "un bidello che insegue un pallone",
+      "houseTitles": [
+        "un portiere in pensione",
+        "una scopa in campo",
+        "un maestro di calcio",
+        "un pallone in castigo"
+      ]
+    },
+    {
+      "id": "una-valigia-chiusa-con-il-nastro-adesivo",
+      "prompt": "una valigia chiusa con il nastro adesivo",
+      "houseTitles": [
+        "una mummia rettangolare",
+        "un pacco sospetto",
+        "un regalo per un elefante",
+        "una valigia al pronto soccorso"
+      ]
+    },
+    {
+      "id": "un-papa-che-monta-una-tenda-al-contrario",
+      "prompt": "un papà che monta una tenda al contrario",
+      "houseTitles": [
+        "un aquilone in campeggio",
+        "un papà nel paracadute",
+        "un pipistrello di stoffa",
+        "un fantasma con i paletti"
+      ]
+    },
+    {
+      "id": "una-processione-di-formiche-verso-il-dolce",
+      "prompt": "una processione di formiche verso il dolce",
+      "houseTitles": [
+        "una fila alle poste",
+        "un trasloco di zucchero",
+        "un rosario che cammina",
+        "una torta con le gambe"
+      ]
+    },
+    {
+      "id": "due-suocere-con-lo-stesso-vestito",
+      "prompt": "due suocere con lo stesso vestito",
+      "houseTitles": [
+        "una signora allo specchio",
+        "due tende che litigano",
+        "due gemelle arrabbiate",
+        "una sfilata finita male"
+      ]
+    }
+  ]
+}

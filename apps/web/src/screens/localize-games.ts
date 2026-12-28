@@ -4,8 +4,8 @@ import type { GameSummary } from "@opg/protocol";
 
 /**
  * The room view with each game's name and blurb in the viewer's UI language. The Worker sends
- * English for both, so without this a Hebrew picker, lobby and "starting" screen call a game
- * "Imposter" and then the game itself opens as "מתחזה".
+ * English for both, so without this an Italian picker, lobby and "starting" screen call a game
+ * "Imposter" and then the game itself opens as something else.
  */
 export function withLocalizedGames<V extends { games: GameSummary[] }>(t: Dictionary, view: V): V {
   return {

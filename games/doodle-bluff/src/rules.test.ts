@@ -83,12 +83,6 @@ describe("normalizeTitle and cleanTitle", () => {
     expect(normalizeTitle("a   Cat   Riding   a Skateboard")).toBe("cat riding a skateboard");
   });
 
-  it("reads a Hebrew title the same with or without niqqud", () => {
-    expect(normalizeTitle("שָׁלוֹם")).toBe(normalizeTitle("שלום"));
-    expect(titleErrorOf("שלום", {}, "p1", "שָׁלוֹם")).toBe("truth");
-    expect(titleErrorOf("x", { p2: "גירפה" }, "p1", "גִּירָפָה")).toBe("duplicate");
-  });
-
   it("joins a word at an apostrophe and composes a decomposed accent", () => {
     expect(normalizeTitle("don't stop")).toBe(normalizeTitle("dont stop"));
     expect(normalizeTitle("it\u2019s")).toBe("its");
@@ -114,11 +108,6 @@ describe("titleErrorOf", () => {
 
   it("rejects a title that normalizes to the truth", () => {
     expect(titleErrorOf(prompt, {}, "p1", "A Cat Riding A Skateboard")).toBe("truth");
-  });
-
-  it("rejects the Hebrew prompt with the article ה in front as the truth (#195)", () => {
-    expect(titleErrorOf("דוד שמש על הגג", {}, "p1", "הדוד שמש על הגג")).toBe("truth");
-    expect(titleErrorOf("הר געש", {}, "p1", "הר געש פעיל")).toBeNull();
   });
 
   it("accepts different emoji-only titles because they normalize to empty", () => {
@@ -147,19 +136,6 @@ describe("titleErrorOf", () => {
     expect(titleErrorOf(prompt, { p2: "an old-school bus" }, "p1", "old school bus")).toBe("duplicate");
   });
 
-  it("matches near-identical Hebrew titles across ה, niqqud, geresh and gershayim", () => {
-    // Attached ה on either side (single word and multi-word).
-    expect(titleErrorOf("x", { p2: "כלב" }, "p1", "הכלב")).toBe("duplicate");
-    expect(titleErrorOf("x", { p2: "הכלב" }, "p1", "כלב")).toBe("duplicate");
-    expect(titleErrorOf("x", { p2: "חתול רוכב על קורקינט" }, "p1", "החתול רוכב על קורקינט")).toBe("duplicate");
-    expect(titleErrorOf("x", { p2: "החתול רוכב על קורקינט" }, "p1", "חתול רוכב על קורקינט")).toBe("duplicate");
-    expect(titleErrorOf("x", { p2: "ה-NBA" }, "p1", "NBA")).toBe("duplicate");
-    expect(titleErrorOf("x", { p2: "הר געש" }, "p1", "ההר געש")).toBe("duplicate");
-    expect(titleErrorOf("x", { p2: "ג'ירפה על אופניים" }, "p1", "גירפה על אופניים")).toBe("duplicate");
-    expect(titleErrorOf("x", { p2: 'צה"ל בים' }, "p1", "צהל בים")).toBe("duplicate");
-    expect(titleErrorOf("הכלב", {}, "p1", "כלב")).toBe("truth");
-  });
-
   it("does not reject distinct English titles, including typos, plurals, or missing spaces", () => {
     expect(titleErrorOf(prompt, {}, "p1", "a bat riding a skateboard")).toBeNull();
     expect(titleErrorOf(prompt, { p2: "a dog on a scooter" }, "p1", "a hog on a scooter")).toBeNull();
@@ -168,17 +144,6 @@ describe("titleErrorOf", () => {
     expect(titleErrorOf(prompt, { p2: "a cat on a skateboard" }, "p1", "a cat on a blue skateboard")).toBeNull();
     expect(titleErrorOf(prompt, { p2: "hot dog" }, "p1", "hotdog")).toBeNull();
     expect(titleErrorOf(prompt, { p2: "theater" }, "p1", "ater")).toBeNull();
-  });
-
-  it("does not reject distinct Hebrew titles, including typos, double ה, mid-phrase ה, or optional ו/י", () => {
-    expect(titleErrorOf("כלב על חוף", {}, "p1", "כלב על גוף")).toBeNull();
-    expect(titleErrorOf("x", { p2: "חתול רוכב על קורקינט" }, "p1", "חתול שוכב על קורקינט")).toBeNull();
-    expect(titleErrorOf("x", { p2: "כלב" }, "p1", "ההכלב")).toBeNull();
-    expect(titleErrorOf("x", { p2: "כלב על חוף" }, "p1", "כלב על החוף")).toBeNull();
-    expect(titleErrorOf("x", { p2: "הר" }, "p1", "ר")).toBeNull();
-    expect(titleErrorOf("x", { p2: "הר געש" }, "p1", "הר געש פעיל")).toBeNull();
-    expect(titleErrorOf("x", { p2: "עיפרון" }, "p1", "עפרון")).toBeNull();
-    expect(titleErrorOf("x", { p2: "אופניים" }, "p1", "אופנים")).toBeNull();
   });
 });
 
@@ -354,28 +319,6 @@ describe("ballot building", () => {
     // 4 house titles offered, one collides, so exactly 2 house titles are added to reach MIN_OPTIONS.
     expect(topped.length).toBe(MIN_OPTIONS);
     expect(topped.filter((e) => e.isHouse).length).toBe(2);
-  });
-
-  it("skips house titles that match the truth, a player's title, or another house title across Hebrew's ה", () => {
-    const hebrewDrawing = drawing({
-      artistId: "artist",
-      prompt: "דוד שמש על הגג",
-      houseTitles: ["הדוד שמש על הגג", "הכלב", "החתול", "חתול", "סוס", "פרה"],
-    });
-    const entries = [truthEntry(hebrewDrawing), { text: "כלב", authorId: "p1", isTruth: false }];
-    const topped = topUpWithHouseTitles(entries, hebrewDrawing.houseTitles);
-    expect(topped.map((e) => e.text)).toEqual(["דוד שמש על הגג", "כלב", "החתול", "סוס"]);
-  });
-
-  it("skips a bare Hebrew house title when a player wrote it with ה, and keeps distinct house titles", () => {
-    const hebrewDrawing = drawing({
-      artistId: "artist",
-      prompt: "פיל על חבל",
-      houseTitles: ["כלב", "כלב על חוף", "כלב על גוף", "סוס"],
-    });
-    const entries = [truthEntry(hebrewDrawing), { text: "הכלב", authorId: "p1", isTruth: false }];
-    const topped = topUpWithHouseTitles(entries, hebrewDrawing.houseTitles);
-    expect(topped.map((e) => e.text)).toEqual(["פיל על חבל", "הכלב", "כלב על חוף", "כלב על גוף"]);
   });
 
   it("does not treat distinct emoji-only player titles as colliding with emoji house titles", () => {

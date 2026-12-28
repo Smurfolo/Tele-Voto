@@ -103,7 +103,7 @@ describe("TvCredits", () => {
     );
     for (const credit of MUSIC_CREDITS) {
       expect(
-        screen.getByText(new RegExp(credit.author.replace(/[()]/gu, "\\$&"))),
+        screen.getByText(`${credit.title} — ${credit.author}`, { exact: false }),
       ).toBeTruthy();
     }
   });
@@ -122,21 +122,6 @@ describe("TvCredits", () => {
     expect(
       screen.getByText(new RegExp(author.replace(/[()]/gu, "\\$&"))),
     ).toBeTruthy();
-  });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    render(
-      <LocaleProvider>
-        <SoundProvider engine={new FakeEngine()}>
-          <TvCredits />
-        </SoundProvider>
-      </LocaleProvider>,
-    );
-    expect(screen.getByText("קרדיטים")).toBeTruthy();
-    expect(screen.getByText("עיצוב משחק וקוד")).toBeTruthy();
-    expect(screen.getByText("אפקטים קוליים")).toBeTruthy();
-    expect(screen.getByText("הקוד ברישיון AGPL-3.0")).toBeTruthy();
   });
 });
 

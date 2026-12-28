@@ -17,7 +17,7 @@ import {
   TextInput,
   Timer,
 } from "@opg/ui";
-import { format, useLocale } from "@opg/i18n";
+import { format, formatNumber, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { MAX_GUESS_LENGTH, POINTS_LAST_CHANCE_STEAL } from "../state";
 import type { ImposterAction, ImposterHostView, ImposterPlayerView } from "../state";
@@ -43,7 +43,7 @@ function nameOf(players: PlayerSummary[], id: PlayerId | null, someone: string):
 }
 
 function money(value: number): string {
-  return value.toLocaleString("en-US");
+  return formatNumber(value);
 }
 
 function avatarAlt(t: Dictionary, me: PlayerSummary | null): string | undefined {

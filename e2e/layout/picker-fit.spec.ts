@@ -29,8 +29,8 @@ const LISTS = ["tv-game-picker", "tv-game-picker-6", "tv-game-picker-10", "tv-la
  * Every word the page renders across more than one line box.
  *
  * A word is one run of non-space characters, ranged over its own text node. Counting its
- * rects is not enough and neither is counting distinct `top` values: a Hebrew screen mixes
- * scripts inside one word — "כ-15", a room code, a game name — and each script is a separate
+ * rects is not enough and neither is counting distinct `top` values: an Italian screen mixes
+ * scripts inside one word — "12–15", a room code, a game name — and each script is a separate
  * bidi run in a different font, so the rects for one line sit at slightly different tops.
  * Counting tops calls that a wrap. Counting line BOXES does not: rects that overlap
  * vertically are the same line however their fonts differ, and a real wrap leaves a gap.
@@ -53,7 +53,7 @@ function brokenWords(): BrokenWord[] {
       //
       // Grouped by how far apart the tops are, with a tolerance scaled to the glyph height.
       // Neither simpler rule works. Distinct tops alone calls a mixed-script word two lines,
-      // because a Latin run and a Hebrew run on the SAME line sit a few pixels apart in
+      // because a Latin run and an Italian run on the SAME line sit a few pixels apart in
       // different fonts. Vertical overlap alone misses a real wrap, because Permanent Marker's
       // glyph boxes are taller than its 1.1 line-height: measured here, a genuinely broken
       // "Imposter" gives rects at 372-445 and 443-514, which overlap by two pixels.

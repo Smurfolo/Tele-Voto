@@ -38,7 +38,7 @@ const TEXT_NODE = />[A-Z][^<>{}\n]{1,80}<\//g;
 /**
  * Words typed after a `{expression}`, in the same JSX text run: `{formatPoints(total)} total`.
  * The text-node rule above only sees a run that opens with a capital right after `>`, so this
- * shipped as English on a Hebrew phone.
+ * shipped as English on an Italian phone.
  */
 const TRAILING_WORDS = /\}\)?\}?[ \t]+[A-Za-z]{3,}(?: [A-Za-z]{2,})*[ \t]*(?:<\/|\n)/g;
 
@@ -59,7 +59,7 @@ const COPY_PROP_LITERAL = new RegExp(
  * quoted-string rule above cannot see, because the copy is not in quotes.
  *
  * This is not hypothetical: the pack switches on both the TV picker and the VIP's phone shipped
- * their entire accessible name as one of these, so a Hebrew screen reader announced an English
+ * their entire accessible name as one of these, so an Italian screen reader announced an English
  * noun, and nothing here noticed. Interpolation is the whole point of a template, so the test
  * is not "does it contain letters" — it is "does it contain letters *outside* the `${…}`".
  */

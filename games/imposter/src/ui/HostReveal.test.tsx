@@ -285,17 +285,3 @@ describe("spotlight helpers", () => {
     expect(() => wobbleTiles(null, ["priya"], false)).not.toThrow();
   });
 });
-
-describe("HostReveal in Hebrew", () => {
-  it("shows the verdict stamp in Hebrew once it lands", () => {
-    vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      const { advanceTo } = setup("Host: reveal", 0);
-      advanceTo(8100);
-      expect(screen.getByText("מתחזה!")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});

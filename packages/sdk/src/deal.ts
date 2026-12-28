@@ -36,13 +36,16 @@ export function dealPool(
 }
 
 /**
- * The played ids after a deal. A recycled deal starts the list over from what it just dealt;
- * otherwise the list only gains ids it did not hold, so it never outgrows the catalog.
+ * The played ids after a deal. A recycled deal starts the enabled packs over from what it just
+ * dealt, and keeps what is remembered of every other pack; otherwise the list only gains ids it
+ * did not hold, so it never outgrows the catalog.
  */
 export function usedAfterDeal(
   usedIds: readonly string[],
   dealtIds: readonly string[],
-  recycled: boolean,
+  recycledFrom: GameContent | null,
 ): string[] {
-  return [...new Set(recycled ? dealtIds : [...usedIds, ...dealtIds])];
+  const items: readonly ContentItem[] = recycledFrom?.items ?? [];
+  const startedOver = new Set(items.map(contentItemId));
+  return [...new Set([...usedIds.filter((id) => !startedOver.has(id)), ...dealtIds])];
 }

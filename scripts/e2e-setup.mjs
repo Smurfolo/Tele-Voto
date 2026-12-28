@@ -11,6 +11,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { pnpmCommand } from "./child-processes.mjs";
 
 const rootDir = fileURLToPath(new URL("..", import.meta.url));
 const workerDir = path.join(rootDir, "apps", "worker");
@@ -43,8 +44,7 @@ fs.rmSync(persistDir, { recursive: true, force: true });
 fs.mkdirSync(persistDir, { recursive: true });
 
 run(
-  "pnpm",
-  [
+  ...pnpmCommand([
     "exec",
     "wrangler",
     "d1",
@@ -54,15 +54,14 @@ run(
     "--local",
     "--persist-to",
     persistArg,
-  ],
+  ]),
   "applying D1 migrations",
 );
 
 run("node", [path.join(rootDir, "scripts", "build-pack-seed.mjs")], "building the pack seed");
 
 run(
-  "pnpm",
-  [
+  ...pnpmCommand([
     "exec",
     "wrangler",
     "d1",
@@ -72,7 +71,7 @@ run(
     "--persist-to",
     persistArg,
     "--file=.wrangler/pack-seed.sql",
-  ],
+  ]),
   "seeding content packs",
 );
 

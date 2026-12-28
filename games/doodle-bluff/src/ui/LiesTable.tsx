@@ -4,7 +4,7 @@
 import type { CSSProperties } from "react";
 import type { PlayerId, PlayerSummary } from "@opg/protocol";
 import { Avatar, FxIn, Marker, Stamp } from "@opg/ui";
-import { format, useLocale } from "@opg/i18n";
+import { format, formatNumber, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import type { DoodleFooledTitle } from "../state";
 import { avatarOf, nameOf } from "./common";
@@ -87,7 +87,7 @@ function LieTableRow({ title, index, live, players, density }: { title: DoodleFo
       <Author title={title} players={players} t={t} />
       <Fooled ids={title.fooledIds} players={players} t={t} />
       <Marker size={34} color={dud ? "var(--opg-ink-secondary)" : undefined} style={{ justifySelf: "end" }}>
-        <bdi dir="ltr">+{title.points.toLocaleString("en-US")}</bdi>
+        <bdi dir="ltr">+{formatNumber(title.points)}</bdi>
       </Marker>
     </FxIn>
   );

@@ -4,7 +4,7 @@
 import type { PlayerId } from "@opg/protocol";
 import type { Beat, HapticName, Moment } from "@opg/ui";
 import { reached } from "@opg/ui";
-import { format, joinNamesAnd } from "@opg/i18n";
+import { format, formatNumber, joinNamesAnd } from "@opg/i18n";
 import { placeFor } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { TRUTH_FINDERS_AT, type RevealSegment } from "../reveal-plan";
@@ -302,7 +302,7 @@ function authorFooledCard(
     id: "author-fooled",
     atMs: beatAtMs(beats, `lie-${index}-author`) + CARD_FOLLOW_MS,
     headline: format(p.authorFooledHeadline, { names: joinNamesAnd(t.common, names) }),
-    sub: format(p.authorFooledSub, { points: lie.points.toLocaleString("en-US") }),
+    sub: format(p.authorFooledSub, { points: formatNumber(lie.points) }),
     haptic: "good",
     celebrate: true,
   };
@@ -321,7 +321,7 @@ function truthCard(
       atMs,
       headline: p.truthFoundHeadline,
       sub: format(p.truthFoundSub, {
-        points: (POINTS_TRUTH * (input.pointsMultiplier ?? 1)).toLocaleString("en-US"),
+        points: formatNumber(POINTS_TRUTH * (input.pointsMultiplier ?? 1)),
       }),
       haptic: "good",
       celebrate: true,
@@ -353,7 +353,7 @@ function standingsCard(
     headline: format(p.standingsHeadline, {
       place: placeFor(t, input.standingsOrdinal),
     }),
-    sub: format(p.standingsSub, { sign, points: points.toLocaleString("en-US") }),
+    sub: format(p.standingsSub, { sign, points: formatNumber(points) }),
     celebrate: false,
   };
 }

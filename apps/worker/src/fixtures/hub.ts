@@ -23,6 +23,7 @@ import {
   type HubStorage,
   type SavedRoom,
 } from "../room-hub";
+import { createPlayedLog, type PlayedStore } from "../played";
 import type { MatchStats } from "../stats";
 
 export const WORD_PACK: PackMeta = {
@@ -280,6 +281,22 @@ export class FakeContent implements ContentSource {
   }
 }
 
+/** What was played, kept in memory as the text D1 would hold. */
+export class FakePlayed implements PlayedStore {
+  readonly rows = new Map<ContentKind, string>();
+  fails = false;
+
+  async read(kind: ContentKind): Promise<string | null> {
+    if (this.fails) throw new Error("played content unavailable");
+    return this.rows.get(kind) ?? null;
+  }
+
+  async write(kind: ContentKind, itemIds: string): Promise<void> {
+    if (this.fails) throw new Error("played content unavailable");
+    this.rows.set(kind, itemIds);
+  }
+}
+
 export class FakeClock {
   private time: number;
 
@@ -312,11 +329,12 @@ export interface HubHarness {
   storage: FakeStorage;
   sockets: FakeSockets;
   content: FakeContent;
+  played: FakePlayed;
   stats: FakeStats;
 }
 
 /** A hub wired to in-memory fakes, exactly like the Durable Object adapter wires Cloudflare. */
-export function makeHub(snapshot?: SavedRoom): HubHarness {
+export function makeHub(snapshot?: SavedRoom, played = new FakePlayed()): HubHarness {
   const clock = new FakeClock(1_700_000_000_000);
   const storage = new FakeStorage(snapshot);
   const sockets = new FakeSockets();
@@ -327,6 +345,7 @@ export function makeHub(snapshot?: SavedRoom): HubHarness {
     {
       games: GAMES,
       content,
+      played: createPlayedLog(played),
       storage,
       sockets,
       stats,
@@ -336,7 +355,7 @@ export function makeHub(snapshot?: SavedRoom): HubHarness {
     },
     snapshot,
   );
-  return { hub, clock, storage, sockets, content, stats };
+  return { hub, clock, storage, sockets, content, played, stats };
 }
 
 /**
@@ -366,6 +385,7 @@ function reviveHub(
     {
       games,
       content: previous.content,
+      played: createPlayedLog(previous.played),
       storage: previous.storage,
       sockets,
       stats: previous.stats,

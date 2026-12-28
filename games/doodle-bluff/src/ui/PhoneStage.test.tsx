@@ -85,12 +85,6 @@ describe("PhoneStage", () => {
     expect(screen.getAllByTestId("stage-done")).toHaveLength(1);
     expect(screen.getAllByLabelText(/avatar/)).toHaveLength(2);
   });
-
-  it("renders in Hebrew when the locale is set", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderStage("vote", hostView({ phase: "vote", artistId: "priya", votedIds: ["maya", "dov"] }));
-    expect(screen.getByText("2 מתוך 2 הצביעו")).toBeTruthy();
-  });
 });
 
 function renderHeader(stage: DoodleHostView, roomCode: string | undefined) {
@@ -112,11 +106,5 @@ describe("DrawHeader", () => {
   it("leaves the room code out when the phone was not given one", () => {
     renderHeader(hostView({ drawnIds: ["maya", "dov"] }), undefined);
     expect(screen.getByText("2 of 3 finished")).toBeTruthy();
-  });
-
-  it("speaks Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderHeader(hostView({ drawnIds: ["maya", "dov"] }), "BKTZ");
-    expect(screen.getByText("2 מתוך 3 סיימו")).toBeTruthy();
   });
 });

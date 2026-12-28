@@ -1,0 +1,753 @@
+{
+  "id": "storie-incredibili",
+  "name": "Storie incredibili ma vere",
+  "kind": "facts",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Curiosità parafrasate da voci di Wikipedia in italiano e in inglese (CC BY-SA 4.0); ogni voce riporta il link alla sua fonte.",
+  "items": [
+    {
+      "id": "strasburgo-ballo",
+      "prompt": "Nell'estate del 1518, a Strasburgo, decine di persone passarono settimane a ____.",
+      "answer": "ballare",
+      "alternates": [
+        "danzare",
+        "ballare senza sosta",
+        "ballare senza fermarsi"
+      ],
+      "decoys": [
+        "ridere",
+        "dormire",
+        "camminare all'indietro",
+        "miagolare",
+        "scavare buche"
+      ],
+      "source": {
+        "title": "Dancing plague of 1518",
+        "url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+      }
+    },
+    {
+      "id": "sinodo-cadavere",
+      "prompt": "Nell'897 papa Stefano VI mise sotto processo ____ del papa Formoso.",
+      "answer": "il cadavere",
+      "alternates": [
+        "cadavere",
+        "il corpo",
+        "il cadavere riesumato",
+        "la salma",
+        "il corpo morto"
+      ],
+      "decoys": [
+        "il cuoco",
+        "il cavallo",
+        "il fantasma",
+        "il ritratto",
+        "il barbiere"
+      ],
+      "source": {
+        "title": "Cadaver Synod",
+        "url": "https://en.wikipedia.org/wiki/Cadaver_Synod"
+      }
+    },
+    {
+      "id": "guerra-pasticceria",
+      "prompt": "Una guerra tra Francia e Messico, nel 1838, prese il nome dalle proteste di un ____.",
+      "answer": "pasticciere",
+      "alternates": [
+        "pasticcere",
+        "un pasticciere",
+        "pasticciere francese"
+      ],
+      "decoys": [
+        "barbiere",
+        "torero",
+        "sarto",
+        "tenore",
+        "venditore di cappelli"
+      ],
+      "source": {
+        "title": "Pastry War",
+        "url": "https://en.wikipedia.org/wiki/Pastry_War"
+      }
+    },
+    {
+      "id": "imperatore-norton",
+      "prompt": "Nel 1859 un cittadino di San Francisco si autoproclamò ____ degli Stati Uniti.",
+      "answer": "imperatore",
+      "alternates": [
+        "l'imperatore",
+        "imperatore Norton"
+      ],
+      "decoys": [
+        "papa",
+        "re",
+        "profeta",
+        "mago ufficiale",
+        "ammiraglio"
+      ],
+      "source": {
+        "title": "Emperor Norton",
+        "url": "https://en.wikipedia.org/wiki/Emperor_Norton"
+      }
+    },
+    {
+      "id": "zanzibar-minuti",
+      "prompt": "La guerra più breve della storia, nel 1896, secondo la stima più citata durò ____.",
+      "answer": "38 minuti",
+      "alternates": [
+        "38",
+        "trentotto minuti",
+        "circa 38 minuti"
+      ],
+      "decoys": [
+        "tre giorni",
+        "un'ora e mezza",
+        "nove ore",
+        "5 minuti",
+        "una notte"
+      ],
+      "source": {
+        "title": "Anglo-Zanzibar War",
+        "url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+      }
+    },
+    {
+      "id": "olimpiadi-arte",
+      "prompt": "Dal 1912 al 1948 alle Olimpiadi si vincevano medaglie anche con pittura, musica e ____.",
+      "answer": "architettura",
+      "alternates": [
+        "l'architettura",
+        "letteratura",
+        "la letteratura",
+        "scultura",
+        "la scultura",
+        "poesia"
+      ],
+      "decoys": [
+        "cucina",
+        "magia",
+        "giardinaggio",
+        "scacchi",
+        "cucito"
+      ],
+      "source": {
+        "title": "Art competitions at the Summer Olympics",
+        "url": "https://en.wikipedia.org/wiki/Art_competitions_at_the_Summer_Olympics"
+      }
+    },
+    {
+      "id": "olimpiadi-piccioni",
+      "prompt": "Alle Olimpiadi del 1900 alcune gare di tiro avevano come bersagli vivi ____.",
+      "answer": "dei piccioni",
+      "alternates": [
+        "piccioni",
+        "i piccioni",
+        "piccione"
+      ],
+      "decoys": [
+        "delle anatre",
+        "delle lepri",
+        "dei fagiani",
+        "delle rane",
+        "delle galline"
+      ],
+      "source": {
+        "title": "Shooting at the 1900 Summer Olympics",
+        "url": "https://en.wikipedia.org/wiki/Shooting_at_the_1900_Summer_Olympics"
+      }
+    },
+    {
+      "id": "bluetooth-re",
+      "prompt": "Il Bluetooth prende il nome dal soprannome di un antico ____.",
+      "answer": "re danese",
+      "alternates": [
+        "re",
+        "re vichingo",
+        "re di Danimarca",
+        "sovrano danese",
+        "re scandinavo",
+        "vichingo"
+      ],
+      "decoys": [
+        "pirata",
+        "dentista",
+        "cavallo",
+        "mago",
+        "pescatore"
+      ],
+      "source": {
+        "title": "Bluetooth",
+        "url": "https://en.wikipedia.org/wiki/Bluetooth"
+      }
+    },
+    {
+      "id": "peugeot-caffe",
+      "prompt": "Molto prima delle automobili, la famiglia Peugeot fabbricava ____.",
+      "answer": "macinacaffè",
+      "alternates": [
+        "macinini da caffè",
+        "macinini",
+        "macina caffè",
+        "seghe",
+        "macinapepe",
+        "corsetti"
+      ],
+      "decoys": [
+        "pianoforti",
+        "dentiere",
+        "biciclette per cani",
+        "campanelli",
+        "ombrelli"
+      ],
+      "source": {
+        "title": "Peugeot",
+        "url": "https://en.wikipedia.org/wiki/Peugeot"
+      }
+    },
+    {
+      "id": "lego-pneumatici",
+      "prompt": "Sembra strano, ma la Lego è stata definita il primo produttore al mondo di ____.",
+      "answer": "pneumatici",
+      "alternates": [
+        "gomme",
+        "ruote",
+        "copertoni",
+        "gomme per auto",
+        "pneumatici in miniatura"
+      ],
+      "decoys": [
+        "porte",
+        "bottoni",
+        "elmetti",
+        "finestre",
+        "parrucche"
+      ],
+      "source": {
+        "title": "Lego",
+        "url": "https://en.wikipedia.org/wiki/Lego"
+      }
+    },
+    {
+      "id": "pluriball-parati",
+      "prompt": "Il pluriball, la plastica con le bolle, nacque mentre si cercava di creare ____.",
+      "answer": "una carta da parati",
+      "alternates": [
+        "carta da parati",
+        "tappezzeria",
+        "una tappezzeria",
+        "della carta da parati"
+      ],
+      "decoys": [
+        "un materassino",
+        "un salvagente",
+        "una tenda da doccia",
+        "un impermeabile",
+        "un giocattolo per gatti"
+      ],
+      "source": {
+        "title": "Bubble wrap",
+        "url": "https://en.wikipedia.org/wiki/Bubble_wrap"
+      }
+    },
+    {
+      "id": "scozia-unicorno",
+      "prompt": "L'animale nazionale della Scozia è ____.",
+      "answer": "l'unicorno",
+      "alternates": [
+        "unicorno",
+        "un unicorno"
+      ],
+      "decoys": [
+        "il mostro di Loch Ness",
+        "la pecora",
+        "il cervo rosso",
+        "il tasso",
+        "il salmone"
+      ],
+      "source": {
+        "title": "National symbols of Scotland",
+        "url": "https://en.wikipedia.org/wiki/National_symbols_of_Scotland"
+      }
+    },
+    {
+      "id": "sveglia-piselli",
+      "prompt": "Prima delle sveglie, a Londra, c'era chi svegliava i clienti sparando alle finestre ____.",
+      "answer": "piselli secchi",
+      "alternates": [
+        "piselli",
+        "dei piselli",
+        "i piselli",
+        "legumi secchi"
+      ],
+      "decoys": [
+        "tappi di sughero",
+        "molliche di pane",
+        "acqua gelata",
+        "bottoni",
+        "castagne"
+      ],
+      "source": {
+        "title": "Knocker-up",
+        "url": "https://en.wikipedia.org/wiki/Knocker-up"
+      }
+    },
+    {
+      "id": "scacchi-pugni",
+      "prompt": "Esiste uno sport in cui si alternano round di pugilato e partite di ____.",
+      "answer": "scacchi",
+      "alternates": [
+        "scacchi lampo",
+        "a scacchi"
+      ],
+      "decoys": [
+        "ping pong",
+        "briscola",
+        "tombola",
+        "karaoke",
+        "bocce"
+      ],
+      "source": {
+        "title": "Chess boxing",
+        "url": "https://en.wikipedia.org/wiki/Chess_boxing"
+      }
+    },
+    {
+      "id": "collina-formaggio",
+      "prompt": "Ogni anno, a Cooper's Hill in Inghilterra, si corre giù da una collina inseguendo ____.",
+      "answer": "una forma di formaggio",
+      "alternates": [
+        "formaggio",
+        "un formaggio",
+        "del formaggio",
+        "una ruota di formaggio",
+        "forma di formaggio"
+      ],
+      "decoys": [
+        "un maiale",
+        "una botte di birra",
+        "il sindaco",
+        "una zucca",
+        "una pecora"
+      ],
+      "source": {
+        "title": "Cooper's Hill Cheese-Rolling and Wake",
+        "url": "https://en.wikipedia.org/wiki/Cooper's_Hill_Cheese-Rolling_and_Wake"
+      }
+    },
+    {
+      "id": "bbc-spaghetti",
+      "prompt": "Per un pesce d'aprile del 1957, la BBC mostrò una famiglia svizzera che raccoglieva ____.",
+      "answer": "spaghetti",
+      "alternates": [
+        "gli spaghetti",
+        "spaghetti dagli alberi",
+        "pasta"
+      ],
+      "decoys": [
+        "cioccolatini",
+        "lingotti",
+        "orologi",
+        "banane",
+        "palline di Natale"
+      ],
+      "source": {
+        "title": "Spaghetti-tree hoax",
+        "url": "https://en.wikipedia.org/wiki/Spaghetti-tree_hoax"
+      }
+    },
+    {
+      "id": "lotito-aereo",
+      "prompt": "In circa due anni, un pezzetto alla volta, il francese Michel Lotito mangiò ____.",
+      "answer": "un aeroplano",
+      "alternates": [
+        "aeroplano",
+        "un aereo",
+        "aereo",
+        "un Cessna",
+        "un aereo da turismo"
+      ],
+      "decoys": [
+        "un pianoforte",
+        "una chiesetta",
+        "un trattore",
+        "una mongolfiera",
+        "mille cravatte"
+      ],
+      "source": {
+        "title": "Michel Lotito",
+        "url": "https://en.wikipedia.org/wiki/Michel_Lotito"
+      }
+    },
+    {
+      "id": "sullivan-fulmini",
+      "prompt": "Il guardaparco americano Roy Sullivan è famoso per essere sopravvissuto a sette ____.",
+      "answer": "fulmini",
+      "alternates": [
+        "colpi di fulmine",
+        "un fulmine",
+        "saette"
+      ],
+      "decoys": [
+        "orsi",
+        "valanghe",
+        "naufragi",
+        "matrimoni",
+        "duelli"
+      ],
+      "source": {
+        "title": "Roy Sullivan",
+        "url": "https://en.wikipedia.org/wiki/Roy_Sullivan"
+      }
+    },
+    {
+      "id": "petomane-teatro",
+      "prompt": "Nel 1892 Joseph Pujol si esibiva al Moulin Rouge grazie alla sua abilità nel ____.",
+      "answer": "fare scoregge",
+      "alternates": [
+        "scoreggiare",
+        "fare peti",
+        "fare le scoregge",
+        "petare",
+        "emettere peti",
+        "fare le puzze"
+      ],
+      "decoys": [
+        "parlare al contrario",
+        "ruttare",
+        "ingoiare spade",
+        "muovere le orecchie",
+        "ipnotizzare galline"
+      ],
+      "source": {
+        "title": "Le Pétomane",
+        "url": "https://en.wikipedia.org/wiki/Le_P%C3%A9tomane"
+      }
+    },
+    {
+      "id": "kentucky-carne",
+      "prompt": "Il 3 marzo 1876, in Kentucky, per alcuni minuti sembrò piovere ____.",
+      "answer": "carne",
+      "alternates": [
+        "carne rossa",
+        "pezzi di carne",
+        "della carne"
+      ],
+      "decoys": [
+        "rane",
+        "monete",
+        "whisky",
+        "piume",
+        "fagioli"
+      ],
+      "source": {
+        "title": "Kentucky meat shower",
+        "url": "https://en.wikipedia.org/wiki/Kentucky_meat_shower"
+      }
+    },
+    {
+      "id": "hans-bottiglia",
+      "prompt": "Canada e Danimarca si contesero per anni un'isola lasciandovi bandiere e ____.",
+      "answer": "bottiglie di liquore",
+      "alternates": [
+        "bottiglie",
+        "alcolici",
+        "liquori",
+        "una bottiglia",
+        "whisky",
+        "grappa",
+        "bottiglie di whisky",
+        "bottiglie di alcolici"
+      ],
+      "decoys": [
+        "pupazzi di neve",
+        "biscotti",
+        "insulti in rima",
+        "calzini",
+        "barzellette"
+      ],
+      "source": {
+        "title": "Hans Island",
+        "url": "https://en.wikipedia.org/wiki/Hans_Island"
+      }
+    },
+    {
+      "id": "gavle-capra",
+      "prompt": "A Gävle, in Svezia, ogni Natale si costruisce, e spesso viene bruciata, un'enorme ____.",
+      "answer": "capra di paglia",
+      "alternates": [
+        "capra",
+        "una capra",
+        "capra gigante",
+        "una capra di paglia"
+      ],
+      "decoys": [
+        "renna di legno",
+        "befana",
+        "slitta",
+        "torta",
+        "candela"
+      ],
+      "source": {
+        "title": "Gävle goat",
+        "url": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat"
+      }
+    },
+    {
+      "id": "eschilo-tartaruga",
+      "prompt": "Si racconta che il poeta Eschilo morì perché un'aquila gli fece cadere in testa ____.",
+      "answer": "una tartaruga",
+      "alternates": [
+        "tartaruga",
+        "una testuggine",
+        "testuggine"
+      ],
+      "decoys": [
+        "una lira",
+        "un'anfora",
+        "una noce di cocco",
+        "un pesce",
+        "un serpente"
+      ],
+      "source": {
+        "title": "Aeschylus",
+        "url": "https://en.wikipedia.org/wiki/Aeschylus"
+      }
+    },
+    {
+      "id": "pirro-tegola",
+      "prompt": "In battaglia il re Pirro fu abbattuto da un'anziana signora che gli tirò ____.",
+      "answer": "una tegola",
+      "alternates": [
+        "tegola",
+        "una tegola dal tetto",
+        "un coppo"
+      ],
+      "decoys": [
+        "una pentola",
+        "un gatto",
+        "un mattarello",
+        "una zucca",
+        "uno sgabello"
+      ],
+      "source": {
+        "title": "Pyrrhus of Epirus",
+        "url": "https://en.wikipedia.org/wiki/Pyrrhus_of_Epirus"
+      }
+    },
+    {
+      "id": "carlo-vetro",
+      "prompt": "Carlo VI, re di Francia, a volte era convinto di essere fatto di ____.",
+      "answer": "vetro",
+      "alternates": [
+        "di vetro",
+        "cristallo"
+      ],
+      "decoys": [
+        "burro",
+        "legno",
+        "oro",
+        "ghiaccio",
+        "carta"
+      ],
+      "source": {
+        "title": "Charles VI of France",
+        "url": "https://en.wikipedia.org/wiki/Charles_VI_of_France"
+      }
+    },
+    {
+      "id": "lustig-eiffel",
+      "prompt": "Il truffatore Victor Lustig è ricordato come l'uomo che vendette due volte ____.",
+      "answer": "la Torre Eiffel",
+      "alternates": [
+        "Torre Eiffel",
+        "la Tour Eiffel",
+        "Tour Eiffel"
+      ],
+      "decoys": [
+        "il Colosseo",
+        "la Gioconda",
+        "la Luna",
+        "il Big Ben",
+        "la propria casa"
+      ],
+      "source": {
+        "title": "Victor Lustig",
+        "url": "https://en.wikipedia.org/wiki/Victor_Lustig"
+      }
+    },
+    {
+      "id": "demara-chirurgo",
+      "prompt": "Tra i tanti mestieri, l'impostore Ferdinand Demara finse in marina di essere un ____.",
+      "answer": "chirurgo",
+      "alternates": [
+        "medico",
+        "dottore",
+        "un chirurgo",
+        "chirurgo navale"
+      ],
+      "decoys": [
+        "palombaro",
+        "cuoco",
+        "cappellaio",
+        "violinista",
+        "ammiraglio"
+      ],
+      "source": {
+        "title": "Ferdinand Waldo Demara",
+        "url": "https://en.wikipedia.org/wiki/Ferdinand_Waldo_Demara"
+      }
+    },
+    {
+      "id": "onoda-1974",
+      "prompt": "Nascosto nella giungla, il soldato Hiroo Onoda finì la sua guerra mondiale solo nel ____.",
+      "answer": "1974",
+      "alternates": [
+        "'74",
+        "millenovecentosettantaquattro"
+      ],
+      "decoys": [
+        "1946",
+        "1951",
+        "1960",
+        "1989",
+        "1999"
+      ],
+      "source": {
+        "title": "Hiroo Onoda",
+        "url": "https://en.wikipedia.org/wiki/Hiroo_Onoda"
+      }
+    },
+    {
+      "id": "bacon-gallina",
+      "prompt": "Si racconta che il filosofo Francis Bacon si ammalò riempiendo di neve ____.",
+      "answer": "una gallina",
+      "alternates": [
+        "gallina",
+        "un pollo",
+        "pollo"
+      ],
+      "decoys": [
+        "uno stivale",
+        "una botte",
+        "una parrucca",
+        "un violino",
+        "la vasca da bagno"
+      ],
+      "source": {
+        "title": "Francis Bacon",
+        "url": "https://en.wikipedia.org/wiki/Francis_Bacon"
+      }
+    },
+    {
+      "id": "franklin-tacchino",
+      "prompt": "Benjamin Franklin propose una cena in cui si uccideva con una scossa elettrica ____.",
+      "answer": "un tacchino",
+      "alternates": [
+        "tacchino",
+        "il tacchino"
+      ],
+      "decoys": [
+        "un'aragosta",
+        "un'anguilla",
+        "un maiale",
+        "un merluzzo",
+        "una zucca"
+      ],
+      "source": {
+        "title": "Benjamin Franklin",
+        "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin"
+      }
+    },
+    {
+      "id": "tesla-piccioni",
+      "prompt": "Nikola Tesla fu sfrattato da un albergo anche per la sporcizia lasciata da ____.",
+      "answer": "dei piccioni",
+      "alternates": [
+        "piccioni",
+        "i piccioni",
+        "i suoi piccioni"
+      ],
+      "decoys": [
+        "dei fulmini",
+        "dei gatti",
+        "una scimmia",
+        "un cavallo",
+        "i suoi robot"
+      ],
+      "source": {
+        "title": "Nikola Tesla",
+        "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+      }
+    },
+    {
+      "id": "lamarr-siluri",
+      "prompt": "L'attrice Hedy Lamarr inventò, insieme a un musicista, un sistema per guidare ____.",
+      "answer": "i siluri",
+      "alternates": [
+        "siluri",
+        "un siluro",
+        "siluri via radio"
+      ],
+      "decoys": [
+        "i tram",
+        "i piccioni",
+        "gli applausi",
+        "i sottomarini gialli",
+        "le orchestre"
+      ],
+      "source": {
+        "title": "Hedy Lamarr",
+        "url": "https://en.wikipedia.org/wiki/Hedy_Lamarr"
+      }
+    },
+    {
+      "id": "olanda-tulipani",
+      "prompt": "Nel 1637, in Olanda, certi pezzi costavano più di dieci anni di stipendio. Erano ____.",
+      "answer": "bulbi di tulipano",
+      "alternates": [
+        "tulipani",
+        "bulbi",
+        "dei tulipani",
+        "bulbi di tulipani"
+      ],
+      "decoys": [
+        "zoccoli dorati",
+        "forme di formaggio",
+        "mulini in miniatura",
+        "biciclette",
+        "pipe"
+      ],
+      "source": {
+        "title": "Tulip mania",
+        "url": "https://en.wikipedia.org/wiki/Tulip_mania"
+      }
+    },
+    {
+      "id": "paperelle-oceano",
+      "prompt": "Nel 1992 finirono alla deriva nell'oceano Pacifico 28.800 ____.",
+      "answer": "giocattoli da bagno",
+      "alternates": [
+        "paperelle",
+        "paperelle di gomma",
+        "papere di gomma",
+        "giocattoli",
+        "giochi da bagno",
+        "anatre di gomma"
+      ],
+      "decoys": [
+        "bottiglie di profumo",
+        "mutande",
+        "ombrelli",
+        "palloni da calcio",
+        "vasi da notte"
+      ],
+      "source": {
+        "title": "Friendly Floatees spill",
+        "url": "https://en.wikipedia.org/wiki/Friendly_Floatees_spill"
+      }
+    }
+  ]
+}

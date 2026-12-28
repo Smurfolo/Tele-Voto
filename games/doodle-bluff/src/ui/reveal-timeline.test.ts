@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Moment } from "@opg/ui";
-import { en, he } from "@opg/i18n";
+import { en } from "@opg/i18n";
 import {
   hostRevealBeats,
   personalReveal,
@@ -64,16 +64,6 @@ describe("titlesShown", () => {
   });
 });
 
-function hebrewArtistSub(foundByCount: number): string {
-  return personalReveal(he, {
-    isArtist: true,
-    myVote: null,
-    truthOptionId: "o1",
-    myPoints: 1000,
-    foundByCount,
-  }).sub;
-}
-
 describe("personalReveal", () => {
   it("artist, nobody found it", () => {
     const result = personalReveal(en, {
@@ -98,12 +88,6 @@ describe("personalReveal", () => {
     expect(result.headline).toBe("They found you!");
     expect(result.sub).toContain("2 players");
     expect(result.celebrate).toBe(true);
-  });
-
-  it("artist, found by one or several players, in Hebrew: the verb agrees with the count", () => {
-    expect(hebrewArtistSub(1)).toContain("על ידי שחקן אחד");
-    expect(hebrewArtistSub(3)).toContain("על ידי 3 שחקנים");
-    expect(hebrewArtistSub(1)).not.toMatch(/אחד גילו/);
   });
 
   it("voter who sat out", () => {
@@ -179,18 +163,6 @@ describe("personalReveal", () => {
     });
     expect(result.headline).toBe("Not this time");
     expect(result.haptic).toBe("caught");
-  });
-
-  it("returns Hebrew copy for the Hebrew dictionary", () => {
-    const result = personalReveal(he, {
-      isArtist: false,
-      myVote: "o1",
-      truthOptionId: "o1",
-      myPoints: 500,
-      foundByCount: 1,
-    });
-    expect(result.headline).toBe("מצאתם את זה!");
-    expect(result.sub).toContain("500");
   });
 });
 

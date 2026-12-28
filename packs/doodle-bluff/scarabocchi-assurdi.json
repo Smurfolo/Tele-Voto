@@ -1,0 +1,956 @@
+{
+  "id": "scarabocchi-assurdi",
+  "name": "Scarabocchi assurdi",
+  "kind": "drawing-prompts",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "un-polpo-che-stende-il-bucato",
+      "prompt": "un polpo che stende il bucato",
+      "houseTitles": [
+        "una piovra che ruba i calzini",
+        "un polpo che prova quattro magliette",
+        "una medusa impigliata nelle lenzuola",
+        "un ragno che appende le tende",
+        "un calamaro che vende sciarpe"
+      ]
+    },
+    {
+      "id": "un-piccione-che-fa-il-vigile-urbano",
+      "prompt": "un piccione che fa il vigile urbano",
+      "houseTitles": [
+        "un gabbiano che dirige un'orchestra",
+        "un piccione che ferma un taxi",
+        "una gallina che fa l'arbitro",
+        "un pappagallo che balla in strada",
+        "un corvo che chiede un passaggio"
+      ]
+    },
+    {
+      "id": "un-fantasma-che-ha-paura-del-buio",
+      "prompt": "un fantasma che ha paura del buio",
+      "houseTitles": [
+        "un fantasma che cerca l'interruttore",
+        "un lenzuolo che fa un brutto sogno",
+        "un fantasma chiuso nell'armadio",
+        "uno spettro che ha perso la torcia",
+        "un bambino nascosto sotto le coperte"
+      ]
+    },
+    {
+      "id": "una-giraffa-incastrata-in-ascensore",
+      "prompt": "una giraffa incastrata in ascensore",
+      "houseTitles": [
+        "una giraffa che esce da un armadio",
+        "un cammello dentro una cabina",
+        "una giraffa che cambia una lampadina",
+        "un dinosauro chiuso in uno sgabuzzino",
+        "una giraffa in una casa troppo bassa"
+      ]
+    },
+    {
+      "id": "un-pinguino-che-vende-gelati",
+      "prompt": "un pinguino che vende gelati",
+      "houseTitles": [
+        "un pinguino che spinge un passeggino",
+        "un cameriere che ha freddo",
+        "un pinguino che ruba un frigorifero",
+        "un corvo con il carretto dei gelati",
+        "un pinguino in vacanza al mare"
+      ]
+    },
+    {
+      "id": "un-vampiro-dal-dentista",
+      "prompt": "un vampiro dal dentista",
+      "houseTitles": [
+        "un vampiro che si fa la barba",
+        "un conte che ha mangiato troppo aglio",
+        "un pipistrello dal parrucchiere",
+        "un vampiro che canta a squarciagola",
+        "un mago con il mal di denti"
+      ]
+    },
+    {
+      "id": "una-balena-nella-vasca-da-bagno",
+      "prompt": "una balena nella vasca da bagno",
+      "houseTitles": [
+        "una balena in una tazza da tè",
+        "un pesce troppo grande per l'acquario",
+        "un capodoglio che fa la doccia",
+        "una balena che allaga il bagno",
+        "un ippopotamo che fa il bagnetto"
+      ]
+    },
+    {
+      "id": "un-cactus-che-abbraccia-un-palloncino",
+      "prompt": "un cactus che abbraccia un palloncino",
+      "houseTitles": [
+        "un cactus che festeggia il compleanno",
+        "un riccio che saluta un palloncino",
+        "un cactus che gioca a pallavolo",
+        "un cetriolo che vince un premio",
+        "un cactus che perde il suo palloncino"
+      ]
+    },
+    {
+      "id": "un-drago-che-accende-le-candeline",
+      "prompt": "un drago che accende le candeline",
+      "houseTitles": [
+        "un drago che ha bruciato la torta",
+        "un dinosauro che starnutisce sul dolce",
+        "un drago che cucina il dessert",
+        "un coccodrillo al suo compleanno",
+        "un drago che spegne un incendio"
+      ]
+    },
+    {
+      "id": "una-lumaca-con-il-casco-da-moto",
+      "prompt": "una lumaca con il casco da moto",
+      "houseTitles": [
+        "una lumaca con la testa in un secchio",
+        "una chiocciola pronta per lo spazio",
+        "una tartaruga in motorino",
+        "una lumaca con una palla in testa",
+        "una lumaca che ha cambiato casa"
+      ]
+    },
+    {
+      "id": "un-alieno-che-chiede-indicazioni",
+      "prompt": "un alieno che chiede indicazioni",
+      "houseTitles": [
+        "un alieno che legge il menù",
+        "un marziano che ha perso l'astronave",
+        "un alieno che compra una cartina",
+        "un turista con troppi occhi",
+        "un alieno che litiga con un passante"
+      ]
+    },
+    {
+      "id": "un-pesce-rosso-che-porta-fuori-il-gatto",
+      "prompt": "un pesce rosso che porta fuori il gatto",
+      "houseTitles": [
+        "un gatto che ruba un acquario",
+        "un pesce che pesca un gatto",
+        "un gatto che trascina una boccia",
+        "un pesce rosso legato a una tigre",
+        "un gatto che passeggia con la cena"
+      ]
+    },
+    {
+      "id": "uno-squalo-con-i-braccioli",
+      "prompt": "uno squalo con i braccioli",
+      "houseTitles": [
+        "uno squalo al corso di nuoto",
+        "un delfino con i muscoli gonfi",
+        "uno squalo che ha paura dell'acqua",
+        "un pesce con due ciambelle",
+        "uno squalo che fa il bagnino"
+      ]
+    },
+    {
+      "id": "un-pupazzo-di-neve-in-spiaggia",
+      "prompt": "un pupazzo di neve in spiaggia",
+      "houseTitles": [
+        "un pupazzo di neve che si abbronza",
+        "un gelato gigante al mare",
+        "un pupazzo di neve che si scioglie",
+        "un fantasma sotto l'ombrellone",
+        "un pupazzo di sabbia con il cappello"
+      ]
+    },
+    {
+      "id": "una-mucca-sull-altalena",
+      "prompt": "una mucca sull'altalena",
+      "houseTitles": [
+        "una mucca su una seggiovia",
+        "un dalmata al parco giochi",
+        "una mucca al trapezio",
+        "un cavallo appeso a un ramo",
+        "un toro in una rete da pesca"
+      ]
+    },
+    {
+      "id": "un-dinosauro-che-si-allaccia-le-scarpe",
+      "prompt": "un dinosauro che si allaccia le scarpe",
+      "houseTitles": [
+        "un tirannosauro che cerca i suoi piedi",
+        "un drago con le scarpe troppo strette",
+        "un coccodrillo che fa ginnastica",
+        "un tirannosauro che pesta una gomma",
+        "un dinosauro che cerca una lente"
+      ]
+    },
+    {
+      "id": "la-luna-che-si-lava-i-denti",
+      "prompt": "la luna che si lava i denti",
+      "houseTitles": [
+        "la luna che mangia un ghiacciolo",
+        "una banana dal dentista",
+        "la luna che fa il solletico alle stelle",
+        "un croissant che si lava i denti",
+        "la luna che dipinge il cielo"
+      ]
+    },
+    {
+      "id": "un-cavaliere-in-groppa-a-un-oca",
+      "prompt": "un cavaliere in groppa a un'oca",
+      "houseTitles": [
+        "un cavaliere inseguito da un cigno",
+        "un soldatino su un'anatra",
+        "un cavaliere su un cavallo con il becco",
+        "un re in fuga su una gallina",
+        "un cavaliere che doma uno struzzo"
+      ]
+    },
+    {
+      "id": "un-elefante-sul-monopattino",
+      "prompt": "un elefante sul monopattino",
+      "houseTitles": [
+        "un elefante sul tapis roulant",
+        "un topo gigante sullo skateboard",
+        "un elefante che taglia il prato",
+        "un ippopotamo al luna park",
+        "un elefante con uno skateboard rotto"
+      ]
+    },
+    {
+      "id": "un-robot-che-piange-sulle-cipolle",
+      "prompt": "un robot che piange sulle cipolle",
+      "houseTitles": [
+        "un robot che perde olio in cucina",
+        "un tostapane con il cuore spezzato",
+        "un robot che prepara l'insalata",
+        "un astronauta che taglia una mela",
+        "un robot che ha rotto un uovo"
+      ]
+    },
+    {
+      "id": "una-talpa-con-il-telescopio",
+      "prompt": "una talpa con il telescopio",
+      "houseTitles": [
+        "una talpa che prova un cannone",
+        "un topo con la testa tra le stelle",
+        "una talpa pirata con il cannocchiale",
+        "un riccio che spia i vicini",
+        "una talpa che beve da un tubo"
+      ]
+    },
+    {
+      "id": "una-nuvola-che-annaffia-i-fiori",
+      "prompt": "una nuvola che annaffia i fiori",
+      "houseTitles": [
+        "una nuvola che piange in giardino",
+        "una pecora che fa la pipì sul prato",
+        "una nuvola che fa la doccia",
+        "una nuvola che pesca margherite",
+        "un fungo gigante che perde acqua"
+      ]
+    },
+    {
+      "id": "un-orso-che-dorme-in-un-nido",
+      "prompt": "un orso che dorme in un nido",
+      "houseTitles": [
+        "un orso che cova tre uova",
+        "un orso bloccato su un albero",
+        "un uccello che si crede un orso",
+        "un orso in una ciotola di spaghetti",
+        "una scimmia che ruba le uova"
+      ]
+    },
+    {
+      "id": "un-millepiedi-che-compra-le-scarpe",
+      "prompt": "un millepiedi che compra le scarpe",
+      "houseTitles": [
+        "un bruco che inciampa nelle scarpe",
+        "un trenino pieno di stivali",
+        "un millepiedi che perde una ciabatta",
+        "un serpente in un negozio di scarpe",
+        "un millepiedi che balla il tip tap"
+      ]
+    },
+    {
+      "id": "una-sirena-sulle-scale-mobili",
+      "prompt": "una sirena sulle scale mobili",
+      "houseTitles": [
+        "una sirena in cima a una montagna",
+        "un pesce che va in soffitta",
+        "una sirena in cantina",
+        "una ballerina con le pinne",
+        "una sirena che perde l'autobus"
+      ]
+    },
+    {
+      "id": "un-coccodrillo-che-si-mette-lo-smalto",
+      "prompt": "un coccodrillo che si mette lo smalto",
+      "houseTitles": [
+        "un coccodrillo che dipinge un quadro",
+        "un drago che si lima le unghie",
+        "un coccodrillo che gioca con i colori",
+        "una lucertola che si trucca",
+        "un coccodrillo che mangia un pennello"
+      ]
+    },
+    {
+      "id": "un-gufo-con-gli-occhiali-da-sole",
+      "prompt": "un gufo con gli occhiali da sole",
+      "houseTitles": [
+        "un gufo in missione segreta",
+        "un pipistrello in vacanza",
+        "un gufo a pranzo sotto il sole",
+        "una civetta famosa",
+        "un gufo travestito da pilota"
+      ]
+    },
+    {
+      "id": "un-mago-con-un-leone-nel-cilindro",
+      "prompt": "un mago con un leone nel cilindro",
+      "houseTitles": [
+        "un domatore con il cappello sbagliato",
+        "un mago inseguito dal suo gatto",
+        "un leone al suo primo spettacolo",
+        "un mago che pettina un leone",
+        "un gatto enorme in un secchio nero"
+      ]
+    },
+    {
+      "id": "un-ragno-che-gioca-a-tennis",
+      "prompt": "un ragno che gioca a tennis",
+      "houseTitles": [
+        "un ragno che scaccia una mosca",
+        "un ragno che gioca con otto racchette",
+        "un granchio che cucina le frittelle",
+        "un ragno che suona il banjo",
+        "un ragno che ripara una rete"
+      ]
+    },
+    {
+      "id": "una-mummia-che-si-srotola-correndo",
+      "prompt": "una mummia che si srotola correndo",
+      "houseTitles": [
+        "una mummia inseguita da un gatto",
+        "un rotolo di carta igienica che scappa",
+        "una mummia che perde la sciarpa",
+        "uno sciatore avvolto nelle bende",
+        "una mummia in ritardo a scuola"
+      ]
+    },
+    {
+      "id": "un-granchio-che-taglia-i-capelli",
+      "prompt": "un granchio che taglia i capelli",
+      "houseTitles": [
+        "un granchio che pizzica un signore",
+        "un'aragosta che ruba una parrucca",
+        "un granchio che fa un massaggio",
+        "un granchio che pota un cespuglio",
+        "uno scorpione dal parrucchiere"
+      ]
+    },
+    {
+      "id": "un-toro-che-lavora-a-maglia",
+      "prompt": "un toro che lavora a maglia",
+      "houseTitles": [
+        "un toro che mangia gli spaghetti",
+        "una mucca che gioca con un gomitolo",
+        "un toro che suona i tamburi",
+        "un toro che srotola una sciarpa",
+        "un vichingo che cuce una coperta"
+      ]
+    },
+    {
+      "id": "un-canguro-che-consegna-la-posta",
+      "prompt": "un canguro che consegna la posta",
+      "houseTitles": [
+        "un canguro che ruba le lettere",
+        "un canguro che ha perso il cucciolo",
+        "un coniglio con una borsa enorme",
+        "un canguro che fa la spesa",
+        "un topo che scrive a un amico"
+      ]
+    },
+    {
+      "id": "una-banana-che-scivola-su-una-buccia",
+      "prompt": "una banana che scivola su una buccia",
+      "houseTitles": [
+        "una banana che perde il pigiama",
+        "una banana che balla la break dance",
+        "una luna che cade dal letto",
+        "una banana che pattina sul ghiaccio",
+        "una banana che inciampa in un polpo"
+      ]
+    },
+    {
+      "id": "un-frigorifero-con-la-sciarpa",
+      "prompt": "un frigorifero con la sciarpa",
+      "houseTitles": [
+        "un frigorifero che parte per la montagna",
+        "un armadio con il raffreddore",
+        "un robot che aspetta la neve",
+        "un frigorifero che esce di casa",
+        "un pinguino quadrato con la sciarpa"
+      ]
+    },
+    {
+      "id": "un-astronauta-che-porta-a-spasso-il-cane",
+      "prompt": "un astronauta che porta a spasso il cane",
+      "houseTitles": [
+        "un cane che insegue un astronauta",
+        "un palombaro che pesca un cane",
+        "un astronauta che trova un alieno",
+        "un cane che scava sulla luna",
+        "un astronauta trainato da una slitta"
+      ]
+    },
+    {
+      "id": "una-pecora-che-conta-le-persone",
+      "prompt": "una pecora che conta le persone",
+      "houseTitles": [
+        "una pecora che guarda una gara",
+        "una pecora che sogna gli atleti",
+        "una nuvola che spia i passanti",
+        "una pecora che fa saltare i pastori",
+        "un barboncino che allena una squadra"
+      ]
+    },
+    {
+      "id": "un-riccio-che-vende-palloncini",
+      "prompt": "un riccio che vende palloncini",
+      "houseTitles": [
+        "un riccio che vola via",
+        "un cactus alla fiera",
+        "un riccio che ha scoppiato la festa",
+        "un porcospino che pesca nuvole",
+        "un riccio che ruba le ciliegie"
+      ]
+    },
+    {
+      "id": "un-vulcano-che-erutta-popcorn",
+      "prompt": "un vulcano che erutta popcorn",
+      "houseTitles": [
+        "un vulcano che starnutisce",
+        "una montagna che lancia pecore",
+        "un vulcano con i capelli ricci",
+        "un secchio di popcorn che esplode",
+        "un cavolfiore in cima a un monte"
+      ]
+    },
+    {
+      "id": "uno-scoiattolo-che-pesca-nel-water",
+      "prompt": "uno scoiattolo che pesca nel water",
+      "houseTitles": [
+        "un castoro che ripara il bagno",
+        "uno scoiattolo che ha perso l'anello",
+        "un topo che cerca un tesoro",
+        "uno scoiattolo che pulisce il gabinetto",
+        "una volpe che pesca in una tazza"
+      ]
+    },
+    {
+      "id": "un-uovo-che-scappa-dalla-padella",
+      "prompt": "un uovo che scappa dalla padella",
+      "houseTitles": [
+        "un uovo che gioca a tennis",
+        "un uovo inseguito da una racchetta",
+        "una patata che salta la cena",
+        "un uovo che corre la maratona",
+        "un uovo che specchia la sua faccia"
+      ]
+    },
+    {
+      "id": "un-pirata-sul-pedalo",
+      "prompt": "un pirata sul pedalò",
+      "houseTitles": [
+        "un pirata su una barca di plastica",
+        "un pirata su un'auto a pedali",
+        "un bagnino con la benda sull'occhio",
+        "un pirata in bicicletta nel mare",
+        "un capitano su un triciclo in mare"
+      ]
+    },
+    {
+      "id": "un-camaleonte-su-una-coperta-a-quadri",
+      "prompt": "un camaleonte su una coperta a quadri",
+      "houseTitles": [
+        "una lucertola su una scacchiera",
+        "un camaleonte con un vestito a scacchi",
+        "un drago con il pigiama a quadri",
+        "un camaleonte che fa un picnic",
+        "un'iguana nascosta in una tovaglia"
+      ]
+    },
+    {
+      "id": "uno-yeti-davanti-al-ventilatore",
+      "prompt": "uno yeti davanti al ventilatore",
+      "houseTitles": [
+        "uno yeti che si asciuga i capelli",
+        "un orso polare in piena estate",
+        "uno yeti contro un'elica",
+        "un gorilla in una bufera di vento",
+        "uno yeti incantato dalla lavatrice"
+      ]
+    },
+    {
+      "id": "un-fenicottero-sui-trampoli",
+      "prompt": "un fenicottero sui trampoli",
+      "houseTitles": [
+        "un fenicottero su due matite",
+        "una cicogna che cambia una lampadina",
+        "un fenicottero che scia in salita",
+        "uno struzzo con le stampelle",
+        "un fenicottero che attraversa un fiume"
+      ]
+    },
+    {
+      "id": "un-ippopotamo-che-fa-danza-classica",
+      "prompt": "un ippopotamo che fa danza classica",
+      "houseTitles": [
+        "un elefante sulle uova",
+        "un rinoceronte in tutù",
+        "un maiale che pattina",
+        "una mucca sulla bilancia"
+      ]
+    },
+    {
+      "id": "un-tostapane-che-spara-stelle",
+      "prompt": "un tostapane che spara stelle",
+      "houseTitles": [
+        "un forno in festa",
+        "una lavatrice magica",
+        "un cannone per la colazione",
+        "una radio che esplode"
+      ]
+    },
+    {
+      "id": "una-tartaruga-con-il-motore-a-razzo",
+      "prompt": "una tartaruga con il motore a razzo",
+      "houseTitles": [
+        "una lumaca in autostrada",
+        "un casco che vola",
+        "un'astronave verde",
+        "una testuggine in ritardo"
+      ]
+    },
+    {
+      "id": "un-leone-dal-parrucchiere",
+      "prompt": "un leone dal parrucchiere",
+      "houseTitles": [
+        "un gatto sotto il casco",
+        "un cane bagnato",
+        "un re che si pettina",
+        "una criniera in fuga"
+      ]
+    },
+    {
+      "id": "una-foca-che-suona-il-pianoforte",
+      "prompt": "una foca che suona il pianoforte",
+      "houseTitles": [
+        "un tricheco in concerto",
+        "un pinguino alla tastiera",
+        "un pesce che applaude",
+        "un cane alla scrivania"
+      ]
+    },
+    {
+      "id": "un-lupo-travestito-da-postino",
+      "prompt": "un lupo travestito da postino",
+      "houseTitles": [
+        "un cane che morde le lettere",
+        "una volpe al lavoro",
+        "un orso con la borsa",
+        "un lupo che vende enciclopedie"
+      ]
+    },
+    {
+      "id": "un-pipistrello-che-dorme-in-piedi",
+      "prompt": "un pipistrello che dorme in piedi",
+      "houseTitles": [
+        "un topo con il mantello",
+        "un vampiro stanco",
+        "un ombrello rotto",
+        "un corvo in punizione"
+      ]
+    },
+    {
+      "id": "un-cammello-che-beve-con-la-cannuccia",
+      "prompt": "un cammello che beve con la cannuccia",
+      "houseTitles": [
+        "un cavallo al bar",
+        "una giraffa in vacanza",
+        "un lama assetato",
+        "due colline con le gambe"
+      ]
+    },
+    {
+      "id": "un-semaforo-innamorato",
+      "prompt": "un semaforo innamorato",
+      "houseTitles": [
+        "un lampione timido",
+        "tre palloncini in fila",
+        "un robot arrossito",
+        "un gelato a tre gusti"
+      ]
+    },
+    {
+      "id": "un-formaggio-che-ha-paura-dei-topi",
+      "prompt": "un formaggio che ha paura dei topi",
+      "houseTitles": [
+        "una spugna spaventata",
+        "una torta con gli occhi",
+        "una luna a fette",
+        "un topo dentro una casa gialla"
+      ]
+    },
+    {
+      "id": "una-rana-che-si-crede-un-principe",
+      "prompt": "una rana che si crede un principe",
+      "houseTitles": [
+        "un rospo a teatro",
+        "un re molto verde",
+        "una rana dal gioielliere",
+        "un coccodrillo in maschera"
+      ]
+    },
+    {
+      "id": "un-maiale-con-le-ali",
+      "prompt": "un maiale con le ali",
+      "houseTitles": [
+        "un angelo goloso",
+        "una zanzara enorme",
+        "un salvadanaio che vola",
+        "una mucca in aereo"
+      ]
+    },
+    {
+      "id": "uno-struzzo-che-cerca-la-testa",
+      "prompt": "uno struzzo che cerca la testa",
+      "houseTitles": [
+        "una gallina miope",
+        "un uccello che pianta alberi",
+        "una scopa nella sabbia",
+        "un tacchino al mare"
+      ]
+    },
+    {
+      "id": "una-zebra-che-si-stira-le-strisce",
+      "prompt": "una zebra che si stira le strisce",
+      "houseTitles": [
+        "un cavallo in pigiama",
+        "una tigre in lavanderia",
+        "un codice a barre",
+        "un asino appena dipinto"
+      ]
+    },
+    {
+      "id": "un-gorilla-che-fa-le-bolle-di-sapone",
+      "prompt": "un gorilla che fa le bolle di sapone",
+      "houseTitles": [
+        "una scimmia che mastica la gomma",
+        "un orso nella vasca",
+        "un gigante delicato",
+        "un gorilla che pesca lune"
+      ]
+    },
+    {
+      "id": "una-patata-sul-divano",
+      "prompt": "una patata sul divano",
+      "houseTitles": [
+        "un sasso che guarda la tele",
+        "una nuvola in salotto",
+        "un cuscino con le gambe",
+        "un ospite che non se ne va"
+      ]
+    },
+    {
+      "id": "un-gallo-che-non-sente-la-sveglia",
+      "prompt": "un gallo che non sente la sveglia",
+      "houseTitles": [
+        "una gallina in ferie",
+        "un pulcino pigro",
+        "un orologio con le piume",
+        "un pollo sotto le coperte"
+      ]
+    },
+    {
+      "id": "una-strega-con-l-aspirapolvere",
+      "prompt": "una strega con l'aspirapolvere",
+      "houseTitles": [
+        "una maga che cambia lavoro",
+        "una signora che decolla",
+        "una scopa in pensione",
+        "una pulizia magica"
+      ]
+    },
+    {
+      "id": "un-genio-incastrato-nella-teiera",
+      "prompt": "un genio incastrato nella teiera",
+      "houseTitles": [
+        "un fantasma all'ora del tè",
+        "un idraulico al lavoro",
+        "una nuvola di vapore",
+        "un mago in cucina"
+      ]
+    },
+    {
+      "id": "un-castoro-che-costruisce-un-grattacielo",
+      "prompt": "un castoro che costruisce un grattacielo",
+      "houseTitles": [
+        "un topo architetto",
+        "un coniglio in cantiere",
+        "una diga con ascensore",
+        "un castoro senza permesso"
+      ]
+    },
+    {
+      "id": "una-medusa-con-l-ombrello",
+      "prompt": "una medusa con l'ombrello",
+      "houseTitles": [
+        "un fungo che nuota",
+        "due ombrelli innamorati",
+        "un polpo sotto la pioggia",
+        "una lampada in mare"
+      ]
+    },
+    {
+      "id": "un-topo-che-allena-un-gatto",
+      "prompt": "un topo che allena un gatto",
+      "houseTitles": [
+        "un gatto in palestra",
+        "un arbitro piccolissimo",
+        "un topo con il fischietto",
+        "una trappola ben riuscita"
+      ]
+    },
+    {
+      "id": "un-ape-allergica-ai-fiori",
+      "prompt": "un'ape allergica ai fiori",
+      "houseTitles": [
+        "una mosca raffreddata",
+        "una vespa che starnutisce",
+        "un calabrone dal medico",
+        "un'ape senza benzina"
+      ]
+    },
+    {
+      "id": "un-cigno-su-un-pedalo-a-forma-di-cigno",
+      "prompt": "un cigno su un pedalò a forma di cigno",
+      "houseTitles": [
+        "due cigni litigiosi",
+        "un'oca al lago",
+        "uno specchio d'acqua",
+        "una papera capitana"
+      ]
+    },
+    {
+      "id": "un-gigante-in-una-tenda-minuscola",
+      "prompt": "un gigante in una tenda minuscola",
+      "houseTitles": [
+        "un campeggio sbagliato",
+        "un orso in un sacchetto",
+        "un cappello troppo stretto",
+        "un signore dentro un tovagliolo"
+      ]
+    },
+    {
+      "id": "una-sveglia-che-scappa-dal-letto",
+      "prompt": "una sveglia che scappa dal letto",
+      "houseTitles": [
+        "un orologio in palestra",
+        "un lunedì mattina",
+        "un topo rotondo",
+        "una bomba con le gambe"
+      ]
+    },
+    {
+      "id": "un-bruco-che-aspetta-l-autobus",
+      "prompt": "un bruco che aspetta l'autobus",
+      "houseTitles": [
+        "un treno verde",
+        "un serpente in ritardo",
+        "un verme alla fermata",
+        "un cetriolo in viaggio"
+      ]
+    },
+    {
+      "id": "un-cavallo-che-gioca-a-scacchi",
+      "prompt": "un cavallo che gioca a scacchi",
+      "houseTitles": [
+        "un asino in biblioteca",
+        "una partita tra parenti",
+        "un cavallo che ruba la torre",
+        "un fantino disoccupato"
+      ]
+    },
+    {
+      "id": "un-albero-che-si-fa-il-solletico",
+      "prompt": "un albero che si fa il solletico",
+      "houseTitles": [
+        "un bosco che ride",
+        "una scimmia verde",
+        "un vento maleducato",
+        "un picchio dispettoso"
+      ]
+    },
+    {
+      "id": "una-mongolfiera-a-forma-di-gallina",
+      "prompt": "una mongolfiera a forma di gallina",
+      "houseTitles": [
+        "un uovo volante",
+        "una frittata in cielo",
+        "una gallina che ha mangiato troppo",
+        "un pollo in viaggio di nozze"
+      ]
+    },
+    {
+      "id": "un-pesce-palla-che-gioca-a-calcio",
+      "prompt": "un pesce palla che gioca a calcio",
+      "houseTitles": [
+        "un portiere con le spine",
+        "un riccio in campo",
+        "un pallone arrabbiato",
+        "un pesce fuori gioco"
+      ]
+    },
+    {
+      "id": "un-ladro-che-inciampa-nel-tappeto",
+      "prompt": "un ladro che inciampa nel tappeto",
+      "houseTitles": [
+        "un tappeto da guardia",
+        "un ballerino al buio",
+        "una zebra che cade",
+        "un ospite notturno goffo"
+      ]
+    },
+    {
+      "id": "un-sole-che-si-mette-la-crema",
+      "prompt": "un sole che si mette la crema",
+      "houseTitles": [
+        "un girasole vanitoso",
+        "una frittata in spiaggia",
+        "un uovo al mare",
+        "una palla scottata"
+      ]
+    },
+    {
+      "id": "una-formica-che-solleva-un-pianoforte",
+      "prompt": "una formica che solleva un pianoforte",
+      "houseTitles": [
+        "una formica in palestra",
+        "un trasloco difficile",
+        "un ragno musicista",
+        "un concerto molto pesante"
+      ]
+    },
+    {
+      "id": "uno-scheletro-in-palestra",
+      "prompt": "uno scheletro in palestra",
+      "houseTitles": [
+        "un signore a dieta",
+        "una radiografia che suda",
+        "un attaccapanni sportivo",
+        "un fantasma con i pesi"
+      ]
+    },
+    {
+      "id": "un-koala-che-perde-l-autobus",
+      "prompt": "un koala che perde l'autobus",
+      "houseTitles": [
+        "un orsetto pigro",
+        "un topo alla fermata",
+        "un koala che abbraccia un palo",
+        "un turista addormentato"
+      ]
+    },
+    {
+      "id": "una-volpe-che-vende-auto-usate",
+      "prompt": "una volpe che vende auto usate",
+      "houseTitles": [
+        "un lupo elegante",
+        "un cane al volante",
+        "un gatto con la cravatta",
+        "una truffa in parcheggio"
+      ]
+    },
+    {
+      "id": "un-cuoco-inseguito-da-un-aragosta",
+      "prompt": "un cuoco inseguito da un'aragosta",
+      "houseTitles": [
+        "un granchio arrabbiato",
+        "una cena che si ribella",
+        "uno scorpione al ristorante",
+        "un cuoco che balla"
+      ]
+    },
+    {
+      "id": "un-pupazzo-a-molla-timidissimo",
+      "prompt": "un pupazzo a molla timidissimo",
+      "houseTitles": [
+        "una scatola chiusa male",
+        "un clown in vacanza",
+        "una sorpresa in ritardo",
+        "un regalo che si vergogna"
+      ]
+    },
+    {
+      "id": "un-treno-che-si-mangia-i-binari",
+      "prompt": "un treno che si mangia i binari",
+      "houseTitles": [
+        "un bruco affamato",
+        "una liquirizia infinita",
+        "una metropolitana golosa",
+        "un serpente di ferro"
+      ]
+    },
+    {
+      "id": "un-bradipo-che-corre-la-maratona",
+      "prompt": "un bradipo che corre la maratona",
+      "houseTitles": [
+        "una scimmia in pausa",
+        "una gara di lentezza",
+        "un orso all'arrivo",
+        "un bradipo che cerca il letto"
+      ]
+    },
+    {
+      "id": "un-fantasma-che-stende-se-stesso",
+      "prompt": "un fantasma che stende sé stesso",
+      "houseTitles": [
+        "un lenzuolo con gli occhi",
+        "una nuvola al sole",
+        "un bucato spaventoso",
+        "una tenda che vola"
+      ]
+    },
+    {
+      "id": "una-torre-di-gatti",
+      "prompt": "una torre di gatti",
+      "houseTitles": [
+        "una scala morbida",
+        "un condominio che miagola",
+        "un solo gatto lunghissimo",
+        "un albero di Natale peloso"
+      ]
+    },
+    {
+      "id": "un-dentista-per-squali",
+      "prompt": "un dentista per squali",
+      "houseTitles": [
+        "un subacqueo coraggioso",
+        "uno squalo che ride",
+        "un pranzo sbagliato",
+        "un delfino che si lava i denti"
+      ]
+    },
+    {
+      "id": "un-pianeta-con-il-raffreddore",
+      "prompt": "un pianeta con il raffreddore",
+      "houseTitles": [
+        "una luna in fiamme",
+        "un naso nello spazio",
+        "una palla con la sciarpa",
+        "un alieno che starnutisce"
+      ]
+    }
+  ]
+}

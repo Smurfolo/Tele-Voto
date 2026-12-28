@@ -14,7 +14,7 @@ function painted() {
       blocks: [
         { kind: "drawing", doodle: { v: 1, s: [{ c: 2, d: 1, g: 0, p: [0, 0, 1023, 1023] }] }, size: 600, taped: true },
         { kind: "arrow" },
-        { kind: "words", text: "חתול" },
+        { kind: "words", text: "gatto" },
       ],
     },
     FONTS,
@@ -38,12 +38,5 @@ describe("paintKeepsake", () => {
     const inks = painted().strokes;
     expect(inks).toContain("#2F6FB5");
     expect(inks).toContain("#d7372b");
-  });
-
-  it("sets each text's direction before painting it", () => {
-    expect(painted().texts).toEqual([
-      { text: "חתול", direction: "rtl" },
-      { text: "Game · openpartygames.org", direction: "ltr" },
-    ]);
   });
 });

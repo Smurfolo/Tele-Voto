@@ -4,7 +4,7 @@ import type { Locale } from "@opg/i18n";
 import { LANDING_GAMES } from "../games";
 import { landingGamesUpTo, roomGamesUpTo } from "./made-up-games";
 
-const LOCALES: Locale[] = ["en", "he"];
+const LOCALES: Locale[] = ["en", "it"];
 const MADE_UP_COUNT = 5;
 
 function longest(texts: string[]): number {

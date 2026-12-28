@@ -163,18 +163,3 @@ describe("PhoneReveal, mounted late", () => {
     expect(vibrate).not.toHaveBeenCalled();
   });
 });
-
-describe("PhoneReveal in Hebrew", () => {
-  it("shows the teaser and the spotter result in Hebrew", () => {
-    vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      const { advanceTo } = setup("Phone: Dov reveal", 0);
-      expect(screen.getByText("תסתכלו על הטלוויזיה")).toBeTruthy();
-      advanceTo(8400);
-      expect(screen.getByText("זיהיתם את Priya!")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});

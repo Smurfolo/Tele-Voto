@@ -34,7 +34,7 @@ import type {
   MusicId,
   ServerClock,
 } from "@opg/ui";
-import { format, joinNamesAnd, useLocale } from "@opg/i18n";
+import { format, formatNumber, joinNamesAnd, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { awardCopyFor, describableAwards } from "../games";
 import { countAwardsShown, FinaleAnnouncer } from "./FinaleAnnouncer";
@@ -56,7 +56,7 @@ const FALLBACK_CLOCK: ServerClock = { now: () => Date.now() };
 const WRAPPING_TEXT = { maxWidth: "100%", overflowWrap: "anywhere" } as const;
 
 function formatScore(score: number): string {
-  return score.toLocaleString("en-US");
+  return formatNumber(score);
 }
 
 function findPlayer(

@@ -10,6 +10,7 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "dev": "pnpm --parallel --filter @opg/web --filter @opg/worker dev",
+    "prova": "pnpm build && node scripts/prova.mjs",
     "build": "pnpm --filter @opg/web build",
     "lint": "pnpm lint:directives && oxlint --type-aware --deny-warnings --report-unused-disable-directives --disable-nested-config",
     "lint:directives": "! git grep -nE '(oxlint|eslint)-disable' -- '*.ts' '*.tsx' '*.js' '*.mjs' || (echo 'Lint disable comments are not allowed: fix the finding at its root.' && exit 1)",
@@ -17,7 +18,7 @@
     "typecheck": "pnpm -r --no-bail typecheck",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "crap": "node scripts/clean-coverage.mjs && crap-typescript --format text --failures-only --threshold 8 --exclude-path-regex '\\.claude/'",
+    "crap": "node scripts/clean-coverage.mjs && node scripts/windows-coverage.mjs && crap-typescript --format text --failures-only --threshold 8 --exclude-path-regex '\\.claude/'",
     "validate:packs": "node scripts/validate-packs.mjs",
     "saved-rooms": "node scripts/saved-rooms.mjs",
     "check": "pnpm validate:packs && pnpm lint && pnpm typecheck && pnpm test && pnpm crap && pnpm build",

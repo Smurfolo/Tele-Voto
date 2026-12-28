@@ -122,11 +122,4 @@ describe("Host", () => {
     );
     expect(screen.getByText("a duck on a unicycle")).toBeTruthy();
   });
-
-  it("renders in Hebrew when the locale is set", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderHost(hostView({ drawnIds: ["maya"], drawnCounts: { maya: 2, dov: 0 } }));
-    expect(screen.getByText("כולם מציירים")).toBeTruthy();
-    expect(screen.getByText("שני הציורים מוכנים")).toBeTruthy();
-  });
 });

@@ -68,7 +68,7 @@ export interface KeepsakeLayout {
 }
 
 export const KEEPSAKE_WIDTH = 1080;
-export const KEEPSAKE_SITE = "openpartygames.org";
+export const KEEPSAKE_SITE = "Tele-Voto!";
 /** The widest a drawing or a line of words gets: the width minus a margin on each side. */
 export const KEEPSAKE_BODY_WIDTH = 936;
 

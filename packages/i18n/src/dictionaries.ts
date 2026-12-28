@@ -1,9 +1,9 @@
 import type { Locale } from "./locale";
 import { en } from "./en";
-import { he } from "./he";
+import { it } from "./it";
 import type { Dictionary } from "./dictionary";
 
-export const DICTIONARIES = { en, he } satisfies Record<Locale, Dictionary>;
+export const DICTIONARIES = { en, it } satisfies Record<Locale, Dictionary>;
 
 export function dictionaryFor(locale: Locale): Dictionary {
   return DICTIONARIES[locale];

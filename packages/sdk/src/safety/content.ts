@@ -29,6 +29,16 @@ const MAKERS = {
       source: { title: text("source", i, 60), url: `https://example.org/${i}` },
     })),
   }),
+  trivia: (count) => ({
+    kind: "trivia",
+    items: Array.from({ length: count }, (_, i) => ({
+      id: `trivia-${i}`,
+      prompt: text("question", i, 110),
+      answer: text("answer", i, 40),
+      decoys: list(4, (n) => text(`decoy ${n}`, i, 40)),
+      source: { title: text("source", i, 60), url: `https://example.org/${i}` },
+    })),
+  }),
   superlatives: (count) => ({
     kind: "superlatives",
     items: Array.from({ length: count }, (_, i) => ({ id: `superlative-${i}`, prompt: text("do thing", i, 80) })),
@@ -39,6 +49,23 @@ const MAKERS = {
       id: `drawing-${i}`,
       prompt: text("drawing", i, 60),
       houseTitles: list(5, (n) => text(`house ${n}`, i, 60)),
+    })),
+  }),
+  quips: (count) => ({
+    kind: "quips",
+    items: Array.from({ length: count }, (_, i) => ({ id: `quip-${i}`, prompt: text("quip", i, 80) })),
+  }),
+  problems: (count) => ({
+    kind: "problems",
+    items: Array.from({ length: count }, (_, i) => ({ id: `problem-${i}`, prompt: text("problem", i, 60) })),
+  }),
+  scraps: (count) => ({
+    kind: "scraps",
+    items: Array.from({ length: count }, (_, i) => ({
+      id: `scrap-${i}`,
+      prompt: text("scrap", i, 80),
+      openers: list(3, (n) => text(`opener ${n}`, i, 60)),
+      glue: list(12, (n) => `glue${i}x${n}`),
     })),
   }),
 } satisfies { [K in ContentKind]: Maker<K> };

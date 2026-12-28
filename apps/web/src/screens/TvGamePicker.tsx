@@ -24,7 +24,7 @@ import {
   useReducedMotion,
 } from "@opg/ui";
 import type { CardProps } from "@opg/ui";
-import { format, useLocale } from "@opg/i18n";
+import { format, gameRules, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { GameIcon, takesWholeRow } from "../games";
 import { cardDensity } from "./card-density";
@@ -76,7 +76,7 @@ interface CardMetrics {
   gap: number;
   icon: number;
   name: number;
-  /** Null leaves the description off the card; the packs panel shows the picked game's. */
+  /** Null leaves the description off the card; the panel beside them shows the picked game's. */
   blurb: number | null;
   blurbLineHeight: number;
   meta: number;
@@ -275,14 +275,6 @@ const PANEL_METRICS: PanelMetrics = {
   packName: 32,
 };
 
-/** Tighter, to make room for the picked game's description above the packs. */
-const PANEL_WITH_BLURB_METRICS: PanelMetrics = {
-  padding: "22px 34px",
-  gap: 14,
-  title: 40,
-  packRow: 62,
-  packName: 28,
-};
 
 function PackRow({
   t,
@@ -372,15 +364,12 @@ function PacksPanel({
   t,
   packs,
   selectedGame,
-  withBlurb,
 }: {
   t: Dictionary;
   packs: PackSummary[];
   selectedGame: GameSummary | null;
-  /** The cards have no room for descriptions, so the picked game's goes here. */
-  withBlurb: boolean;
 }) {
-  const metrics = withBlurb ? PANEL_WITH_BLURB_METRICS : PANEL_METRICS;
+  const metrics = PANEL_METRICS;
   return (
     <Card
       variant="M"
@@ -396,9 +385,6 @@ function PacksPanel({
           ? format(t.picker.gamePacks, { game: selectedGame.name })
           : t.picker.packs}
       </Marker>
-      {withBlurb && selectedGame ? (
-        <div style={{ fontSize: 28, lineHeight: 1.3 }}>{selectedGame.blurb}</div>
-      ) : null}
       <div style={{ display: "flex", flexDirection: "column" }}>
         {packs.map((pack, index) => (
           <PackRow
@@ -438,6 +424,43 @@ function PacksPanel({
           style={{ marginTop: 3 }}
         />
         <div>{t.picker.adultPacksNote}</div>
+      </div>
+    </Card>
+  );
+}
+
+function packsLine(t: Dictionary, packs: PackSummary[]): string {
+  if (packs.length === 0) return t.picker.noPacksYet;
+  const names = packs.filter((pack) => pack.enabled).map((pack) => pack.name);
+  if (names.length === 0) return t.picker.turnOnPack;
+  return format(t.picker.packsOn, { packs: names.join(" · ") });
+}
+
+function RuleSteps({ t, gameId }: { t: Dictionary; gameId: string }) {
+  const rules = gameRules(t, gameId);
+  if (!rules) return null;
+  return (
+    <>
+      <Marker level={3} size={34}>{t.rules.title}</Marker>
+      <ol style={{ margin: 0, paddingInlineStart: 38, display: "flex", flexDirection: "column", gap: 10, fontSize: 28, lineHeight: 1.25 }}>
+        {[rules.step1, rules.step2, rules.step3].map((step) => <li key={step}>{step}</li>)}
+      </ol>
+    </>
+  );
+}
+
+/** Beside a long list of games, whose cards have no room for it: what the picked one is about. */
+function AboutPanel({ t, game, packs }: { t: Dictionary; game: GameSummary; packs: PackSummary[] }) {
+  return (
+    <Card variant="M" style={{ padding: "24px 34px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <GameIcon id={game.id} size={72} />
+        <Marker level={2} size={50}>{game.name}</Marker>
+      </div>
+      <div style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.25 }}>{game.blurb}</div>
+      <RuleSteps t={t} gameId={game.id} />
+      <div style={{ borderTop: "2px dashed var(--opg-muted)", paddingTop: 14, fontSize: 28, lineHeight: 1.25, color: "var(--opg-ink-secondary)" }}>
+        {packsLine(t, packs)}
       </div>
     </Card>
   );
@@ -539,12 +562,11 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
           ))}
         </div>
 
-        <PacksPanel
-          t={t}
-          packs={view.packs}
-          selectedGame={selectedGame}
-          withBlurb={metrics.blurb === null}
-        />
+        {metrics.blurb === null && selectedGame ? (
+          <AboutPanel t={t} game={selectedGame} packs={view.packs} />
+        ) : (
+          <PacksPanel t={t} packs={view.packs} selectedGame={selectedGame} />
+        )}
       </div>
 
       <PickerFooter t={t} vipName={footerName(t, vip)} activePlayers={active} />

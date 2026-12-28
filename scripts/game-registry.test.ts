@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { SCREENS } from "../apps/web/src/dev/screens";
 import { LANDING_GAMES, REGISTERED_GAME_IDS } from "../apps/web/src/games";
 import { GAMES } from "../apps/worker/src/games";
-import { en, gameBlurb, gameLandingBlurb, gameName, he } from "../packages/i18n/src/index";
+import { en, gameBlurb, gameLandingBlurb, gameName, it as italian } from "../packages/i18n/src/index";
 
 const SERVED = GAMES.map((game) => game.id).toSorted();
 
@@ -35,10 +35,11 @@ describe("every list of games has the games the Worker serves", () => {
 });
 
 describe("every game the Worker serves is named in both languages", () => {
-  it.each(SERVED)("%s", (id) => {
-    for (const copy of [gameName, gameBlurb, gameLandingBlurb]) {
-      expect(copy(en, id, "fallback")).not.toBe("fallback");
-      expect(copy(he, id, "fallback")).toMatch(/[א-ת]/);
+  it.each(GAMES.map((game) => game.id))("%s", (id) => {
+    for (const t of [en, italian]) {
+      expect(gameName(t, id, "")).not.toBe("");
+      expect(gameBlurb(t, id, "")).not.toBe("");
+      expect(gameLandingBlurb(t, id, "")).not.toBe("");
     }
   });
 });

@@ -1,0 +1,374 @@
+{
+  "id": "scarabocchi-di-capodanno",
+  "name": "Scarabocchi di Capodanno",
+  "kind": "drawing-prompts",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "un-cotechino-che-fa-il-conto-alla-rovescia",
+      "prompt": "un cotechino che fa il conto alla rovescia",
+      "houseTitles": [
+        "un salame che dirige l'orchestra",
+        "una salsiccia in ritardo",
+        "un maestro di ginnastica",
+        "un arrosto che guarda l'orologio",
+        "un würstel che fa lezione"
+      ]
+    },
+    {
+      "id": "una-lenticchia-che-si-crede-una-moneta",
+      "prompt": "una lenticchia che si crede una moneta",
+      "houseTitles": [
+        "un bottone vanitoso",
+        "un sasso in banca",
+        "una pulce molto ricca",
+        "un pisello nel portafoglio",
+        "una biglia al mercato"
+      ]
+    },
+    {
+      "id": "un-tappo-che-colpisce-il-lampadario",
+      "prompt": "un tappo che colpisce il lampadario",
+      "houseTitles": [
+        "un razzo in salotto",
+        "un uccello che entra dalla finestra",
+        "un tuffo sbagliato",
+        "una lampada che starnutisce",
+        "un meteorite in cucina"
+      ]
+    },
+    {
+      "id": "una-nonna-che-balla-sul-tavolo",
+      "prompt": "una nonna che balla sul tavolo",
+      "houseTitles": [
+        "una cameriera acrobata",
+        "una signora che insegue un topo",
+        "una statua in sala da pranzo",
+        "una zia sui trampoli",
+        "una surfista in casa"
+      ]
+    },
+    {
+      "id": "un-cane-nascosto-sotto-il-letto-per-i-botti",
+      "prompt": "un cane nascosto sotto il letto per i botti",
+      "houseTitles": [
+        "un ladro che dorme",
+        "una pantofola pelosa",
+        "un gatto in agguato",
+        "un mostro timido",
+        "un tappeto con gli occhi"
+      ]
+    },
+    {
+      "id": "uno-spumante-che-fa-la-doccia-a-tutti",
+      "prompt": "uno spumante che fa la doccia a tutti",
+      "houseTitles": [
+        "un pompiere in festa",
+        "un elefante raffreddato",
+        "una fontana che scappa",
+        "un temporale in casa",
+        "una balena in bottiglia"
+      ]
+    },
+    {
+      "id": "un-trenino-che-esce-dal-balcone",
+      "prompt": "un trenino che esce dal balcone",
+      "houseTitles": [
+        "una fila per il bagno",
+        "un millepiedi in fuga",
+        "una gita scolastica finita male",
+        "dei pinguini che traslocano",
+        "una catena umana per il gatto"
+      ]
+    },
+    {
+      "id": "il-vecchio-anno-che-va-in-pensione",
+      "prompt": "il vecchio anno che va in pensione",
+      "houseTitles": [
+        "un nonno alla stazione",
+        "un mago senza lavoro",
+        "Babbo Natale in ferie",
+        "un calendario in vacanza",
+        "un re che trasloca"
+      ]
+    },
+    {
+      "id": "il-nuovo-anno-che-arriva-in-ritardo",
+      "prompt": "il nuovo anno che arriva in ritardo",
+      "houseTitles": [
+        "un neonato che corre",
+        "un corriere con la sveglia",
+        "un maratoneta senza scarpe",
+        "uno studente il primo giorno",
+        "un treno in pigiama"
+      ]
+    },
+    {
+      "id": "un-gatto-dentro-il-cappello-a-cono",
+      "prompt": "un gatto dentro il cappello a cono",
+      "houseTitles": [
+        "un unicorno arrabbiato",
+        "un gelato con i baffi",
+        "un mago molto peloso",
+        "una volpe in un megafono",
+        "una strega senza scopa"
+      ]
+    },
+    {
+      "id": "un-fuoco-d-artificio-a-forma-di-pizza",
+      "prompt": "un fuoco d'artificio a forma di pizza",
+      "houseTitles": [
+        "un ragno nel cielo",
+        "un disco volante al salame",
+        "un sole con le olive",
+        "una ruota panoramica",
+        "un ombrello che esplode"
+      ]
+    },
+    {
+      "id": "due-zii-che-litigano-per-la-tombola",
+      "prompt": "due zii che litigano per la tombola",
+      "houseTitles": [
+        "due pirati e una mappa",
+        "un'asta di quadri",
+        "due arbitri senza pallone",
+        "una partita a carte truccata",
+        "due sindaci e un nastro"
+      ]
+    },
+    {
+      "id": "un-signore-in-mutande-rosse-sulla-neve",
+      "prompt": "un signore in mutande rosse sulla neve",
+      "houseTitles": [
+        "un supereroe raffreddato",
+        "un bagnino in montagna",
+        "Babbo Natale derubato",
+        "uno sciatore distratto",
+        "un pomodoro con le gambe"
+      ]
+    },
+    {
+      "id": "un-orologio-che-si-addormenta-a-mezzanotte",
+      "prompt": "un orologio che si addormenta a mezzanotte",
+      "houseTitles": [
+        "una luna con le lancette",
+        "una sveglia ubriaca",
+        "un biscotto stanco",
+        "un campanile in pigiama",
+        "una bussola che russa"
+      ]
+    },
+    {
+      "id": "un-panettone-che-scappa-dal-coltello",
+      "prompt": "un panettone che scappa dal coltello",
+      "houseTitles": [
+        "un fungo in fuga",
+        "un cappello che corre",
+        "un cuoco spaventato",
+        "una torre che trasloca",
+        "una torta alle olimpiadi"
+      ]
+    },
+    {
+      "id": "un-brindisi-tra-due-giraffe",
+      "prompt": "un brindisi tra due giraffe",
+      "houseTitles": [
+        "due lampioni innamorati",
+        "due gru al lavoro",
+        "un incontro tra periscopi",
+        "due struzzi al bar",
+        "un ponte con le macchie"
+      ]
+    },
+    {
+      "id": "un-cameriere-sommerso-dai-piatti",
+      "prompt": "un cameriere sommerso dai piatti",
+      "houseTitles": [
+        "una torre pendente",
+        "un equilibrista al circo",
+        "un trasloco di ceramiche",
+        "una lavastoviglie umana",
+        "un ombrello di piatti"
+      ]
+    },
+    {
+      "id": "un-pinguino-vestito-elegante-al-veglione",
+      "prompt": "un pinguino vestito elegante al veglione",
+      "houseTitles": [
+        "un cameriere molto basso",
+        "un pianista sul ghiaccio",
+        "uno sposo in attesa",
+        "un maggiordomo in vacanza",
+        "un corvo direttore d'orchestra"
+      ]
+    },
+    {
+      "id": "un-karaoke-finito-malissimo",
+      "prompt": "un karaoke finito malissimo",
+      "houseTitles": [
+        "un dentista al lavoro",
+        "un lupo che ulula",
+        "una gara di urla",
+        "un gelato caduto sul microfono",
+        "un cantante inseguito"
+      ]
+    },
+    {
+      "id": "una-dieta-che-comincia-domani",
+      "prompt": "una dieta che comincia domani",
+      "houseTitles": [
+        "una bilancia che piange",
+        "una carota abbandonata",
+        "un frigorifero con il lucchetto",
+        "un signore che litiga con una torta",
+        "un'insalata triste"
+      ]
+    },
+    {
+      "id": "un-selfie-di-gruppo-con-un-solo-occhio",
+      "prompt": "un selfie di gruppo con un solo occhio",
+      "houseTitles": [
+        "un ciclope in gita",
+        "una foto dal dentista",
+        "una finestra piena di gente",
+        "un polpo fotografo",
+        "un pesce in primo piano"
+      ]
+    },
+    {
+      "id": "un-bambino-che-dorme-tra-le-giacche",
+      "prompt": "un bambino che dorme tra le giacche",
+      "houseTitles": [
+        "un orso nell'armadio",
+        "un ladro stanco",
+        "un mucchio di panni con i piedi",
+        "un gatto in letargo",
+        "una bancarella di cappotti"
+      ]
+    },
+    {
+      "id": "un-calice-che-ha-il-singhiozzo",
+      "prompt": "un calice che ha il singhiozzo",
+      "houseTitles": [
+        "un bicchiere che balla",
+        "una fontana ubriaca",
+        "un vaso spaventato",
+        "una campanella d'acqua"
+      ]
+    },
+    {
+      "id": "un-dj-che-mette-solo-il-liscio",
+      "prompt": "un DJ che mette solo il liscio",
+      "houseTitles": [
+        "un ballo con la nonna",
+        "un robot che fa il valzer",
+        "un nonno in discoteca",
+        "un cuoco che gira i piatti"
+      ]
+    },
+    {
+      "id": "un-coriandolo-gigante",
+      "prompt": "un coriandolo gigante",
+      "houseTitles": [
+        "una pizza colorata",
+        "una moneta caduta",
+        "una frittella in volo",
+        "un tappeto rotondo"
+      ]
+    },
+    {
+      "id": "una-bottiglia-che-non-si-vuole-aprire",
+      "prompt": "una bottiglia che non si vuole aprire",
+      "houseTitles": [
+        "una lotta con un pinguino",
+        "un tappo cocciuto",
+        "un signore che strozza un'oca",
+        "una sirena in bottiglia"
+      ]
+    },
+    {
+      "id": "una-zia-avvolta-nelle-stelle-filanti",
+      "prompt": "una zia avvolta nelle stelle filanti",
+      "houseTitles": [
+        "una mummia in festa",
+        "una zia nella lana",
+        "un piatto di spaghetti",
+        "un regalo con i piedi"
+      ]
+    },
+    {
+      "id": "un-cane-con-il-papillon",
+      "prompt": "un cane con il papillon",
+      "houseTitles": [
+        "un cameriere peloso",
+        "una farfalla sul cane",
+        "un cane al matrimonio",
+        "un gatto elegante"
+      ]
+    },
+    {
+      "id": "un-pasto-lungo-dodici-ore",
+      "prompt": "un pasto lungo dodici ore",
+      "houseTitles": [
+        "un orologio nel piatto",
+        "una tavola infinita",
+        "una maratona seduti",
+        "un signore senza bottoni"
+      ]
+    },
+    {
+      "id": "un-bagno-occupato-da-un-ora",
+      "prompt": "un bagno occupato da un'ora",
+      "houseTitles": [
+        "una fila molto agitata",
+        "una porta chiusa a chiave",
+        "una guardia del water",
+        "una doccia misteriosa"
+      ]
+    },
+    {
+      "id": "un-vigile-che-ferma-un-trenino",
+      "prompt": "un vigile che ferma un trenino",
+      "houseTitles": [
+        "un capotreno arrabbiato",
+        "un ballo proibito",
+        "una multa in salotto",
+        "un passaggio a livello"
+      ]
+    },
+    {
+      "id": "un-calendario-che-perde-i-fogli",
+      "prompt": "un calendario che perde i fogli",
+      "houseTitles": [
+        "un albero in autunno",
+        "un libro raffreddato",
+        "un muro che si spoglia",
+        "un uccello di carta"
+      ]
+    },
+    {
+      "id": "un-vicino-in-pigiama-alla-porta",
+      "prompt": "un vicino in pigiama alla porta",
+      "houseTitles": [
+        "un fantasma a quadretti",
+        "un ospite in ritardo",
+        "un ladro molto comodo",
+        "un sonnambulo"
+      ]
+    },
+    {
+      "id": "un-cenone-a-casa-dei-fantasmi",
+      "prompt": "un cenone a casa dei fantasmi",
+      "houseTitles": [
+        "una tavola vuota",
+        "tovaglie che litigano",
+        "una cena leggerissima",
+        "un pranzo tra lenzuola"
+      ]
+    }
+  ]
+}

@@ -13,6 +13,12 @@ import { imposter } from "./en/imposter";
 import { realOrNah } from "./en/realOrNah";
 import { doodleBluff } from "./en/doodleBluff";
 import { sketchPhone } from "./en/sketchPhone";
+import { duel } from "./en/duel";
+import { snapBack } from "./en/snapBack";
+import { pitchNight } from "./en/pitchNight";
+import { stolenWords } from "./en/stolenWords";
+import { lifeboat } from "./en/lifeboat";
+import { rules } from "./en/rules";
 import { results } from "./en/results";
 import { picker } from "./en/picker";
 import { landing } from "./en/landing";
@@ -30,6 +36,12 @@ export const en = {
   realOrNah,
   doodleBluff,
   sketchPhone,
+  duel,
+  snapBack,
+  pitchNight,
+  stolenWords,
+  lifeboat,
+  rules,
   results,
   picker,
   landing,

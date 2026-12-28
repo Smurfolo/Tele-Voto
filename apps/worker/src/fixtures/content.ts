@@ -16,10 +16,26 @@ export function makeContent(count: number) {
         source: { title: "Source", url: "https://example.org" },
       })),
     },
+    trivia: {
+      kind: "trivia",
+      items: numbers.map((i) => ({
+        id: `t-${i}`,
+        prompt: `question ${i}?`,
+        answer: `answer ${i}`,
+        decoys: ["one lie", "two lies", "three lies"],
+        source: { title: "Source", url: "https://example.org" },
+      })),
+    },
     superlatives: { kind: "superlatives", items: numbers.map((i) => ({ id: `s-${i}`, prompt: `do thing ${i}` })) },
     "drawing-prompts": {
       kind: "drawing-prompts",
       items: numbers.map((i) => ({ id: `d-${i}`, prompt: `a thing ${i}`, houseTitles: ["a lamp", "a tree", "a sock"] })),
+    },
+    quips: { kind: "quips", items: numbers.map((i) => ({ id: `q-${i}`, prompt: `joke ${i}` })) },
+    problems: { kind: "problems", items: numbers.map((i) => ({ id: `p-${i}`, prompt: `problem ${i}` })) },
+    scraps: {
+      kind: "scraps",
+      items: numbers.map((i) => ({ id: `c-${i}`, prompt: `excuse ${i}`, openers: [`one ${i}`, `two ${i}`, `three ${i}`], glue: ["the", "a", "is", "not"] })),
     },
   } satisfies Record<ContentKind, GameContent>;
 }

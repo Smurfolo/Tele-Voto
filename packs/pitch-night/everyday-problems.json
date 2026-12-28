@@ -1,0 +1,107 @@
+{
+  "id": "everyday-problems",
+  "name": "Everyday problems",
+  "kind": "problems",
+  "rating": "family",
+  "language": "en",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Original content by OpenPartyGames contributors",
+  "items": [
+    {
+      "id": "my-socks-keep-vanishing",
+      "prompt": "My socks keep vanishing"
+    },
+    {
+      "id": "the-cat-wakes-me-at-five",
+      "prompt": "The cat wakes me at five"
+    },
+    {
+      "id": "my-coffee-is-always-cold",
+      "prompt": "My coffee is always cold"
+    },
+    {
+      "id": "i-forget-every-name-i-hear",
+      "prompt": "I forget every name I hear"
+    },
+    {
+      "id": "mosquitoes-only-bite-me",
+      "prompt": "Mosquitoes only bite me"
+    },
+    {
+      "id": "nobody-wants-to-wash-up",
+      "prompt": "Nobody wants to wash up"
+    },
+    {
+      "id": "the-pizza-arrives-cold",
+      "prompt": "The pizza arrives cold"
+    },
+    {
+      "id": "my-keys-hide-when-i-am-late",
+      "prompt": "My keys hide when I am late"
+    },
+    {
+      "id": "i-always-pick-the-slowest-queue",
+      "prompt": "I always pick the slowest queue"
+    },
+    {
+      "id": "my-pillow-gets-warm-too-fast",
+      "prompt": "My pillow gets warm too fast"
+    },
+    {
+      "id": "plants-die-when-i-look-at-them",
+      "prompt": "Plants die when I look at them"
+    },
+    {
+      "id": "i-get-lost-with-a-map",
+      "prompt": "I get lost with a map"
+    },
+    {
+      "id": "my-headphones-tie-themselves-in-knots",
+      "prompt": "My headphones tie themselves in knots"
+    },
+    {
+      "id": "the-suitcase-never-closes",
+      "prompt": "The suitcase never closes"
+    },
+    {
+      "id": "my-glasses-fog-up",
+      "prompt": "My glasses fog up"
+    },
+    {
+      "id": "monday-comes-too-soon",
+      "prompt": "Monday comes too soon"
+    },
+    {
+      "id": "the-remote-is-always-too-far-away",
+      "prompt": "The remote is always too far away"
+    },
+    {
+      "id": "my-umbrella-flips-inside-out",
+      "prompt": "My umbrella flips inside out"
+    },
+    {
+      "id": "the-doorbell-rings-when-i-shower",
+      "prompt": "The doorbell rings when I shower"
+    },
+    {
+      "id": "i-laugh-at-the-wrong-moment",
+      "prompt": "I laugh at the wrong moment"
+    },
+    {
+      "id": "ice-cream-melts-on-my-hand",
+      "prompt": "Ice cream melts on my hand"
+    },
+    {
+      "id": "the-neighbour-plays-the-trumpet",
+      "prompt": "The neighbour plays the trumpet"
+    },
+    {
+      "id": "my-goldfish-looks-bored",
+      "prompt": "My goldfish looks bored"
+    },
+    {
+      "id": "i-talk-in-my-sleep",
+      "prompt": "I talk in my sleep"
+    }
+  ]
+}

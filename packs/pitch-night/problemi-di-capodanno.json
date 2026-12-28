@@ -1,0 +1,92 @@
+{
+  "id": "problemi-di-capodanno",
+  "name": "Problemi di Capodanno",
+  "kind": "problems",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "startsOff": true,
+  "items": [
+    {
+      "id": "il-tappo-dello-spumante-colpisce-sempre-me",
+      "prompt": "Il tappo dello spumante colpisce sempre me"
+    },
+    {
+      "id": "mi-addormento-prima-di-mezzanotte",
+      "prompt": "Mi addormento prima di mezzanotte"
+    },
+    {
+      "id": "il-trenino-finisce-contro-il-muro",
+      "prompt": "Il trenino finisce contro il muro"
+    },
+    {
+      "id": "le-lenticchie-avanzano-fino-a-marzo",
+      "prompt": "Le lenticchie avanzano fino a marzo"
+    },
+    {
+      "id": "i-buoni-propositi-durano-due-giorni",
+      "prompt": "I buoni propositi durano due giorni"
+    },
+    {
+      "id": "nessuno-vuole-tornare-a-casa-a-piedi",
+      "prompt": "Nessuno vuole tornare a casa a piedi"
+    },
+    {
+      "id": "i-botti-spaventano-il-mio-cane",
+      "prompt": "I botti spaventano il mio cane"
+    },
+    {
+      "id": "lo-zio-racconta-sempre-la-stessa-barzelletta",
+      "prompt": "Lo zio racconta sempre la stessa barzelletta"
+    },
+    {
+      "id": "il-panettone-ha-troppi-canditi",
+      "prompt": "Il panettone ha troppi canditi"
+    },
+    {
+      "id": "a-mezzanotte-le-linee-sono-intasate",
+      "prompt": "A mezzanotte le linee sono intasate"
+    },
+    {
+      "id": "bacio-la-persona-sbagliata-a-mezzanotte",
+      "prompt": "Bacio la persona sbagliata a mezzanotte"
+    },
+    {
+      "id": "il-conto-alla-rovescia-parte-sempre-in-ritardo",
+      "prompt": "Il conto alla rovescia parte sempre in ritardo"
+    },
+    {
+      "id": "i-coriandoli-restano-in-casa-per-anni",
+      "prompt": "I coriandoli restano in casa per anni"
+    },
+    {
+      "id": "le-mutande-rosse-prudono",
+      "prompt": "Le mutande rosse prudono"
+    },
+    {
+      "id": "il-cotechino-pesa-come-un-mattone",
+      "prompt": "Il cotechino pesa come un mattone"
+    },
+    {
+      "id": "finisce-il-ghiaccio-alle-undici",
+      "prompt": "Finisce il ghiaccio alle undici"
+    },
+    {
+      "id": "nessuno-sa-le-parole-della-canzone",
+      "prompt": "Nessuno sa le parole della canzone"
+    },
+    {
+      "id": "il-primo-gennaio-e-tutto-chiuso",
+      "prompt": "Il primo gennaio è tutto chiuso"
+    },
+    {
+      "id": "gli-ospiti-non-se-ne-vanno-mai",
+      "prompt": "Gli ospiti non se ne vanno mai"
+    },
+    {
+      "id": "scrivo-ancora-l-anno-vecchio-fino-a-maggio",
+      "prompt": "Scrivo ancora l'anno vecchio fino a maggio"
+    }
+  ]
+}

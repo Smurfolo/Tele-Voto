@@ -51,7 +51,7 @@ node .claude/skills/verify/scripts/compare-screen.mjs PhoneImposterVote
 It renders the artboard and the built screen at the same size and prints both PNG paths. Open both and compare layout, copy, type, color, icons and states. Names, avatars, drawings and timers differ because previews use their own sample data; that is not a gap.
 
 - A screen with no artboard: `--screen <game>/<index> --size 390x844` (the TV is `1920x1080`). `/dev/screens` lists the ids.
-- The other language: add `--locale he`. Check Hebrew whenever copy or layout changed.
+- The other language: add `--locale it`. Check Italian whenever copy or layout changed.
 
 If the design and the code disagree, don't assume the code is wrong: rules change after a screen is drawn. Say which one you think is right, and fix that one.
 

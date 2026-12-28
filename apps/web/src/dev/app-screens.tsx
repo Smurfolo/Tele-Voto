@@ -10,7 +10,7 @@ import type {
 } from "@opg/protocol";
 import { NAME_MAX_LENGTH } from "@opg/protocol";
 import { useLocale } from "@opg/i18n";
-import { Button, KeepsakeLabel, Marker, PhoneScreen } from "@opg/ui";
+import { Button, KeepsakeLabel, Marker, PhoneScreen, RulesProvider } from "@opg/ui";
 import type { KeepsakeStatus, ServerClock } from "@opg/ui";
 import { gameUiFor, LANDING_GAMES } from "../games";
 import { withLocalizedGames } from "../screens/localize-games";
@@ -46,7 +46,7 @@ import { TvGamePicker } from "../screens/TvGamePicker";
 import { TvLanding } from "../screens/TvLanding";
 import { TvLobby } from "../screens/TvLobby";
 import { TvReconnecting } from "../screens/TvReconnecting";
-import { SCREENS, timingOf } from "./screens";
+import { RULES_GAME_IDS, SCREENS, timingOf } from "./screens";
 import { GalleryReactions, LiveScreen } from "./LiveScreen";
 import { landingGamesUpTo, roomGamesUpTo } from "./made-up-games";
 import { LIVE_SCREENS } from "./live-screens";
@@ -60,19 +60,19 @@ function ignore(): void {
 
 /**
  * Eight players, the room ceiling, each named at NAME_MAX_LENGTH (12 characters). Most are one
- * unbroken word, the widest letters there are and a real Hebrew name among them: a name with a
+ * unbroken word, the widest letters there are among them: a name with a
  * space wraps at the space and never shows a box too narrow for one word (issue #196). The
  * widest sits fourth, the end of the TV lobby's first row, so a name that spills out of its tile
- * crosses the screen edge — right in English, left in Hebrew — where the layout suite sees it.
+ * crosses the screen edge where the layout suite sees it.
  */
 const STRESS_NAMES = [
   "WWWWWWWWWWWW",
-  "אלכסנדרהגדול",
+  "Alessandrone",
   "ZZZZ ZZZZZZZ",
   "MMMMMMMMMMMM",
   "Wilhelmina E",
   "Bartholomews",
-  "חיים-יוסף כה",
+  "Gian-Maria B",
   "Maximilianus",
 ];
 
@@ -134,7 +134,7 @@ export const ALL_GAMES: GameSummary[] = LANDING_GAMES.map((game) =>
  * The games as a room view carries them, in the UI language. The Worker sends English for both
  * name and blurb and the app localizes them on the way in (see `withLocalizedGames`), so a
  * fixture that draws either has to do the same or the gallery measures the wrong words — and the
- * layout suite would never see the Hebrew ones.
+ * layout suite would never see the translated ones.
  */
 function useLocalizedGames(): GameSummary[] {
   const { t } = useLocale();
@@ -932,6 +932,84 @@ function TvFinalScoresDoodleBluffScreen() {
   return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
 }
 
+/** Snap Back's own awards, which every duelling game shares. */
+function TvFinalScoresSnapBackScreen() {
+  const result = makeResultWithAwards({
+    gameId: "snap-back",
+    scores: { p1: 6500, p2: 5000, p3: 4000 },
+    winnerIds: ["p1"],
+    awards: [
+      { id: "crowd-pleaser", playerIds: ["p1"], value: 9 },
+      { id: "sweeper", playerIds: ["p2"], value: 2 },
+      { id: "good-eye", playerIds: ["p3"], value: 5 },
+    ],
+  });
+  const players = [
+    makePlayer({ id: "p1", name: "Priya", avatar: "drop" }),
+    makePlayer({ id: "p2", name: "Sam", avatar: "star" }),
+    makePlayer({ id: "p3", name: "Lee", avatar: "cat" }),
+  ];
+  const view = makeHostView({ players, games: ALL_GAMES, lastResult: result });
+  return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
+}
+
+/** Pitch Night's own awards. */
+function TvFinalScoresPitchNightScreen() {
+  const result = makeResultWithAwards({
+    gameId: "pitch-night",
+    scores: { p1: 6500, p2: 5000, p3: 4000 },
+    winnerIds: ["p1"],
+    awards: [
+      { id: "golden-idea", playerIds: ["p1"], value: 14 },
+      { id: "silver-tongue", playerIds: ["p2"], value: 9 },
+      { id: "all-in", playerIds: ["p3"], value: 5 },
+    ],
+  });
+  const players = [
+    makePlayer({ id: "p1", name: "Priya", avatar: "drop" }),
+    makePlayer({ id: "p2", name: "Sam", avatar: "star" }),
+    makePlayer({ id: "p3", name: "Lee", avatar: "cat" }),
+  ];
+  const view = makeHostView({ players, games: ALL_GAMES, lastResult: result });
+  return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
+}
+
+/** Lifeboat's own awards. */
+function TvFinalScoresLifeboatScreen() {
+  const result = makeResultWithAwards({
+    gameId: "lifeboat",
+    scores: { p1: 1550, p2: 900, p3: 650 },
+    winnerIds: ["p1"],
+    awards: [
+      { id: "know-it-all", playerIds: ["p1"], value: 11 },
+      { id: "cat-lives", playerIds: ["p2"], value: 3 },
+      { id: "sea-dog", playerIds: ["p3"], value: 4 },
+    ],
+  });
+  const players = [
+    makePlayer({ id: "p1", name: "Priya", avatar: "drop" }),
+    makePlayer({ id: "p2", name: "Sam", avatar: "star" }),
+    makePlayer({ id: "p3", name: "Lee", avatar: "cat" }),
+  ];
+  const view = makeHostView({ players, games: ALL_GAMES, lastResult: result });
+  return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
+}
+
+/** The rules a phone opens with "?", over the lobby. */
+function RulesScreen({ gameId }: { gameId: string }) {
+  return (
+    <RulesProvider gameId={gameId} startOpen>
+      <LobbyScreen />
+    </RulesProvider>
+  );
+}
+
+/** The TV picker with one of our own games picked, its steps beside the list. */
+function TvAboutScreen({ gameId }: { gameId: string }) {
+  const games = useLocalizedGames();
+  return <TvGamePicker view={makeHostView({ players: stressPlayers(), games, packs: MOST_PACKS, selectedGameId: gameId })} />;
+}
+
 function TvCreditsScreen() {
   return <TvCredits />;
 }
@@ -1066,6 +1144,15 @@ function TvGamePickerNoContentScreen() {
   return <TvGamePicker view={view} />;
 }
 
+/** Six of our own games, the most whose descriptions the landing page has room for. */
+function TvLandingFirstSixScreen() {
+  return <TvLanding games={LANDING_GAMES.slice(0, 6)} />;
+}
+
+function TvLandingLastSixScreen() {
+  return <TvLanding games={LANDING_GAMES.slice(-6)} />;
+}
+
 /**
  * The landing page at a count the registry has not reached: `count` is the most games a card
  * size holds, so the next game cannot outgrow the stage without this failing first.
@@ -1191,6 +1278,8 @@ const APP_SCREEN_COMPONENTS = {
   "waiting-vip-live": WaitingVipLiveScreen,
   landing: LandingScreen,
   "tv-landing": TvLandingScreen,
+  "tv-landing-first-six": TvLandingFirstSixScreen,
+  "tv-landing-last-six": TvLandingLastSixScreen,
   "tv-full-tonight": TvFullTonightScreen,
   "tv-lobby": TvLobbyScreen,
   "tv-lobby-worst": TvLobbyWorstScreen,
@@ -1202,6 +1291,9 @@ const APP_SCREEN_COMPONENTS = {
   "tv-final-scores-worst": TvFinalScoresWorstScreen,
   "tv-final-scores-sketch-phone": TvFinalScoresSketchPhoneScreen,
   "tv-final-scores-doodle-bluff": TvFinalScoresDoodleBluffScreen,
+  "tv-final-scores-snap-back": TvFinalScoresSnapBackScreen,
+  "tv-final-scores-pitch-night": TvFinalScoresPitchNightScreen,
+  "tv-final-scores-lifeboat": TvFinalScoresLifeboatScreen,
   "tv-final-scores-ranks": TvFinalScoresRanksScreen,
   "tv-final-scores-all-tied": TvFinalScoresAllTiedScreen,
   "tv-final-scores-all-tied-crown": TvFinalScoresAllTiedCrownScreen,
@@ -1233,6 +1325,10 @@ const APP_SCREEN_COMPONENTS = {
 /** A `Map` rather than the object itself, so a lookup by an arbitrary string needs no cast. */
 const APP_SCREEN_BY_ID = new Map<string, () => JSX.Element>([
   ...Object.entries(APP_SCREEN_COMPONENTS),
+  ...RULES_GAME_IDS.flatMap((id): [string, () => JSX.Element][] => [
+    [`rules-${id}`, () => <RulesScreen gameId={id} />],
+    [`tv-about-${id}`, () => <TvAboutScreen gameId={id} />],
+  ]),
   ...LIVE_SCREENS.map((spec): [string, () => JSX.Element] => [spec.appId, () => <LiveScreen spec={spec} />]),
 ]);
 

@@ -124,6 +124,17 @@ export function RoomOptionsCard({ options, selectedGame, onSetOptions }: RoomOpt
         ]}
         onChoose={(pace) => onSetOptions({ pace })}
       />
+      {selectedGame?.hasTopics ? (
+        <OptionRow
+          label={t.picker.topic}
+          value={options.topic ?? "odd"}
+          choices={[
+            { value: "odd", label: t.picker.topicOdd },
+            { value: "culture", label: t.picker.topicCulture },
+          ]}
+          onChoose={(topic) => onSetOptions({ topic })}
+        />
+      ) : null}
       {hintsFor(t, options, selectedGame).map((hint) => (
         <div
           key={hint}

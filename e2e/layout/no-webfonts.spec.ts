@@ -1,6 +1,6 @@
 // If Permanent Marker or Atkinson Hyperlegible never arrives, the browser falls back to
 // whatever --opg-font-marker / --opg-font-body list next: "Marker Felt", "Comic Sans MS",
-// cursive for the English marker stack, "Secular One", "Arial Hebrew", system-ui for Hebrew
+// cursive for the English marker stack, "Secular One", "Arial Italian", system-ui for Italian
 // (packages/ui/src/styles.css). Fallback fonts have different metrics, so text that fits under
 // the real faces can overflow under the fallback stack. layout.spec.ts always runs against the
 // real fonts — Playwright fetches them like the browser would on a good connection — so it can
@@ -9,7 +9,7 @@
 // font *files* fail, not a stylesheet host; this blocks those, and the Google Fonts hosts too
 // in case a future change links them directly, and reruns the same layout invariants everywhere
 // else uses against a representative slice: one phone size, the TV, every game, in both the
-// "en" and "he" projects (their fallback stacks differ, so both are worth holding to this).
+// "en" and "it" projects (their fallback stacks differ, so both are worth holding to this).
 //
 // A full three-phone-size rerun would double the whole suite's runtime for a check whose only
 // job is "does the fallback stack, not the screen, hold up" — one phone size next to the TV is

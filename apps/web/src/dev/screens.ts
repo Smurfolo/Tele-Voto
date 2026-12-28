@@ -13,6 +13,10 @@ import { imposterPreviews } from "@opg/game-imposter/preview";
 import { mostLikelyToPreviews } from "@opg/game-most-likely-to/preview";
 import { realOrNahPreviews } from "@opg/game-real-or-nah/preview";
 import { sketchPhonePreviews } from "@opg/game-sketch-phone/preview";
+import { snapBackPreviews } from "@opg/game-snap-back/preview";
+import { pitchNightPreviews } from "@opg/game-pitch-night/preview";
+import { lifeboatPreviews } from "@opg/game-lifeboat/preview";
+import { stolenWordsPreviews } from "@opg/game-stolen-words/preview";
 import { LIVE_SCREENS } from "./live-screens";
 
 export type Surface = "host" | "phone";
@@ -124,6 +128,10 @@ const SOURCES: Array<[string, readonly PreviewEntry[]]> = [
   ["most-likely-to", mostLikelyToPreviews],
   ["doodle-bluff", doodleBluffPreviews],
   ["sketch-phone", sketchPhonePreviews],
+  ["snap-back", snapBackPreviews],
+  ["pitch-night", pitchNightPreviews],
+  ["stolen-words", stolenWordsPreviews],
+  ["lifeboat", lifeboatPreviews],
 ];
 
 interface AppScreenSpec {
@@ -134,6 +142,20 @@ interface AppScreenSpec {
   /** As on a game's `PreviewEntry`. */
   steps?: readonly PreviewStep[];
 }
+
+/** Every game with rules to read: its "?" on the phone and its steps on the TV each get a screen. */
+export const RULES_GAME_IDS: readonly string[] = [
+  "imposter",
+  "real-or-nah",
+  "most-likely-to",
+  "doodle-bluff",
+  "sketch-phone",
+  "snap-back",
+  "pitch-night",
+  "stolen-words",
+  "lifeboat",
+];
+
 
 /**
  * Every screen the app shell owns, rather than a game: the join flow, the avatar picker, the
@@ -310,6 +332,9 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
     label: "TV: final scores, Doodle Bluff awards",
     surface: "host",
   },
+  { appId: "tv-final-scores-snap-back", label: "TV: final scores, Snap Back awards", surface: "host" },
+  { appId: "tv-final-scores-pitch-night", label: "TV: final scores, Pitch Night awards", surface: "host" },
+  { appId: "tv-final-scores-lifeboat", label: "TV: final scores, Lifeboat awards", surface: "host" },
   { appId: "join-typed", label: "Phone: join, code and name typed", surface: "phone" },
   {
     appId: "avatar-picker-taken",
@@ -373,10 +398,16 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
   },
   // Made-up games at the most each small card size holds (screens/card-density.ts), so a game
   // that would outgrow the stage fails here before it ships.
+  { appId: "tv-landing-first-six", label: "TV: landing, our first six games", surface: "host" },
+  { appId: "tv-landing-last-six", label: "TV: landing, our last six games", surface: "host" },
   { appId: "tv-landing-6", label: "TV: landing, 6 games", surface: "host" },
   { appId: "tv-landing-10", label: "TV: landing, 10 games", surface: "host" },
   { appId: "tv-game-picker-6", label: "TV: game picker, 6 games", surface: "host" },
   { appId: "tv-game-picker-10", label: "TV: game picker, 10 games", surface: "host" },
+  ...RULES_GAME_IDS.flatMap((id): AppScreenSpec[] => [
+    { appId: `rules-${id}`, label: `Phone: the rules of ${id}`, surface: "phone" },
+    { appId: `tv-about-${id}`, label: `TV: game picker, ${id} explained`, surface: "host" },
+  ]),
   ...LIVE_SCREENS,
 ];
 

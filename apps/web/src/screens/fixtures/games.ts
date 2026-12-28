@@ -11,6 +11,14 @@ import { realOrNah } from "@opg/game-real-or-nah";
 import { ronPhaseSchema } from "@opg/game-real-or-nah/views";
 import { sketchPhone } from "@opg/game-sketch-phone";
 import { sketchPhaseSchema } from "@opg/game-sketch-phone/views";
+import { snapBack } from "@opg/game-snap-back";
+import { snapPhaseSchema } from "@opg/game-snap-back/views";
+import { pitchNight } from "@opg/game-pitch-night";
+import { pitchPhaseSchema } from "@opg/game-pitch-night/views";
+import { lifeboat } from "@opg/game-lifeboat";
+import { lifeboatPhaseSchema } from "@opg/game-lifeboat/views";
+import { stolenWords } from "@opg/game-stolen-words";
+import { stolenPhaseSchema } from "@opg/game-stolen-words/views";
 
 export const REGISTERED_GAMES = [
   { definition: imposter, phases: imposterPhaseSchema.options },
@@ -18,4 +26,8 @@ export const REGISTERED_GAMES = [
   { definition: mostLikelyTo, phases: mltPhaseSchema.options },
   { definition: sketchPhone, phases: sketchPhaseSchema.options },
   { definition: doodleBluff, phases: doodlePhaseSchema.options },
+  { definition: snapBack, phases: snapPhaseSchema.options },
+  { definition: pitchNight, phases: pitchPhaseSchema.options },
+  { definition: stolenWords, phases: stolenPhaseSchema.options },
+  { definition: lifeboat, phases: lifeboatPhaseSchema.options },
 ];

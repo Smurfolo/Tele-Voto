@@ -1,12 +1,19 @@
-// Hebrew ships in the bundle, so the only thing between a player and a translated game is a
+// Italian ships in the bundle, so the only thing between a player and a translated game is a
 // way to ask for it. The locale is never guessed from `navigator.language`: direction is set
-// on the document, so picking Hebrew mirrors every screen, and that should be a choice.
-import { LOCALES, LOCALE_NAMES, useLocale } from "@opg/i18n";
+// on the document, and that should be a choice.
+import { LOCALE_NAMES, OFFERED_LOCALES, useLocale } from "@opg/i18n";
 import type { Dictionary, Locale } from "@opg/i18n";
 
+interface LanguagePickerProps {
+  t: Dictionary;
+  /** The languages to choose from. With fewer than two there is no choice, so nothing renders. */
+  options?: readonly Locale[];
+}
+
 /** A language names itself in its own language, so `LOCALE_NAMES` is never translated. */
-export function LanguagePicker({ t }: { t: Dictionary }) {
+export function LanguagePicker({ t, options = OFFERED_LOCALES }: LanguagePickerProps) {
   const { locale, setLocale } = useLocale();
+  if (options.length < 2) return null;
   return (
     <fieldset
       style={{
@@ -29,7 +36,7 @@ export function LanguagePicker({ t }: { t: Dictionary }) {
       >
         {t.common.languageLabel}
       </legend>
-      {LOCALES.map((option) => (
+      {options.map((option) => (
         <LanguageOption
           key={option}
           lang={option}

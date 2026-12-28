@@ -441,18 +441,6 @@ describe("TvFinalScores, waiting", () => {
   });
 });
 
-describe("TvFinalScores, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("waits in Hebrew when there is no result yet", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderLocalized(<TvFinalScores view={makeHostView({ lastResult: null })} />);
-    expect(screen.getByText("מחכים לניקוד הסופי")).toBeTruthy();
-  });
-});
-
 const ONE_AWARD = {
   scores: { p1: 10, p2: 30, p3: 20, p4: 5 },
   winnerIds: ["p2"],

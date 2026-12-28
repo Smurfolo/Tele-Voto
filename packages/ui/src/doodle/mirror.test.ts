@@ -8,7 +8,7 @@ const TWO: Doodle = { v: 1, s: [STROKE, STROKE] };
 
 afterEach(() => {
   vi.restoreAllMocks();
-  window.sessionStorage.clear();
+  window.localStorage.clear();
 });
 
 describe("the drawing's copy on the phone", () => {
@@ -19,9 +19,9 @@ describe("the drawing's copy on the phone", () => {
   });
 
   it("is ignored when it is not a drawing", () => {
-    window.sessionStorage.setItem(KEY, "{oops");
+    window.localStorage.setItem(KEY, "{oops");
     expect(readDoodleMirror(KEY)).toBeNull();
-    window.sessionStorage.setItem(KEY, JSON.stringify({ v: 1, s: "nope" }));
+    window.localStorage.setItem(KEY, JSON.stringify({ v: 1, s: "nope" }));
     expect(readDoodleMirror(KEY)).toBeNull();
   });
 
@@ -32,9 +32,20 @@ describe("the drawing's copy on the phone", () => {
     expect(restoreDoodleMirror(KEY, 3)).toBeUndefined();
   });
 
+  it("keeps the eight newest drawings and nothing older", () => {
+    window.localStorage.setItem("opg:host:BKTZ", "token");
+    for (let n = 1; n <= 8; n += 1) writeDoodleMirror(`${KEY}:${n}`, TWO);
+    writeDoodleMirror(`${KEY}:1`, TWO);
+    writeDoodleMirror(`${KEY}:9`, TWO);
+    expect(readDoodleMirror(`${KEY}:1`)).toEqual(TWO);
+    expect(readDoodleMirror(`${KEY}:2`)).toBeNull();
+    expect(readDoodleMirror(`${KEY}:9`)).toEqual(TWO);
+    expect(window.localStorage.getItem("opg:host:BKTZ")).toBe("token");
+  });
+
   it("does without storage that throws", () => {
     writeDoodleMirror(KEY, TWO);
-    vi.spyOn(window, "sessionStorage", "get").mockImplementation(() => {
+    vi.spyOn(window, "localStorage", "get").mockImplementation(() => {
       throw new Error("blocked");
     });
     expect(() => writeDoodleMirror(KEY, TWO)).not.toThrow();

@@ -21,7 +21,7 @@ const TEXT_NODE = />[A-Z][^<>{}\n]{1,80}<\//g;
 /**
  * Words typed after a `{expression}`, in the same JSX text run: `{formatPoints(total)} total`.
  * The text-node rule above only sees a run that opens with a capital right after `>`, so this
- * shipped as English on a Hebrew phone.
+ * shipped as English on an Italian phone.
  */
 const TRAILING_WORDS = /\}\)?\}?[ \t]+[A-Za-z]{3,}(?: [A-Za-z]{2,})*[ \t]*(?:<\/|\n)/g;
 

@@ -61,27 +61,6 @@ describe("Host write phase", () => {
     expect(screen.getByText("Sam")).toBeTruthy();
     expect(screen.getByText("Lies in")).toBeTruthy();
   });
-
-  it("renders in Hebrew when the locale is he", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    const { view, room } = hostSample("Host: write");
-    const clock: ServerClock = { now: () => room.serverNow };
-    render(
-      <LocaleProvider>
-        <Host
-          view={view}
-          room={room}
-          deadline={room.game?.deadline ?? null}
-          timerStartedAt={room.game?.timerStartedAt ?? null}
-          clock={clock}
-        />
-      </LocaleProvider>,
-    );
-    expect(screen.getByText("כתבו שקר משכנע בטלפון שלכם")).toBeTruthy();
-    expect(screen.getByText("שקרים נכנסים")).toBeTruthy();
-    expect(screen.getAllByText("בוצע")).toHaveLength(4);
-    window.localStorage.removeItem("opg:locale");
-  });
 });
 
 describe("Host vote phase", () => {

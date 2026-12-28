@@ -51,11 +51,15 @@ describe("dealPool", () => {
 
 describe("usedAfterDeal", () => {
   it("adds the dealt ids once each", () => {
-    expect(usedAfterDeal(["a", "b"], ["b", "c", "c"], false)).toEqual(["a", "b", "c"]);
+    expect(usedAfterDeal(["a", "b"], ["b", "c", "c"], null)).toEqual(["a", "b", "c"]);
   });
 
   it("starts over from the dealt ids after a recycled deal", () => {
-    expect(usedAfterDeal(["a", "b"], ["b", "c"], true)).toEqual(["b", "c"]);
+    expect(usedAfterDeal(["a", "b"], ["b", "c"], PROMPTS)).toEqual(["b", "c"]);
+  });
+
+  it("still remembers a pack that was turned off when the others started over", () => {
+    expect(usedAfterDeal(["a", "elsewhere"], ["b"], PROMPTS)).toEqual(["elsewhere", "b"]);
   });
 });
 

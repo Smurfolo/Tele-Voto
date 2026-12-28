@@ -24,7 +24,7 @@ import {
 import type { Beat, HapticName, Moment, ServerClock } from "@opg/ui";
 import type { ReactNode, RefObject } from "react";
 import { useRef } from "react";
-import { format, placeFor, useLocale } from "@opg/i18n";
+import { format, formatNumber, placeFor, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { awardCopyFor, describableAwards } from "../games";
 import {
@@ -337,7 +337,7 @@ function SettledCard({
           ? t.results.finalScores
           : format(t.results.finishedPlaceWithScore, {
               place: placeFor(t, rank),
-              score: score.toLocaleString("en-US"),
+              score: formatNumber(score),
             })}
       </Marker>
       <StickerRow awards={awards} gameId={gameId} />
@@ -450,7 +450,7 @@ function StandingsRow({
         {player.name}
       </div>
       <div style={{ flexShrink: 0, fontSize: 16, fontWeight: 700 }}>
-        {row.score.toLocaleString("en-US")}
+        {formatNumber(row.score)}
       </div>
     </div>
   );
@@ -637,7 +637,7 @@ function GameOverCard({ t, score }: { t: Dictionary; score: number }) {
     >
       <Marker level={1} size={30}>{t.results.gameOver}</Marker>
       <div style={{ fontSize: 20, fontWeight: 700 }}>
-        {format(t.results.points, { score: score.toLocaleString("en-US") })}
+        {format(t.results.points, { score: formatNumber(score) })}
       </div>
     </Card>
   );
@@ -688,7 +688,7 @@ function EarlyEndCard({
         {earlyEndHeadline(t, view, me)}
       </Marker>
       <div style={{ fontSize: 20, fontWeight: 700 }}>
-        {format(t.results.points, { score: score.toLocaleString("en-US") })}
+        {format(t.results.points, { score: formatNumber(score) })}
       </div>
     </Card>
   );

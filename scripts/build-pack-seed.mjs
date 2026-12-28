@@ -49,7 +49,7 @@ let itemCount = 0;
 for (const { pack } of sorted) {
   lines.push("");
   lines.push(
-    "INSERT INTO packs (id, name, kind, rating, language, license, attribution, item_count) VALUES (" +
+    "INSERT INTO packs (id, name, kind, rating, language, license, attribution, item_count, starts_off) VALUES (" +
       [
         quote(pack.id),
         quote(pack.name),
@@ -59,6 +59,7 @@ for (const { pack } of sorted) {
         quote(pack.license),
         quote(pack.attribution),
         String(pack.items.length),
+        pack.startsOff === true ? "1" : "0",
       ].join(", ") +
       ");",
   );

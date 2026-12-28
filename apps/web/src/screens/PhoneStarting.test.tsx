@@ -50,11 +50,4 @@ describe("PhoneStarting", () => {
     setup();
     expect(screen.queryByText(/already running/)).toBeNull();
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup();
-    expect(screen.getByText("מתחילים את Imposter…")).toBeTruthy();
-    expect(screen.getByText("תתכוננו. הסיבוב הראשון בדרך.")).toBeTruthy();
-  });
 });

@@ -1,5 +1,5 @@
 // Full Doodle Bluff game: one TV page plus three phone pages, all real UI, plus a reload mid-draw
-// to prove the sessionStorage mirror (plan/0003-doodle-bluff.md, "The phone drawing pad", D6).
+// to prove the localStorage mirror (plan/0003-doodle-bluff.md, "The phone drawing pad", D6).
 import { expect, test, type Locator } from "@playwright/test";
 import {
   expectFinalScores,

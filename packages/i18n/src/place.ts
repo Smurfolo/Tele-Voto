@@ -4,8 +4,7 @@ import { format } from "./format";
 /**
  * Every game caps at eight players, so each place a room can actually reach has its own
  * word in the dictionary rather than a number with a suffix glued on. English builds "3rd"
- * from a rule; Hebrew says "במקום השלישי" and has no suffix to attach. A rule in code would
- * only ever be English's rule, so the rule lives in the dictionary instead.
+ * from a rule, and that rule is only ever English's, so it lives in the dictionary instead.
  */
 const PLACE_KEYS = [
   "first",

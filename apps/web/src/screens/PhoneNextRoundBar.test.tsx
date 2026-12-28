@@ -36,10 +36,4 @@ describe("PhoneNextRoundBar", () => {
     expect(bar?.style.position).toBe("");
     expect(bar?.style.insetBlockEnd).toBe("");
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup();
-    expect(screen.getByText("בחרו את המשחק הבא")).toBeTruthy();
-  });
 });

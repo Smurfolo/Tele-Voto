@@ -1,0 +1,779 @@
+{
+  "id": "animali-fuori-di-testa",
+  "name": "Animali fuori di testa",
+  "kind": "facts",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Curiosità parafrasate da voci di Wikipedia in italiano e in inglese (CC BY-SA 4.0); ogni voce riporta il link alla sua fonte.",
+  "items": [
+    {
+      "id": "vombato-cubo",
+      "prompt": "Il vombato, un marsupiale australiano, fa la cacca a forma di ____.",
+      "answer": "cubo",
+      "alternates": [
+        "cubetto",
+        "dado",
+        "cubi",
+        "cubetti"
+      ],
+      "decoys": [
+        "stella",
+        "spirale",
+        "cuore",
+        "piramide",
+        "ciambella"
+      ],
+      "source": {
+        "title": "Wombat",
+        "url": "https://en.wikipedia.org/wiki/Wombat"
+      }
+    },
+    {
+      "id": "pollo-mike",
+      "prompt": "Negli Stati Uniti un pollo di nome Mike visse per 18 mesi senza ____.",
+      "answer": "la testa",
+      "alternates": [
+        "testa",
+        "una testa"
+      ],
+      "decoys": [
+        "le piume",
+        "mangiare",
+        "dormire",
+        "le zampe",
+        "il becco"
+      ],
+      "source": {
+        "title": "Mike the Headless Chicken",
+        "url": "https://en.wikipedia.org/wiki/Mike_the_Headless_Chicken"
+      }
+    },
+    {
+      "id": "sindaco-stubbs",
+      "prompt": "Dal 1997 al 2017 il sindaco onorario di Talkeetna, in Alaska, fu ____.",
+      "answer": "un gatto",
+      "alternates": [
+        "gatto",
+        "un gatto rosso",
+        "il gatto"
+      ],
+      "decoys": [
+        "un alce",
+        "un cane da slitta",
+        "un pupazzo di neve",
+        "un orso",
+        "un salmone"
+      ],
+      "source": {
+        "title": "Stubbs (cat)",
+        "url": "https://en.wikipedia.org/wiki/Stubbs_(cat)"
+      }
+    },
+    {
+      "id": "hoatzin-letame",
+      "prompt": "L'hoatzin, un uccello sudamericano, è noto per l'odore di ____.",
+      "answer": "letame",
+      "alternates": [
+        "sterco",
+        "concime",
+        "cacca",
+        "cacca di mucca"
+      ],
+      "decoys": [
+        "vaniglia",
+        "aglio",
+        "pesce fritto",
+        "benzina",
+        "formaggio"
+      ],
+      "source": {
+        "title": "Hoatzin",
+        "url": "https://en.wikipedia.org/wiki/Hoatzin"
+      }
+    },
+    {
+      "id": "lucertola-sangue",
+      "prompt": "Per difendersi, alcune lucertole cornute spruzzano dagli occhi ____.",
+      "answer": "sangue",
+      "alternates": [
+        "il sangue",
+        "il proprio sangue",
+        "del sangue"
+      ],
+      "decoys": [
+        "veleno",
+        "inchiostro",
+        "lacrime salate",
+        "sabbia",
+        "latte"
+      ],
+      "source": {
+        "title": "Horned lizard",
+        "url": "https://en.wikipedia.org/wiki/Horned_lizard"
+      }
+    },
+    {
+      "id": "gallo-basilea",
+      "prompt": "Nel 1474, a Basilea, un gallo fu processato con l'accusa di aver ____.",
+      "answer": "deposto un uovo",
+      "alternates": [
+        "fatto un uovo",
+        "fatto l'uovo",
+        "deposto le uova",
+        "fatto le uova"
+      ],
+      "decoys": [
+        "cantato di notte",
+        "beccato il vescovo",
+        "rubato il grano",
+        "svegliato il re",
+        "ucciso una volpe"
+      ],
+      "source": {
+        "title": "Animal trial",
+        "url": "https://en.wikipedia.org/wiki/Animal_trial"
+      }
+    },
+    {
+      "id": "gatto-cia",
+      "prompt": "Negli anni Sessanta la CIA nascose un microfono dentro ____.",
+      "answer": "un gatto",
+      "alternates": [
+        "gatto",
+        "un gatto vivo",
+        "l'orecchio di un gatto"
+      ],
+      "decoys": [
+        "una matrioska",
+        "un tacchino",
+        "un piccione",
+        "un cetriolo",
+        "una dentiera"
+      ],
+      "source": {
+        "title": "Acoustic Kitty",
+        "url": "https://en.wikipedia.org/wiki/Acoustic_Kitty"
+      }
+    },
+    {
+      "id": "mucche-magnete",
+      "prompt": "Per proteggerle dai pezzi di ferro ingoiati, alle mucche si può far inghiottire ____.",
+      "answer": "un magnete",
+      "alternates": [
+        "magnete",
+        "una calamita",
+        "calamita"
+      ],
+      "decoys": [
+        "una spugna",
+        "un palloncino",
+        "olio di oliva",
+        "una patata cruda",
+        "una catenella"
+      ],
+      "source": {
+        "title": "Hardware disease",
+        "url": "https://en.wikipedia.org/wiki/Hardware_disease"
+      }
+    },
+    {
+      "id": "capre-spavento",
+      "prompt": "Quando si spaventano, le capre di una razza americana si irrigidiscono e ____.",
+      "answer": "cadono",
+      "alternates": [
+        "cadono a terra",
+        "svengono",
+        "cascano",
+        "cadono per terra",
+        "crollano"
+      ],
+      "decoys": [
+        "ridono",
+        "cambiano colore",
+        "starnutiscono",
+        "fanno le fusa",
+        "corrono all'indietro"
+      ],
+      "source": {
+        "title": "Fainting goat",
+        "url": "https://en.wikipedia.org/wiki/Fainting_goat"
+      }
+    },
+    {
+      "id": "pinguino-sasso",
+      "prompt": "Per conquistare una femmina, il pinguino papua può regalarle ____.",
+      "answer": "un sasso",
+      "alternates": [
+        "sasso",
+        "una pietra",
+        "pietra",
+        "un sassolino",
+        "un ciottolo"
+      ],
+      "decoys": [
+        "un pesce",
+        "una piuma",
+        "un'alga",
+        "una conchiglia",
+        "un pezzo di ghiaccio"
+      ],
+      "source": {
+        "title": "Gentoo penguin",
+        "url": "https://en.wikipedia.org/wiki/Gentoo_penguin"
+      }
+    },
+    {
+      "id": "magawa-ratto",
+      "prompt": "Nel 2020 ricevette una medaglia d'oro, per aver scovato mine in Cambogia, ____.",
+      "answer": "un ratto",
+      "alternates": [
+        "ratto",
+        "un topo",
+        "topo",
+        "un ratto gigante",
+        "un roditore"
+      ],
+      "decoys": [
+        "un maiale",
+        "un elefante",
+        "un'ape",
+        "un macaco",
+        "un'oca"
+      ],
+      "source": {
+        "title": "Magawa",
+        "url": "https://en.wikipedia.org/wiki/Magawa"
+      }
+    },
+    {
+      "id": "babbuino-jack",
+      "prompt": "Nell'Ottocento, in Sudafrica, i segnali di una ferrovia erano manovrati da ____.",
+      "answer": "un babbuino",
+      "alternates": [
+        "babbuino",
+        "una scimmia",
+        "scimmia"
+      ],
+      "decoys": [
+        "un pappagallo",
+        "uno struzzo",
+        "un cane",
+        "un canguro",
+        "una giraffa"
+      ],
+      "source": {
+        "title": "Jack (baboon)",
+        "url": "https://en.wikipedia.org/wiki/Jack_(baboon)"
+      }
+    },
+    {
+      "id": "mozart-storno",
+      "prompt": "Per circa tre anni Mozart tenne in casa come animale da compagnia ____.",
+      "answer": "uno storno",
+      "alternates": [
+        "storno",
+        "un uccello",
+        "un uccellino",
+        "un volatile"
+      ],
+      "decoys": [
+        "una scimmietta",
+        "un porcellino",
+        "una tartaruga",
+        "un riccio",
+        "un pavone"
+      ],
+      "source": {
+        "title": "Mozart's starling",
+        "url": "https://en.wikipedia.org/wiki/Mozart's_starling"
+      }
+    },
+    {
+      "id": "brahe-alce",
+      "prompt": "L'alce dell'astronomo Tycho Brahe pare sia morto cadendo dalle scale, pieno di ____.",
+      "answer": "birra",
+      "alternates": [
+        "troppa birra",
+        "tanta birra",
+        "la birra",
+        "molta birra"
+      ],
+      "decoys": [
+        "vino rosso",
+        "latte",
+        "inchiostro",
+        "caffè",
+        "una pozione"
+      ],
+      "source": {
+        "title": "Tycho Brahe",
+        "url": "https://en.wikipedia.org/wiki/Tycho_Brahe"
+      }
+    },
+    {
+      "id": "cavia-sola",
+      "prompt": "In Svizzera è vietato tenere da sola ____.",
+      "answer": "una cavia",
+      "alternates": [
+        "cavia",
+        "una cavia domestica",
+        "un porcellino d'India",
+        "porcellino d'India",
+        "il porcellino d'India"
+      ],
+      "decoys": [
+        "una mucca",
+        "una nonna",
+        "una lumaca",
+        "una capra",
+        "una marmotta"
+      ],
+      "source": {
+        "title": "Guinea pig",
+        "url": "https://en.wikipedia.org/wiki/Guinea_pig"
+      }
+    },
+    {
+      "id": "skinner-piccioni",
+      "prompt": "Nella Seconda guerra mondiale uno psicologo provò a far guidare le bombe a ____.",
+      "answer": "dei piccioni",
+      "alternates": [
+        "piccioni",
+        "piccione",
+        "un piccione",
+        "i piccioni"
+      ],
+      "decoys": [
+        "delle scimmie",
+        "dei delfini",
+        "delle api",
+        "dei gatti",
+        "dei sonnambuli"
+      ],
+      "source": {
+        "title": "Project Pigeon",
+        "url": "https://en.wikipedia.org/wiki/Project_Pigeon"
+      }
+    },
+    {
+      "id": "pipistrelli-bomba",
+      "prompt": "Nel 1942 un americano propose alla Casa Bianca di legare bombe incendiarie a ____.",
+      "answer": "dei pipistrelli",
+      "alternates": [
+        "pipistrelli",
+        "pipistrello",
+        "i pipistrelli"
+      ],
+      "decoys": [
+        "delle oche",
+        "dei palloncini",
+        "delle tartarughe",
+        "dei castori",
+        "degli aquiloni"
+      ],
+      "source": {
+        "title": "Bat bomb",
+        "url": "https://en.wikipedia.org/wiki/Bat_bomb"
+      }
+    },
+    {
+      "id": "squalo-groenlandia",
+      "prompt": "Lo squalo della Groenlandia è lento in tutto: diventa adulto verso i ____ anni.",
+      "answer": "150",
+      "alternates": [
+        "centocinquanta"
+      ],
+      "decoys": [
+        "18",
+        "40",
+        "65",
+        "90",
+        "1.000"
+      ],
+      "source": {
+        "title": "Greenland shark",
+        "url": "https://en.wikipedia.org/wiki/Greenland_shark"
+      }
+    },
+    {
+      "id": "tardigrado-spazio",
+      "prompt": "I tardigradi, animali microscopici, sono sopravvissuti anche ____.",
+      "answer": "nello spazio",
+      "alternates": [
+        "spazio",
+        "nel vuoto dello spazio",
+        "allo spazio",
+        "fuori dalla Terra"
+      ],
+      "decoys": [
+        "in lavatrice",
+        "nella lava",
+        "nel forno",
+        "dentro un tuono",
+        "in un vulcano"
+      ],
+      "source": {
+        "title": "Tardigrade",
+        "url": "https://en.wikipedia.org/wiki/Tardigrade"
+      }
+    },
+    {
+      "id": "lira-motosega",
+      "prompt": "L'uccello lira sa imitare perfino il rumore di ____.",
+      "answer": "una motosega",
+      "alternates": [
+        "motosega",
+        "una sega elettrica",
+        "un allarme",
+        "l'allarme dell'auto",
+        "una macchina fotografica",
+        "una suoneria",
+        "un antifurto"
+      ],
+      "decoys": [
+        "un aspirapolvere",
+        "un applauso",
+        "un treno a vapore",
+        "un litigio",
+        "uno sciacquone"
+      ],
+      "source": {
+        "title": "Lyrebird",
+        "url": "https://en.wikipedia.org/wiki/Lyrebird"
+      }
+    },
+    {
+      "id": "corvi-facce",
+      "prompt": "I corvi sanno riconoscere, e si ricordano, ____.",
+      "answer": "le facce umane",
+      "alternates": [
+        "i volti",
+        "le facce",
+        "i volti umani",
+        "le facce delle persone",
+        "i volti delle persone",
+        "le persone",
+        "la faccia delle persone"
+      ],
+      "decoys": [
+        "le canzoni",
+        "i numeri di targa",
+        "i compleanni",
+        "i giorni di mercato",
+        "le barzellette"
+      ],
+      "source": {
+        "title": "Crow",
+        "url": "https://en.wikipedia.org/wiki/Crow"
+      }
+    },
+    {
+      "id": "indicatore-alveari",
+      "prompt": "Alcuni uccelli africani, detti indicatori, guidano le persone fino a ____.",
+      "answer": "gli alveari",
+      "alternates": [
+        "alveari",
+        "un alveare",
+        "le api",
+        "il miele",
+        "un nido d'api",
+        "ai nidi d'ape"
+      ],
+      "decoys": [
+        "i pozzi",
+        "i diamanti",
+        "le uscite",
+        "i leoni",
+        "i ristoranti"
+      ],
+      "source": {
+        "title": "Honeyguide",
+        "url": "https://en.wikipedia.org/wiki/Honeyguide"
+      }
+    },
+    {
+      "id": "stercorario-stelle",
+      "prompt": "Di notte uno scarabeo stercorario africano si orienta guardando ____.",
+      "answer": "la Via Lattea",
+      "alternates": [
+        "Via Lattea",
+        "le stelle",
+        "stelle",
+        "il cielo stellato",
+        "la galassia"
+      ],
+      "decoys": [
+        "le lucciole",
+        "la luna piena",
+        "i falò",
+        "le proprie orme",
+        "un elefante"
+      ],
+      "source": {
+        "title": "Dung beetle",
+        "url": "https://en.wikipedia.org/wiki/Dung_beetle"
+      }
+    },
+    {
+      "id": "gatto-dolce",
+      "prompt": "I gatti non sono in grado di sentire il sapore ____.",
+      "answer": "dolce",
+      "alternates": [
+        "del dolce",
+        "dolce dello zucchero",
+        "dello zucchero",
+        "zucchero"
+      ],
+      "decoys": [
+        "salato",
+        "piccante",
+        "del pesce",
+        "amaro",
+        "del pollo"
+      ],
+      "source": {
+        "title": "Cat",
+        "url": "https://en.wikipedia.org/wiki/Cat"
+      }
+    },
+    {
+      "id": "ippopotamo-crema",
+      "prompt": "La pelle degli ippopotami produce una crema solare naturale di colore ____.",
+      "answer": "rosso",
+      "alternates": [
+        "rossa",
+        "rossastro",
+        "rosso sangue"
+      ],
+      "decoys": [
+        "verde",
+        "bianco",
+        "blu",
+        "giallo",
+        "arancione fluo"
+      ],
+      "source": {
+        "title": "Hippopotamus",
+        "url": "https://en.wikipedia.org/wiki/Hippopotamus"
+      }
+    },
+    {
+      "id": "picchio-lingua",
+      "prompt": "L'osso della lingua del picchio è così lungo che gira intorno ____.",
+      "answer": "al cranio",
+      "alternates": [
+        "cranio",
+        "alla testa",
+        "testa",
+        "al cervello",
+        "il cranio"
+      ],
+      "decoys": [
+        "al ramo",
+        "al collo",
+        "alle ali",
+        "allo stomaco",
+        "alla zampa"
+      ],
+      "source": {
+        "title": "Woodpecker",
+        "url": "https://en.wikipedia.org/wiki/Woodpecker"
+      }
+    },
+    {
+      "id": "arciere-acqua",
+      "prompt": "Il pesce arciere abbatte gli insetti sparando ____.",
+      "answer": "getti d'acqua",
+      "alternates": [
+        "acqua",
+        "spruzzi d'acqua",
+        "schizzi d'acqua",
+        "uno spruzzo d'acqua",
+        "un getto d'acqua"
+      ],
+      "decoys": [
+        "sassolini",
+        "bolle di sapone",
+        "inchiostro",
+        "scariche elettriche",
+        "le proprie squame"
+      ],
+      "source": {
+        "title": "Archerfish",
+        "url": "https://en.wikipedia.org/wiki/Archerfish"
+      }
+    },
+    {
+      "id": "formiche-funghi",
+      "prompt": "Le formiche tagliafoglie non mangiano le foglie che raccolgono: ci coltivano ____.",
+      "answer": "funghi",
+      "alternates": [
+        "un fungo",
+        "i funghi",
+        "fungo"
+      ],
+      "decoys": [
+        "fragole",
+        "muschio",
+        "larve di mosca",
+        "riso",
+        "margherite"
+      ],
+      "source": {
+        "title": "Leafcutter ant",
+        "url": "https://en.wikipedia.org/wiki/Leafcutter_ant"
+      }
+    },
+    {
+      "id": "toporagno-veleno",
+      "prompt": "A differenza di quasi tutti i mammiferi, alcuni toporagni sono ____.",
+      "answer": "velenosi",
+      "alternates": [
+        "velenoso",
+        "pieni di veleno"
+      ],
+      "decoys": [
+        "trasparenti",
+        "immortali",
+        "vegetariani",
+        "luminosi",
+        "senza cuore"
+      ],
+      "source": {
+        "title": "Shrew",
+        "url": "https://en.wikipedia.org/wiki/Shrew"
+      }
+    },
+    {
+      "id": "eterocefalo-dolore",
+      "prompt": "L'eterocefalo glabro, un roditore senza pelo, ha una pelle che non sente ____.",
+      "answer": "il dolore",
+      "alternates": [
+        "dolore",
+        "male",
+        "il male"
+      ],
+      "decoys": [
+        "il solletico",
+        "il freddo",
+        "l'acqua",
+        "il rumore",
+        "la noia"
+      ],
+      "source": {
+        "title": "Naked mole-rat",
+        "url": "https://en.wikipedia.org/wiki/Naked_mole-rat"
+      }
+    },
+    {
+      "id": "cammelli-robot",
+      "prompt": "Nelle moderne corse di cammelli, al posto dei fantini, in sella ci sono spesso ____.",
+      "answer": "dei robot",
+      "alternates": [
+        "robot",
+        "robottini",
+        "dei robottini",
+        "i robot"
+      ],
+      "decoys": [
+        "delle scimmie",
+        "dei manichini",
+        "dei sacchi di sabbia",
+        "dei falchi",
+        "delle nonne"
+      ],
+      "source": {
+        "title": "Camel racing",
+        "url": "https://en.wikipedia.org/wiki/Camel_racing"
+      }
+    },
+    {
+      "id": "elefanti-caffe",
+      "prompt": "In Thailandia, grazie alla digestione degli elefanti, si produce un raro tipo di ____.",
+      "answer": "caffè",
+      "alternates": [
+        "il caffè",
+        "chicchi di caffè"
+      ],
+      "decoys": [
+        "profumo",
+        "riso",
+        "sapone",
+        "cioccolato",
+        "whisky"
+      ],
+      "source": {
+        "title": "Black Ivory Coffee",
+        "url": "https://en.wikipedia.org/wiki/Black_Ivory_Coffee"
+      }
+    },
+    {
+      "id": "axolotl-cervello",
+      "prompt": "L'axolotl, una salamandra messicana, può rigenerare le zampe e perfino parti del ____.",
+      "answer": "cervello",
+      "alternates": [
+        "cervelletto",
+        "suo cervello"
+      ],
+      "decoys": [
+        "carattere",
+        "guscio",
+        "nido",
+        "passaporto",
+        "becco"
+      ],
+      "source": {
+        "title": "Axolotl",
+        "url": "https://en.wikipedia.org/wiki/Axolotl"
+      }
+    },
+    {
+      "id": "medusa-immortale",
+      "prompt": "La medusa Turritopsis è detta immortale perché, da adulta, può tornare ____.",
+      "answer": "allo stadio iniziale",
+      "alternates": [
+        "giovane",
+        "piccola",
+        "bambina",
+        "polipo",
+        "un polipo",
+        "cucciola",
+        "a essere giovane",
+        "neonata",
+        "allo stadio di polipo"
+      ],
+      "decoys": [
+        "nell'uovo",
+        "di pietra",
+        "in superficie",
+        "alga",
+        "a casa"
+      ],
+      "source": {
+        "title": "Turritopsis dohrnii",
+        "url": "https://en.wikipedia.org/wiki/Turritopsis_dohrnii"
+      }
+    },
+    {
+      "id": "cane-brutto",
+      "prompt": "In California, ogni anno, vince soldi e un viaggio a New York il cane più ____.",
+      "answer": "brutto",
+      "alternates": [
+        "brutto del mondo"
+      ],
+      "decoys": [
+        "grasso",
+        "pigro",
+        "rumoroso",
+        "vecchio",
+        "disubbidiente"
+      ],
+      "source": {
+        "title": "World's Ugliest Dog Contest",
+        "url": "https://en.wikipedia.org/wiki/World's_Ugliest_Dog_Contest"
+      }
+    }
+  ]
+}

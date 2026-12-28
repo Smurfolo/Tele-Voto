@@ -323,27 +323,6 @@ describe("PhoneResults, an old save", () => {
   });
 });
 
-describe("PhoneResults, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("shows the settled rank card in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderLocalized(
-      <PhoneResults
-        view={makePlayerView({
-          you: "p1",
-          players: [PRIYA, SAM, LEE],
-          lastResult: makeOldSaveResult(),
-        })}
-        clock={{ now: () => FINISHED_AT }}
-      />,
-    );
-    expect(screen.getByText("סיימתם במקום הראשון עם 12")).toBeTruthy();
-  });
-});
-
 describe("PhoneResults, a player who never played", () => {
   it("gets a plain final-scores card, not a bogus last-place rank", () => {
     // The scores are keyed p1/p2/p3 only; p4 joined the room but never played this round.

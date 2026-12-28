@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { Beat, Moment } from "@opg/ui";
-import { en, he } from "@opg/i18n";
+import { en } from "@opg/i18n";
 import { revealDurationMs, revealPlan } from "../reveal-plan";
 import type { RevealSegment } from "../reveal-plan";
-import { planLiesOf, type RonFooledLie, type RonReveal } from "../types";
+import { planLiesOf, type RonReveal } from "../types";
 import {
   callout,
   foolablePlayers,
@@ -205,11 +205,6 @@ describe("callout", () => {
     expect(callout(en, 1, 5)).toBeNull();
     expect(callout(en, 2, 5)).toBeNull();
   });
-
-  it("routes through the Hebrew dictionary too", () => {
-    expect(callout(he, 2, 2)).toBe("רימו את כולם!");
-    expect(callout(he, 3, 5)).toBe("רימו 3 אנשים!");
-  });
 });
 
 describe("foolablePlayers", () => {
@@ -264,40 +259,6 @@ describe("personalRevealCards", () => {
     expect(fooled?.headline).toBe("Noa's lie got you");
     expect(fooled?.sub).toBe('"rabbits"');
     expect(fooled?.haptic).toBe("soft");
-  });
-
-  it("names the house lie when a decoy, not a player's lie, fooled the voter", () => {
-    const decoy: RonFooledLie = {
-      optionId: "o8",
-      text: "a surprisingly large lizard",
-      authorId: null,
-      fooledIds: [PRIYA],
-      points: 0,
-    };
-    const reveal: RonReveal = { ...REVEAL, lies: [...REVEAL.lies, decoy] };
-    const cards = personalRevealCards(en, {
-      segments: revealPlan({ lies: planLiesOf(reveal) }),
-      reveal,
-      me: PRIYA,
-      names: NAMES,
-      standingsOrdinal: 6,
-      myPointsThisFact: 0,
-    });
-    const fooled = cards.find((c) => c.id === "fooled-by");
-    expect(fooled?.headline).toBe("The house lie got you");
-    expect(fooled?.sub).toBe('"a surprisingly large lizard"');
-
-    const heCards = personalRevealCards(he, {
-      segments: revealPlan({ lies: planLiesOf(reveal) }),
-      reveal,
-      me: PRIYA,
-      names: NAMES,
-      standingsOrdinal: 6,
-      myPointsThisFact: 0,
-    });
-    expect(heCards.find((c) => c.id === "fooled-by")?.headline).toBe(
-      "השקר של הבית תפס אתכם",
-    );
   });
 
   it("gives a dud author a soft 'fooled nobody' card", () => {
@@ -372,33 +333,6 @@ describe("personalRevealCards", () => {
       expect(b).toBeDefined();
       expect((b?.atMs ?? 0) >= (a?.atMs ?? 0)).toBe(true);
     }
-  });
-
-  it("names the place in words in Hebrew, with no digit and no suffix rule", () => {
-    const cards = personalRevealCards(he, {
-      segments,
-      reveal: REVEAL,
-      me: SAM,
-      names: NAMES,
-      standingsOrdinal: 3,
-      myPointsThisFact: 0,
-    });
-    const standings = cards.find((c) => c.id === "standings");
-    // English builds "3rd" from a suffix rule; Hebrew has no such rule, so the place is
-    // a word from the dictionary and the headline carries no digit at all.
-    expect(standings?.headline).toBe("אתם במקום השלישי");
-    expect(standings?.headline).not.toMatch(/\d/);
-    expect(standings?.sub).toBe("\u2066+0\u2069 בעובדה הזו");
-
-    const authored = personalRevealCards(he, {
-      segments,
-      reveal: REVEAL,
-      me: DOV,
-      names: NAMES,
-      standingsOrdinal: 1,
-      myPointsThisFact: 1000,
-    }).find((c) => c.id === "author-fooled");
-    expect(authored?.headline).toBe("רימיתם את Sam ו-Noa!");
   });
 });
 

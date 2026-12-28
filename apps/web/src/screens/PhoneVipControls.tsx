@@ -19,6 +19,8 @@ import {
   Marker,
   PhoneScreen,
   PRESSABLE_CLASS,
+  RulesButton,
+  RulesProvider,
   Switch,
   Tape,
 } from "@opg/ui";
@@ -146,7 +148,7 @@ function startDisabledReason(check: DisabledCheck): string | undefined {
     });
   }
   if (playerCount > selectedGame.maxPlayers) return t.common.errorTooManyPlayers;
-  // Nothing to turn on (a Hebrew room has no Real or Nah pack) is not "turn one on".
+  // Nothing to turn on (an Italian room has no Real or Nah pack) is not "turn one on".
   if (packTotal === 0) return t.picker.noPacksYet;
   if (packCount === 0) return t.picker.turnOnPack;
   return undefined;
@@ -1003,7 +1005,7 @@ function RoomCodeHero({ t, code }: { t: Dictionary; code: string }) {
       </div>
       <div
         className="opg-marker"
-        // A code reads left to right in Hebrew too; without this it is laid out backwards.
+        // A code always reads left to right.
         dir="ltr"
         style={{
           display: "flex",
@@ -1113,6 +1115,18 @@ export function formatPlayerCount(t: Dictionary, count: number): string {
   return format(pickPluralByCount(count, t.picker.playerCount), { count });
 }
 
+/** What the picked game is about, with its rules one tap away. */
+function PickedGameCard({ game }: { game: GameSummary }) {
+  return (
+    <RulesProvider gameId={game.id}>
+      <Card variant="M" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ fontSize: 18, lineHeight: 1.35 }}>{game.blurb}</div>
+        <RulesButton withLabel />
+      </Card>
+    </RulesProvider>
+  );
+}
+
 function VipHeader({
   t,
   code,
@@ -1192,6 +1206,7 @@ export function PhoneVipControls({
         sharedScreen={view.sharedScreen}
         onPickGame={onPickGame}
       />
+      {selectedGame ? <PickedGameCard game={selectedGame} /> : null}
       <RoomOptionsCard options={view.options} selectedGame={selectedGame} onSetOptions={onSetOptions} />
       <SharedScreenToggle
         t={t}

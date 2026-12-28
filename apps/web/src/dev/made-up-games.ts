@@ -32,10 +32,10 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
         blurb: "Pick the song that fits the scene, defend your choice, and vote for the best one.",
         landingBlurb: "Pick a song that fits the scene. Defend it, then vote for the best one.",
       },
-      he: {
-        name: "קרב הפסקולים הגדול",
-        blurb: "בחרו שיר שמתאים לסצנה, הגנו על הבחירה שלכם והצביעו לשיר הכי טוב.",
-        landingBlurb: "בחרו שיר שמתאים לסצנה הבאה, הגנו על הבחירה שלכם והצביעו לשיר הכי טוב.",
+      it: {
+        name: "Colonne Sonore",
+        blurb: "Scegliete la canzone per la scena, difendetela e poi votate la migliore.",
+        landingBlurb: "Scegliete la canzone per la scena, difendetela e poi votate la migliore.",
       },
     },
   },
@@ -49,10 +49,10 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
         blurb: "Everyone brings a dish and one of them is a trap. Ask around before you take a bite.",
         landingBlurb: "Everyone brings a dish. One is a trap, so ask before you bite.",
       },
-      he: {
-        name: "ארוחה חשודה במיוחד",
-        blurb: "כולם מביאים מנה, ואחת מהן היא מלכודת. שאלו שאלות לפני הביס הראשון.",
-        landingBlurb: "כולם מביאים מנה, ואחת מהן היא מלכודת. שאלו לפני הביס הראשון.",
+      it: {
+        name: "Cena Sospetta",
+        blurb: "Ognuno porta un piatto e uno è una trappola. Chiedete prima di mangiare.",
+        landingBlurb: "Ognuno porta un piatto e uno è una trappola. Chiedete prima di mangiare.",
       },
     },
   },
@@ -66,10 +66,10 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
         blurb: "Name the strange exhibit, write its little plaque, and spot the one that is real.",
         landingBlurb: "Write a plaque for a strange exhibit. Spot the one that is real.",
       },
-      he: {
-        name: "המוזיאון של חצות",
-        blurb: "תנו שם למוצג המוזר, כתבו לו שלט קטן ומצאו את השלט האמיתי היחיד.",
-        landingBlurb: "כתבו שלט קטן למוצג מוזר במיוחד, ואז מצאו את השלט האמיתי היחיד מבין כולם.",
+      it: {
+        name: "Museo a Mezzanotte",
+        blurb: "Scrivete la targhetta di uno strano reperto, poi trovate quella vera.",
+        landingBlurb: "Scrivete la targhetta di uno strano reperto, poi trovate quella vera.",
       },
     },
   },
@@ -83,10 +83,10 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
         blurb: "Two snacks enter, one snack leaves. Argue your case and let the jury decide.",
         landingBlurb: "Two snacks enter, one leaves. Argue your case to the jury.",
       },
-      he: {
-        name: "בית הדין לחטיפים",
-        blurb: "שני חטיפים נכנסים ורק אחד יוצא. טענו את הטענות ותנו לחבר המושבעים להחליט.",
-        landingBlurb: "שני חטיפים נכנסים ורק אחד יוצא. טענו מול חבר המושבעים.",
+      it: {
+        name: "Tribunale Merende",
+        blurb: "Entrano due merende, ne esce una. Difendete la vostra con la giuria.",
+        landingBlurb: "Entrano due merende, ne esce una. Difendete la vostra con la giuria.",
       },
     },
   },
@@ -100,10 +100,10 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
         blurb: "Forecast what the room will say next and collect points every time it comes true.",
         landingBlurb: "Forecast what the room will say. Score when it comes true.",
       },
-      he: {
-        name: "תחזית החברים שלי",
-        blurb: "נסו לחזות מה יגידו בחדר בסיבוב הבא וצברו נקודות בכל פעם שזה מתגשם.",
-        landingBlurb: "נסו לחזות מה יגידו בחדר בסיבוב הבא, וצברו נקודות בכל פעם שזה מתגשם.",
+      it: {
+        name: "Meteo in Salotto",
+        blurb: "Prevedete che cosa dirà la stanza e fate punti quando succede davvero.",
+        landingBlurb: "Prevedete che cosa dirà la stanza e fate punti quando succede davvero.",
       },
     },
   },

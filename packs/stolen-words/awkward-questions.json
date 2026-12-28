@@ -1,0 +1,475 @@
+{
+  "id": "awkward-questions",
+  "name": "Awkward questions",
+  "kind": "scraps",
+  "rating": "family",
+  "language": "en",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Original content by OpenPartyGames contributors",
+  "items": [
+    {
+      "id": "what-did-you-say-when-you-got-caught",
+      "prompt": "What did you say when you got caught?",
+      "openers": [
+        "What did you have for breakfast?",
+        "Describe your kitchen",
+        "How do you make good coffee?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "write-your-dating-advert",
+      "prompt": "Write your dating advert",
+      "openers": [
+        "Describe your kitchen",
+        "How do you make good coffee?",
+        "What can you see from your window?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "explain-your-last-purchase-to-your-mum",
+      "prompt": "Explain your last purchase to your mum",
+      "openers": [
+        "How do you make good coffee?",
+        "What can you see from your window?",
+        "Describe your favourite animal"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "why-did-they-really-leave-you",
+      "prompt": "Why did they really leave you?",
+      "openers": [
+        "What can you see from your window?",
+        "Describe your favourite animal",
+        "What do you pack for the beach?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "what-is-written-on-your-tombstone",
+      "prompt": "What is written on your tombstone?",
+      "openers": [
+        "Describe your favourite animal",
+        "What do you pack for the beach?",
+        "Tell us about your best trip"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "the-text-you-should-never-have-sent",
+      "prompt": "The text you should never have sent",
+      "openers": [
+        "What do you pack for the beach?",
+        "Tell us about your best trip",
+        "What do you do on Sunday morning?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "what-do-you-do-when-home-alone",
+      "prompt": "What do you do when home alone?",
+      "openers": [
+        "Tell us about your best trip",
+        "What do you do on Sunday morning?",
+        "What is in your fridge?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "what-do-the-neighbours-really-think",
+      "prompt": "What do the neighbours really think?",
+      "openers": [
+        "What do you do on Sunday morning?",
+        "What is in your fridge?",
+        "How do you change a light bulb?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "what-would-you-confess-to-a-judge",
+      "prompt": "What would you confess to a judge?",
+      "openers": [
+        "What is in your fridge?",
+        "How do you change a light bulb?",
+        "Describe your first day at school"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "describe-your-last-embarrassing-dream",
+      "prompt": "Describe your last embarrassing dream",
+      "openers": [
+        "How do you change a light bulb?",
+        "Describe your first day at school",
+        "What do you like about winter?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "the-sentence-that-cost-you-your-job",
+      "prompt": "The sentence that cost you your job",
+      "openers": [
+        "Describe your first day at school",
+        "What do you like about winter?",
+        "How do you cook perfect pasta?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "write-an-apology-to-your-liver",
+      "prompt": "Write an apology to your liver",
+      "openers": [
+        "What do you like about winter?",
+        "How do you cook perfect pasta?",
+        "What did you do in summer as a child?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "what-is-the-secret-of-your-charm",
+      "prompt": "What is the secret of your charm?",
+      "openers": [
+        "How do you cook perfect pasta?",
+        "What did you do in summer as a child?",
+        "Describe your sofa"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "what-is-hiding-in-your-wardrobe",
+      "prompt": "What is hiding in your wardrobe?",
+      "openers": [
+        "What did you do in summer as a child?",
+        "Describe your sofa",
+        "What do you order at a pizzeria?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "your-worst-moment-in-one-sentence",
+      "prompt": "Your worst moment in one sentence",
+      "openers": [
+        "Describe your sofa",
+        "What do you order at a pizzeria?",
+        "What did you have for breakfast?"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    },
+    {
+      "id": "the-worst-love-advice-you-can-give",
+      "prompt": "The worst love advice you can give",
+      "openers": [
+        "What do you order at a pizzeria?",
+        "What did you have for breakfast?",
+        "Describe your kitchen"
+      ],
+      "glue": [
+        "the",
+        "a",
+        "my",
+        "your",
+        "of",
+        "to",
+        "with",
+        "for",
+        "and",
+        "but",
+        "not",
+        "is",
+        "are",
+        "in",
+        "without",
+        "very",
+        "when",
+        "because"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { OWN_GROUP, pnpmCommand, signalTree } from "../../scripts/child-processes.mjs";
 
 const rootDir = fileURLToPath(new URL("../..", import.meta.url));
 const workerDir = path.join(rootDir, "apps", "worker");
@@ -76,8 +77,7 @@ function startWrangler() {
   fs.mkdirSync(path.dirname(logPath), { recursive: true });
   const log = fs.openSync(logPath, "a");
   const child = spawn(
-    "pnpm",
-    [
+    ...pnpmCommand([
       "exec",
       "wrangler",
       "dev",
@@ -87,10 +87,10 @@ function startWrangler() {
       HOST,
       "--persist-to",
       PERSIST_DIR,
-    ],
+    ]),
     {
       cwd: workerDir,
-      detached: true,
+      detached: OWN_GROUP,
       stdio: ["ignore", log, log],
       env: {
         ...process.env,
@@ -153,17 +153,9 @@ async function healthOnce(): Promise<string> {
 
 /** Kills the detached process group and waits for it to leave. */
 async function stopWrangler(pid: number, exit: Promise<void>): Promise<void> {
-  try {
-    process.kill(-pid, "SIGTERM");
-  } catch {
-    // Already gone.
-  }
+  signalTree(pid, "SIGTERM");
   await Promise.race([exit, sleep(5000)]);
-  try {
-    process.kill(-pid, "SIGKILL");
-  } catch {
-    // Already gone.
-  }
+  signalTree(pid, "SIGKILL");
 }
 
 export default async function setup(): Promise<() => Promise<void>> {

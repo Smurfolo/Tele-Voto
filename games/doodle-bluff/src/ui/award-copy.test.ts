@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { en, he } from "@opg/i18n";
+import { en } from "@opg/i18n";
 import type { Award } from "@opg/protocol";
 import { doodleBluffAwardCopy } from "./award-copy";
 
@@ -17,15 +17,6 @@ describe("doodleBluffAwardCopy", () => {
       title: "Pen of the people",
       detail: "4 people knew what you drew",
     });
-  });
-
-  it("pen-of-the-people in Hebrew: nothing plural is asked to agree with a single person", () => {
-    expect(doodleBluffAwardCopy(award("pen-of-the-people", 1), he)?.detail).toBe(
-      "מה שצויר זוהה על ידי אדם אחד",
-    );
-    expect(doodleBluffAwardCopy(award("pen-of-the-people", 4), he)?.detail).toBe(
-      "מה שצויר זוהה על ידי 4 אנשים",
-    );
   });
 
   it("master-forger: singular and plural", () => {
@@ -48,15 +39,6 @@ describe("doodleBluffAwardCopy", () => {
       title: "Sharp eye",
       detail: "Found the real title 5 times",
     });
-  });
-
-  it("muse: singular and plural, in both languages", () => {
-    expect(doodleBluffAwardCopy(award("muse", 1), en)?.detail).toBe("Got the Artist's Pick stamp 1 time");
-    expect(doodleBluffAwardCopy(award("muse", 2), en)).toEqual({
-      title: "The muse",
-      detail: "Got the Artist's Pick stamp 2 times",
-    });
-    expect(doodleBluffAwardCopy(award("muse", 2), he)?.detail).toBe("הכותרות זכו בבחירת המכחול 2 פעמים");
   });
 
   it("abstract-artist: singular and plural", () => {

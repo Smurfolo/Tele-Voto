@@ -101,21 +101,3 @@ describe("EyesOnTv", () => {
     expect(screen.getByText("Here it comes…")).toBeDefined();
   });
 });
-
-describe("EyesOnTv, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("defaults to Hebrew titles for both variants", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    const { rerender } = renderEyesOnTv(<EyesOnTv />);
-    expect(screen.getByText("תסתכלו על הטלוויזיה")).toBeDefined();
-    rerender(
-      <LocaleProvider>
-        <EyesOnTv variant="room" />
-      </LocaleProvider>,
-    );
-    expect(screen.getByText("תסתכלו על החדר")).toBeDefined();
-  });
-});

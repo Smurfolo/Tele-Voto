@@ -135,15 +135,4 @@ describe("PhoneWaiting", () => {
     });
     expect(screen.getByText("You're in, Priya!")).toBeTruthy();
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup();
-    expect(screen.getByText("נכנסתם, Priya!")).toBeTruthy();
-    expect(
-      screen.getByText("משחק כבר מתנהל. תצטרפו כשהבא יתחיל."),
-    ).toBeTruthy();
-    expect(screen.getByText("מי משחק (2)")).toBeTruthy();
-    expect(screen.getByText("Priya (אתם)")).toBeTruthy();
-  });
 });

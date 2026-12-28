@@ -116,10 +116,10 @@ describe("StageReveal, caught", () => {
   });
 });
 
-describe("StageReveal, in Hebrew", () => {
-  it("names the tally marks in Hebrew, not English", () => {
+describe("StageReveal, in Italian", () => {
+  it("names the tally marks in Italian, not English", () => {
     vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
+    window.localStorage.setItem("opg:locale", "it");
     try {
       setup("Host: reveal", 11200);
       const labels = Array.from(document.querySelectorAll("svg[aria-label]")).map(

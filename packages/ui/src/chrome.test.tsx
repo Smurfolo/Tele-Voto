@@ -19,11 +19,6 @@ function renderChrome(ui: ReactElement) {
   return render(<LocaleProvider>{ui}</LocaleProvider>);
 }
 
-function renderHebrewChrome(ui: ReactElement) {
-  window.localStorage.setItem("opg:locale", "he");
-  return render(<LocaleProvider>{ui}</LocaleProvider>);
-}
-
 type PropertyOwner = Document | HTMLElement;
 
 const fullscreenEnabledDescriptor = Object.getOwnPropertyDescriptor(
@@ -94,7 +89,7 @@ afterEach(() => {
 describe("TvHeader", () => {
   it("renders the brand variant with the sound chip", () => {
     renderChrome(<TvHeader variant="brand" />);
-    expect(screen.getByText("OpenPartyGames")).toBeTruthy();
+    expect(screen.getByText("Tele-Voto!")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Sound on" })).toBeTruthy();
     expect(screen.queryByText("Room")).toBeNull();
   });
@@ -353,27 +348,5 @@ describe("sound chip", () => {
     // The chip unlocks, and so does the provider's page-wide click listener; resuming twice is harmless.
     expect(engine.unlockCount).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole("button", { name: "Sound on" })).toBeTruthy();
-  });
-});
-
-describe("chrome, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("labels the room chip and the sound chip in Hebrew", () => {
-    renderHebrewChrome(<TvHeader variant="brand" roomCode="ABCD" />);
-    expect(screen.getByText("חדר")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "קול פועל" })).toBeTruthy();
-  });
-
-  it("shows the Hebrew room-code line on the phone strip", () => {
-    renderHebrewChrome(<PhoneStrip gameName="Quip Clash" roomCode="BKTZ" />);
-    expect(screen.getByText("חדר BKTZ")).toBeTruthy();
-  });
-
-  it("labels the avatar in Hebrew", () => {
-    renderHebrewChrome(<PlayerChip name="Nia" avatar="cat" />);
-    expect(screen.getByRole("img", { name: "האווטאר של Nia" })).toBeTruthy();
   });
 });

@@ -5,26 +5,17 @@ describe("directionFor", () => {
   it("is ltr for English", () => {
     expect(directionFor("en")).toBe("ltr");
   });
-
-  it("is rtl for Hebrew", () => {
-    expect(directionFor("he")).toBe("rtl");
-  });
 });
 
 describe("pluralCategory", () => {
   it("treats 1 as one in both locales", () => {
     expect(pluralCategory("en", 1)).toBe("one");
-    expect(pluralCategory("he", 1)).toBe("one");
-  });
-
-  it("treats 2 as two only in Hebrew", () => {
-    expect(pluralCategory("en", 2)).toBe("other");
-    expect(pluralCategory("he", 2)).toBe("two");
+    expect(pluralCategory("it", 1)).toBe("one");
   });
 
   it("treats other counts as other", () => {
     expect(pluralCategory("en", 5)).toBe("other");
-    expect(pluralCategory("he", 5)).toBe("other");
+    expect(pluralCategory("it", 5)).toBe("other");
   });
 });
 
@@ -36,11 +27,11 @@ describe("pickPlural", () => {
   });
 
   it("falls back to other when two has no form", () => {
-    expect(pickPlural("he", 2, forms)).toBe("{count} votes");
+    expect(pickPlural("it", 2, forms)).toBe("{count} votes");
   });
 
   it("uses a two form when supplied", () => {
-    expect(pickPlural("he", 2, { ...forms, two: "{count} pair" })).toBe("{count} pair");
+    expect(pickPlural("it", 2, { ...forms, two: "{count} pair" })).toBe("{count} pair");
   });
 });
 

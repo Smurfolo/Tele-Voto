@@ -113,7 +113,7 @@ interface TileLook {
   avatar: number;
   status: number;
   icon: number;
-  /** The pencil beside "Thinking…". In Hebrew the word alone fills a narrow tile. */
+  /** The pencil beside "Thinking…". In Italian the word alone fills a narrow tile. */
   pencil: boolean;
 }
 

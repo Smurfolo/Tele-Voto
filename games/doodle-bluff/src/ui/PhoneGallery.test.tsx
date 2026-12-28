@@ -2,9 +2,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { PlayerSummary } from "@opg/protocol";
-import { DICTIONARIES, en, LocaleProvider } from "@opg/i18n";
+import { en, LocaleProvider } from "@opg/i18n";
 import type { DoodleGalleryEntry } from "../state";
-import { drawingKeepsake } from "./keepsake";
 import { mineFirst, PhoneGallery } from "./PhoneGallery";
 
 afterEach(() => {
@@ -58,14 +57,4 @@ describe("PhoneGallery", () => {
 });
 
 describe("drawingKeepsake", () => {
-  it("is the drawing, its real title and its artist, in the reader's language", () => {
-    const [first] = ENTRIES;
-    if (first === undefined) throw new Error("no entry");
-    const picture = drawingKeepsake({ entry: first, name: "Maya", t: DICTIONARIES.he, dir: "rtl" });
-    expect(picture.direction).toBe("rtl");
-    expect(picture.gameName).toBe(DICTIONARIES.he.doodleBluff.title);
-    expect(picture.blocks.map((block) => block.kind)).toEqual(["drawing", "title", "note"]);
-    expect(picture.blocks).toContainEqual({ kind: "title", text: "a duck" });
-    expect(picture.blocks).toContainEqual({ kind: "note", text: "צויר על ידי Maya" });
-  });
 });

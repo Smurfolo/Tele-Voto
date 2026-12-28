@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 import type { PlayerId, PlayerSummary } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
 import { Avatar, Card, DoodleView, Icon, Marker, SlamStamp, Tape } from "@opg/ui";
-import { format, joinNamesAnd, useLocale } from "@opg/i18n";
+import { format, formatNumber, joinNamesAnd, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { POINTS_PER_FOUND, POINTS_TRUTH, type DoodleReveal } from "../state";
 import { avatarOf, drawingLabel, nameOf } from "./common";
@@ -15,7 +15,6 @@ import { lineWidthFor } from "./DrawingSheet";
 import { showsFinderTags, titleSize } from "./reveal-layout";
 import type { RevealDensity, RevealLook } from "./reveal-layout";
 
-const POINTS_LOCALE = "en-US";
 
 interface PartProps {
   reveal: DoodleReveal;
@@ -79,7 +78,7 @@ function DrawnBy({ reveal, players, look, t }: PartProps) {
       <div style={{ flex: "1 1 100px", minWidth: 0, fontSize: look.text, fontWeight: 700, overflowWrap: "anywhere" }}>{format(t.doodleBluff.drawnBy, { name })}</div>
       {reveal.artistPoints > 0 ? (
         <Marker size={look.compact ? 26 : 38} color="var(--opg-marker)">
-          <bdi dir="ltr">+{reveal.artistPoints.toLocaleString(POINTS_LOCALE)}</bdi>
+          <bdi dir="ltr">+{formatNumber(reveal.artistPoints)}</bdi>
         </Marker>
       ) : null}
     </div>
@@ -125,7 +124,7 @@ function FoundBy(props: PartProps) {
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: 16 }}>
         <div style={{ fontSize: look.text, fontWeight: 700 }}>{t.doodleBluff.foundByLabel}</div>
         <Marker size={look.compact ? 20 : 30} color="var(--opg-marker)">
-          {format(t.doodleBluff.pointsEach, { points: (POINTS_TRUTH * multiplier).toLocaleString(POINTS_LOCALE) })}
+          {format(t.doodleBluff.pointsEach, { points: formatNumber(POINTS_TRUTH * multiplier) })}
         </Marker>
       </div>
       <FinderNames {...props} />
@@ -136,7 +135,7 @@ function FoundBy(props: PartProps) {
 function PointsRule({ multiplier, t }: { multiplier: number; t: Dictionary }) {
   return (
     <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.25, color: "var(--opg-ink-secondary)" }}>
-      {format(t.doodleBluff.artistPointsRule, { points: (POINTS_PER_FOUND * multiplier).toLocaleString(POINTS_LOCALE) })}
+      {format(t.doodleBluff.artistPointsRule, { points: formatNumber(POINTS_PER_FOUND * multiplier) })}
     </div>
   );
 }

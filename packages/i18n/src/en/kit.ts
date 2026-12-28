@@ -43,7 +43,7 @@ export const kit = {
   playerAvatarAlt: "{name}'s avatar",
   /**
    * Tally renders "×N" for sighted players; this is the same count read aloud. `two` is here
-   * for Hebrew's dual, which needs its own form — English just repeats `other`, the same way
+   * for a language that needs its own form for two — English just repeats `other`, the same way
    * `doodle.strokes` below does.
    */
   crowns: { one: "1 crown", two: "{count} crowns", other: "{count} crowns" },

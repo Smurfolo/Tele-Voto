@@ -1,0 +1,75 @@
+{
+  "id": "quick-comebacks",
+  "name": "Quick comebacks",
+  "kind": "quips",
+  "rating": "family",
+  "language": "en",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Original content by OpenPartyGames contributors",
+  "items": [
+    {
+      "id": "the-worst-name-for-a-seafood-restaurant",
+      "prompt": "The worst name for a seafood restaurant"
+    },
+    {
+      "id": "what-your-phone-really-thinks-of-you",
+      "prompt": "What your phone really thinks of you"
+    },
+    {
+      "id": "the-least-useful-superpower",
+      "prompt": "The least useful superpower"
+    },
+    {
+      "id": "a-sign-you-never-want-to-see-in-a-hospital",
+      "prompt": "A sign you never want to see in a hospital"
+    },
+    {
+      "id": "the-real-reason-the-cat-stares-at-you",
+      "prompt": "The real reason the cat stares at you"
+    },
+    {
+      "id": "a-terrible-slogan-for-an-airline",
+      "prompt": "A terrible slogan for an airline"
+    },
+    {
+      "id": "what-pigeons-do-when-nobody-is-looking",
+      "prompt": "What pigeons do when nobody is looking"
+    },
+    {
+      "id": "the-worst-thing-to-hear-from-a-barber",
+      "prompt": "The worst thing to hear from a barber"
+    },
+    {
+      "id": "a-new-sport-you-would-win-every-time",
+      "prompt": "A new sport you would win every time"
+    },
+    {
+      "id": "the-first-thing-your-dog-would-say",
+      "prompt": "The first thing your dog would say"
+    },
+    {
+      "id": "what-a-ghost-shouts-when-it-stubs-a-toe",
+      "prompt": "What a ghost shouts when it stubs a toe"
+    },
+    {
+      "id": "the-worst-gift-to-bring-to-a-dinner-party",
+      "prompt": "The worst gift to bring to a dinner party"
+    },
+    {
+      "id": "a-flavour-of-ice-cream-nobody-asked-for",
+      "prompt": "A flavour of ice cream nobody asked for"
+    },
+    {
+      "id": "what-the-satnav-says-when-it-loses-patience",
+      "prompt": "What the satnav says when it loses patience"
+    },
+    {
+      "id": "the-worst-name-for-a-boat",
+      "prompt": "The worst name for a boat"
+    },
+    {
+      "id": "a-film-title-for-a-horror-set-in-an-office",
+      "prompt": "A film title for a horror set in an office"
+    }
+  ]
+}

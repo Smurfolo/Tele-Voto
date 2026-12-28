@@ -23,11 +23,6 @@ function renderTimer(ui: ReactElement) {
   return render(<LocaleProvider>{ui}</LocaleProvider>);
 }
 
-function renderHebrewTimer(ui: ReactElement) {
-  window.localStorage.setItem("opg:locale", "he");
-  return render(<LocaleProvider>{ui}</LocaleProvider>);
-}
-
 const vibrateDescriptor = Object.getOwnPropertyDescriptor(navigator, "vibrate");
 
 function stubVibrate(): ReturnType<typeof vi.fn<(input: VibratePattern) => boolean>> {
@@ -107,26 +102,6 @@ describe("Timer", () => {
       <Timer deadline={null} clock={clockAt(0)} style={{ marginTop: 8 }} />,
     );
     expect(firstChild(container).style.marginTop).toBe("8px");
-  });
-});
-
-describe("Timer, in Hebrew", () => {
-  afterEach(() => {
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("speaks the no-timer state as an open-ended condition, not an absence", () => {
-    renderHebrewTimer(<Timer deadline={null} clock={clockAt(0)} />);
-    expect(screen.getByRole("timer").getAttribute("aria-label")).toBe(
-      "זמן פתוח",
-    );
-  });
-
-  it("speaks the remaining time and the almost-out state", () => {
-    renderHebrewTimer(<Timer deadline={4_000} clock={clockAt(0)} />);
-    expect(screen.getByRole("timer").getAttribute("aria-label")).toBe(
-      "נותרו 0:04, כמעט נגמר",
-    );
   });
 });
 

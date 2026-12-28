@@ -235,14 +235,3 @@ describe("HostReveal staged by a phone", () => {
     expect(screen.queryByTestId("standings")).toBeNull();
   });
 });
-
-describe("HostReveal in Hebrew", () => {
-  it("shows the truth beat's copy in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    vi.useFakeTimers();
-    const { advanceTo } = setup(0);
-    advanceTo(7300);
-    expect(screen.getByText("הכותרת האמיתית")).toBeTruthy();
-    expect(screen.getByText(/צויר על ידי/)).toBeTruthy();
-  });
-});

@@ -23,17 +23,4 @@ describe("TvReconnecting", () => {
     expect(overlay).not.toBeNull();
     expect(overlay?.getAttribute("aria-live")).toBe("polite");
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    render(
-      <LocaleProvider>
-        <TvReconnecting />
-      </LocaleProvider>,
-    );
-    expect(screen.getByText("מתחברים מחדש…")).toBeTruthy();
-    expect(
-      screen.getByText("תחזיקו מעמד. המשחק והניקוד שמורים."),
-    ).toBeTruthy();
-  });
 });

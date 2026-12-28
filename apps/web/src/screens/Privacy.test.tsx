@@ -34,16 +34,6 @@ describe("Privacy", () => {
     const link = screen.getByRole("link", { name: "Open source on GitHub" });
     expect(link.getAttribute("href")).toBe(GITHUB_URL);
   });
-
-  it("renders in Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    setup();
-    expect(screen.getByText("פרטיות")).toBeTruthy();
-    expect(screen.getByText("בלי חשבון, בלי פרופיל")).toBeTruthy();
-    expect(screen.getByText("שאלות או תיקונים")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "קוד פתוח ב-GitHub" })).toBeTruthy();
-    expect(screen.queryByText("No account, no profile")).toBeNull();
-  });
 });
 
 describe("PhonePrivacy", () => {

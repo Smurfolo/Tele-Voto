@@ -114,14 +114,15 @@ export const AUDIO_CREDITS: AudioCredit[] = [
     sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     assetUrl: "https://kenney.nl/assets/music-jingles",
   },
+  // Written for this game by scripts/make-music.mjs; see the note on MUSIC_CREDITS.
   {
     cue: "fanfare",
     file: "fanfare.mp3",
-    title: "8-Bit jingle 00",
-    author: "Kenney (kenney.nl)",
+    title: "Corona",
+    author: "musica originale",
     license: "CC0-1.0",
     sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-    assetUrl: "https://kenney.nl/assets/music-jingles",
+    assetUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
   },
 ];
 
@@ -145,27 +146,40 @@ export interface MusicCredit {
   loopEndSec: number;
 }
 
+// Written for this game by scripts/make-music.mjs, which also prints the loop regions. They were
+// published nowhere else, so assetUrl names the license until our repository has an address.
 export const MUSIC_CREDITS: MusicCredit[] = [
   {
     music: "lobby",
     file: "lobby.mp3",
-    title: "Swinging Sweet (looped)",
-    author: "Hernanda Cahyo Kurniawan (hernandack)",
+    title: "Quattro in salotto",
+    author: "musica originale",
     license: "CC0-1.0",
-    sourceUrl: "https://opengameart.org/content/short-loops-background-music-pack",
-    assetUrl: "https://opengameart.org/content/short-loops-background-music-pack",
-    loopStartSec: 0,
-    loopEndSec: 44.91,
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    assetUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    loopStartSec: 0.5,
+    loopEndSec: 37.42308390022676,
   },
   {
     music: "tension",
     file: "tension.mp3",
-    title: "Tension",
-    author: "tapatilorenzo",
+    title: "Chi sarà stato",
+    author: "musica originale",
     license: "CC0-1.0",
-    sourceUrl: "https://opengameart.org/content/midi-2-tension-songs",
-    assetUrl: "https://opengameart.org/content/midi-2-tension-songs",
-    loopStartSec: 0,
-    loopEndSec: 40,
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    assetUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    loopStartSec: 0.5,
+    loopEndSec: 40.5,
+  },
+  {
+    music: "panic",
+    file: "panic.mp3",
+    title: "Acqua alla gola",
+    author: "musica originale",
+    license: "CC0-1.0",
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    assetUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    loopStartSec: 0.5,
+    loopEndSec: 29.59090702947846,
   },
 ];

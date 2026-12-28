@@ -65,13 +65,6 @@ describe("HostGallery", () => {
     expect(screen.getByText("Found by 1 player")).toBeTruthy();
   });
 
-  it("renders in Hebrew when the locale is set", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    renderGallery([entry()]);
-    expect(screen.getByText("הגלריה — נעלמת אחרי הערב")).toBeTruthy();
-    expect(screen.getByText("נמצא על ידי 2 שחקנים")).toBeTruthy();
-  });
-
   it("still shows every artist and title in a full room's sixteen drawings", () => {
     renderGallery(Array.from({ length: 16 }, (_, index) => entry({ drawingId: `d${index}`, title: `title ${index}` })));
     expect(screen.getAllByText("Priya")).toHaveLength(16);

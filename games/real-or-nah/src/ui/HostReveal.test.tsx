@@ -153,30 +153,6 @@ describe("HostReveal, a lie's author was kicked mid-reveal", () => {
   });
 });
 
-describe("HostReveal, Hebrew locale", () => {
-  it("renders the settled facts (duds, truth) in Hebrew", () => {
-    vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
-    // Before standings take the stage: the truth is stamped and its finders are in
-    // (see the English timeline in "staged from the start" above for the beat math).
-    setup("Host: reveal, 3 foolers", 17000);
-    expect(screen.getByText("בואו נראה מי רימה את מי")).toBeTruthy();
-    expect(screen.getByText("השקרים")).toBeTruthy();
-    expect(screen.getAllByText("לא רימה אף אחד")).toHaveLength(3);
-    expect(screen.getByText("האמת")).toBeTruthy();
-    expect(screen.getByText("אמת")).toBeTruthy();
-    window.localStorage.removeItem("opg:locale");
-  });
-
-  it("renders the standings in Hebrew once they take the stage", () => {
-    vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
-    setup("Host: reveal, 3 foolers", 21999);
-    expect(screen.getByText("הדירוג")).toBeTruthy();
-    window.localStorage.removeItem("opg:locale");
-  });
-});
-
 describe("HostReveal, other lie counts", () => {
   it("gives every dud its own row when only two lies fooled anyone", () => {
     vi.useFakeTimers();
@@ -325,13 +301,5 @@ describe("HostReveal, the callout on a player's lie", () => {
     setup("Host: worst case, reveal table (8 lies, one fooled six)", 8000);
     expect(screen.getByText("Fooled 6 people!")).toBeTruthy();
     expect(screen.queryByText("Fooled everyone!")).toBeNull();
-  });
-
-  it("says Fooled everyone! in Hebrew", () => {
-    vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
-    setup("Host: worst case, reveal table (8 lies, one fooled seven)", 8000);
-    expect(screen.getByText("רימו את כולם!")).toBeTruthy();
-    window.localStorage.removeItem("opg:locale");
   });
 });

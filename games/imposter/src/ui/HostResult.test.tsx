@@ -243,33 +243,6 @@ describe("HostResult, final word", () => {
   });
 });
 
-describe("HostResult in Hebrew", () => {
-  it("shows the cancelled headline and standings in Hebrew", () => {
-    vi.useFakeTimers();
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      const { view, room } = hostSample("Host: result caught nope");
-      const cancelled = { ...view, caught: null, guess: null, guessCorrect: null };
-      render(
-        <SoundProvider engine={recordingEngine()}>
-          <HostResult
-            view={cancelled}
-            players={room.players}
-            deadline={room.game?.deadline ?? null}
-            timerStartedAt={RESULT_PREVIEW_START}
-            clock={{ now: () => RESULT_PREVIEW_START }}
-          />
-        </SoundProvider>,
-        { wrapper: LocaleProvider },
-      );
-      expect(screen.getByText("המילה בוטלה")).toBeTruthy();
-      expect(screen.getByText("הדירוג")).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
-  });
-});
-
 const STRESS_RESULT = "Host: worst case, result (8 players, 40-letter guess)";
 
 function tileWidths(container: HTMLElement): string[] {

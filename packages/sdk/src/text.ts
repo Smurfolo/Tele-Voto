@@ -2,26 +2,20 @@
 // (Imposter's last chance, Real or Nah's lies, Doodle Bluff's titles). scripts/pack-rules.mjs
 // cannot import TypeScript and keeps a copy; scripts/pack-rules.test.ts fails if they diverge.
 
-/** Niqqud and cantillation marks: the same Hebrew word with or without them is one answer. */
-const HEBREW_POINTS = /[֑-ֽֿ-ׇׂׅׄ]/g;
-/** Apostrophes, backtick and the Hebrew geresh and gershayim join a word ("dont" is "don't"), not split it. */
-const APOSTROPHES = /['\u2018\u2019\u02BC\u05F3\u05F4`]/g;
-/** An ASCII quote between two Hebrew letters is a gershayim ("צה\"ל"), so it joins like one. */
-const GERSHAYIM_QUOTE = /(?<=[\u05D0-\u05EA])"(?=[\u05D0-\u05EA])/g;
+/** Apostrophes and backtick join a word ("dont" is "don't"), not split it. */
+const APOSTROPHES = /['\u2018\u2019\u02BC`]/g;
 
 /**
- * NFC, lowercase, trim, drop Hebrew points and apostrophes, turn other punctuation into
+ * NFC, lowercase, trim, drop apostrophes, turn other punctuation into
  * spaces, drop a leading "a", "an" or "the" and collapse inner whitespace.
- * "  The Giraffe!  " -> "giraffe"; "שָׁלוֹם" -> "שלום"; "don't" -> "dont".
+ * "  The Giraffe!  " -> "giraffe"; "don't" -> "dont".
  */
 export function normalizeAnswer(text: string): string {
   return text
     .normalize("NFC")
     .toLowerCase()
     .trim()
-    .replace(HEBREW_POINTS, "")
     .replace(APOSTROPHES, "")
-    .replace(GERSHAYIM_QUOTE, "")
     .replace(/[^\p{L}\p{N}\s]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim()
@@ -29,27 +23,31 @@ export function normalizeAnswer(text: string): string {
     .trim();
 }
 
-/** Hebrew's definite article, attached to the front of the word: "הכלב" is "the dog". */
-const HEBREW_ARTICLE = "ה";
-/** The shortest word the article may sit on: a lone letter after ה is no word. */
-const MIN_BARE_LENGTH = 2;
+/** An Italian article elided onto the word: "l'elefante", "un'ape". Read before apostrophes go. */
+const ELIDED_ARTICLE = /^\s*(?:l|un)['\u2018\u2019\u02BC`]\s*/iu;
+/** An Italian article standing on its own in front of the word. */
+const ITALIAN_ARTICLE = /^(?:il|lo|la|i|gli|le|un|uno|una)\s+/u;
+const LATIN_ACCENTS = /[\u0300-\u036F]/g;
 
 /**
- * True when `withArticle` is `bare` with Hebrew's article in front, attached ("הכלב") or
- * after a hyphen ("ה-NBA", normalized to "ה nba"). Both sides are already normalized.
+ * The word without its Italian article and accents: phones make "perche" and "perché", or
+ * "elefante" and "l'elefante", the same answer to the person typing.
  */
-function hasHebrewArticle(withArticle: string, bare: string): boolean {
-  if (bare.length < MIN_BARE_LENGTH) return false;
-  return withArticle === HEBREW_ARTICLE + bare || withArticle === `${HEBREW_ARTICLE} ${bare}`;
+function italianForm(text: string): string {
+  return normalizeAnswer(text.replace(ELIDED_ARTICLE, ""))
+    .replace(ITALIAN_ARTICLE, "")
+    .normalize("NFD")
+    .replace(LATIN_ACCENTS, "");
 }
 
 /**
- * The one answer comparison: equal once normalized, or equal but for Hebrew's attached
- * article on either side ("הכלב" and "כלב"), which normalizeAnswer cannot drop the way it
- * drops "the" because so many words begin with ה ("הר", "הודו").
+ * The one answer comparison: equal once normalized, or equal but for Italian articles
+ * and accents.
  */
 export function answersMatch(a: string, b: string): boolean {
   const left = normalizeAnswer(a);
   const right = normalizeAnswer(b);
-  return left === right || hasHebrewArticle(left, right) || hasHebrewArticle(right, left);
+  if (left === right) return true;
+  const italian = italianForm(a);
+  return italian !== "" && italian === italianForm(b);
 }

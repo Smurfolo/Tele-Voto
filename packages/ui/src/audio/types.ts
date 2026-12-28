@@ -22,7 +22,7 @@ export const CUE_IDS = [
 export type CueId = (typeof CUE_IDS)[number];
 
 /** Music beds the TV can loop. Only one plays at a time; see `SoundEngine.playMusic`. */
-export const MUSIC_IDS = ["lobby", "tension"] as const;
+export const MUSIC_IDS = ["lobby", "tension", "panic"] as const;
 
 export type MusicId = (typeof MUSIC_IDS)[number];
 

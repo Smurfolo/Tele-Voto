@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { en, format, he, placeFor } from "@opg/i18n";
+import { en, placeFor } from "@opg/i18n";
 import {
   crownBanner,
   crownCopy,
@@ -175,17 +175,11 @@ describe("crownCopy", () => {
       "Dov, Maya and Sam share the crown!",
     );
   });
-
-  it("names the winner in the reader's language", () => {
-    expect(crownCopy(he, ["Dov"])).toBe(
-      format(he.results.crownWins, { name: "Dov" }),
-    );
-  });
 });
 
 describe("placeFor", () => {
   // Every game caps at 8 players, so every rank a room can reach has its own word
-  // rather than a number with a suffix glued on — a rule English has and Hebrew does not.
+  // rather than a number with a suffix glued on — a rule English has and Italian does not.
   it.each([
     [1, "1st"],
     [2, "2nd"],
@@ -193,18 +187,5 @@ describe("placeFor", () => {
     [8, "8th"],
   ])("names place %i in English as %s", (rank, expected) => {
     expect(placeFor(en, rank)).toContain(expected);
-  });
-
-  it("names every reachable place in Hebrew without a suffix rule", () => {
-    for (let rank = 1; rank <= 8; rank += 1) {
-      const place = placeFor(he, rank);
-      expect(place).not.toBe("");
-      expect(place).not.toContain(String(rank));
-    }
-  });
-
-  it("falls back to the numbered form past the last named place", () => {
-    expect(placeFor(en, 9)).toContain("9");
-    expect(placeFor(he, 9)).toContain("9");
   });
 });

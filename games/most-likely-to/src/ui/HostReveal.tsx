@@ -333,7 +333,7 @@ function voteLabel(t: Dictionary, shown: number): string {
 function TallyRow({ count, shown, t }: { count: number; shown: number; t: Dictionary }) {
   return (
     // Marks over the count, not beside it: eight tiles leave no room for five marks and
-    // "5 votes" on one line, nor does six in Hebrew. The mark row keeps its height when empty.
+    // "5 votes" on one line, nor does six in Italian. The mark row keeps its height when empty.
     <>
       <div style={{ height: 46, display: "flex", alignItems: "center" }}>
         <TallyScratch count={count} drawn={shown} size={46} label={voteLabel(t, shown)} />

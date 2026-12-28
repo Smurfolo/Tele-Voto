@@ -1,0 +1,18 @@
+export const stolenWords = {
+  title: "Stolen Words",
+  blurb: "Answer the awkward ones using only words your friends wrote.",
+  landingBlurb: "Answer awkward questions with words stolen from your friends.",
+  collectTitle: "A few harmless questions",
+  collectDetail: "Answer normally. Your words are about to be stolen.",
+  composeTitle: "Now steal some words",
+  composeDetail: "Two awkward questions. Build each answer out of words the others wrote.",
+  questionOf: "Question {number} of {count}",
+  replyLabel: "Your answer",
+  replyPlaceholder: "Write a whole sentence",
+  replyHint: "More words, more to steal.",
+  yourAnswer: "Your answer so far",
+  tapWords: "Tap words to build your answer",
+  wordsToSteal: "Words to steal",
+  clear: "Clear",
+  send: "Send it",
+};

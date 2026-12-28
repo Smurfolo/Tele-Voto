@@ -1,7 +1,8 @@
 {
-  "name": "OpenPartyGames",
-  "short_name": "Party Games",
-  "description": "Free, open-source party games. One screen hosts, everyone plays on their phone. No app, no account.",
+  "name": "Tele-Voto!",
+  "lang": "it",
+  "short_name": "Tele-Voto!",
+  "description": "Giochi di gruppo gratuiti e open source. Uno schermo per tutti, ognuno gioca dal telefono. Niente app, niente account.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

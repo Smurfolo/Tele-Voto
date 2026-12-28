@@ -33,10 +33,6 @@
       "name": "Sketch Phone (proposed)"
     },
     {
-      "id": "quick-sketch",
-      "name": "Quick Sketch (proposed)"
-    },
-    {
       "id": "style-options",
       "name": "Style options (not picked)"
     }
@@ -44,7 +40,7 @@
   "artboards": [
     {
       "file": "TVLanding.dc.html",
-      "title": "TV \u00b7 Landing",
+      "title": "TV · Landing",
       "page": "setup",
       "x": 0,
       "y": 0,
@@ -57,7 +53,7 @@
     },
     {
       "file": "Main.dc.html",
-      "title": "TV \u00b7 Lobby",
+      "title": "TV · Lobby",
       "page": "setup",
       "x": 2040,
       "y": 0,
@@ -70,7 +66,7 @@
     },
     {
       "file": "TVGamePicker.dc.html",
-      "title": "TV \u00b7 Game picker",
+      "title": "TV · Game picker",
       "page": "setup",
       "x": 4080,
       "y": 0,
@@ -83,7 +79,7 @@
     },
     {
       "file": "TVLandingTen.dc.html",
-      "title": "TV \u00b7 Landing, ten games",
+      "title": "TV · Landing, ten games",
       "page": "setup",
       "x": 0,
       "y": 1280,
@@ -96,7 +92,7 @@
     },
     {
       "file": "TVGamePickerTen.dc.html",
-      "title": "TV \u00b7 Game picker, ten games",
+      "title": "TV · Game picker, ten games",
       "page": "setup",
       "x": 4590,
       "y": 1280,
@@ -109,7 +105,7 @@
     },
     {
       "file": "PhoneJoin.dc.html",
-      "title": "Phone \u00b7 Join",
+      "title": "Phone · Join",
       "page": "setup",
       "x": 2040,
       "y": 1280,
@@ -122,7 +118,7 @@
     },
     {
       "file": "PhoneAvatarPicker.dc.html",
-      "title": "Phone \u00b7 Pick a doodle",
+      "title": "Phone · Pick a doodle",
       "page": "setup",
       "x": 2530,
       "y": 1280,
@@ -135,7 +131,7 @@
     },
     {
       "file": "PhoneLobby.dc.html",
-      "title": "Phone \u00b7 Lobby",
+      "title": "Phone · Lobby",
       "page": "setup",
       "x": 3020,
       "y": 1280,
@@ -148,7 +144,7 @@
     },
     {
       "file": "PhoneVIPControls.dc.html",
-      "title": "Phone \u00b7 VIP controls (scrolls)",
+      "title": "Phone · VIP controls (scrolls)",
       "page": "setup",
       "x": 4080,
       "y": 1280,
@@ -161,7 +157,7 @@
     },
     {
       "file": "TVImposterWordCheck.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Check your phones",
+      "title": "TV · Imposter · Check your phones",
       "page": "imposter",
       "x": 0,
       "y": 0,
@@ -174,7 +170,7 @@
     },
     {
       "file": "TVImposterClues.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Clue turns",
+      "title": "TV · Imposter · Clue turns",
       "page": "imposter",
       "x": 2040,
       "y": 0,
@@ -187,7 +183,7 @@
     },
     {
       "file": "TVImposterVoting.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Voting",
+      "title": "TV · Imposter · Voting",
       "page": "imposter",
       "x": 4080,
       "y": 0,
@@ -200,7 +196,7 @@
     },
     {
       "file": "TVImposterReveal.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Reveal",
+      "title": "TV · Imposter · Reveal",
       "page": "imposter",
       "x": 6120,
       "y": 0,
@@ -213,7 +209,7 @@
     },
     {
       "file": "TVImposterLastChance.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Last chance",
+      "title": "TV · Imposter · Last chance",
       "page": "imposter",
       "x": 8160,
       "y": 0,
@@ -226,7 +222,7 @@
     },
     {
       "file": "TVImposterResult.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Round result",
+      "title": "TV · Imposter · Round result",
       "page": "imposter",
       "x": 10200,
       "y": 0,
@@ -239,7 +235,7 @@
     },
     {
       "file": "TVImposterFinalRound.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Final round result, 2\u00d7 points",
+      "title": "TV · Imposter · Final round result, 2× points",
       "page": "imposter",
       "x": 12240,
       "y": 0,
@@ -252,7 +248,7 @@
     },
     {
       "file": "PhoneImposterCrewCard.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Crew word",
+      "title": "Phone · Imposter · Crew word",
       "page": "imposter",
       "x": 0,
       "y": 1280,
@@ -265,7 +261,7 @@
     },
     {
       "file": "PhoneImposterCard.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Imposter card",
+      "title": "Phone · Imposter · Imposter card",
       "page": "imposter",
       "x": 490,
       "y": 1280,
@@ -278,7 +274,7 @@
     },
     {
       "file": "PhoneImposterYourTurn.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Your turn",
+      "title": "Phone · Imposter · Your turn",
       "page": "imposter",
       "x": 2040,
       "y": 1280,
@@ -291,7 +287,7 @@
     },
     {
       "file": "PhoneImposterVote.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Vote",
+      "title": "Phone · Imposter · Vote",
       "page": "imposter",
       "x": 4080,
       "y": 1280,
@@ -304,7 +300,7 @@
     },
     {
       "file": "PhoneImposterLastChance.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Last-chance guess",
+      "title": "Phone · Imposter · Last-chance guess",
       "page": "imposter",
       "x": 8160,
       "y": 1280,
@@ -317,87 +313,72 @@
     },
     {
       "file": "TVImposterCluesLaps.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Clue turns, two laps (5 or fewer)",
+      "title": "TV · Imposter · Clue turns, two laps (5 or fewer)",
       "page": "imposter",
       "x": 2040,
       "y": 2400,
       "w": 1920,
       "h": 1080,
-      "screen": { "game": "imposter", "label": "Host: clues, lap 2 of 2" }
+      "screen": {
+        "game": "imposter",
+        "label": "Host: clues, lap 2 of 2"
+      }
     },
     {
       "file": "TVImposterDiscuss.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Table talk",
+      "title": "TV · Imposter · Table talk",
       "page": "imposter",
       "x": 4080,
       "y": 2400,
       "w": 1920,
       "h": 1080,
-      "screen": { "game": "imposter", "label": "Host: discuss" }
-    },
-    {
-      "file": "TVImposterDiscussHe.dc.html",
-      "title": "TV \u00b7 Imposter \u00b7 Table talk (Hebrew)",
-      "page": "imposter",
-      "x": 6120,
-      "y": 2400,
-      "w": 1920,
-      "h": 1080,
-      "screen": { "game": "imposter", "label": "Host: discuss" }
+      "screen": {
+        "game": "imposter",
+        "label": "Host: discuss"
+      }
     },
     {
       "file": "PhoneImposterCluesLap.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Clue turns, two laps",
+      "title": "Phone · Imposter · Clue turns, two laps",
       "page": "imposter",
       "x": 2040,
       "y": 3760,
       "w": 390,
       "h": 844,
-      "screen": { "game": "imposter", "label": "Phone: Priya watching Dov's clue, lap 1 of 2" }
-    },
-    {
-      "file": "PhoneImposterCluesLapHe.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Clue turns, two laps (Hebrew)",
-      "page": "imposter",
-      "x": 2530,
-      "y": 3760,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "imposter", "label": "Phone: Priya watching Dov's clue, lap 1 of 2" }
+      "screen": {
+        "game": "imposter",
+        "label": "Phone: Priya watching Dov's clue, lap 1 of 2"
+      }
     },
     {
       "file": "PhoneImposterDiscussVip.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Table talk, VIP",
+      "title": "Phone · Imposter · Table talk, VIP",
       "page": "imposter",
       "x": 4080,
       "y": 3760,
       "w": 390,
       "h": 844,
-      "screen": { "game": "imposter", "label": "Phone: Maya discuss, VIP" }
+      "screen": {
+        "game": "imposter",
+        "label": "Phone: Maya discuss, VIP"
+      }
     },
     {
       "file": "PhoneImposterDiscuss.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Table talk",
+      "title": "Phone · Imposter · Table talk",
       "page": "imposter",
       "x": 4570,
       "y": 3760,
       "w": 390,
       "h": 844,
-      "screen": { "game": "imposter", "label": "Phone: Dov discuss" }
-    },
-    {
-      "file": "PhoneImposterDiscussVipHe.dc.html",
-      "title": "Phone \u00b7 Imposter \u00b7 Table talk, VIP (Hebrew)",
-      "page": "imposter",
-      "x": 5060,
-      "y": 3760,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "imposter", "label": "Phone: Maya discuss, VIP" }
+      "screen": {
+        "game": "imposter",
+        "label": "Phone: Dov discuss"
+      }
     },
     {
       "file": "TVRealOrNahWrite.dc.html",
-      "title": "TV \u00b7 Real or Nah \u00b7 Write lies",
+      "title": "TV · Real or Nah · Write lies",
       "page": "real-or-nah",
       "x": 0,
       "y": 0,
@@ -410,7 +391,7 @@
     },
     {
       "file": "TVRealOrNahVote.dc.html",
-      "title": "TV \u00b7 Real or Nah \u00b7 Vote",
+      "title": "TV · Real or Nah · Vote",
       "page": "real-or-nah",
       "x": 2040,
       "y": 0,
@@ -423,7 +404,7 @@
     },
     {
       "file": "TVRealOrNahReveal.dc.html",
-      "title": "TV \u00b7 Real or Nah \u00b7 Reveal",
+      "title": "TV · Real or Nah · Reveal",
       "page": "real-or-nah",
       "x": 4080,
       "y": 0,
@@ -436,7 +417,7 @@
     },
     {
       "file": "TVRealOrNahFinalRound.dc.html",
-      "title": "TV \u00b7 Real or Nah \u00b7 Final round, 2\u00d7 points",
+      "title": "TV · Real or Nah · Final round, 2× points",
       "page": "real-or-nah",
       "x": 6120,
       "y": 0,
@@ -449,7 +430,7 @@
     },
     {
       "file": "PhoneRealOrNahWrite.dc.html",
-      "title": "Phone \u00b7 Real or Nah \u00b7 Write a lie",
+      "title": "Phone · Real or Nah · Write a lie",
       "page": "real-or-nah",
       "x": 0,
       "y": 1280,
@@ -461,21 +442,8 @@
       }
     },
     {
-      "file": "PhoneRealOrNahWriteHe.dc.html",
-      "title": "Phone \u00b7 Real or Nah \u00b7 Write a lie (Hebrew)",
-      "page": "real-or-nah",
-      "x": 490,
-      "y": 1280,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "real-or-nah",
-        "label": "Phone: Dov writing"
-      }
-    },
-    {
       "file": "PhoneRealOrNahLieLocked.dc.html",
-      "title": "Phone \u00b7 Real or Nah \u00b7 Lie locked in",
+      "title": "Phone · Real or Nah · Lie locked in",
       "page": "real-or-nah",
       "x": 980,
       "y": 1280,
@@ -488,7 +456,7 @@
     },
     {
       "file": "PhoneRealOrNahVote.dc.html",
-      "title": "Phone \u00b7 Real or Nah \u00b7 Vote",
+      "title": "Phone · Real or Nah · Vote",
       "page": "real-or-nah",
       "x": 2040,
       "y": 1280,
@@ -501,7 +469,7 @@
     },
     {
       "file": "PhoneRealOrNahFinalRound.dc.html",
-      "title": "Phone \u00b7 Real or Nah \u00b7 Final round, 2\u00d7 points",
+      "title": "Phone · Real or Nah · Final round, 2× points",
       "page": "real-or-nah",
       "x": 6120,
       "y": 1280,
@@ -513,21 +481,8 @@
       }
     },
     {
-      "file": "PhoneRealOrNahFinalRoundHe.dc.html",
-      "title": "Phone \u00b7 Real or Nah \u00b7 Final round (Hebrew)",
-      "page": "real-or-nah",
-      "x": 6610,
-      "y": 1280,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "real-or-nah",
-        "label": "Phone: final round, writing"
-      }
-    },
-    {
       "file": "TVMltVote.dc.html",
-      "title": "TV \u00b7 Most Likely To \u00b7 Vote",
+      "title": "TV · Most Likely To · Vote",
       "page": "most-likely-to",
       "x": 0,
       "y": 0,
@@ -540,7 +495,7 @@
     },
     {
       "file": "TVMltReveal.dc.html",
-      "title": "TV \u00b7 Most Likely To \u00b7 Reveal",
+      "title": "TV · Most Likely To · Reveal",
       "page": "most-likely-to",
       "x": 2040,
       "y": 0,
@@ -553,7 +508,7 @@
     },
     {
       "file": "TVMltRevealTie.dc.html",
-      "title": "TV \u00b7 Most Likely To \u00b7 Reveal, a tie",
+      "title": "TV · Most Likely To · Reveal, a tie",
       "page": "most-likely-to",
       "x": 4080,
       "y": 0,
@@ -565,34 +520,8 @@
       }
     },
     {
-      "file": "TVMltVoteHe.dc.html",
-      "title": "TV \u00b7 Most Likely To \u00b7 Vote (Hebrew)",
-      "page": "most-likely-to",
-      "x": 6120,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": {
-        "game": "most-likely-to",
-        "label": "Host: vote, Hebrew prompt"
-      }
-    },
-    {
-      "file": "TVMltRevealHe.dc.html",
-      "title": "TV \u00b7 Most Likely To \u00b7 Reveal (Hebrew)",
-      "page": "most-likely-to",
-      "x": 8160,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": {
-        "game": "most-likely-to",
-        "label": "Host: reveal picked, Hebrew prompt"
-      }
-    },
-    {
       "file": "PhoneMltVote.dc.html",
-      "title": "Phone \u00b7 Most Likely To \u00b7 Vote",
+      "title": "Phone · Most Likely To · Vote",
       "page": "most-likely-to",
       "x": 0,
       "y": 1280,
@@ -605,7 +534,7 @@
     },
     {
       "file": "PhoneMltLocked.dc.html",
-      "title": "Phone \u00b7 Most Likely To \u00b7 Locked in",
+      "title": "Phone · Most Likely To · Locked in",
       "page": "most-likely-to",
       "x": 490,
       "y": 1280,
@@ -618,7 +547,7 @@
     },
     {
       "file": "PhoneMltResult.dc.html",
-      "title": "Phone \u00b7 Most Likely To \u00b7 Your result",
+      "title": "Phone · Most Likely To · Your result",
       "page": "most-likely-to",
       "x": 2040,
       "y": 1280,
@@ -631,7 +560,7 @@
     },
     {
       "file": "PhoneNoTvMltRevealTie.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Most Likely To \u00b7 Reveal, a tie",
+      "title": "Phone · No-TV · Most Likely To · Reveal, a tie",
       "page": "most-likely-to",
       "x": 4080,
       "y": 1280,
@@ -644,7 +573,7 @@
     },
     {
       "file": "TVFinalScores.dc.html",
-      "title": "TV \u00b7 Final scores",
+      "title": "TV · Final scores",
       "page": "end-system",
       "x": 0,
       "y": 0,
@@ -657,7 +586,7 @@
     },
     {
       "file": "TVFullTonight.dc.html",
-      "title": "TV \u00b7 We're full tonight",
+      "title": "TV · We're full tonight",
       "page": "end-system",
       "x": 2040,
       "y": 0,
@@ -670,7 +599,7 @@
     },
     {
       "file": "TVCredits.dc.html",
-      "title": "TV \u00b7 Credits",
+      "title": "TV · Credits",
       "page": "end-system",
       "x": 4080,
       "y": 0,
@@ -683,7 +612,7 @@
     },
     {
       "file": "PhoneWaitingNextGame.dc.html",
-      "title": "Phone \u00b7 Waiting for next game",
+      "title": "Phone · Waiting for next game",
       "page": "end-system",
       "x": 0,
       "y": 1340,
@@ -696,7 +625,7 @@
     },
     {
       "file": "PhoneReconnecting.dc.html",
-      "title": "Phone \u00b7 Reconnecting",
+      "title": "Phone · Reconnecting",
       "page": "end-system",
       "x": 490,
       "y": 1340,
@@ -709,7 +638,7 @@
     },
     {
       "file": "TVReactions.dc.html",
-      "title": "TV \u00b7 Reactions on a reveal",
+      "title": "TV · Reactions on a reveal",
       "page": "end-system",
       "x": 6120,
       "y": 0,
@@ -722,7 +651,7 @@
     },
     {
       "file": "PhoneWaitingLive.dc.html",
-      "title": "Phone \u00b7 Waiting, live stage and reactions",
+      "title": "Phone · Waiting, live stage and reactions",
       "page": "end-system",
       "x": 980,
       "y": 1340,
@@ -734,21 +663,8 @@
       }
     },
     {
-      "file": "PhoneWaitingLiveHe.dc.html",
-      "title": "Phone \u00b7 Waiting, live stage and reactions \u00b7 Hebrew",
-      "page": "end-system",
-      "x": 1470,
-      "y": 1340,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "app",
-        "label": "Phone: waiting, live Imposter reveal"
-      }
-    },
-    {
       "file": "PhoneNoTvReactions.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Reactions on a reveal",
+      "title": "Phone · No-TV · Reactions on a reveal",
       "page": "end-system",
       "x": 1960,
       "y": 1340,
@@ -761,7 +677,7 @@
     },
     {
       "file": "DirectionATV.dc.html",
-      "title": "A \u00b7 Sticker Shop \u00b7 TV lobby",
+      "title": "A · Sticker Shop · TV lobby",
       "page": "style-options",
       "x": 0,
       "y": 0,
@@ -770,7 +686,7 @@
     },
     {
       "file": "DirectionAPhone.dc.html",
-      "title": "A \u00b7 Sticker Shop \u00b7 Phone, imposter card",
+      "title": "A · Sticker Shop · Phone, imposter card",
       "page": "style-options",
       "x": 2040,
       "y": 0,
@@ -779,7 +695,7 @@
     },
     {
       "file": "DirectionBTV.dc.html",
-      "title": "B \u00b7 Saturday Morning \u00b7 TV lobby",
+      "title": "B · Saturday Morning · TV lobby",
       "page": "style-options",
       "x": 0,
       "y": 1320,
@@ -788,7 +704,7 @@
     },
     {
       "file": "DirectionBPhone.dc.html",
-      "title": "B \u00b7 Saturday Morning \u00b7 Phone, imposter card",
+      "title": "B · Saturday Morning · Phone, imposter card",
       "page": "style-options",
       "x": 2040,
       "y": 1320,
@@ -797,7 +713,7 @@
     },
     {
       "file": "PhoneNoTvLanding.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Start or join",
+      "title": "Phone · No-TV · Start or join",
       "page": "no-tv",
       "x": 0,
       "y": 0,
@@ -810,7 +726,7 @@
     },
     {
       "file": "PhoneNoTvLobbyStarter.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 VIP controls with the room code (scrolls)",
+      "title": "Phone · No-TV · VIP controls with the room code (scrolls)",
       "page": "no-tv",
       "x": 450,
       "y": 0,
@@ -823,7 +739,7 @@
     },
     {
       "file": "PhoneNoTvLobbyPlayer.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Lobby (not the VIP, scrolls)",
+      "title": "Phone · No-TV · Lobby (not the VIP, scrolls)",
       "page": "no-tv",
       "x": 900,
       "y": 0,
@@ -836,7 +752,7 @@
     },
     {
       "file": "PhoneNoTvVipPicker.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 VIP picker, blocked game (scrolls)",
+      "title": "Phone · No-TV · VIP picker, blocked game (scrolls)",
       "page": "no-tv",
       "x": 1350,
       "y": 0,
@@ -849,7 +765,7 @@
     },
     {
       "file": "PhoneNoTvMltVote.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Most Likely To \u00b7 Vote",
+      "title": "Phone · No-TV · Most Likely To · Vote",
       "page": "no-tv",
       "x": 1800,
       "y": 0,
@@ -862,7 +778,7 @@
     },
     {
       "file": "PhoneNoTvMltReveal.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Most Likely To \u00b7 Reveal",
+      "title": "Phone · No-TV · Most Likely To · Reveal",
       "page": "no-tv",
       "x": 2250,
       "y": 0,
@@ -875,7 +791,7 @@
     },
     {
       "file": "PhoneNoTvMltFinalRounds.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Most Likely To \u00b7 Final rounds, 2\u00d7 points",
+      "title": "Phone · No-TV · Most Likely To · Final rounds, 2× points",
       "page": "no-tv",
       "x": 2700,
       "y": 0,
@@ -888,7 +804,7 @@
     },
     {
       "file": "PhoneNoTvRevealNext.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Reveal, the VIP's Next",
+      "title": "Phone · No-TV · Reveal, the VIP's Next",
       "page": "no-tv",
       "x": 3150,
       "y": 0,
@@ -901,7 +817,7 @@
     },
     {
       "file": "PhoneNoTvImposterWordCheck.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Word check",
+      "title": "Phone · No-TV · Imposter · Word check",
       "page": "no-tv",
       "x": 0,
       "y": 2350,
@@ -914,7 +830,7 @@
     },
     {
       "file": "PhoneNoTvImposterClues.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Clue turns",
+      "title": "Phone · No-TV · Imposter · Clue turns",
       "page": "no-tv",
       "x": 450,
       "y": 2350,
@@ -927,7 +843,7 @@
     },
     {
       "file": "PhoneNoTvImposterVote.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Vote",
+      "title": "Phone · No-TV · Imposter · Vote",
       "page": "no-tv",
       "x": 900,
       "y": 2350,
@@ -940,7 +856,7 @@
     },
     {
       "file": "PhoneNoTvImposterReveal.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Reveal",
+      "title": "Phone · No-TV · Imposter · Reveal",
       "page": "no-tv",
       "x": 1350,
       "y": 2350,
@@ -953,7 +869,7 @@
     },
     {
       "file": "PhoneNoTvImposterLastChance.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Last chance",
+      "title": "Phone · No-TV · Imposter · Last chance",
       "page": "no-tv",
       "x": 1800,
       "y": 2350,
@@ -966,7 +882,7 @@
     },
     {
       "file": "PhoneNoTvImposterResult.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Round result",
+      "title": "Phone · No-TV · Imposter · Round result",
       "page": "no-tv",
       "x": 2250,
       "y": 2350,
@@ -979,37 +895,33 @@
     },
     {
       "file": "PhoneNoTvImposterCluesLap.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Clue turns, two laps",
+      "title": "Phone · No-TV · Imposter · Clue turns, two laps",
       "page": "no-tv",
       "x": 2700,
       "y": 1440,
       "w": 390,
       "h": 844,
-      "screen": { "game": "imposter", "label": "Phone (no-TV): Priya watching Dov's clue, lap 1 of 2" }
+      "screen": {
+        "game": "imposter",
+        "label": "Phone (no-TV): Priya watching Dov's clue, lap 1 of 2"
+      }
     },
     {
       "file": "PhoneNoTvImposterDiscuss.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Table talk, VIP",
+      "title": "Phone · No-TV · Imposter · Table talk, VIP",
       "page": "no-tv",
       "x": 3150,
       "y": 1440,
       "w": 390,
       "h": 844,
-      "screen": { "game": "imposter", "label": "Phone (no-TV): Maya discuss, VIP" }
-    },
-    {
-      "file": "PhoneNoTvImposterDiscussHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Imposter \u00b7 Table talk, VIP (Hebrew)",
-      "page": "no-tv",
-      "x": 3600,
-      "y": 1440,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "imposter", "label": "Phone (no-TV): Maya discuss, VIP" }
+      "screen": {
+        "game": "imposter",
+        "label": "Phone (no-TV): Maya discuss, VIP"
+      }
     },
     {
       "file": "PhoneDoodleBluffDraw.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Draw",
+      "title": "Phone · Doodle Bluff · Draw",
       "page": "doodle-bluff",
       "x": 0,
       "y": 0,
@@ -1022,7 +934,7 @@
     },
     {
       "file": "PhoneDoodleBluffTitle.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Write a title",
+      "title": "Phone · Doodle Bluff · Write a title",
       "page": "doodle-bluff",
       "x": 490,
       "y": 0,
@@ -1035,7 +947,7 @@
     },
     {
       "file": "PhoneDoodleBluffTitleArtist.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Your drawing is up",
+      "title": "Phone · Doodle Bluff · Your drawing is up",
       "page": "doodle-bluff",
       "x": 1470,
       "y": 0,
@@ -1048,7 +960,7 @@
     },
     {
       "file": "PhoneDoodleBluffVote.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Vote",
+      "title": "Phone · Doodle Bluff · Vote",
       "page": "doodle-bluff",
       "x": 980,
       "y": 0,
@@ -1061,7 +973,7 @@
     },
     {
       "file": "TVDoodleBluffDraw.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Everyone is drawing",
+      "title": "TV · Doodle Bluff · Everyone is drawing",
       "page": "doodle-bluff",
       "x": 0,
       "y": 1500,
@@ -1074,7 +986,7 @@
     },
     {
       "file": "TVDoodleBluffTitle.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Titling",
+      "title": "TV · Doodle Bluff · Titling",
       "page": "doodle-bluff",
       "x": 2040,
       "y": 1500,
@@ -1087,7 +999,7 @@
     },
     {
       "file": "TVDoodleBluffVote.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Vote",
+      "title": "TV · Doodle Bluff · Vote",
       "page": "doodle-bluff",
       "x": 4080,
       "y": 1500,
@@ -1100,7 +1012,7 @@
     },
     {
       "file": "TVDoodleBluffReveal.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Reveal",
+      "title": "TV · Doodle Bluff · Reveal",
       "page": "doodle-bluff",
       "x": 6120,
       "y": 1500,
@@ -1113,7 +1025,7 @@
     },
     {
       "file": "TVDoodleBluffFinalRound.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Final round reveal, 2\u00d7 points",
+      "title": "TV · Doodle Bluff · Final round reveal, 2× points",
       "page": "doodle-bluff",
       "x": 10200,
       "y": 1500,
@@ -1126,7 +1038,7 @@
     },
     {
       "file": "PhoneDoodleBluffArtistPick.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Artist picks a favourite",
+      "title": "Phone · Doodle Bluff · Artist picks a favourite",
       "page": "doodle-bluff",
       "x": 0,
       "y": 2860,
@@ -1138,21 +1050,8 @@
       }
     },
     {
-      "file": "PhoneDoodleBluffArtistPickHe.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Artist picks a favourite (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 490,
-      "y": 2860,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "doodle-bluff",
-        "label": "Phone: Priya picking a favourite (artist)"
-      }
-    },
-    {
       "file": "PhoneDoodleBluffArtistPicked.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Artist's favourite locked in",
+      "title": "Phone · Doodle Bluff · Artist's favourite locked in",
       "page": "doodle-bluff",
       "x": 980,
       "y": 2860,
@@ -1164,21 +1063,8 @@
       }
     },
     {
-      "file": "PhoneDoodleBluffArtistPickedHe.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Artist's favourite locked in (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 1470,
-      "y": 2860,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "doodle-bluff",
-        "label": "Phone: Priya locked a favourite in (artist)"
-      }
-    },
-    {
       "file": "PhoneNoTvDoodleBluffArtistPick.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 No TV, artist picks a favourite",
+      "title": "Phone · Doodle Bluff · No TV, artist picks a favourite",
       "page": "doodle-bluff",
       "x": 1960,
       "y": 2860,
@@ -1190,21 +1076,8 @@
       }
     },
     {
-      "file": "PhoneNoTvDoodleBluffArtistPickHe.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 No TV, artist picks a favourite (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 2450,
-      "y": 2860,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "doodle-bluff",
-        "label": "Phone (no-TV): Priya picking a favourite (artist)"
-      }
-    },
-    {
       "file": "PhoneNoTvDoodleBluffArtistPicked.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 No TV, artist's favourite locked in",
+      "title": "Phone · Doodle Bluff · No TV, artist's favourite locked in",
       "page": "doodle-bluff",
       "x": 2940,
       "y": 2860,
@@ -1216,21 +1089,8 @@
       }
     },
     {
-      "file": "PhoneNoTvDoodleBluffArtistPickedHe.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 No TV, artist's favourite locked in (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 3430,
-      "y": 2860,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "doodle-bluff",
-        "label": "Phone (no-TV): Priya locked a favourite in (artist)"
-      }
-    },
-    {
       "file": "PhoneDoodleBluffRevealPick.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Result, your title is the Artist's Pick",
+      "title": "Phone · Doodle Bluff · Result, your title is the Artist's Pick",
       "page": "doodle-bluff",
       "x": 3920,
       "y": 2860,
@@ -1242,21 +1102,8 @@
       }
     },
     {
-      "file": "PhoneDoodleBluffRevealPickHe.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Result, your title is the Artist's Pick (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 4410,
-      "y": 2860,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "doodle-bluff",
-        "label": "Phone: Dov fooled nobody, but is the Artist's Pick"
-      }
-    },
-    {
       "file": "PhoneNoTvDoodleBluffRevealPick.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 No TV, reveal with the Artist's Pick",
+      "title": "Phone · Doodle Bluff · No TV, reveal with the Artist's Pick",
       "page": "doodle-bluff",
       "x": 4900,
       "y": 2860,
@@ -1268,21 +1115,8 @@
       }
     },
     {
-      "file": "PhoneNoTvDoodleBluffRevealPickHe.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 No TV, reveal with the Artist's Pick (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 5390,
-      "y": 2860,
-      "w": 390,
-      "h": 844,
-      "screen": {
-        "game": "doodle-bluff",
-        "label": "Phone (no-TV): reveal, Artist's Pick"
-      }
-    },
-    {
       "file": "TVDoodleBluffRevealPick.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Reveal with the Artist's Pick",
+      "title": "TV · Doodle Bluff · Reveal with the Artist's Pick",
       "page": "doodle-bluff",
       "x": 6120,
       "y": 2860,
@@ -1294,21 +1128,8 @@
       }
     },
     {
-      "file": "TVDoodleBluffRevealPickHe.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Reveal with the Artist's Pick (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 8160,
-      "y": 2860,
-      "w": 1920,
-      "h": 1080,
-      "screen": {
-        "game": "doodle-bluff",
-        "label": "Host: reveal, Artist's Pick"
-      }
-    },
-    {
       "file": "TVDoodleBluffGallery.dc.html",
-      "title": "TV \u00b7 Doodle Bluff \u00b7 Gallery",
+      "title": "TV · Doodle Bluff · Gallery",
       "page": "doodle-bluff",
       "x": 8160,
       "y": 1500,
@@ -1321,39 +1142,22 @@
     },
     {
       "file": "PhoneDoodleBluffGallery.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Gallery, tap to save",
+      "title": "Phone · Doodle Bluff · Gallery, tap to save",
       "page": "doodle-bluff",
       "x": 1960,
       "y": 0,
       "w": 390,
       "h": 844,
-      "screen": { "game": "doodle-bluff", "label": "Phone: gallery" }
-    },
-    {
-      "file": "PhoneDoodleBluffGalleryHe.dc.html",
-      "title": "Phone \u00b7 Doodle Bluff \u00b7 Gallery (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 2450,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "doodle-bluff", "label": "Phone: gallery" }
+      "screen": {
+        "game": "doodle-bluff",
+        "label": "Phone: gallery"
+      }
     },
     {
       "file": "KeepsakeDoodleBluff.dc.html",
-      "title": "Saved picture \u00b7 Doodle Bluff \u00b7 A drawing",
+      "title": "Saved picture · Doodle Bluff · A drawing",
       "page": "doodle-bluff",
       "x": 12240,
-      "y": 1500,
-      "w": 1080,
-      "h": 1442,
-      "screen": null
-    },
-    {
-      "file": "KeepsakeDoodleBluffHe.dc.html",
-      "title": "Saved picture \u00b7 Doodle Bluff \u00b7 A drawing (Hebrew)",
-      "page": "doodle-bluff",
-      "x": 13440,
       "y": 1500,
       "w": 1080,
       "h": 1442,
@@ -1361,207 +1165,241 @@
     },
     {
       "file": "TVSketchPhoneWrite.dc.html",
-      "title": "TV \u00b7 Sketch Phone \u00b7 Everyone writes",
+      "title": "TV · Sketch Phone · Everyone writes",
       "page": "sketch-phone",
       "x": 0,
       "y": 0,
       "w": 1920,
       "h": 1080,
-      "screen": { "game": "sketch-phone", "label": "Host: write, five done" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Host: write, five done"
+      }
     },
     {
       "file": "TVSketchPhoneRound.dc.html",
-      "title": "TV \u00b7 Sketch Phone \u00b7 Passing round",
+      "title": "TV · Sketch Phone · Passing round",
       "page": "sketch-phone",
       "x": 2040,
       "y": 0,
       "w": 1920,
       "h": 1080,
-      "screen": { "game": "sketch-phone", "label": "Host: round 4, five done" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Host: round 4, five done"
+      }
     },
     {
       "file": "TVSketchPhoneReplay.dc.html",
-      "title": "TV \u00b7 Sketch Phone \u00b7 Replay",
+      "title": "TV · Sketch Phone · Replay",
       "page": "sketch-phone",
       "x": 4080,
       "y": 0,
       "w": 1920,
       "h": 1080,
-      "screen": { "game": "sketch-phone", "label": "Host: replay" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Host: replay"
+      }
     },
     {
       "file": "TVSketchPhoneVote.dc.html",
-      "title": "TV \u00b7 Sketch Phone \u00b7 Pick a favourite",
+      "title": "TV · Sketch Phone · Pick a favourite",
       "page": "sketch-phone",
       "x": 6120,
       "y": 0,
       "w": 1920,
       "h": 1080,
-      "screen": { "game": "sketch-phone", "label": "Host: vote, five voted" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Host: vote, five voted"
+      }
     },
     {
       "file": "TVSketchPhoneFavourite.dc.html",
-      "title": "TV \u00b7 Sketch Phone \u00b7 Favourite link",
+      "title": "TV · Sketch Phone · Favourite link",
       "page": "sketch-phone",
       "x": 8160,
       "y": 0,
       "w": 1920,
       "h": 1080,
-      "screen": { "game": "sketch-phone", "label": "Host: favourite" }
-    },
-    {
-      "file": "TVSketchPhoneReplayHe.dc.html",
-      "title": "TV \u00b7 Sketch Phone \u00b7 Replay (Hebrew)",
-      "page": "sketch-phone",
-      "x": 10200,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": { "game": "sketch-phone", "label": "Host: replay" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Host: favourite"
+      }
     },
     {
       "file": "PhoneSketchPhoneWrite.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Write the first line",
+      "title": "Phone · Sketch Phone · Write the first line",
       "page": "sketch-phone",
       "x": 0,
       "y": 1300,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Maya writing, words typed" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Maya writing, words typed"
+      }
     },
     {
       "file": "PhoneSketchPhoneDraw.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Draw what you got",
+      "title": "Phone · Sketch Phone · Draw what you got",
       "page": "sketch-phone",
       "x": 490,
       "y": 1300,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Sam drawing round 4" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Sam drawing round 4"
+      }
     },
     {
       "file": "PhoneSketchPhoneDescribe.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Describe the drawing",
+      "title": "Phone · Sketch Phone · Describe the drawing",
       "page": "sketch-phone",
       "x": 980,
       "y": 1300,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Noa describing round 5, words typed" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Noa describing round 5, words typed"
+      }
     },
     {
       "file": "PhoneSketchPhoneSent.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Sent, waiting",
+      "title": "Phone · Sketch Phone · Sent, waiting",
       "page": "sketch-phone",
       "x": 1470,
       "y": 1300,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Maya sent round 4" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Maya sent round 4"
+      }
     },
     {
       "file": "PhoneSketchPhoneTimesUp.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Time's up",
+      "title": "Phone · Sketch Phone · Time's up",
       "page": "sketch-phone",
       "x": 1960,
       "y": 1300,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Maya ran out of time drawing" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Maya ran out of time drawing"
+      }
     },
     {
       "file": "PhoneSketchPhonePresent.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Showing your chain",
+      "title": "Phone · Sketch Phone · Showing your chain",
       "page": "sketch-phone",
       "x": 2450,
       "y": 1300,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Priya presenting" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Priya presenting"
+      }
     },
     {
       "file": "PhoneSketchPhoneVote.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Pick a favourite (scrolls)",
+      "title": "Phone · Sketch Phone · Pick a favourite (scrolls)",
       "page": "sketch-phone",
       "x": 2940,
       "y": 1300,
       "w": 390,
       "h": 1240,
-      "screen": { "game": "sketch-phone", "label": "Phone: Sam voting, Leo's drawing picked" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Sam voting, Leo's drawing picked"
+      }
     },
     {
       "file": "PhoneNoTvSketchPhoneDraw.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Draw",
+      "title": "Phone · No-TV · Sketch Phone · Draw",
       "page": "sketch-phone",
       "x": 0,
       "y": 2740,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Sam drawing round 4" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone (no-TV): Sam drawing round 4"
+      }
     },
     {
       "file": "PhoneNoTvSketchPhoneReplay.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Replay, showing your chain",
+      "title": "Phone · No-TV · Sketch Phone · Replay, showing your chain",
       "page": "sketch-phone",
       "x": 490,
       "y": 2740,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Priya presenting" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone (no-TV): Priya presenting"
+      }
     },
     {
       "file": "PhoneNoTvSketchPhoneReplayWatch.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Replay, watching",
+      "title": "Phone · No-TV · Sketch Phone · Replay, watching",
       "page": "sketch-phone",
       "x": 980,
       "y": 2740,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Sam watching" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone (no-TV): Sam watching"
+      }
     },
     {
       "file": "PhoneNoTvSketchPhoneVote.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Pick a favourite (scrolls)",
+      "title": "Phone · No-TV · Sketch Phone · Pick a favourite (scrolls)",
       "page": "sketch-phone",
       "x": 1470,
       "y": 2740,
       "w": 390,
       "h": 1240,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Sam voting, Leo's drawing picked" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone (no-TV): Sam voting, Leo's drawing picked"
+      }
     },
     {
       "file": "PhoneNoTvSketchPhoneFavourite.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Favourite link",
+      "title": "Phone · No-TV · Sketch Phone · Favourite link",
       "page": "sketch-phone",
       "x": 1960,
       "y": 2740,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Noa favourite" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone (no-TV): Noa favourite"
+      }
     },
     {
       "file": "PhoneSketchPhoneFavourite.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Favourite, save the chain",
+      "title": "Phone · Sketch Phone · Favourite, save the chain",
       "page": "sketch-phone",
       "x": 3430,
       "y": 1300,
       "w": 390,
       "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Priya favourite" }
-    },
-    {
-      "file": "PhoneSketchPhoneFavouriteHe.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Favourite (Hebrew)",
-      "page": "sketch-phone",
-      "x": 2450,
-      "y": 4180,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Priya favourite" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Priya favourite"
+      }
     },
     {
       "file": "KeepsakeSketchPhone.dc.html",
-      "title": "Saved picture \u00b7 Sketch Phone \u00b7 A chain",
+      "title": "Saved picture · Sketch Phone · A chain",
       "page": "sketch-phone",
       "x": 3430,
       "y": 2740,
@@ -1570,664 +1408,56 @@
       "screen": null
     },
     {
-      "file": "KeepsakeSketchPhoneHe.dc.html",
-      "title": "Saved picture \u00b7 Sketch Phone \u00b7 A chain (Hebrew)",
-      "page": "sketch-phone",
-      "x": 4610,
-      "y": 2740,
-      "w": 1080,
-      "h": 1720,
-      "screen": null
-    },
-    {
-      "file": "PhoneSketchPhoneWriteHe.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Write (Hebrew)",
-      "page": "sketch-phone",
-      "x": 0,
-      "y": 4180,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Maya writing, words typed" }
-    },
-    {
-      "file": "PhoneSketchPhoneDrawHe.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Draw (Hebrew)",
-      "page": "sketch-phone",
-      "x": 490,
-      "y": 4180,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Sam drawing round 4" }
-    },
-    {
-      "file": "PhoneSketchPhoneDescribeHe.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Describe (Hebrew)",
-      "page": "sketch-phone",
-      "x": 980,
-      "y": 4180,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone: Noa describing" }
-    },
-    {
-      "file": "PhoneNoTvSketchPhoneReplayHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Replay (Hebrew)",
-      "page": "sketch-phone",
-      "x": 1470,
-      "y": 4180,
-      "w": 390,
-      "h": 844,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Sam watching" }
-    },
-    {
-      "file": "PhoneSketchPhoneVoteHe.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Pick a favourite (Hebrew, scrolls)",
-      "page": "sketch-phone",
-      "x": 1960,
-      "y": 4180,
-      "w": 390,
-      "h": 1240,
-      "screen": { "game": "sketch-phone", "label": "Phone: Sam voting, Leo's drawing picked" }
-    },
-    {
       "file": "PhoneSketchPhoneDraw360.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Draw, 360 wide, longest line",
+      "title": "Phone · Sketch Phone · Draw, 360 wide, longest line",
       "page": "sketch-phone",
       "x": 0,
       "y": 5620,
       "w": 360,
       "h": 780,
-      "screen": { "game": "sketch-phone", "label": "Phone: Sam drawing the longest words" }
-    },
-    {
-      "file": "PhoneSketchPhoneDrawHe360.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Draw, 360 wide, Hebrew, longest line",
-      "page": "sketch-phone",
-      "x": 490,
-      "y": 5620,
-      "w": 360,
-      "h": 780,
-      "screen": { "game": "sketch-phone", "label": "Phone: Sam drawing the longest words" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Sam drawing the longest words"
+      }
     },
     {
       "file": "PhoneNoTvSketchPhoneReplay360.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Replay, 360 wide",
+      "title": "Phone · No-TV · Sketch Phone · Replay, 360 wide",
       "page": "sketch-phone",
       "x": 980,
       "y": 5620,
       "w": 360,
       "h": 780,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Priya presenting" }
-    },
-    {
-      "file": "PhoneNoTvSketchPhoneReplayHe360.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Replay, 360 wide, Hebrew",
-      "page": "sketch-phone",
-      "x": 1470,
-      "y": 5620,
-      "w": 360,
-      "h": 780,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Sam watching" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone (no-TV): Priya presenting"
+      }
     },
     {
       "file": "PhoneSketchPhoneDraw430.dc.html",
-      "title": "Phone \u00b7 Sketch Phone \u00b7 Draw, 430 wide",
+      "title": "Phone · Sketch Phone · Draw, 430 wide",
       "page": "sketch-phone",
       "x": 1960,
       "y": 5620,
       "w": 430,
       "h": 932,
-      "screen": { "game": "sketch-phone", "label": "Phone: Sam drawing round 4" }
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone: Sam drawing round 4"
+      }
     },
     {
       "file": "PhoneNoTvSketchPhoneReplay430.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Sketch Phone \u00b7 Replay, 430 wide",
+      "title": "Phone · No-TV · Sketch Phone · Replay, 430 wide",
       "page": "sketch-phone",
       "x": 2490,
       "y": 5620,
       "w": 430,
       "h": 932,
-      "screen": { "game": "sketch-phone", "label": "Phone (no-TV): Priya presenting" }
-    },
-    {
-      "file": "TVQuickSketchReady.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Who draws next",
-      "page": "quick-sketch",
-      "x": 0,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchReadyFull.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Who draws next, eight players",
-      "page": "quick-sketch",
-      "x": 2040,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchDraw.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Live drawing and guesses",
-      "page": "quick-sketch",
-      "x": 4080,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchDrawFull.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Live drawing, eight players",
-      "page": "quick-sketch",
-      "x": 6120,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchReveal.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 The answer and who got it",
-      "page": "quick-sketch",
-      "x": 8160,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchRevealFull.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 The answer, eight players",
-      "page": "quick-sketch",
-      "x": 10200,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchRevealNobody.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Nobody got it",
-      "page": "quick-sketch",
-      "x": 12240,
-      "y": 0,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchReadyDrawer.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Your turn to draw",
-      "page": "quick-sketch",
-      "x": 0,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchReady.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Get ready to guess",
-      "page": "quick-sketch",
-      "x": 490,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchDraw.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Drawing",
-      "page": "quick-sketch",
-      "x": 980,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchGuess.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Guessing",
-      "page": "quick-sketch",
-      "x": 1470,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchClose.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 A close guess",
-      "page": "quick-sketch",
-      "x": 1960,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchGotIt.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 You got it",
-      "page": "quick-sketch",
-      "x": 2450,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchRevealDrawer.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 The answer, for the drawer",
-      "page": "quick-sketch",
-      "x": 2940,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchReveal.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 The answer, for a guesser",
-      "page": "quick-sketch",
-      "x": 3430,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchReadyDrawer.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Your turn to draw",
-      "page": "quick-sketch",
-      "x": 0,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchReady.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Get ready to guess",
-      "page": "quick-sketch",
-      "x": 490,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchDraw.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Drawing",
-      "page": "quick-sketch",
-      "x": 980,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGuess.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Guessing, keyboard closed",
-      "page": "quick-sketch",
-      "x": 1470,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGuessTyping.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Guessing, keyboard open",
-      "page": "quick-sketch",
-      "x": 1960,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchClose.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 A close guess",
-      "page": "quick-sketch",
-      "x": 2450,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGotIt.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 You got it",
-      "page": "quick-sketch",
-      "x": 2940,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchRevealDrawer.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 The answer, for the drawer",
-      "page": "quick-sketch",
-      "x": 3430,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchReveal.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 The answer, for a guesser",
-      "page": "quick-sketch",
-      "x": 3920,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchDraw360.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Drawing, eight players, 360 wide",
-      "page": "quick-sketch",
-      "x": 0,
-      "y": 5360,
-      "w": 360,
-      "h": 780,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGuessTyping360.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Guessing, keyboard open, 360 wide",
-      "page": "quick-sketch",
-      "x": 460,
-      "y": 5360,
-      "w": 360,
-      "h": 780,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchDraw430.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Drawing, eight players, 430 wide",
-      "page": "quick-sketch",
-      "x": 920,
-      "y": 5360,
-      "w": 430,
-      "h": 932,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchReadyHe.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Who draws next (Hebrew)",
-      "page": "quick-sketch",
-      "x": 0,
-      "y": 1240,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchReadyFullHe.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Who draws next, eight players (Hebrew)",
-      "page": "quick-sketch",
-      "x": 2040,
-      "y": 1240,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchDrawHe.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Live drawing and guesses (Hebrew)",
-      "page": "quick-sketch",
-      "x": 4080,
-      "y": 1240,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchDrawFullHe.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Live drawing, eight players (Hebrew)",
-      "page": "quick-sketch",
-      "x": 6120,
-      "y": 1240,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchRevealHe.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 The answer and who got it (Hebrew)",
-      "page": "quick-sketch",
-      "x": 8160,
-      "y": 1240,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchRevealFullHe.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 The answer, eight players (Hebrew)",
-      "page": "quick-sketch",
-      "x": 10200,
-      "y": 1240,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "TVQuickSketchRevealNobodyHe.dc.html",
-      "title": "TV \u00b7 Quick Sketch \u00b7 Nobody got it (Hebrew)",
-      "page": "quick-sketch",
-      "x": 12240,
-      "y": 1240,
-      "w": 1920,
-      "h": 1080,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchReadyDrawerHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Your turn to draw (Hebrew)",
-      "page": "quick-sketch",
-      "x": 4900,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchReadyHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Get ready to guess (Hebrew)",
-      "page": "quick-sketch",
-      "x": 5390,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchDrawHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Drawing (Hebrew)",
-      "page": "quick-sketch",
-      "x": 5880,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchGuessHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 Guessing (Hebrew)",
-      "page": "quick-sketch",
-      "x": 6370,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchCloseHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 A close guess (Hebrew)",
-      "page": "quick-sketch",
-      "x": 6860,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchGotItHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 You got it (Hebrew)",
-      "page": "quick-sketch",
-      "x": 7350,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchRevealDrawerHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 The answer, for the drawer (Hebrew)",
-      "page": "quick-sketch",
-      "x": 7840,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneQuickSketchRevealHe.dc.html",
-      "title": "Phone \u00b7 Quick Sketch \u00b7 The answer, for a guesser (Hebrew)",
-      "page": "quick-sketch",
-      "x": 8330,
-      "y": 2760,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchReadyDrawerHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Your turn to draw (Hebrew)",
-      "page": "quick-sketch",
-      "x": 4900,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchReadyHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Get ready to guess (Hebrew)",
-      "page": "quick-sketch",
-      "x": 5390,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchDrawHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Drawing (Hebrew)",
-      "page": "quick-sketch",
-      "x": 5880,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGuessHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Guessing, keyboard closed (Hebrew)",
-      "page": "quick-sketch",
-      "x": 6370,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGuessTypingHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Guessing, keyboard open (Hebrew)",
-      "page": "quick-sketch",
-      "x": 6860,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchCloseHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 A close guess (Hebrew)",
-      "page": "quick-sketch",
-      "x": 7350,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGotItHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 You got it (Hebrew)",
-      "page": "quick-sketch",
-      "x": 7840,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchRevealDrawerHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 The answer, for the drawer (Hebrew)",
-      "page": "quick-sketch",
-      "x": 8330,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchRevealHe.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 The answer, for a guesser (Hebrew)",
-      "page": "quick-sketch",
-      "x": 8820,
-      "y": 4060,
-      "w": 390,
-      "h": 844,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchDraw360He.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Drawing, eight players, 360 wide (Hebrew)",
-      "page": "quick-sketch",
-      "x": 4900,
-      "y": 5360,
-      "w": 360,
-      "h": 780,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchGuessTyping360He.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Guessing, keyboard open, 360 wide (Hebrew)",
-      "page": "quick-sketch",
-      "x": 5360,
-      "y": 5360,
-      "w": 360,
-      "h": 780,
-      "screen": null
-    },
-    {
-      "file": "PhoneNoTvQuickSketchDraw430He.dc.html",
-      "title": "Phone \u00b7 No-TV \u00b7 Quick Sketch \u00b7 Drawing, eight players, 430 wide (Hebrew)",
-      "page": "quick-sketch",
-      "x": 5820,
-      "y": 5360,
-      "w": 430,
-      "h": 932,
-      "screen": null
+      "screen": {
+        "game": "sketch-phone",
+        "label": "Phone (no-TV): Priya presenting"
+      }
     }
   ],
   "annotations": [
@@ -2285,7 +1515,7 @@
       "x": 2530,
       "y": 0,
       "w": 460,
-      "text": "A \u00b7 Sticker Shop\nThick ink outlines, hard offset shadows, flat bold colors on warm cream. Lilita One + Nunito."
+      "text": "A · Sticker Shop\nThick ink outlines, hard offset shadows, flat bold colors on warm cream. Lilita One + Nunito."
     },
     {
       "id": "direction-b",
@@ -2293,7 +1523,7 @@
       "x": 2530,
       "y": 1320,
       "w": 460,
-      "text": "B \u00b7 Saturday Morning\nDeep grape stage, candy-colored bubbles, no outlines. Titan One + Baloo 2."
+      "text": "B · Saturday Morning\nDeep grape stage, candy-colored bubbles, no outlines. Titan One + Baloo 2."
     },
     {
       "id": "no-tv-notes",
@@ -2301,7 +1531,7 @@
       "x": 0,
       "y": 1180,
       "w": 1100,
-      "text": "No-TV mode: no shared screen anywhere. Every phone carries the shared stage on top and that player's own controls below.\n\nTop row is the platform: starting a room from a phone, the room code read aloud, and a game that needs a TV shown disabled rather than hidden.\nSecond row is Imposter in phase order. Word check deliberately shows an empty stage \u2014 a phase shows the stage or your secret, never both.\n\nPhones are silent here, haptics only, so the Suspense ring on Reveal and Last chance is the visual standing in for the drumroll.\nAll names, the room code and the words are sample content."
+      "text": "No-TV mode: no shared screen anywhere. Every phone carries the shared stage on top and that player's own controls below.\n\nTop row is the platform: starting a room from a phone, the room code read aloud, and a game that needs a TV shown disabled rather than hidden.\nSecond row is Imposter in phase order. Word check deliberately shows an empty stage — a phase shows the stage or your secret, never both.\n\nPhones are silent here, haptics only, so the Suspense ring on Reveal and Last chance is the visual standing in for the drumroll.\nAll names, the room code and the words are sample content."
     },
     {
       "id": "doodle-bluff-notes",
@@ -2309,7 +1539,7 @@
       "x": 0,
       "y": 1240,
       "w": 1100,
-      "text": "Doodle Bluff. Everyone draws their secret prompts up front (two each for a small room, one each from six players), then drawings are shown one at a time: everyone but the artist writes a fake title, then the room votes for the real one.\n\nThe six marker inks are settled here, contrast-checked against the paper. Colour is decoration only \u2014 no rule, score, title or vote ever reads a stroke's colour.\n\nThe gallery is the finale: every drawing made in the game, including any the game never got to (dashed), and then they die with the room.\nAll names, prompts and titles are sample content."
+      "text": "Doodle Bluff. Everyone draws their secret prompts up front (two each for a small room, one each from six players), then drawings are shown one at a time: everyone but the artist writes a fake title, then the room votes for the real one.\n\nThe six marker inks are settled here, contrast-checked against the paper. Colour is decoration only — no rule, score, title or vote ever reads a stroke's colour.\n\nThe gallery is the finale: every drawing made in the game, including any the game never got to (dashed), and then they die with the room.\nAll names, prompts and titles are sample content."
     },
     {
       "id": "sketch-phone-notes",
@@ -2318,14 +1548,6 @@
       "y": 1300,
       "w": 1100,
       "text": "Sketch Phone, proposed for issue #145. Nothing here is built yet. Every player starts a chain with a line of words. Each round the chains move one seat on, and the rounds take turns: draw what you got, then describe the drawing you got. At the end every chain plays back, one link at a time.\n\nProposals for the open questions (the plan settles them):\n- Chain length: the player count, rounded down to an odd number and capped at 7 (3 or 4 players: 3 links; 8 players: 7). A chain always starts and ends with words, so the end can be read against the start. At 8 players one player sits out each chain; Maya isn't in Priya's.\n- Times: write 45 s, draw 75 s, describe 40 s. About 6 minutes of play at 8 players, then about 70 s of replay and vote per chain.\n- The chain's starter presents it: their phone holds Next, and the link moves on by itself after 10 s. Phones that aren't presenting show the kit's Look up screen while there's a TV.\n- Scoring: after each chain, everyone picks a favourite link that isn't their own. Each vote is +100 for that link's author; ties share. Final scores and the crown use the platform's existing screens, so nothing new is drawn for them.\n- Words are capped at 50 characters; 'Give me one' fills the first line from the drawing-prompts pack.\n- Time runs out: a drawing goes on as it is. An empty line is replaced from the pack and tagged 'Out of time' in the replay.\n- No shared screen: the game opts in. Each phone carries the replay as its stage, with the presenter's Next button or a line saying who has it below.\n\nRows: the TV; phones with a TV; phones alone; Hebrew, right to left; the 360 and 430 wide phones with the longest line (50 characters) and 12-character names.\nAll names, lines and drawings are sample content."
-    },
-    {
-      "id": "quick-sketch-notes",
-      "page": "quick-sketch",
-      "x": 9900,
-      "y": 2760,
-      "w": 1100,
-      "text": "Quick Sketch, proposed for issue #177. Nothing here is built yet; plan/0006-quick-sketch.md has the rules and the live-sync numbers. One player draws, everyone else sees it happen and races to type the answer.\n\nWaiting for the maintainer's yes:\n- No shared screen: the game opts in. Each guesser's phone then carries the live drawing; with a TV, phones show no drawing and say 'Look up'.\n- Answers are one to three words, a new content kind.\n- Guesses match with answersMatch, plus Hebrew final letters, optional vav and yod, and spaces.\n- A right guess is worth 1,000 down to 500 as the clock runs; the drawer gets 250 per player who gets it.\n\nA guesser's phone and the TV never hold the answer before the reveal: only the number of words. A close guess is told to the player who typed it; everyone else sees 'So close!' and not the text.\n\nRows: the TV, English then Hebrew; phones with a TV; phones alone; then the 360 and 430 wide phones with 12-character names and a 24-character answer. On the phone rows English is on the left and Hebrew on the right. The grey block stands for the phone's own keyboard.\nAll names, answers, guesses and drawings are sample content."
     }
   ],
   "launch": {

@@ -87,12 +87,12 @@ const PACK_FACTS: PackMeta = {
   language: "en",
   itemCount: 4,
 };
-const PACK_FAMILY_HE: PackMeta = {
+const PACK_FAMILY_IT: PackMeta = {
   id: "pack-family-he",
-  name: "Family Pack (Hebrew)",
+  name: "Family Pack (Italian)",
   kind: "word-pairs",
   rating: "family",
-  language: "he",
+  language: "it",
   itemCount: 4,
 };
 
@@ -126,7 +126,7 @@ interface RoomOptions {
    * start a game without one, and off in a room with no shared screen.
    */
   hostScreen?: boolean;
-  contentLanguage?: "en" | "he";
+  contentLanguage?: "en" | "it";
 }
 
 interface Harness {
@@ -663,6 +663,17 @@ describe("picking a game and packs", () => {
     ]);
   });
 
+  it("starts an extra off, and keeps it on once the VIP turns it on", () => {
+    const extra: PackMeta = { ...PACK_FAMILY, id: "extra", startsOff: true };
+    const h = makeRoom({ packs: [PACK_FAMILY, extra] });
+    const enabled = () => h.room.hostView(0).packs.map((p) => [p.id, p.enabled]);
+    expect(enabled()).toEqual([[PACK_FAMILY.id, true], ["extra", false]]);
+    const first = join(h.room, "Maya", 0);
+    h.room.handle(vip(h.room, first.playerId), { t: "set-pack", packId: "extra", enabled: true }, 0);
+    h.room.setPackCatalog([PACK_FAMILY, extra], 0);
+    expect(enabled()).toEqual([[PACK_FAMILY.id, true], ["extra", true]]);
+  });
+
   it("keeps an explicit adult choice across a catalog refresh", () => {
     const h = makeRoom({ packs: [PACK_FAMILY, PACK_ADULT] });
     const first = join(h.room, "Maya", 0);
@@ -683,8 +694,8 @@ describe("picking a game and packs", () => {
 
   it("refuses to enable a pack outside the room's content language", () => {
     const h = makeRoom({
-      packs: [PACK_FAMILY, PACK_FAMILY_HE],
-      contentLanguage: "he",
+      packs: [PACK_FAMILY, PACK_FAMILY_IT],
+      contentLanguage: "it",
     });
     const players = joinMany(h.room, ["Maya", "Leo"], 0);
     const res = h.room.handle(
@@ -696,17 +707,17 @@ describe("picking a game and packs", () => {
     // so accepting its id here would record a fact about the room nothing else agrees with.
     expect(errorCode(res.reply)).toBe("invalid-action");
     expect(h.room.hostView(0).packs.map((p) => p.id)).toEqual([
-      PACK_FAMILY_HE.id,
+      PACK_FAMILY_IT.id,
     ]);
   });
 
   it("never shows a pack outside the room's content language", () => {
     const h = makeRoom({
-      packs: [PACK_FAMILY, PACK_FAMILY_HE],
-      contentLanguage: "he",
+      packs: [PACK_FAMILY, PACK_FAMILY_IT],
+      contentLanguage: "it",
     });
     expect(h.room.hostView(0).packs.map((p) => p.id)).toEqual([
-      PACK_FAMILY_HE.id,
+      PACK_FAMILY_IT.id,
     ]);
   });
 });
@@ -804,8 +815,8 @@ describe("start-game", () => {
 
   it("never falls back to a pack outside the room's content language", () => {
     const h = makeRoom({
-      packs: [PACK_FAMILY, PACK_FAMILY_HE],
-      contentLanguage: "he",
+      packs: [PACK_FAMILY, PACK_FAMILY_IT],
+      contentLanguage: "it",
     });
     const players = joinMany(h.room, ["Maya", "Leo", "Nia"], 0);
     const res = h.room.handle(
@@ -816,13 +827,13 @@ describe("start-game", () => {
     expect(res.effects).toContainEqual({
       type: "load-content",
       kind: "word-pairs" satisfies ContentKind,
-      packIds: [PACK_FAMILY_HE.id],
+      packIds: [PACK_FAMILY_IT.id],
       startId: startIdOf(res.effects),
     });
   });
 
   it("fails with no-language-packs when the room's language has no pack of this kind at all", () => {
-    const h = makeRoom({ packs: [PACK_FAMILY], contentLanguage: "he" });
+    const h = makeRoom({ packs: [PACK_FAMILY], contentLanguage: "it" });
     const players = joinMany(h.room, ["Maya", "Leo", "Nia"], 0);
     const res = h.room.handle(
       vip(h.room, at(players, 0).playerId),
@@ -836,14 +847,14 @@ describe("start-game", () => {
 
   it("still fails with invalid-action when the VIP turned off every pack in the room's language", () => {
     const h = makeRoom({
-      packs: [PACK_FAMILY_HE],
-      contentLanguage: "he",
+      packs: [PACK_FAMILY_IT],
+      contentLanguage: "it",
     });
     const players = joinMany(h.room, ["Maya", "Leo", "Nia"], 0);
     const first = vip(h.room, at(players, 0).playerId);
     h.room.handle(
       first,
-      { t: "set-pack", packId: PACK_FAMILY_HE.id, enabled: false },
+      { t: "set-pack", packId: PACK_FAMILY_IT.id, enabled: false },
       0,
     );
     const res = h.room.handle(first, { t: "start-game" }, 0);
@@ -922,6 +933,15 @@ describe("no-TV mode", () => {
     h.room.beginGame(CONTENT, 0, startIdOf(start.effects));
     h.room.playerView(at(players, 0).playerId, 0);
     expect(seen).toEqual([sharedScreen]);
+  });
+
+  it("deals by what every room played, and says what has been played since", () => {
+    const game = { ...tapGame, usedContentIds: () => ["new"] };
+    const h = makeRoom({ packs: [PACK_FAMILY], game });
+    const players = joinMany(h.room, ["Maya", "Leo", "Nia"], 0);
+    const start = h.room.handle(vip(h.room, at(players, 0).playerId), { t: "start-game" }, 0);
+    const { effects } = h.room.beginGame(CONTENT, 0, startIdOf(start.effects), ["old"]);
+    expect(effects).toContainEqual({ type: "content-played", kind: CONTENT.kind, itemIds: ["old", "new"] });
   });
 
   it("starts a game that opted in", () => {
@@ -1304,14 +1324,14 @@ describe("contentLanguage", () => {
   });
 
   it("is set at creation and never changes on its own", () => {
-    const h = makeRoom({ packs: [PACK_FAMILY_HE], contentLanguage: "he" });
-    expect(h.room.hostView(0).contentLanguage).toBe("he");
+    const h = makeRoom({ packs: [PACK_FAMILY_IT], contentLanguage: "it" });
+    expect(h.room.hostView(0).contentLanguage).toBe("it");
   });
 
   it("round-trips through a snapshot", () => {
-    const h = makeRoom({ packs: [PACK_FAMILY_HE], contentLanguage: "he" });
+    const h = makeRoom({ packs: [PACK_FAMILY_IT], contentLanguage: "it" });
     const restored = restoreRoom(h.room.snapshot(), [tapGame], () => "r1");
-    expect(restored.hostView(0).contentLanguage).toBe("he");
+    expect(restored.hostView(0).contentLanguage).toBe("it");
   });
 
   it("restores English from a snapshot written before the field existed", () => {
@@ -1327,12 +1347,12 @@ describe("contentLanguage", () => {
   });
 
   it("flags a game with no pack in the room's language, for a picker to grey out", () => {
-    const h = makeRoom({ packs: [PACK_FAMILY], contentLanguage: "he" });
+    const h = makeRoom({ packs: [PACK_FAMILY], contentLanguage: "it" });
     expect(h.room.hostView(0).games[0]?.hasContentInLanguage).toBe(false);
   });
 
   it("leaves a game with a pack in the room's language flagged as available", () => {
-    const h = makeRoom({ packs: [PACK_FAMILY_HE], contentLanguage: "he" });
+    const h = makeRoom({ packs: [PACK_FAMILY_IT], contentLanguage: "it" });
     expect(h.room.hostView(0).games[0]?.hasContentInLanguage).toBe(true);
   });
 });

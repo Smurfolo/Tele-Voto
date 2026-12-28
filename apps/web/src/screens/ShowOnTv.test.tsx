@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { en, he, LocaleProvider } from "@opg/i18n";
+import { en, LocaleProvider } from "@opg/i18n";
 import {
   detectHostDevice,
   guideSections,
@@ -95,16 +95,6 @@ describe("guideSections", () => {
     const tvBrowser = sections.find((section) => section.id === "tv-browser");
     expect(tvBrowser?.steps).toContain("Go to openpartygames.org.");
   });
-
-  it("translates the section titles and steps into Hebrew", () => {
-    const sections = guideSections("mac", "openpartygames.org", he.landing);
-    expect(sections[0]).toMatchObject({
-      id: "mac",
-      title: "מ-Mac ל-Apple TV או טלוויזיית AirPlay",
-    });
-    const tvBrowser = sections.find((section) => section.id === "tv-browser");
-    expect(tvBrowser?.steps).toContain("גשו אל openpartygames.org.");
-  });
 });
 
 describe("ShowOnTvGuide", () => {
@@ -148,19 +138,6 @@ describe("ShowOnTvGuide", () => {
     expect(document.activeElement).toBe(
       screen.getByRole("button", { name: "Done" }),
     );
-  });
-
-  it("renders in Hebrew when the locale is Hebrew", () => {
-    window.localStorage.setItem("opg:locale", "he");
-    try {
-      renderGuide({ device: "mac", host: "openpartygames.org", onClose: () => {} });
-      expect(
-        screen.getByRole("dialog", { name: "הציגו את זה בטלוויזיה שלכם" }),
-      ).toBeTruthy();
-      expect(screen.getByRole("button", { name: "סיום" })).toBeTruthy();
-    } finally {
-      window.localStorage.removeItem("opg:locale");
-    }
   });
 
   it("calls onClose when Done is clicked", async () => {

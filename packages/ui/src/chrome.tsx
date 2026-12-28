@@ -11,6 +11,7 @@ import { useCue, useSound } from "./audio/SoundProvider";
 import type { SoundStatus } from "./audio/types";
 import { useFullscreen } from "./screen";
 import { useRoomCode } from "./room-code";
+import { RulesButton } from "./rules";
 import { FinalRoundBadge, useFinalRoundStart, usePhoneFinalRound } from "./final-round";
 
 function RoomChip({
@@ -204,6 +205,7 @@ export function TvHeader({
   actions,
   finalRoundsLeft = null,
 }: TvHeaderProps) {
+  const { t } = useLocale();
   const play = useCue();
   useFinalRoundStart(finalRoundsLeft, () => play("slam"));
   if (variant === "brand") {
@@ -233,7 +235,7 @@ export function TvHeader({
             className="opg-marker"
             style={{ position: "relative", fontSize: 56, lineHeight: 1.1 }}
           >
-            OpenPartyGames
+            {t.join.brand}
           </div>
         </div>
         <HeaderChips roomCode={roomCode} actions={actions} />
@@ -307,7 +309,7 @@ export function PhoneStrip({ gameName, progress, right, roomCode: ownCode }: Pho
           minWidth: 0,
         }}
       >
-        <div className="opg-marker" style={{ fontSize: 30, lineHeight: 1.1 }}>
+        <div className="opg-marker" style={{ fontSize: "min(30px, 7vw)", lineHeight: 1.1 }}>
           {gameName}
         </div>
         <StripProgress progress={progress} />
@@ -317,7 +319,10 @@ export function PhoneStrip({ gameName, progress, right, roomCode: ownCode }: Pho
           </div>
         ) : null}
       </div>
-      {right}
+      <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+        <RulesButton />
+        {right}
+      </div>
     </div>
   );
 }

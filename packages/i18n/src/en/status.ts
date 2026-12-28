@@ -37,8 +37,7 @@ export const status = {
   creditsMusicTitle: "Music",
   creditsSoundTitle: "Sound effects",
   creditsFactsTitle: "Facts",
-  creditsFactsWikipedia: "Wikipedia “Did you know”",
-  creditsFactsOpenTrivia: "Open Trivia DB",
+  creditsFactsWikipedia: "Wikipedia",
   creditsFontsTitle: "Fonts",
   creditsLicenseTitle: "License",
   creditsLicenseLine: "Code licensed under AGPL-3.0",
@@ -62,7 +61,7 @@ export const status = {
   connectingReconnecting: "Reconnecting to the room.",
   connectingFinding: "Finding the room.",
   // The other half of the ErrorCode copy. `common` holds nine of the nineteen codes as errorX
-  // keys; these ten had no translation at all, so a Hebrew player read the server's raw English.
+  // keys; these ten had no translation at all, so an Italian player read the server's raw English.
   // They belong beside their siblings in `common` — this is the file the fix could reach, and
   // gathering all nineteen into one home is a tidy-up worth doing later.
   errorRoomNotFound: "No room with that code. Check the letters.",

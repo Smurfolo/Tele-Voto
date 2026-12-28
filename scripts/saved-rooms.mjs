@@ -11,6 +11,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { pnpmCommand } from "./child-processes.mjs";
 
 export const SAVED_ROOMS = "apps/worker/saved-rooms";
 
@@ -99,7 +100,7 @@ function check(root) {
 function refresh(root) {
   putBack(root, Date.now());
   // The test writes what is missing, then opens everything, old and new.
-  const { status } = spawnSync("pnpm", ["exec", "vitest", "run", "--project", "scripts", "scripts/saved-rooms.test.ts"], {
+  const { status } = spawnSync(...pnpmCommand(["exec", "vitest", "run", "--project", "scripts", "scripts/saved-rooms.test.ts"]), {
     cwd: root,
     stdio: "inherit",
     env: { ...process.env, OPG_SAVE_ROOMS: "1" },

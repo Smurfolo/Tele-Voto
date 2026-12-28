@@ -1,0 +1,1756 @@
+{
+  "id": "curiosita-italiane",
+  "name": "Curiosità sorprendenti",
+  "kind": "facts",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Curiosità parafrasate da voci di Wikipedia in italiano e in inglese (CC BY-SA 4.0); ogni voce riporta il link alla sua fonte.",
+  "items": [
+    {
+      "id": "baci-cazzotti",
+      "prompt": "Prima di chiamarsi Baci, i cioccolatini Perugina si chiamavano ____.",
+      "answer": "Cazzotti",
+      "alternates": [
+        "Cazzotto",
+        "i cazzotti",
+        "il cazzotto",
+        "un cazzotto"
+      ],
+      "decoys": [
+        "Abbracci",
+        "Sospiri",
+        "Carezze",
+        "Nocciolotti",
+        "Batticuori"
+      ],
+      "source": {
+        "title": "Baci Perugina",
+        "url": "https://it.wikipedia.org/wiki/Baci_Perugina"
+      }
+    },
+    {
+      "id": "prototipo-vespa",
+      "prompt": "Il prototipo di scooter della Piaggio prima della Vespa era soprannominato ____.",
+      "answer": "Paperino",
+      "alternates": [
+        "il Paperino",
+        "Donald Duck",
+        "Paolino Paperino"
+      ],
+      "decoys": [
+        "Calabrone",
+        "Topolino",
+        "Cavalletta",
+        "Moscerino",
+        "Pippo"
+      ],
+      "source": {
+        "title": "Vespa",
+        "url": "https://en.wikipedia.org/wiki/Vespa"
+      }
+    },
+    {
+      "id": "pinocchio-pescecane",
+      "prompt": "Nel libro di Collodi, Geppetto finisce nella pancia di ____.",
+      "answer": "un pescecane",
+      "alternates": [
+        "pescecane",
+        "il pescecane",
+        "pesce-cane",
+        "un pesce-cane",
+        "il pesce-cane",
+        "squalo",
+        "uno squalo",
+        "lo squalo",
+        "terribile pescecane",
+        "il terribile pescecane"
+      ],
+      "decoys": [
+        "una balena",
+        "un capodoglio",
+        "una piovra",
+        "un'orca",
+        "un drago marino"
+      ],
+      "source": {
+        "title": "Le avventure di Pinocchio. Storia di un burattino",
+        "url": "https://it.wikipedia.org/wiki/Le_avventure_di_Pinocchio._Storia_di_un_burattino"
+      }
+    },
+    {
+      "id": "suppli-sorpresa",
+      "prompt": "Il nome del supplì viene da una parola francese che significa ____.",
+      "answer": "sorpresa",
+      "alternates": [
+        "la sorpresa",
+        "una sorpresa",
+        "sorprese",
+        "surprise"
+      ],
+      "decoys": [
+        "supplemento",
+        "boccone",
+        "bastoncino",
+        "crosta",
+        "filo"
+      ],
+      "source": {
+        "title": "Supplì",
+        "url": "https://it.wikipedia.org/wiki/Suppl%C3%AC"
+      }
+    },
+    {
+      "id": "campari-insetti",
+      "prompt": "Un tempo il colore rosso del Campari si otteneva da ____.",
+      "answer": "insetti",
+      "alternates": [
+        "insetto",
+        "un insetto",
+        "gli insetti",
+        "degli insetti",
+        "cocciniglia",
+        "la cocciniglia",
+        "una cocciniglia",
+        "cocciniglie",
+        "le cocciniglie",
+        "insetti schiacciati",
+        "insetti essiccati"
+      ],
+      "decoys": [
+        "barbabietole",
+        "ciliegie",
+        "petali di rosa",
+        "melograni",
+        "peperoni"
+      ],
+      "source": {
+        "title": "Campari",
+        "url": "https://it.wikipedia.org/wiki/Campari"
+      }
+    },
+    {
+      "id": "jacuzzi-eliche",
+      "prompt": "Prima delle vasche idromassaggio, i fratelli Jacuzzi fabbricavano ____.",
+      "answer": "eliche",
+      "alternates": [
+        "elica",
+        "le eliche",
+        "delle eliche",
+        "eliche di legno",
+        "eliche per aerei",
+        "eliche di aerei",
+        "eliche per aeroplani",
+        "eliche d'aereo",
+        "aerei",
+        "aeroplani",
+        "gli aerei",
+        "pompe",
+        "pompe per irrigazione",
+        "pompe idrauliche",
+        "pompe d'acqua"
+      ],
+      "decoys": [
+        "biciclette",
+        "pianoforti",
+        "macchine da caffè",
+        "botti",
+        "fisarmoniche"
+      ],
+      "source": {
+        "title": "Jacuzzi",
+        "url": "https://it.wikipedia.org/wiki/Jacuzzi"
+      }
+    },
+    {
+      "id": "prestiti-parmigiano",
+      "prompt": "Una banca emiliana accetta come garanzia per i prestiti ____.",
+      "answer": "forme di parmigiano",
+      "alternates": [
+        "parmigiano",
+        "il parmigiano",
+        "forma di parmigiano",
+        "una forma di parmigiano",
+        "le forme di parmigiano",
+        "parmigiano reggiano",
+        "il parmigiano reggiano",
+        "forme di parmigiano reggiano",
+        "forme di formaggio",
+        "formaggio",
+        "il formaggio",
+        "formaggi",
+        "grana"
+      ],
+      "decoys": [
+        "bottiglie di lambrusco",
+        "figurine rare",
+        "violini antichi",
+        "vasetti di tartufo",
+        "fisarmoniche"
+      ],
+      "source": {
+        "title": "Credito Emiliano",
+        "url": "https://en.wikipedia.org/wiki/Credito_Emiliano"
+      }
+    },
+    {
+      "id": "garibaldi-candele",
+      "prompt": "A New York Garibaldi lavorò per alcuni mesi in una fabbrica di ____.",
+      "answer": "candele",
+      "alternates": [
+        "candela",
+        "le candele",
+        "candele steariche",
+        "cera",
+        "ceri"
+      ],
+      "decoys": [
+        "cappelli",
+        "bottoni",
+        "pianoforti",
+        "spazzole",
+        "ombrelli"
+      ],
+      "source": {
+        "title": "Antonio Meucci",
+        "url": "https://it.wikipedia.org/wiki/Antonio_Meucci"
+      }
+    },
+    {
+      "id": "casanova-lotteria",
+      "prompt": "Per rinsaldare le finanze dello Stato francese, Giacomo Casanova promosse ____.",
+      "answer": "una lotteria",
+      "alternates": [
+        "lotteria",
+        "la lotteria",
+        "lotteria nazionale",
+        "una lotteria nazionale",
+        "la lotteria nazionale",
+        "lotto",
+        "il lotto",
+        "un lotto"
+      ],
+      "decoys": [
+        "un torneo di scacchi",
+        "una tassa sulle parrucche",
+        "un ballo a pagamento",
+        "un'asta di gioielli",
+        "una corsa di cavalli"
+      ],
+      "source": {
+        "title": "Giacomo Casanova",
+        "url": "https://it.wikipedia.org/wiki/Giacomo_Casanova"
+      }
+    },
+    {
+      "id": "alfonsina-manubrio",
+      "prompt": "Al Giro del 1924 il manubrio di Alfonsina Strada fu riparato con spago e ____.",
+      "answer": "un manico di scopa",
+      "alternates": [
+        "manico di scopa",
+        "il manico di scopa",
+        "manico della scopa",
+        "il manico di una scopa",
+        "scopa",
+        "una scopa",
+        "la scopa",
+        "bastone di scopa"
+      ],
+      "decoys": [
+        "un mestolo di legno",
+        "una gamba di sedia",
+        "un ombrello rotto",
+        "un mattarello",
+        "una canna da pesca"
+      ],
+      "source": {
+        "title": "Alfonsina Strada",
+        "url": "https://it.wikipedia.org/wiki/Alfonsina_Strada"
+      }
+    },
+    {
+      "id": "ganna-muratore",
+      "prompt": "Prima di vincere il primo Giro d'Italia, nel 1909, Luigi Ganna faceva ____.",
+      "answer": "il muratore",
+      "alternates": [
+        "muratore",
+        "un muratore",
+        "manovale",
+        "il manovale",
+        "il manovale edile",
+        "operaio edile",
+        "l'operaio edile"
+      ],
+      "decoys": [
+        "il postino",
+        "il fornaio",
+        "il sarto",
+        "il pescatore",
+        "il barbiere"
+      ],
+      "source": {
+        "title": "Luigi Ganna",
+        "url": "https://it.wikipedia.org/wiki/Luigi_Ganna"
+      }
+    },
+    {
+      "id": "san-marino-lincoln",
+      "prompt": "Tra i cittadini onorari di San Marino c'è stato il presidente americano ____.",
+      "answer": "Abraham Lincoln",
+      "alternates": [
+        "Lincoln",
+        "Abramo Lincoln"
+      ],
+      "decoys": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Andrew Jackson",
+        "John Adams",
+        "James Madison"
+      ],
+      "source": {
+        "title": "San Marino",
+        "url": "https://en.wikipedia.org/wiki/San_Marino"
+      }
+    },
+    {
+      "id": "ciabatta-1982",
+      "prompt": "Sembra antico, ma il pane ciabatta è stato prodotto per la prima volta nel ____.",
+      "answer": "1982",
+      "alternates": [
+        "82",
+        "millenovecentottantadue",
+        "anno 1982"
+      ],
+      "decoys": [
+        "1861",
+        "1898",
+        "1924",
+        "1953",
+        "1750"
+      ],
+      "source": {
+        "title": "Ciabatta",
+        "url": "https://en.wikipedia.org/wiki/Ciabatta"
+      }
+    },
+    {
+      "id": "caesar-salad-messico",
+      "prompt": "La Caesar salad non viene dall'antica Roma: il Paese in cui è nata è ____.",
+      "answer": "il Messico",
+      "alternates": [
+        "Messico",
+        "Mexico",
+        "Tijuana",
+        "Tijuana in Messico"
+      ],
+      "decoys": [
+        "gli Stati Uniti",
+        "la Francia",
+        "il Canada",
+        "l'Argentina",
+        "l'Inghilterra"
+      ],
+      "source": {
+        "title": "Caesar salad",
+        "url": "https://en.wikipedia.org/wiki/Caesar_salad"
+      }
+    },
+    {
+      "id": "soldato-wojtek",
+      "prompt": "Nella Seconda guerra mondiale l'esercito polacco arruolò come soldato semplice ____.",
+      "answer": "un orso",
+      "alternates": [
+        "orso",
+        "l'orso",
+        "orso bruno",
+        "un orso bruno",
+        "orso siriano",
+        "un orso bruno siriano",
+        "orsetto",
+        "un orsetto"
+      ],
+      "decoys": [
+        "un mulo",
+        "una capra",
+        "un cinghiale",
+        "un'oca",
+        "un cammello"
+      ],
+      "source": {
+        "title": "Wojtek (bear)",
+        "url": "https://en.wikipedia.org/wiki/Wojtek_(bear)"
+      }
+    },
+    {
+      "id": "generale-nils-olav",
+      "prompt": "Nella Guardia reale norvegese ha il grado di maggior generale ____.",
+      "answer": "un pinguino",
+      "alternates": [
+        "pinguino",
+        "il pinguino",
+        "pinguino reale",
+        "un pinguino reale",
+        "Nils Olav",
+        "il pinguino Nils Olav"
+      ],
+      "decoys": [
+        "una renna",
+        "un husky",
+        "una foca",
+        "un pappagallo",
+        "un pony"
+      ],
+      "source": {
+        "title": "Nils Olav",
+        "url": "https://it.wikipedia.org/wiki/Nils_Olav"
+      }
+    },
+    {
+      "id": "svezia-febbraio",
+      "prompt": "Nel 1712, in Svezia, il mese di febbraio durò ____ giorni.",
+      "answer": "30",
+      "alternates": [
+        "trenta",
+        "30 giorni",
+        "trenta giorni"
+      ],
+      "decoys": [
+        "27",
+        "31",
+        "21",
+        "15",
+        "25"
+      ],
+      "source": {
+        "title": "30 febbraio",
+        "url": "https://it.wikipedia.org/wiki/30_febbraio"
+      }
+    },
+    {
+      "id": "isola-dei-fagiani",
+      "prompt": "L'Isola dei Fagiani passa dalla Francia alla Spagna, o viceversa, ogni ____.",
+      "answer": "sei mesi",
+      "alternates": [
+        "6 mesi",
+        "sei",
+        "6",
+        "mezzo anno",
+        "semestre",
+        "180 giorni"
+      ],
+      "decoys": [
+        "dieci anni",
+        "due settimane",
+        "quattro anni",
+        "cento anni",
+        "plenilunio"
+      ],
+      "source": {
+        "title": "Isola dei Fagiani",
+        "url": "https://it.wikipedia.org/wiki/Isola_dei_Fagiani"
+      }
+    },
+    {
+      "id": "dali-logo",
+      "prompt": "Salvador Dalí ha creato anche il logo di una marca di ____.",
+      "answer": "lecca-lecca",
+      "alternates": [
+        "leccalecca",
+        "i lecca-lecca",
+        "un lecca-lecca",
+        "Chupa Chups",
+        "chupachups",
+        "caramelle",
+        "le caramelle",
+        "caramella"
+      ],
+      "decoys": [
+        "gelati",
+        "biscotti",
+        "dentifrici",
+        "matite",
+        "ombrelli"
+      ],
+      "source": {
+        "title": "Chupa Chups",
+        "url": "https://it.wikipedia.org/wiki/Chupa_Chups"
+      }
+    },
+    {
+      "id": "zucchero-filato-dentista",
+      "prompt": "La macchina per lo zucchero filato fu inventata da un pasticciere insieme a ____.",
+      "answer": "un dentista",
+      "alternates": [
+        "dentista",
+        "il dentista",
+        "odontoiatra",
+        "un odontoiatra",
+        "medico dei denti"
+      ],
+      "decoys": [
+        "un filatore di seta",
+        "un pompiere",
+        "un orologiaio",
+        "un barbiere",
+        "un prestigiatore"
+      ],
+      "source": {
+        "title": "Zucchero filato",
+        "url": "https://it.wikipedia.org/wiki/Zucchero_filato"
+      }
+    },
+    {
+      "id": "frisbee-torte",
+      "prompt": "Il frisbee prende il nome da una ditta americana che produceva ____.",
+      "answer": "torte",
+      "alternates": [
+        "torta",
+        "le torte",
+        "crostate",
+        "crostata",
+        "le crostate",
+        "dolci",
+        "i dolci",
+        "pasticceria"
+      ],
+      "decoys": [
+        "cappelli",
+        "ventilatori",
+        "ombrelli",
+        "giradischi",
+        "bottoni"
+      ],
+      "source": {
+        "title": "Frisbee",
+        "url": "https://it.wikipedia.org/wiki/Frisbee"
+      }
+    },
+    {
+      "id": "binturong-popcorn",
+      "prompt": "Il binturong, un mammifero asiatico, ha un odore che ricorda ____.",
+      "answer": "i popcorn",
+      "alternates": [
+        "popcorn",
+        "il popcorn",
+        "pop corn",
+        "i pop corn",
+        "il pop corn",
+        "popcorn al burro",
+        "i popcorn al burro",
+        "popcorn imburrati"
+      ],
+      "decoys": [
+        "la liquirizia",
+        "la vaniglia",
+        "il caffè tostato",
+        "la menta",
+        "il cocomero"
+      ],
+      "source": {
+        "title": "Binturong",
+        "url": "https://en.wikipedia.org/wiki/Binturong"
+      }
+    },
+    {
+      "id": "kanakuri-maratona",
+      "prompt": "Shizo Kanakuri iniziò la maratona olimpica del 1912 e arrivò al traguardo ____ dopo.",
+      "answer": "54 anni",
+      "alternates": [
+        "cinquantaquattro anni",
+        "54",
+        "cinquantaquattro",
+        "più di 54 anni",
+        "oltre 54 anni",
+        "quasi 55 anni",
+        "55 anni",
+        "cinquantacinque anni"
+      ],
+      "decoys": [
+        "due giorni",
+        "una settimana",
+        "tre mesi",
+        "12 anni",
+        "30 anni"
+      ],
+      "source": {
+        "title": "Shizo Kanakuri",
+        "url": "https://en.wikipedia.org/wiki/Shizo_Kanakuri"
+      }
+    },
+    {
+      "id": "coppa-rimet-cane",
+      "prompt": "Nel 1966 la Coppa del Mondo di calcio, rubata in Inghilterra, fu ritrovata da ____.",
+      "answer": "un cane",
+      "alternates": [
+        "cane",
+        "il cane",
+        "cagnolino",
+        "un cagnolino",
+        "cagnetto",
+        "un cagnetto",
+        "Pickles",
+        "il cane Pickles"
+      ],
+      "decoys": [
+        "un postino",
+        "una suora",
+        "uno spazzino",
+        "un tassista",
+        "un pescatore"
+      ],
+      "source": {
+        "title": "Coppa Rimet",
+        "url": "https://it.wikipedia.org/wiki/Coppa_Rimet"
+      }
+    },
+    {
+      "id": "rane-occhi",
+      "prompt": "Per mandare giù il cibo, molte rane spingono anche con ____.",
+      "answer": "gli occhi",
+      "alternates": [
+        "occhi",
+        "occhio",
+        "l'occhio",
+        "i bulbi oculari",
+        "bulbi oculari",
+        "i loro occhi"
+      ],
+      "decoys": [
+        "le orecchie",
+        "le narici",
+        "le ginocchia",
+        "i gomiti",
+        "le spalle"
+      ],
+      "source": {
+        "title": "Frog",
+        "url": "https://en.wikipedia.org/wiki/Frog"
+      }
+    },
+    {
+      "id": "play-doh-parati",
+      "prompt": "Prima di diventare un gioco, la pasta modellabile Play-Doh serviva a pulire ____.",
+      "answer": "la carta da parati",
+      "alternates": [
+        "carta da parati",
+        "le carte da parati",
+        "carte da parati",
+        "tappezzeria",
+        "la tappezzeria",
+        "tappezzerie",
+        "parati",
+        "le pareti",
+        "pareti",
+        "i muri",
+        "muri"
+      ],
+      "decoys": [
+        "l'argenteria",
+        "le scarpe",
+        "i pennelli",
+        "i tasti del pianoforte",
+        "le finestre"
+      ],
+      "source": {
+        "title": "Play-Doh",
+        "url": "https://en.wikipedia.org/wiki/Play-Doh"
+      }
+    },
+    {
+      "id": "washington-dentiera",
+      "prompt": "Tra i materiali delle dentiere di George Washington c'era l'avorio di ____.",
+      "answer": "ippopotamo",
+      "alternates": [
+        "ippopotami",
+        "un ippopotamo",
+        "l'ippopotamo",
+        "dente di ippopotamo",
+        "denti di ippopotamo"
+      ],
+      "decoys": [
+        "narvalo",
+        "facocero",
+        "mammut",
+        "capodoglio",
+        "cinghiale"
+      ],
+      "source": {
+        "title": "George Washington's teeth",
+        "url": "https://en.wikipedia.org/wiki/George_Washington%27s_teeth"
+      }
+    },
+    {
+      "id": "nuova-zelanda-mago",
+      "prompt": "Nel 1990 il primo ministro della Nuova Zelanda diede un titolo ufficiale a ____.",
+      "answer": "un mago",
+      "alternates": [
+        "mago",
+        "il mago",
+        "mago nazionale",
+        "un mago nazionale",
+        "stregone",
+        "uno stregone",
+        "lo stregone",
+        "un mago ufficiale"
+      ],
+      "decoys": [
+        "un surfista",
+        "un pirata",
+        "un giullare",
+        "una pecora",
+        "un acchiappafantasmi"
+      ],
+      "source": {
+        "title": "Wizard of New Zealand",
+        "url": "https://en.wikipedia.org/wiki/Wizard_of_New_Zealand"
+      }
+    },
+    {
+      "id": "impronte-koala",
+      "prompt": "Uno dei pochi animali non primati con impronte digitali come le nostre è ____.",
+      "answer": "il koala",
+      "alternates": [
+        "koala",
+        "un koala",
+        "i koala",
+        "il coala",
+        "coala"
+      ],
+      "decoys": [
+        "il panda",
+        "il procione",
+        "la lontra",
+        "lo scoiattolo",
+        "il riccio"
+      ],
+      "source": {
+        "title": "Koala",
+        "url": "https://it.wikipedia.org/wiki/Koala"
+      }
+    },
+    {
+      "id": "cane-girarrosto",
+      "prompt": "Un tempo, in cucina, certi cani correvano dentro una ruota per far girare ____.",
+      "answer": "lo spiedo",
+      "alternates": [
+        "spiedo",
+        "gli spiedi",
+        "spiedi",
+        "girarrosto",
+        "il girarrosto",
+        "arrosto",
+        "l'arrosto",
+        "carne",
+        "la carne",
+        "la carne allo spiedo",
+        "la carne sullo spiedo"
+      ],
+      "decoys": [
+        "la zangola del burro",
+        "il macinacaffè",
+        "la macina del grano",
+        "un ventilatore",
+        "la pompa dell'acqua"
+      ],
+      "source": {
+        "title": "Turnspit dog",
+        "url": "https://en.wikipedia.org/wiki/Turnspit_dog"
+      }
+    },
+    {
+      "id": "pallavolo-mintonette",
+      "prompt": "Quando fu inventata, nel 1895, la pallavolo si chiamava ____.",
+      "answer": "Mintonette",
+      "alternates": [
+        "la mintonette",
+        "mintonet",
+        "mintonett",
+        "mintonnette"
+      ],
+      "decoys": [
+        "Airball",
+        "Handnet",
+        "Palmette",
+        "Skyball",
+        "Flyball"
+      ],
+      "source": {
+        "title": "Pallavolo",
+        "url": "https://it.wikipedia.org/wiki/Pallavolo"
+      }
+    },
+    {
+      "id": "coober-pedy",
+      "prompt": "A Coober Pedy, in Australia, la maggior parte degli abitanti vive ____.",
+      "answer": "sottoterra",
+      "alternates": [
+        "sotto terra",
+        "nel sottosuolo",
+        "sotto il suolo",
+        "in case sotterranee",
+        "in case sottoterra",
+        "in abitazioni sotterranee",
+        "in grotte",
+        "nelle grotte",
+        "in caverne",
+        "nelle caverne",
+        "in tane sotterranee"
+      ],
+      "decoys": [
+        "sugli alberi",
+        "su palafitte",
+        "in vecchi treni",
+        "in case galleggianti",
+        "in mongolfiera"
+      ],
+      "source": {
+        "title": "Coober Pedy",
+        "url": "https://it.wikipedia.org/wiki/Coober_Pedy"
+      }
+    },
+    {
+      "id": "muscolo-topolino",
+      "prompt": "La parola «muscolo» viene da un termine latino che significava ____.",
+      "answer": "topolino",
+      "alternates": [
+        "topo",
+        "topolini",
+        "il topolino",
+        "un topolino",
+        "piccolo topo",
+        "un piccolo topo",
+        "topi",
+        "un topo",
+        "il topo",
+        "sorcio",
+        "sorcetto"
+      ],
+      "decoys": [
+        "cordicella",
+        "serpentello",
+        "ramoscello",
+        "sassolino",
+        "lucertola"
+      ],
+      "source": {
+        "title": "Muscolo",
+        "url": "https://it.wikipedia.org/wiki/Muscolo"
+      }
+    },
+    {
+      "id": "lundehund-dita",
+      "prompt": "Il lundehund, un cane norvegese, ha di norma ____ dita per zampa.",
+      "answer": "sei",
+      "alternates": [
+        "6",
+        "sei dita",
+        "6 dita"
+      ],
+      "decoys": [
+        "tre",
+        "due",
+        "sette",
+        "otto",
+        "dieci"
+      ],
+      "source": {
+        "title": "Norwegian Lundehund",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_Lundehund"
+      }
+    },
+    {
+      "id": "etiopia-mesi",
+      "prompt": "Nel calendario etiope l'anno è diviso in ____ mesi.",
+      "answer": "13",
+      "alternates": [
+        "tredici",
+        "13 mesi",
+        "tredici mesi"
+      ],
+      "decoys": [
+        "10",
+        "11",
+        "15",
+        "18",
+        "20"
+      ],
+      "source": {
+        "title": "Ethiopian calendar",
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_calendar"
+      }
+    },
+    {
+      "id": "sony-cuociriso",
+      "prompt": "Il primo prodotto dell'azienda che sarebbe diventata Sony fu ____.",
+      "answer": "un cuociriso",
+      "alternates": [
+        "cuociriso",
+        "il cuociriso",
+        "cuoci riso",
+        "un cuoci riso",
+        "cuociriso elettrico",
+        "un cuociriso elettrico",
+        "bollitore per riso",
+        "un bollitore per riso",
+        "pentola per riso",
+        "una pentola per il riso",
+        "una pentola per riso",
+        "cuoceriso",
+        "un cuoceriso",
+        "pentola elettrica per riso"
+      ],
+      "decoys": [
+        "un asciugacapelli",
+        "un ventilatore",
+        "un ferro da stiro",
+        "un tostapane",
+        "una macchina da cucire"
+      ],
+      "source": {
+        "title": "Sony",
+        "url": "https://en.wikipedia.org/wiki/Sony"
+      }
+    },
+    {
+      "id": "maratona-1904",
+      "prompt": "Alla maratona olimpica del 1904 Fred Lorz arrivò primo, dopo un tratto in ____.",
+      "answer": "automobile",
+      "alternates": [
+        "auto",
+        "macchina",
+        "un'auto",
+        "un'automobile",
+        "una macchina",
+        "automobili",
+        "vettura",
+        "autovettura"
+      ],
+      "decoys": [
+        "bicicletta",
+        "treno",
+        "tram",
+        "carrozza",
+        "barca"
+      ],
+      "source": {
+        "title": "Fred Lorz",
+        "url": "https://en.wikipedia.org/wiki/Fred_Lorz"
+      }
+    },
+    {
+      "id": "bradipo-discesa",
+      "prompt": "Circa una volta alla settimana il bradipo scende dall'albero per ____.",
+      "answer": "fare la cacca",
+      "alternates": [
+        "cacca",
+        "fare cacca",
+        "la cacca",
+        "fare i bisogni",
+        "fare i suoi bisogni",
+        "i bisogni",
+        "defecare",
+        "fare la pupù",
+        "fare pupù",
+        "fare popò",
+        "andare in bagno",
+        "andare al bagno",
+        "andare al gabinetto",
+        "fare pipì",
+        "fare la pipì",
+        "fare pipì e cacca",
+        "urinare",
+        "evacuare"
+      ],
+      "decoys": [
+        "lavarsi",
+        "farsi le unghie",
+        "prendere il sole",
+        "fare ginnastica",
+        "scavare una tana"
+      ],
+      "source": {
+        "title": "Sloth",
+        "url": "https://en.wikipedia.org/wiki/Sloth"
+      }
+    },
+    {
+      "id": "urano-re-giorgio",
+      "prompt": "William Herschel, che scoprì Urano, voleva dedicare il pianeta a ____.",
+      "answer": "re Giorgio III",
+      "alternates": [
+        "Giorgio III",
+        "il re Giorgio III",
+        "re Giorgio",
+        "Giorgio",
+        "il re Giorgio",
+        "il re",
+        "re d'Inghilterra",
+        "il re d'Inghilterra",
+        "re Giorgio terzo",
+        "Giorgio terzo",
+        "Giorgio 3",
+        "King George",
+        "George III"
+      ],
+      "decoys": [
+        "sua sorella Caroline",
+        "Isaac Newton",
+        "Cristoforo Colombo",
+        "Galileo Galilei",
+        "William Shakespeare"
+      ],
+      "source": {
+        "title": "Urano (astronomia)",
+        "url": "https://it.wikipedia.org/wiki/Urano_(astronomia)"
+      }
+    },
+    {
+      "id": "tartaruga-fitzroy",
+      "prompt": "La tartaruga australiana del fiume Fitzroy può respirare sott'acqua con ____.",
+      "answer": "il sedere",
+      "alternates": [
+        "sedere",
+        "cloaca",
+        "la cloaca",
+        "il didietro",
+        "didietro",
+        "deretano",
+        "il deretano",
+        "il culo",
+        "culo",
+        "le chiappe",
+        "chiappe",
+        "il posteriore",
+        "posteriore",
+        "l'ano",
+        "ano",
+        "il fondoschiena",
+        "fondoschiena"
+      ],
+      "decoys": [
+        "il guscio",
+        "le unghie",
+        "gli occhi",
+        "le ginocchia",
+        "la pancia"
+      ],
+      "source": {
+        "title": "Fitzroy River turtle",
+        "url": "https://en.wikipedia.org/wiki/Fitzroy_River_turtle"
+      }
+    },
+    {
+      "id": "pizza-hawaiana",
+      "prompt": "La pizza hawaiana, quella con l'ananas, è stata inventata in ____.",
+      "answer": "Canada",
+      "alternates": [
+        "nel Canada"
+      ],
+      "decoys": [
+        "Hawaii",
+        "Germania",
+        "Florida",
+        "Australia",
+        "Giappone"
+      ],
+      "source": {
+        "title": "Hawaiian pizza",
+        "url": "https://en.wikipedia.org/wiki/Hawaiian_pizza"
+      }
+    },
+    {
+      "id": "ghiacciolo-undici",
+      "prompt": "Frank Epperson raccontò di aver inventato per caso il ghiacciolo quando aveva ____ anni.",
+      "answer": "11",
+      "alternates": [
+        "undici"
+      ],
+      "decoys": [
+        "6",
+        "19",
+        "33",
+        "72",
+        "90"
+      ],
+      "source": {
+        "title": "Ice pop",
+        "url": "https://en.wikipedia.org/wiki/Ice_pop"
+      }
+    },
+    {
+      "id": "velcro-cane",
+      "prompt": "L'idea del velcro nacque dalle palline di bardana attaccate ai vestiti e al pelo di ____.",
+      "answer": "un cane",
+      "alternates": [
+        "cane",
+        "il cane",
+        "il suo cane"
+      ],
+      "decoys": [
+        "un gatto",
+        "una capra",
+        "un orsacchiotto",
+        "un cavallo",
+        "uno zio"
+      ],
+      "source": {
+        "title": "Velcro",
+        "url": "https://en.wikipedia.org/wiki/Velcro"
+      }
+    },
+    {
+      "id": "microonde-tasca",
+      "prompt": "Il forno a microonde nacque quando, vicino a un radar, si sciolse in una tasca ____.",
+      "answer": "una barretta dolce",
+      "alternates": [
+        "cioccolato",
+        "una barretta",
+        "cioccolatino",
+        "un cioccolatino",
+        "barretta di cioccolato",
+        "una tavoletta di cioccolato",
+        "il cioccolato"
+      ],
+      "decoys": [
+        "un pezzo di burro",
+        "una candela",
+        "un formaggino",
+        "un pastello a cera",
+        "un gelato"
+      ],
+      "source": {
+        "title": "Microwave oven",
+        "url": "https://en.wikipedia.org/wiki/Microwave_oven"
+      }
+    },
+    {
+      "id": "supersoaker-frigo",
+      "prompt": "La pistola ad acqua Super Soaker nacque mentre si progettava un nuovo sistema per ____.",
+      "answer": "refrigerare",
+      "alternates": [
+        "raffreddare",
+        "la refrigerazione",
+        "un frigorifero",
+        "i frigoriferi",
+        "il freddo"
+      ],
+      "decoys": [
+        "spegnere incendi",
+        "annaffiare i campi",
+        "lavare gli aerei",
+        "mungere le mucche",
+        "pulire i denti"
+      ],
+      "source": {
+        "title": "Super Soaker",
+        "url": "https://en.wikipedia.org/wiki/Super_Soaker"
+      }
+    },
+    {
+      "id": "barbie-fumetto",
+      "prompt": "La Barbie fu ispirata a una bambola tedesca, nata da ____.",
+      "answer": "un fumetto",
+      "alternates": [
+        "fumetto",
+        "una striscia a fumetti",
+        "una vignetta",
+        "un personaggio dei fumetti"
+      ],
+      "decoys": [
+        "un'opera lirica",
+        "una principessa vera",
+        "una marca di sapone",
+        "un manichino",
+        "una favola"
+      ],
+      "source": {
+        "title": "Barbie",
+        "url": "https://en.wikipedia.org/wiki/Barbie"
+      }
+    },
+    {
+      "id": "rubik-architettura",
+      "prompt": "Il cubo di Rubik fu inventato nel 1974 da uno scultore e professore di ____.",
+      "answer": "architettura",
+      "alternates": [
+        "architetto"
+      ],
+      "decoys": [
+        "matematica",
+        "musica",
+        "ginnastica",
+        "chimica",
+        "filosofia"
+      ],
+      "source": {
+        "title": "Rubik's Cube",
+        "url": "https://en.wikipedia.org/wiki/Rubik's_Cube"
+      }
+    },
+    {
+      "id": "empire-dirigibili",
+      "prompt": "La punta dell'Empire State Building era stata pensata per attraccarci ____.",
+      "answer": "i dirigibili",
+      "alternates": [
+        "dirigibili",
+        "un dirigibile",
+        "gli zeppelin",
+        "zeppelin"
+      ],
+      "decoys": [
+        "le mongolfiere",
+        "gli elicotteri",
+        "le navi",
+        "gli idrovolanti",
+        "le funivie"
+      ],
+      "source": {
+        "title": "Empire State Building",
+        "url": "https://en.wikipedia.org/wiki/Empire_State_Building"
+      }
+    },
+    {
+      "id": "sagrada-permesso",
+      "prompt": "A Barcellona, la Sagrada Família è stata costruita per 136 anni senza ____.",
+      "answer": "permesso edilizio",
+      "alternates": [
+        "permesso",
+        "licenza",
+        "licenza edilizia",
+        "il permesso",
+        "autorizzazione",
+        "i permessi"
+      ],
+      "decoys": [
+        "un tetto",
+        "un architetto",
+        "elettricità",
+        "finestre",
+        "chiedere offerte"
+      ],
+      "source": {
+        "title": "Sagrada Família",
+        "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+      }
+    },
+    {
+      "id": "vaticano-bancomat",
+      "prompt": "In Vaticano ci sono bancomat con le istruzioni in ____.",
+      "answer": "latino",
+      "alternates": [
+        "lingua latina"
+      ],
+      "decoys": [
+        "rima",
+        "aramaico",
+        "greco antico",
+        "dialetto romanesco",
+        "svizzero tedesco"
+      ],
+      "source": {
+        "title": "Vatican City",
+        "url": "https://en.wikipedia.org/wiki/Vatican_City"
+      }
+    },
+    {
+      "id": "run-manhattan",
+      "prompt": "Con il trattato di Breda gli inglesi cedettero un'isola della noce moscata e tennero ____.",
+      "answer": "Manhattan",
+      "alternates": [
+        "l'isola di Manhattan",
+        "New York",
+        "New Amsterdam",
+        "Nuova Amsterdam"
+      ],
+      "decoys": [
+        "la Giamaica",
+        "Malta",
+        "Gibilterra",
+        "la Sicilia",
+        "Hong Kong"
+      ],
+      "source": {
+        "title": "Nutmeg",
+        "url": "https://en.wikipedia.org/wiki/Nutmeg"
+      }
+    },
+    {
+      "id": "biscotti-fortuna",
+      "prompt": "I biscotti della fortuna dei ristoranti cinesi hanno origini più probabili in ____.",
+      "answer": "Giappone",
+      "alternates": [
+        "nel Giappone",
+        "giapponesi"
+      ],
+      "decoys": [
+        "Cina",
+        "Messico",
+        "Thailandia",
+        "Olanda",
+        "Corea"
+      ],
+      "source": {
+        "title": "Fortune cookie",
+        "url": "https://en.wikipedia.org/wiki/Fortune_cookie"
+      }
+    },
+    {
+      "id": "kopi-luwak",
+      "prompt": "Il kopi luwak, un caffè particolare, si fa con i chicchi trovati ____ di uno zibetto.",
+      "answer": "negli escrementi",
+      "alternates": [
+        "escrementi",
+        "nella cacca",
+        "nelle feci",
+        "tra gli escrementi",
+        "cacca",
+        "feci"
+      ],
+      "decoys": [
+        "nella tana",
+        "nella pelliccia",
+        "sotto la coda",
+        "nelle guance",
+        "nel nido"
+      ],
+      "source": {
+        "title": "Kopi luwak",
+        "url": "https://en.wikipedia.org/wiki/Kopi_luwak"
+      }
+    },
+    {
+      "id": "casu-martzu",
+      "prompt": "Il casu martzu, un formaggio sardo, contiene ____.",
+      "answer": "larve vive",
+      "alternates": [
+        "larve",
+        "vermi",
+        "larve di mosca",
+        "vermi vivi",
+        "bachi"
+      ],
+      "decoys": [
+        "acqua di mare",
+        "cenere di mirto",
+        "fichi secchi",
+        "sabbia",
+        "grappa"
+      ],
+      "source": {
+        "title": "Casu martzu",
+        "url": "https://en.wikipedia.org/wiki/Casu_martzu"
+      }
+    },
+    {
+      "id": "hakarl-squalo",
+      "prompt": "L'hákarl, piatto nazionale islandese, è carne fermentata di ____.",
+      "answer": "squalo",
+      "alternates": [
+        "squalo della Groenlandia",
+        "di squalo",
+        "pescecane"
+      ],
+      "decoys": [
+        "foca",
+        "renna",
+        "pecora",
+        "balena",
+        "pulcinella di mare"
+      ],
+      "source": {
+        "title": "Hákarl",
+        "url": "https://en.wikipedia.org/wiki/H%C3%A1karl"
+      }
+    },
+    {
+      "id": "agloe-mappe",
+      "prompt": "Agloe, nello Stato di New York, era un paese inventato per smascherare chi ____.",
+      "answer": "copiava le mappe",
+      "alternates": [
+        "copiava",
+        "copiava le cartine",
+        "plagiava le mappe",
+        "copiava le carte",
+        "copiava la mappa"
+      ],
+      "decoys": [
+        "evadeva le tasse",
+        "guidava male",
+        "cercava l'oro",
+        "spiava i russi",
+        "rubava la posta"
+      ],
+      "source": {
+        "title": "Agloe, New York",
+        "url": "https://en.wikipedia.org/wiki/Agloe,_New_York"
+      }
+    },
+    {
+      "id": "sealand-piattaforma",
+      "prompt": "Il Principato di Sealand, che si dichiara indipendente, si trova su ____.",
+      "answer": "una piattaforma in mare",
+      "alternates": [
+        "piattaforma",
+        "una piattaforma",
+        "una piattaforma marina",
+        "un fortino in mare",
+        "un forte marino"
+      ],
+      "decoys": [
+        "un camion",
+        "una nave da crociera",
+        "un faro",
+        "un campo da golf",
+        "un grattacielo"
+      ],
+      "source": {
+        "title": "Principality of Sealand",
+        "url": "https://en.wikipedia.org/wiki/Principality_of_Sealand"
+      }
+    },
+    {
+      "id": "okunoshima-conigli",
+      "prompt": "La piccola isola giapponese di Ōkunoshima è famosa perché è piena di ____.",
+      "answer": "conigli",
+      "alternates": [
+        "coniglietti",
+        "i conigli"
+      ],
+      "decoys": [
+        "pavoni",
+        "tartarughe",
+        "scimmie",
+        "statue di sale",
+        "maiali"
+      ],
+      "source": {
+        "title": "Ōkunoshima",
+        "url": "https://en.wikipedia.org/wiki/%C5%8Ckunoshima"
+      }
+    },
+    {
+      "id": "aoshima-gatti",
+      "prompt": "Sull'isola giapponese di Aoshima gli abitanti sono molti meno ____.",
+      "answer": "dei gatti",
+      "alternates": [
+        "gatti",
+        "i gatti"
+      ],
+      "decoys": [
+        "dei cervi",
+        "dei granchi",
+        "dei postini",
+        "dei vulcani",
+        "dei fantasmi"
+      ],
+      "source": {
+        "title": "Aoshima, Ehime",
+        "url": "https://en.wikipedia.org/wiki/Aoshima,_Ehime"
+      }
+    },
+    {
+      "id": "llanfair-nome",
+      "prompt": "Il nome completo di un paese del Galles, Llanfair..., è lungo ____ caratteri.",
+      "answer": "58",
+      "alternates": [
+        "cinquantotto"
+      ],
+      "decoys": [
+        "21",
+        "33",
+        "85",
+        "104",
+        "27"
+      ],
+      "source": {
+        "title": "Llanfairpwllgwyngyll",
+        "url": "https://en.wikipedia.org/wiki/Llanfairpwllgwyngyll"
+      }
+    },
+    {
+      "id": "zar-barba",
+      "prompt": "Nel 1698 lo zar Pietro il Grande mise una tassa su ____.",
+      "answer": "la barba",
+      "alternates": [
+        "barba",
+        "le barbe",
+        "barbe",
+        "chi portava la barba"
+      ],
+      "decoys": [
+        "i baffi",
+        "i cappelli",
+        "le risate",
+        "le parrucche",
+        "i gatti"
+      ],
+      "source": {
+        "title": "Beard tax",
+        "url": "https://en.wikipedia.org/wiki/Beard_tax"
+      }
+    },
+    {
+      "id": "finestre-tassa",
+      "prompt": "Un tempo, in Inghilterra, per pagare meno tasse si muravano ____.",
+      "answer": "le finestre",
+      "alternates": [
+        "finestre",
+        "delle finestre"
+      ],
+      "decoys": [
+        "i camini",
+        "le porte",
+        "i balconi",
+        "le cantine",
+        "i gradini"
+      ],
+      "source": {
+        "title": "Window tax",
+        "url": "https://en.wikipedia.org/wiki/Window_tax"
+      }
+    },
+    {
+      "id": "stirare-estremo",
+      "prompt": "Esiste uno sport estremo che consiste nel raggiungere posti impossibili e ____.",
+      "answer": "stirare",
+      "alternates": [
+        "stirare i vestiti",
+        "stirare le camicie",
+        "stirare i panni",
+        "stirare vestiti"
+      ],
+      "decoys": [
+        "cucinare",
+        "dormire",
+        "fare il bucato",
+        "farsi la barba",
+        "lavorare a maglia"
+      ],
+      "source": {
+        "title": "Extreme ironing",
+        "url": "https://en.wikipedia.org/wiki/Extreme_ironing"
+      }
+    },
+    {
+      "id": "cellulari-lancio",
+      "prompt": "Dal 2000, in Finlandia, si fanno gare di lancio di ____.",
+      "answer": "telefoni cellulari",
+      "alternates": [
+        "cellulari",
+        "telefoni",
+        "telefonini",
+        "cellulare",
+        "smartphone"
+      ],
+      "decoys": [
+        "stivali bagnati",
+        "tronchi",
+        "suocere di pezza",
+        "saponette",
+        "salmoni"
+      ],
+      "source": {
+        "title": "Mobile phone throwing",
+        "url": "https://en.wikipedia.org/wiki/Mobile_phone_throwing"
+      }
+    },
+    {
+      "id": "alluci-mondiale",
+      "prompt": "In Inghilterra ogni anno c'è un campionato mondiale di lotta con ____.",
+      "answer": "gli alluci",
+      "alternates": [
+        "alluci",
+        "le dita dei piedi",
+        "i piedi",
+        "dita dei piedi",
+        "l'alluce"
+      ],
+      "decoys": [
+        "i cuscini",
+        "le orecchie",
+        "gli ombrelli",
+        "i gomiti",
+        "le baguette"
+      ],
+      "source": {
+        "title": "Toe wrestling",
+        "url": "https://en.wikipedia.org/wiki/Toe_wrestling"
+      }
+    },
+    {
+      "id": "palude-boccaglio",
+      "prompt": "In Galles si gareggia con pinne, maschera e boccaglio nuotando dentro ____.",
+      "answer": "una palude",
+      "alternates": [
+        "palude",
+        "una torbiera",
+        "torbiera",
+        "il fango",
+        "un fossato di palude"
+      ],
+      "decoys": [
+        "una vasca di birra",
+        "una fontana",
+        "un acquario",
+        "una piscina di latte",
+        "un pozzo"
+      ],
+      "source": {
+        "title": "Bog snorkelling",
+        "url": "https://en.wikipedia.org/wiki/Bog_snorkelling"
+      }
+    },
+    {
+      "id": "furetti-pantaloni",
+      "prompt": "In una vecchia sfida inglese vinceva chi resisteva di più con un furetto ____.",
+      "answer": "nei pantaloni",
+      "alternates": [
+        "dentro i pantaloni",
+        "nelle braghe",
+        "pantaloni",
+        "nelle mutande"
+      ],
+      "decoys": [
+        "sulla testa",
+        "in auto",
+        "sotto il cappello",
+        "nel letto",
+        "al guinzaglio"
+      ],
+      "source": {
+        "title": "Ferret-legging",
+        "url": "https://en.wikipedia.org/wiki/Ferret-legging"
+      }
+    },
+    {
+      "id": "colacho-neonati",
+      "prompt": "In un paese della Spagna, ogni anno, uomini vestiti da diavolo saltano sopra ____.",
+      "answer": "dei neonati",
+      "alternates": [
+        "neonati",
+        "i neonati",
+        "bambini",
+        "dei bambini",
+        "i bambini"
+      ],
+      "decoys": [
+        "dei tori",
+        "dei falò",
+        "delle suocere",
+        "dei peperoncini",
+        "delle botti"
+      ],
+      "source": {
+        "title": "Baby jumping",
+        "url": "https://en.wikipedia.org/wiki/Baby_jumping"
+      }
+    },
+    {
+      "id": "sumo-pianto",
+      "prompt": "In una festa giapponese i lottatori di sumo prendono in braccio i bambini per farli ____.",
+      "answer": "piangere",
+      "alternates": [
+        "piangere forte"
+      ],
+      "decoys": [
+        "ridere",
+        "addormentare",
+        "ballare",
+        "crescere",
+        "volare"
+      ],
+      "source": {
+        "title": "Naki Sumo Crying Baby Festival",
+        "url": "https://en.wikipedia.org/wiki/Naki_Sumo_Crying_Baby_Festival"
+      }
+    },
+    {
+      "id": "lopburi-scimmie",
+      "prompt": "A Lopburi, in Thailandia, ogni anno si prepara un banchetto di frutta per ____.",
+      "answer": "le scimmie",
+      "alternates": [
+        "scimmie",
+        "i macachi",
+        "le scimmie locali",
+        "delle scimmie"
+      ],
+      "decoys": [
+        "gli elefanti",
+        "i postini",
+        "i fantasmi",
+        "i coccodrilli",
+        "i neosposi"
+      ],
+      "source": {
+        "title": "Monkey Buffet Festival",
+        "url": "https://en.wikipedia.org/wiki/Monkey_Buffet_Festival"
+      }
+    },
+    {
+      "id": "oaxaca-ravanelli",
+      "prompt": "Ogni 23 dicembre, a Oaxaca in Messico, si premia chi scolpisce meglio ____.",
+      "answer": "i ravanelli",
+      "alternates": [
+        "ravanelli",
+        "un ravanello",
+        "dei ravanelli"
+      ],
+      "decoys": [
+        "il ghiaccio",
+        "le zucche",
+        "il formaggio",
+        "le noci di cocco",
+        "i saponi"
+      ],
+      "source": {
+        "title": "Night of the Radishes",
+        "url": "https://en.wikipedia.org/wiki/Night_of_the_Radishes"
+      }
+    },
+    {
+      "id": "boryeong-fango",
+      "prompt": "A Boryeong, in Corea del Sud, un festival estivo attira milioni di persone per ____.",
+      "answer": "il fango",
+      "alternates": [
+        "fango",
+        "il fango della spiaggia",
+        "rotolarsi nel fango",
+        "i fanghi"
+      ],
+      "decoys": [
+        "i cavoli",
+        "le meduse",
+        "gli aquiloni",
+        "il karaoke",
+        "le alghe"
+      ],
+      "source": {
+        "title": "Boryeong Mud Festival",
+        "url": "https://en.wikipedia.org/wiki/Boryeong_Mud_Festival"
+      }
+    },
+    {
+      "id": "smorfie-collare",
+      "prompt": "Nelle gare inglesi di smorfie, i concorrenti infilano la testa in ____.",
+      "answer": "un collare da cavallo",
+      "alternates": [
+        "collare da cavallo",
+        "un collare",
+        "un collare per cavalli",
+        "collare"
+      ],
+      "decoys": [
+        "un secchio",
+        "un water",
+        "una ruota",
+        "uno scolapasta",
+        "una cornice dorata"
+      ],
+      "source": {
+        "title": "Gurn",
+        "url": "https://en.wikipedia.org/wiki/Gurn"
+      }
+    }
+  ]
+}

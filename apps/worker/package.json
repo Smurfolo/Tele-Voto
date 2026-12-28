@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "mkdir -p ../web/dist && wrangler dev --port ${OPG_WORKER_PORT:-8787}",
-    "deploy": "pnpm --filter @opg/web build && wrangler deploy",
+    "deploy": "pnpm --filter @opg/web build && wrangler deploy --env=",
     "types": "wrangler types",
     "typecheck": "wrangler types && tsc -p tsconfig.json",
-    "db:migrate:local": "wrangler d1 migrations apply openpartygames --local",
-    "db:seed:local": "node ../../scripts/build-pack-seed.mjs && wrangler d1 execute openpartygames --local --file=.wrangler/pack-seed.sql"
+    "db:migrate:local": "wrangler d1 migrations apply tele-voto --local",
+    "db:seed:local": "node ../../scripts/build-pack-seed.mjs && wrangler d1 execute tele-voto --local --file=.wrangler/pack-seed.sql"
   },
   "dependencies": {
     "@opg/game-doodle-bluff": "workspace:*",

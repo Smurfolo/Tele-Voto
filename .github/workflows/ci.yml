@@ -141,12 +141,12 @@ jobs:
       # Migrations run before the new Worker, so they must stay compatible with the version still live.
       - name: Apply D1 migrations
         working-directory: apps/worker
-        run: pnpm exec wrangler d1 migrations apply openpartygames --remote
+        run: pnpm exec wrangler d1 migrations apply tele-voto --remote
       - name: Seed content packs
         working-directory: apps/worker
         run: |
           node ../../scripts/build-pack-seed.mjs
-          pnpm exec wrangler d1 execute openpartygames --remote --file=.wrangler/pack-seed.sql
+          pnpm exec wrangler d1 execute tele-voto --remote --file=.wrangler/pack-seed.sql
       - name: Deploy the Worker
         working-directory: apps/worker
         run: pnpm exec wrangler deploy

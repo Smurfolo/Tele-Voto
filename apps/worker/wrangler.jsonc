@@ -1,13 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "openpartygames",
+  "name": "tele-voto",
   "main": "src/index.ts",
   "compatibility_date": "2026-09-11",
   "compatibility_flags": ["nodejs_compat"],
-  "routes": [
-    { "pattern": "openpartygames.org", "custom_domain": true },
-    { "pattern": "www.openpartygames.org", "custom_domain": true }
-  ],
+  "workers_dev": true,
   "assets": {
     "directory": "../web/dist",
     "binding": "ASSETS",
@@ -24,13 +21,13 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "openpartygames",
+      "database_name": "tele-voto",
       "database_id": "f8d09c9b-6fe0-41c6-b48e-c0e2833fd9b9",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
-    "DAILY_ROOM_CAP": "150"
+    "DAILY_ROOM_CAP": "100"
   },
   // Cloudflare rate-limit bindings. The code treats them as optional so the
   // Worker still runs (locally) when they are missing.
@@ -51,13 +48,13 @@
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "openpartygames",
+          "database_name": "tele-voto",
           "database_id": "f8d09c9b-6fe0-41c6-b48e-c0e2833fd9b9",
           "migrations_dir": "migrations"
         }
       ],
       "vars": {
-        "DAILY_ROOM_CAP": "150"
+        "DAILY_ROOM_CAP": "100"
       },
       "ratelimits": [
         { "name": "CREATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 1000, "period": 60 } },

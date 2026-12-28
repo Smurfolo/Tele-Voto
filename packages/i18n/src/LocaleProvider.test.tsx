@@ -1,6 +1,9 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { en } from "./en";
+import { it as italian } from "./it";
 import { initialLocale, LocaleProvider, useLocale } from "./LocaleProvider";
 
 function setLocation(search: string): void {
@@ -26,7 +29,7 @@ describe("initialLocale", () => {
   it("prefers ?lang= over everything else", () => {
     window.localStorage.setItem("opg:locale", "en");
     setLang("en-US");
-    setLocation("?lang=he");
+    setLocation("?lang=it");
     expect(initialLocale()).toBe("it");
   });
 
@@ -52,16 +55,14 @@ describe("initialLocale", () => {
     const getItem = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("blocked");
     });
-    setLang("he-IL");
+    setLang("it-IT");
     expect(initialLocale()).toBe("en");
     getItem.mockRestore();
   });
 
-  // Direction is set on the document, so an untranslated screen in a right-to-left layout
-  // is what an Italian browser would otherwise get across most of the product. Until every
-  // surface is translated, Italian has to be chosen rather than detected.
+  // The app names its language itself (see main.tsx), so every phone in a room reads the same one.
   it("does not follow the browser's language on its own", () => {
-    setLang("he-IL");
+    setLang("it-IT");
     expect(initialLocale()).toBe("en");
   });
 });
@@ -110,6 +111,31 @@ describe("LocaleProvider", () => {
       </LocaleProvider>,
     );
     expect(screen.getByTestId("locale").textContent).toBe("en");
+  });
+
+  it("switches locale and dictionary on setLocale, and persists it", async () => {
+    const user = userEvent.setup();
+    render(
+      <LocaleProvider>
+        <LocaleProbe />
+      </LocaleProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: "Switch" }));
+    expect(screen.getByTestId("locale").textContent).toBe("it");
+    expect(screen.getByTestId("text").textContent).toBe(italian.join.join);
+    expect(document.documentElement.lang).toBe("it");
+    expect(document.title).toBe(italian.common.documentTitle);
+    expect(window.localStorage.getItem("opg:locale")).toBe("it");
+  });
+
+  it("reads its copy from the dictionaries it is given", () => {
+    const custom = { en: { ...en, join: { ...en.join, join: "Hop in" } }, it: italian };
+    render(
+      <LocaleProvider dictionaries={custom}>
+        <LocaleProbe />
+      </LocaleProvider>,
+    );
+    expect(screen.getByTestId("text").textContent).toBe("Hop in");
   });
 
   it("throws when useLocale is called outside a provider", () => {

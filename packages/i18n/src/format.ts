@@ -1,5 +1,5 @@
 // Tiny `{name}` interpolation. No ICU, no plural syntax embedded in strings —
-// pluralization is handled separately by pickPlural so each form stays a
+// pluralization is handled separately by pickPluralByCount so each form stays a
 // plain, readable string in the dictionary.
 
 export type FormatParams = Record<string, string | number>;

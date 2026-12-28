@@ -401,6 +401,8 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
   // that would outgrow the stage fails here before it ships.
   { appId: "tv-landing-first-six", label: "TV: landing, our first six games", surface: "host" },
   { appId: "tv-landing-last-six", label: "TV: landing, our last six games", surface: "host" },
+  { appId: "tv-final-scores-seven", label: "TV: final scores, 7 long names and the QR code", surface: "host" },
+  { appId: "tv-landing-resume", label: "TV: landing, a room to go back to", surface: "host" },
   { appId: "tv-landing-6", label: "TV: landing, 6 games", surface: "host" },
   { appId: "tv-landing-10", label: "TV: landing, 10 games", surface: "host" },
   { appId: "tv-game-picker-6", label: "TV: game picker, 6 games", surface: "host" },

@@ -51,7 +51,8 @@ Nella corsa finale di Si Salvi Chi Sa, `ui/Race.tsx` disegna un solo tratto di m
 - La nave si inclina e l'acqua sale con le domande (`ui/Ship.tsx`); dal 60% del naufragio la musica passa da `tension` a `panic`, creata da `make-music.mjs`.
 - Il tempo di «trattieni il fiato» e della presa è misurato sul telefono.
 - Il VIP sceglie le domande nella stanza (`RoomOptions.topic`). «Strane» usa i pacchetti `facts` di Contaballe, con la stessa memoria delle frasi già viste; «Cultura generale» usa i pacchetti `trivia` in `packs/lifeboat`. La scelta passa da `GameDefinition.contentKindFor`.
-- Mancano ancora i test del gioco e la sua stanza salvata (`pnpm saved-rooms`).
+- I pesci compaiono dopo 3 secondi di avviso (`SHOAL_LEAD_MS`), presi dai 24 della prova.
+- La stanza mostra solo i primi tre premi: in `awards` i più rari vengono per primi.
 
 ## Frasi già viste
 La memoria vale per tutte le stanze: tabella `played_content` (migrazione `0004`), letta e scritta da `apps/worker/src/played.ts`. Una frase torna solo quando i pacchetti accesi non ne hanno abbastanza di nuove. Se la lettura fallisce, vale la memoria della singola stanza. È pensata per un solo gruppo: con più gruppi andrebbe divisa.
@@ -66,3 +67,7 @@ Una TV tiene il browser con cui è uscita: le Samsung del 2022 hanno Chromium 85
 - Le righe delle tabelle «Le balle» usano la classe `opg-table-row`: `subgrid` dove esiste (Chromium 117), altrimenti le colonne fisse in `--opg-row-tracks`.
 
 Provato con Chromium 85 e 94 veri: tutti i giochi partono senza errori. Su questi browser mancano alcune animazioni (`translate`, `scale` e `rotate` separati arrivano con Chromium 104).
+
+## Entrare e rientrare dalla TV
+- `JoinCorner.tsx` tiene QR e indirizzo anche nella scelta del gioco e nei risultati. Sparisce se la stanza è piena o chiusa. I controlli di impaginazione guardano solo le parole: se si sposta, il QR va guardato a occhio.
+- `last-room.ts` ricorda l'ultima stanza ospitata da quello schermo. Se è ancora aperta, la pagina iniziale offre «Riprendi la stanza».

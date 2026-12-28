@@ -826,8 +826,8 @@ function TvFinalScoresScreen() {
   return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
 }
 
-function TvFinalScoresWorstScreen() {
-  const players = stressPlayers();
+function TvFinalScoresWorstScreen({ count = 8 }: { count?: number }) {
+  const players = stressPlayers().slice(0, count);
   const result = makeTiedResult({
     finishedAt: SERVER_NOW,
     // stress-0 and stress-1 genuinely tie for first (both 100), matching `winnerIds` below.
@@ -1050,10 +1050,10 @@ function RulesScreen({ gameId }: { gameId: string }) {
   );
 }
 
-/** The TV picker with one of our own games picked, its steps beside the list. */
+/** The TV picker with one of our own games picked: its steps beside the list, over the QR code a free seat keeps. */
 function TvAboutScreen({ gameId }: { gameId: string }) {
   const games = useLocalizedGames();
-  return <TvGamePicker view={makeHostView({ players: stressPlayers(), games, packs: MOST_PACKS, selectedGameId: gameId })} />;
+  return <TvGamePicker view={makeHostView({ players: stressPlayers().slice(0, 7), games, packs: MOST_PACKS, selectedGameId: gameId })} />;
 }
 
 function TvCreditsScreen() {
@@ -1195,6 +1195,10 @@ function TvLandingFirstSixScreen() {
   return <TvLanding games={LANDING_GAMES.slice(0, 6)} />;
 }
 
+function TvLandingResumeScreen() {
+  return <TvLanding resumeCode="WMWM" />;
+}
+
 function TvLandingLastSixScreen() {
   return <TvLanding games={LANDING_GAMES.slice(-6)} />;
 }
@@ -1327,6 +1331,7 @@ const APP_SCREEN_COMPONENTS = {
   "tv-landing": TvLandingScreen,
   "tv-landing-first-six": TvLandingFirstSixScreen,
   "tv-landing-last-six": TvLandingLastSixScreen,
+  "tv-landing-resume": TvLandingResumeScreen,
   "tv-full-tonight": TvFullTonightScreen,
   "tv-lobby": TvLobbyScreen,
   "tv-lobby-worst": TvLobbyWorstScreen,
@@ -1335,7 +1340,8 @@ const APP_SCREEN_COMPONENTS = {
   "tv-lobby-short": TvLobbyShortScreen,
   "tv-game-picker": TvGamePickerScreen,
   "tv-final-scores": TvFinalScoresScreen,
-  "tv-final-scores-worst": TvFinalScoresWorstScreen,
+  "tv-final-scores-worst": () => <TvFinalScoresWorstScreen />,
+  "tv-final-scores-seven": () => <TvFinalScoresWorstScreen count={7} />,
   "tv-final-scores-sketch-phone": TvFinalScoresSketchPhoneScreen,
   "tv-final-scores-doodle-bluff": TvFinalScoresDoodleBluffScreen,
   "tv-final-scores-snap-back": TvFinalScoresSnapBackScreen,

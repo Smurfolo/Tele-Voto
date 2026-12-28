@@ -29,6 +29,7 @@ import type { Dictionary } from "@opg/i18n";
 import { GameIcon, takesWholeRow } from "../games";
 import { cardDensity } from "./card-density";
 import type { CardDensity } from "./card-density";
+import { JoinCorner } from "./JoinCorner";
 import { TvPage } from "./shared";
 import { formatPlayerCount } from "./PhoneVipControls";
 
@@ -452,7 +453,7 @@ function RuleSteps({ t, gameId }: { t: Dictionary; gameId: string }) {
 /** Beside a long list of games, whose cards have no room for it: what the picked one is about. */
 function AboutPanel({ t, game, packs }: { t: Dictionary; game: GameSummary; packs: PackSummary[] }) {
   return (
-    <Card variant="M" style={{ padding: "24px 34px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <Card variant="M" style={{ padding: "22px 34px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
         <GameIcon id={game.id} size={72} />
         <Marker level={2} size={50}>{game.name}</Marker>
@@ -534,7 +535,9 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
         style={{
           display: "grid",
           gridTemplateColumns: "minmax(0, 1fr) 660px",
-          gap: 56,
+          gridTemplateRows: "minmax(0, 1fr) auto",
+          columnGap: 56,
+          rowGap: 28,
           flexGrow: 1,
           alignItems: "start",
         }}
@@ -562,14 +565,18 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
           ))}
         </div>
 
-        {metrics.blurb === null && selectedGame ? (
-          <AboutPanel t={t} game={selectedGame} packs={view.packs} />
-        ) : (
-          <PacksPanel t={t} packs={view.packs} selectedGame={selectedGame} />
-        )}
-      </div>
+        {/* Beside the footer as well as the games, so the QR code takes no height from the cards. */}
+        <div style={{ gridColumn: 2, gridRow: "1 / 3", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
+          {metrics.blurb === null && selectedGame ? (
+            <AboutPanel t={t} game={selectedGame} packs={view.packs} />
+          ) : (
+            <PacksPanel t={t} packs={view.packs} selectedGame={selectedGame} />
+          )}
+          <JoinCorner view={view} />
+        </div>
 
-      <PickerFooter t={t} vipName={footerName(t, vip)} activePlayers={active} />
+        <PickerFooter t={t} vipName={footerName(t, vip)} activePlayers={active} />
+      </div>
     </TvPage>
   );
 }

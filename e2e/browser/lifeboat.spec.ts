@@ -123,7 +123,8 @@ test("eight phones play Si Salvi Chi Sa to the final scores", async ({ page: tv,
   const boat = views.at(-1);
   expect(boat?.phase).toBe("boat");
   expect(boat?.saved.length).toBeGreaterThan(0);
-  await Promise.all(NAMES.map((name) => expect(tv.getByText(name, { exact: true }).first()).toBeVisible()));
+  // The awards and the crown come first, about 25 seconds of them; every name stands in the scores after that.
+  await Promise.all(NAMES.map((name) => expect(tv.getByText(name, { exact: true }).first()).toBeVisible({ timeout: 60_000 })));
   await Promise.all(phones.map((phone) => phone.context.close()));
 });
 

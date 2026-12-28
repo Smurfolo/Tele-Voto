@@ -20,6 +20,7 @@ export { rehearse } from "./rehearsal";
 export type { Rehearsal, Setting } from "./rehearsal";
 export { fullestStrokes, MAX_SAVED_ROOM_BYTES, MAX_VIEW_BYTES, measure } from "./size";
 export type { Sizes } from "./size";
+export { TV } from "./table";
 
 export interface SafetyRule {
   name: string;

@@ -1,6 +1,6 @@
 // Lifeboat's entry in the shared safety suite (@opg/sdk/safety).
 import type { FactContent, TriviaContent } from "@opg/sdk";
-import type { GameSafety } from "@opg/sdk/safety";
+import { TV, type GameSafety } from "@opg/sdk/safety";
 import { lifeboat } from "../index";
 import {
   lifeboatHostViewSchema, lifeboatPhaseSchema, lifeboatPlayerViewSchema, type Challenge, type LifeboatAction, type LifeboatHostView,
@@ -20,33 +20,40 @@ export const lifeboatSafety: GameSafety<LifeboatState, LifeboatAction, LifeboatH
   screens: { host: lifeboatHostViewSchema, player: lifeboatPlayerViewSchema },
   actions: { pick: { shownIn: ["reveal", "challenge", "rescue", "boat"] }, attempt: { shownIn: ["rescue"] }, sabotage: { shownIn: ["rescue"] } },
   dealt: {
-    "which option is right": {
+    "which option is right, and the source that gives it away": {
       change: (state) => {
         if (state.phase !== "question") return null;
         return {
           ...state,
           questions: state.questions.map((question, index) =>
-            index === state.questionIndex ? { ...question, correct: (question.correct + 1) % question.options.length } : question),
+            index === state.questionIndex ? { ...question, correct: (question.correct + 1) % question.options.length, source: "changed" } : question),
         };
       },
     },
     "a question still to come": {
       change: (state) => ({
         ...state,
-        questions: state.questions.map((question, index) => (index > state.questionIndex ? { ...question, prompt: "changed" } : question)),
+        questions: state.questions.map((question, index) =>
+          index > state.questionIndex ? { id: "changed", prompt: "changed", options: question.options.map(() => "changed"), correct: 0, source: "changed" } : question),
       }),
     },
-    "where the traps are being set": {
-      change: (state) => {
-        if (state.phase !== "challenge" || state.challenge?.type === "steady" || Object.keys(state.sabotage).length === 0) return null;
-        return { ...state, sabotage: Object.fromEntries(Object.entries(state.sabotage).map(([id, [spot = 0]]) => [id, [(spot + 1) % 4]])) };
-      },
+    "which challenge comes next": {
+      change: (state) => ({ ...state, challengeOrder: [...state.challengeOrder.slice(1), ...state.challengeOrder.slice(0, 1)] }),
+    },
+    "who is ahead for the awards": {
+      change: (state) => ({
+        ...state,
+        tallies: Object.fromEntries(Object.entries(state.tallies).map(([id, { right, dips, rescues, sabotages, bites }]) =>
+          [id, { right: right + 1, dips: dips + 1, rescues: rescues + 1, sabotages: sabotages + 1, bites: bites + 1 }])),
+      }),
     },
     "what the swimmers have to match": {
       change: (state) => {
         const challenge = state.phase === "challenge" ? otherChallenge(state.challenge) : null;
         return challenge && { ...state, challenge };
       },
+      // The swimmers read it off the TV, so it must never be on a phone, where it would be the answer.
+      knownBy: () => [TV],
     },
   },
   points: (view) => view.myPoints,

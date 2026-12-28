@@ -375,7 +375,7 @@ function botInChallenge(view: LifeboatPlayerView, rng: Rng): LifeboatAction | nu
   const { challenge, questionIndex: question } = view;
   if (challenge === null) return null;
   if (view.isOverboard) return view.myAttempt === null ? { type: "attempt", question, value: botAttempt(challenge, rng) } : null;
-  if (view.mySabotages > 0 || challenge.sabotage === null) return null;
+  if (challenge.sabotage === null || view.mySabotages >= (challenge.type === "steady" ? WAVES_EACH : 1)) return null;
   return { type: "sabotage", question, spot: rng.int(challenge.sabotage) };
 }
 

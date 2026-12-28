@@ -147,7 +147,7 @@ export function seatBots(options: PlaythroughOptions): BotSession {
       {
         id: CONTENT_PACK_ID,
         name: "Test Pack",
-        kind: options.game.contentKind,
+        kind: options.content.kind,
         rating: "family",
         language: "en",
         itemCount: options.content.items.length,

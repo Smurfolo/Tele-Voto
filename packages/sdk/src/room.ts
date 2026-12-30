@@ -19,6 +19,7 @@ import {
   type GameSummary,
   type HostRoomView,
   type LobbyScreen,
+  type NextVotes,
   type PackSummary,
   type PlayerId,
   type PlayerRoomView,
@@ -117,6 +118,8 @@ interface GameRuntime {
    * gives a phase its deadline back gets the timer bar they left too. Absent on older snapshots.
    */
   replacedTimer?: { deadline: number; startedAt: number | null } | null;
+  /** Who voted to move on, and the `timerStartedAt` of the reveal they meant. Absent on older snapshots. */
+  nextVotes?: { startedAt: number | null; playerIds: PlayerId[] };
   startedAt: number;
 }
 
@@ -240,7 +243,7 @@ interface Out {
 type GameActionPayload = Extract<ClientMessage, { t: "game-action" }>["action"];
 type GameMessage = Extract<
   ClientMessage,
-  { t: "skip-phase" | "end-game" | "game-action" }
+  { t: "skip-phase" | "vote-next" | "end-game" | "game-action" }
 >;
 type VipMessage = Extract<
   ClientMessage,
@@ -260,6 +263,7 @@ type RoomMessage = Exclude<RoomCommand, GameMessage | VipMessage>;
 function isGameMessage(message: RoomCommand): message is GameMessage {
   return (
     message.t === "skip-phase" ||
+    message.t === "vote-next" ||
     message.t === "end-game" ||
     message.t === "game-action"
   );
@@ -611,6 +615,9 @@ class RoomImpl implements RoomCore {
       case "skip-phase":
         this.onSkipPhase(caller, message.phaseStartedAt, now, out);
         break;
+      case "vote-next":
+        this.onVoteNext(caller, message.phaseStartedAt, now, out);
+        break;
       case "end-game":
         this.onEndGame(caller, now, out);
         break;
@@ -852,6 +859,7 @@ class RoomImpl implements RoomCore {
     out.changed = true;
     this.ensureVip(now, out);
     this.notifyPlayersChanged(now, out);
+    this.moveOnIfVoted(now, out);
   }
 
   /** Gives the running game a chance to react to a connection flip, e.g. skip an absent speaker. */
@@ -1289,6 +1297,7 @@ class RoomImpl implements RoomCore {
     out.changed = true;
 
     this.removeFromRunningGame(targetId, now, out);
+    this.moveOnIfVoted(now, out);
     this.ensureVip(now, out);
     this.syncEmpty(now, out);
   }
@@ -1459,13 +1468,50 @@ class RoomImpl implements RoomCore {
       return;
     }
     if (hasEnded(phaseStartedAt, this.game)) return;
-    this.game.state = def.onDeadline(
-      this.game.state,
-      this.makeCtx(this.game, now),
-    );
+    this.endPhase(this.game, def, now, out);
+  }
+
+  private endPhase(game: GameRuntime, def: AnyGame, now: number, out: Out): void {
+    game.state = def.onDeadline(game.state, this.makeCtx(game, now));
     this.setDeadline(now);
     out.changed = true;
     this.checkGameOver(now, out);
+  }
+
+  /** A vote for a reveal that is over, or a second one from the same player, changes nothing. */
+  private onVoteNext(caller: Caller, phaseStartedAt: number, now: number, out: Out): void {
+    const game = this.game;
+    if (caller.kind !== "player" || !game?.playerIds.includes(caller.playerId)) {
+      this.fail(out, "invalid-action", "You are not in this game.");
+      return;
+    }
+    if (hasEnded(phaseStartedAt, game) || this.nextVotes(game) === null) return;
+    const cast = castNextVotes(game);
+    if (cast.includes(caller.playerId)) return;
+    game.nextVotes = { startedAt: phaseStartedAt, playerIds: [...cast, caller.playerId] };
+    out.changed = true;
+    this.moveOnIfVoted(now, out);
+  }
+
+  /** The vote on the reveal now on stage, or null in a phase that has no "Next". */
+  private nextVotes(game: GameRuntime): NextVotes | null {
+    const nextAfterMs = this.gameDef(game.gameId)?.nextAfterMs?.(game.state) ?? null;
+    if (nextAfterMs === null) return null;
+    const here = game.playerIds.filter((id) => this.getPlayer(id)?.connected === true);
+    const cast = castNextVotes(game);
+    return {
+      playerIds: here.filter((id) => cast.includes(id)),
+      needed: Math.max(1, Math.ceil(here.length / 2)),
+    };
+  }
+
+  /** Ends the reveal once half the players here want to. Someone leaving can be what makes it half. */
+  private moveOnIfVoted(now: number, out: Out): void {
+    const game = this.game;
+    const def = game ? this.gameDef(game.gameId) : undefined;
+    if (!game || !def) return;
+    const votes = this.nextVotes(game);
+    if (votes !== null && votes.playerIds.length >= votes.needed) this.endPhase(game, def, now, out);
   }
 
   private onEndGame(caller: Caller, now: number, out: Out): void {
@@ -1723,6 +1769,7 @@ class RoomImpl implements RoomCore {
       deadline: game.deadline,
       timerStartedAt,
       nextAt: timerStartedAt === null || nextAfterMs === null ? null : timerStartedAt + nextAfterMs,
+      nextVotes: this.nextVotes(game),
       canReact: this.takesReactions(),
     };
   }
@@ -1770,6 +1817,12 @@ class RoomImpl implements RoomCore {
 /** The number a pending start answers to. */
 function pendingStartId(pending: PendingStart): number {
   return pending.startId ?? UNNUMBERED_START;
+}
+
+/** Who asked for "Next" on the reveal now on stage, whether or not they are still connected. */
+function castNextVotes(game: GameRuntime): readonly PlayerId[] {
+  const votes = game.nextVotes;
+  return votes !== undefined && votes.startedAt === game.timerStartedAt ? votes.playerIds : [];
 }
 
 /** Whether the phase that began at `startedAt` is over. False when the sender did not name one. */

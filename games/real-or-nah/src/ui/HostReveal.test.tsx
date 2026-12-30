@@ -110,7 +110,7 @@ describe("HostReveal, staged from the start", () => {
     advanceTo(16350);
     expect(screen.getByText("+1,000 each")).toBeTruthy();
 
-    advanceTo(18550);
+    advanceTo(21550);
     expect(screen.getByText("Standings")).toBeTruthy();
   });
 });
@@ -118,7 +118,7 @@ describe("HostReveal, staged from the start", () => {
 describe("HostReveal, mounted late", () => {
   it("renders the settled end state (standings, having retired the lies and truth) with no cues", () => {
     vi.useFakeTimers();
-    const { engine } = setup("Host: reveal, 3 foolers", 21999);
+    const { engine } = setup("Host: reveal, 3 foolers", 24999);
 
     expect(screen.getByText("Standings")).toBeTruthy();
     expect(screen.queryByText("These fooled nobody")).toBeNull();
@@ -129,7 +129,7 @@ describe("HostReveal, mounted late", () => {
 
   it("states the truth for screen readers once it is stamped, even once standings have taken the stage", () => {
     vi.useFakeTimers();
-    setup("Host: reveal, 3 foolers", 21999);
+    setup("Host: reveal, 3 foolers", 24999);
     expect(screen.getByRole("status").textContent).toBe(
       "The real answer is emus.",
     );

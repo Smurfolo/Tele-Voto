@@ -118,6 +118,12 @@ export async function findVip(phones: Phone[]): Promise<Phone> {
   return vip;
 }
 
+/** Half the phones, which is as many as it takes, vote to move the reveal on. The VIP's may not be one of them. */
+export async function voteNext(phones: Phone[]): Promise<void> {
+  const half = phones.slice(-Math.ceil(phones.length / 2));
+  await Promise.all(half.map((phone) => phone.page.getByRole("button", { name: /^Next\b/ }).click({ timeout: 45_000 })));
+}
+
 /** The VIP picks `gameName` and starts it. */
 export async function startGame(vip: Page, gameName: string): Promise<void> {
   const gameButton = vip

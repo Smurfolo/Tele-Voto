@@ -1209,7 +1209,70 @@ describe("Next on a reveal", () => {
     expect(round()).toMatchObject({ round: 2 });
   });
 
-  it("refuses anyone but the VIP", () => {
+  /** On the reveal, which began at 1000, with a way for the nth player to vote it on. */
+  function revealing() {
+    const table = playing();
+    table.h.room.handle(table.maya, { t: "skip-phase" }, 1000);
+    const vote = (index: number, now: number, phaseStartedAt = 1000) =>
+      table.h.room.handle({ kind: "player", playerId: at(table.ids, index) }, { t: "vote-next", phaseStartedAt }, now);
+    const votes = () => table.h.room.hostView(5000).game?.nextVotes;
+    return { ...table, vote, votes };
+  }
+
+  it("moves on once half the players have voted, rounded up", () => {
+    const { ids, vote, votes, round } = revealing();
+    expect(votes()).toEqual({ playerIds: [], needed: 2 });
+    expect(vote(1, 5000).changed).toBe(true);
+    expect(votes()).toEqual({ playerIds: [at(ids, 1)], needed: 2 });
+    expect(round()).toMatchObject({ round: 2 });
+    vote(2, 5001);
+    expect(round()).toMatchObject({ round: 3 });
+    expect(votes()).toBeNull();
+  });
+
+  it("counts a player once, and gives the VIP's vote no extra weight", () => {
+    const { vote, round } = revealing();
+    vote(0, 5000);
+    expect(vote(0, 5001).changed).toBe(false);
+    expect(round()).toMatchObject({ round: 2 });
+  });
+
+  it("ignores a vote for a reveal that is over, or in a phase without one", () => {
+    const { h, ids, vote, round } = revealing();
+    expect(vote(1, 5000, 0).changed).toBe(false);
+    expect(round()).toMatchObject({ round: 2 });
+    vote(1, 5000);
+    vote(2, 5001);
+    const started = h.room.hostView(5001).game?.timerStartedAt ?? 0;
+    const late = h.room.handle({ kind: "player", playerId: at(ids, 0) }, { t: "vote-next", phaseStartedAt: started }, 5002);
+    expect(late.changed).toBe(false);
+    expect(round()).toMatchObject({ round: 3 });
+  });
+
+  it("needs fewer votes once someone has left, and moves on if they are already in", () => {
+    const { h, ids, vote, votes, round } = revealing();
+    vote(1, 5000);
+    h.room.setConnected(at(ids, 0), false, 5100);
+    expect(round()).toMatchObject({ round: 3 });
+    expect(votes()).toBeNull();
+  });
+
+  it("does not move on by itself when people leave and nobody has voted", () => {
+    const { h, ids, round } = revealing();
+    for (const id of ids) h.room.setConnected(id, false, 5100);
+    expect(round()).toMatchObject({ round: 2 });
+  });
+
+  it("refuses a vote from the TV or from someone waiting for the next game", () => {
+    const { h, round } = revealing();
+    const { playerId } = join(h.room, "Omar", 4000);
+    for (const caller of [{ kind: "host" }, { kind: "player", playerId }] as const) {
+      expect(errorCode(h.room.handle(caller, { t: "vote-next", phaseStartedAt: 1000 }, 5000).reply)).toBe("invalid-action");
+    }
+    expect(round()).toMatchObject({ round: 2 });
+  });
+
+  it("refuses to skip a phase for anyone but the VIP", () => {
     const { h, ids, round } = playing();
     const res = h.room.handle(vip(h.room, at(ids, 1)), { t: "skip-phase", phaseStartedAt: 0 }, 500);
     expect(errorCode(res.reply)).toBe("not-vip");

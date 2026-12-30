@@ -1,0 +1,210 @@
+{
+  "id": "scarabocchi-da-ping-pong",
+  "name": "Scarabocchi da ping pong",
+  "kind": "drawing-prompts",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "un-gatto-che-ruba-la-pallina-durante-la-partita",
+      "prompt": "un gatto che ruba la pallina durante la partita",
+      "houseTitles": [
+        "un gatto che scambia la pallina per un topo",
+        "un gatto che fa l'arbitro a ping pong",
+        "un gatto che cova una pallina",
+        "un gatto che dorme sulla rete",
+        "un gatto che ha battuto il campione"
+      ]
+    },
+    {
+      "id": "un-polpo-che-gioca-con-otto-racchette",
+      "prompt": "un polpo che gioca con otto racchette",
+      "houseTitles": [
+        "un polpo che vende racchette usate",
+        "un polpo che si allena da solo",
+        "un polpo che applaude con le racchette",
+        "un ragno che gioca a ping pong",
+        "un polpo che ripara racchette rotte"
+      ]
+    },
+    {
+      "id": "un-matrimonio-su-un-tavolo-da-ping-pong",
+      "prompt": "un matrimonio su un tavolo da ping pong",
+      "houseTitles": [
+        "due sposi che litigano per un punto",
+        "due sposi che giocano la finale",
+        "una coppia che brinda dopo un torneo",
+        "una premiazione troppo elegante",
+        "un prete che fa l'arbitro"
+      ]
+    },
+    {
+      "id": "una-pallina-che-scappa-dalla-palestra",
+      "prompt": "una pallina che scappa dalla palestra",
+      "houseTitles": [
+        "una pallina in ritardo per la finale",
+        "una pallina che ha paura della racchetta",
+        "una pallina che va in vacanza",
+        "una pallina che si allena a correre",
+        "una pallina che cerca la sua squadra"
+      ]
+    },
+    {
+      "id": "un-fantasma-che-perde-a-ping-pong",
+      "prompt": "un fantasma che perde a ping pong",
+      "houseTitles": [
+        "un fantasma che gioca contro lo specchio",
+        "un giocatore nascosto sotto un lenzuolo",
+        "un fantasma che cerca la pallina",
+        "un fantasma che infesta la palestra",
+        "un fantasma che fa il raccattapalle"
+      ]
+    },
+    {
+      "id": "una-giraffa-che-fa-l-arbitro",
+      "prompt": "una giraffa che fa l'arbitro",
+      "houseTitles": [
+        "una giraffa che tifa dalla tribuna",
+        "una giraffa incastrata nella rete",
+        "una giraffa che ha inghiottito la pallina",
+        "una giraffa troppo alta per il tavolo",
+        "una giraffa che allena una squadra"
+      ]
+    },
+    {
+      "id": "un-allenatore-che-si-strappa-i-capelli",
+      "prompt": "un allenatore che si strappa i capelli",
+      "houseTitles": [
+        "un allenatore che ha perso il parrucchino",
+        "un tifoso colpito da una pallina",
+        "un arbitro che ha dimenticato il punteggio",
+        "un giocatore che esulta troppo",
+        "un campione allergico alla racchetta"
+      ]
+    },
+    {
+      "id": "un-cane-che-riporta-cento-palline",
+      "prompt": "un cane che riporta cento palline",
+      "houseTitles": [
+        "un cane che ha mangiato le palline",
+        "un cane che vende palline usate",
+        "un cane che si allena per il torneo",
+        "un cane sepolto dalle palline",
+        "un cane che fa il raccattapalle"
+      ]
+    },
+    {
+      "id": "un-robot-che-piange-dopo-una-sconfitta",
+      "prompt": "un robot che piange dopo una sconfitta",
+      "houseTitles": [
+        "un robot che suda durante la partita",
+        "un robot che ha ingoiato una pallina",
+        "un robot che si è rotto in finale",
+        "un robot che chiede la rivincita",
+        "un robot commosso dalla sua medaglia"
+      ]
+    },
+    {
+      "id": "un-campione-che-fa-l-autografo-a-una-gallina",
+      "prompt": "un campione che fa l'autografo a una gallina",
+      "houseTitles": [
+        "un campione che sfida una gallina",
+        "una gallina che fa l'arbitro",
+        "un allenatore che sgrida una gallina",
+        "una gallina che cova una pallina",
+        "un giocatore che scambia un uovo per la pallina"
+      ]
+    },
+    {
+      "id": "un-cameriere-con-una-racchetta-come-vassoio",
+      "prompt": "un cameriere con una racchetta come vassoio",
+      "houseTitles": [
+        "un cameriere che gioca durante il turno",
+        "un cameriere che serve palline",
+        "un campione che ha cambiato lavoro",
+        "un cameriere che ha vinto una racchetta",
+        "un giocatore che porta il caffè all'arbitro"
+      ]
+    },
+    {
+      "id": "una-racchetta-che-prende-il-sole-al-mare",
+      "prompt": "una racchetta che prende il sole al mare",
+      "houseTitles": [
+        "una racchetta dimenticata in vacanza",
+        "una racchetta che cerca una pallina in mare",
+        "una racchetta che ha smesso di giocare",
+        "una racchetta sciolta dal caldo",
+        "una racchetta che fa il bagnino"
+      ]
+    },
+    {
+      "id": "due-nonni-che-giocano-a-ping-pong-in-pigiama",
+      "prompt": "due nonni che giocano a ping pong in pigiama",
+      "houseTitles": [
+        "due nonni che litigano per il punteggio",
+        "due nonni alla finale mondiale",
+        "due nonni che giocano senza la pallina",
+        "due nonni che scacciano una zanzara",
+        "due nonni che si allenano di notte"
+      ]
+    },
+    {
+      "id": "un-pubblico-che-dorme-durante-la-finale",
+      "prompt": "un pubblico che dorme durante la finale",
+      "houseTitles": [
+        "un pubblico che cerca la pallina",
+        "un pubblico che prega per un punto",
+        "una squadra che riposa dopo il torneo",
+        "un pubblico che ha sbagliato palestra",
+        "i tifosi dopo nove ore di torneo"
+      ]
+    },
+    {
+      "id": "un-canguro-con-il-marsupio-pieno-di-palline",
+      "prompt": "un canguro con il marsupio pieno di palline",
+      "houseTitles": [
+        "un canguro che ruba le palline",
+        "un canguro che nasconde la racchetta",
+        "un canguro che salta la rete",
+        "un canguro che fa il raccattapalle",
+        "un canguro che gioca con il figlio in tasca"
+      ]
+    },
+    {
+      "id": "un-neonato-che-alza-una-coppa-enorme",
+      "prompt": "un neonato che alza una coppa enorme",
+      "houseTitles": [
+        "un neonato che batte il campione",
+        "un bambino che beve dalla coppa",
+        "un neonato che ruba il trofeo",
+        "un campione molto più piccolo del previsto",
+        "un neonato che fa il bagno nella coppa"
+      ]
+    },
+    {
+      "id": "una-mucca-che-gioca-a-ping-pong",
+      "prompt": "una mucca che gioca a ping pong",
+      "houseTitles": [
+        "una mucca che fa l'arbitro",
+        "una mucca che si mangia la rete",
+        "una mucca che scaccia le mosche",
+        "una mucca che allena un vitello",
+        "una mucca che ha rotto il tavolo"
+      ]
+    },
+    {
+      "id": "un-piatto-di-spaghetti-con-palline-da-ping-pong",
+      "prompt": "un piatto di spaghetti con palline da ping pong",
+      "houseTitles": [
+        "la cena di un campione distratto",
+        "un nido pieno di palline",
+        "una rete da ping pong annodata",
+        "la merenda dell'allenatore",
+        "una pallina caduta nella pasta"
+      ]
+    }
+  ]
+}

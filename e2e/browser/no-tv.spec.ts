@@ -7,6 +7,7 @@ import {
   optionRows,
   startGame,
   startRoomFromPhone,
+  voteNext,
   type Phone,
 } from "./harness";
 import {
@@ -62,6 +63,7 @@ test("three phones play a full round of Most Likely To with no TV page open", as
   );
 
   await playOneRoundNoTv(phones);
+  await voteNext(phones);
   await expectNextRoundReady(phones[0] ?? starter);
 
   await closePhones(phones);

@@ -6,6 +6,7 @@ import type {
   AvatarId,
   Award,
   GameSummary,
+  NextVotes,
   PackSummary,
   PlayerRoomView,
 } from "@opg/protocol";
@@ -442,10 +443,10 @@ function VipControlsFewPromptsScreen() {
   );
 }
 
-// ---------- phone: the VIP's "Next" on a reveal ----------
+// ---------- phone: the vote for "Next" on a reveal ----------
 
-/** One of Most Likely To's own previews as its VIP sees it once the reveal has landed. */
-function RevealNext({ label }: { label: string }) {
+/** One of Most Likely To's own previews as a player sees it once the reveal has landed. */
+function RevealNext({ label, votes }: { label: string; votes: NextVotes }) {
   const screen = SCREENS.find((each) => each.gameId === "most-likely-to" && each.label === label);
   const Ui = gameUiFor("most-likely-to");
   if (screen?.kind !== "game" || screen.surface !== "phone" || Ui === null) {
@@ -455,7 +456,7 @@ function RevealNext({ label }: { label: string }) {
   const clock = clockAt(timing.anchor);
   return (
     <>
-      <RevealNextFrame nextAt={timing.anchor} clock={clock} settledBy="" onNext={ignore}>
+      <RevealNextFrame nextAt={timing.anchor} votes={votes} me={screen.room.you} clock={clock} settledBy="" onNext={ignore}>
         <Ui.Phone
           view={screen.view}
           room={screen.room}
@@ -472,11 +473,18 @@ function RevealNext({ label }: { label: string }) {
 }
 
 function RevealNextScreen() {
-  return <RevealNext label="Phone (no-TV): Priya reveal settled" />;
+  return <RevealNext label="Phone (no-TV): Priya reveal settled" votes={{ playerIds: [], needed: 1 }} />;
+}
+
+function RevealNextVotesScreen() {
+  return <RevealNext label="Phone (no-TV): Priya reveal settled" votes={{ playerIds: ["someone-else"], needed: 4 }} />;
 }
 
 function RevealNextWorstScreen() {
-  return <RevealNext label="Phone (no-TV): worst case, final round, reveal (8 long names, longest prompt)" />;
+  const label = "Phone (no-TV): worst case, final round, reveal (8 long names, longest prompt)";
+  const mine = SCREENS.find((each) => each.gameId === "most-likely-to" && each.label === label);
+  const me = mine?.kind === "game" && mine.surface === "phone" ? mine.room.you : "";
+  return <RevealNext label={label} votes={{ playerIds: [me], needed: 4 }} />;
 }
 
 // ---------- phone: results ----------
@@ -1311,6 +1319,7 @@ const APP_SCREEN_COMPONENTS = {
   "vip-controls-quick-relaxed": VipControlsQuickRelaxedScreen,
   "vip-controls-topics": VipControlsTopicsScreen,
   "reveal-next": RevealNextScreen,
+  "reveal-next-votes": RevealNextVotesScreen,
   "reveal-next-worst": RevealNextWorstScreen,
   results: ResultsScreen,
   "results-worst": ResultsWorstScreen,

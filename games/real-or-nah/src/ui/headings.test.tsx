@@ -186,12 +186,12 @@ describe("TV reveal beats", () => {
       [2, "The lies"],
     ]);
 
-    advanceTo(21999);
+    advanceTo(24999);
     expect(outline()).toEqual([[1, "Standings"]]);
   });
 
   it("mounted late, shows only the standings", () => {
-    stageHostReveal("Host: reveal, 3 foolers", 21999);
+    stageHostReveal("Host: reveal, 3 foolers", 24999);
     expect(outline()).toEqual([[1, "Standings"]]);
   });
 });

@@ -2,14 +2,17 @@
 // Each fact: write a lie, vote for someone else's answer, watch the reveal.
 
 import { expect, type Page } from "@playwright/test";
-import { repeat, type Phone } from "./harness";
+import { repeat, voteNext, type Phone } from "./harness";
 import { assertLayout } from "./layout-check";
 
 const FACTS_PER_GAME = 6;
 
-/** Plays all six facts, stopping right after the last reveal. */
+/** Plays all six facts, voting past every reveal. */
 export async function playRealOrNah(tv: Page, phones: Phone[]): Promise<void> {
-  await repeat(FACTS_PER_GAME, () => playOneFact(tv, phones));
+  await repeat(FACTS_PER_GAME, async () => {
+    await playOneFact(tv, phones);
+    await voteNext(phones);
+  });
 }
 
 /** One fact: write a lie, vote for someone else's answer, watch the reveal. */
@@ -23,7 +26,7 @@ export async function playOneFact(tv: Page, phones: Phone[]): Promise<void> {
   await expect(tv.getByText("Which one is real?")).toBeVisible();
   await assertLayout(tv, "tv", "real-or-nah vote phase (tv)");
   await lockVotes(phones);
-  // The reveal now lasts up to 30s (intro, duds, one beat per fooler, the truth,
+  // The reveal now lasts up to 40s (intro, duds, one beat per fooler, the truth,
   // then standings), so give it more than the default timeout to land.
   await expect(tv.getByText("The truth")).toBeVisible({ timeout: 45000 });
   await assertLayout(tv, "tv", "real-or-nah reveal phase (tv)");

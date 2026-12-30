@@ -27,10 +27,10 @@ const LEO = "leo";
 const ZED = "zed";
 
 const VOTE_DEADLINE = SERVER_NOW + 18000;
-const REVEAL_DEADLINE = SERVER_NOW + 1000;
 
 /** A reveal already at its 11s mark, so previews and tests render the settled end state. */
 export const REVEAL_PREVIEW_START = SERVER_NOW - 11000;
+const REVEAL_DEADLINE = REVEAL_PREVIEW_START + REVEAL_MS;
 
 function player(
   id: PlayerId,
@@ -258,7 +258,7 @@ function playerRoom(
 // re-arms this fixture instead of slipping past.
 
 /** The longest prompt in any Most Likely To pack (most-likely-friends.json). */
-export const STRESS_TEXT = "vanish from the group chat then flood it with memes";
+export const STRESS_TEXT = "vanish from the group chat and then flood it with memes";
 
 /** Eight players, the room ceiling, each named at NAME_MAX_LENGTH. */
 const STRESS_NAMES = [

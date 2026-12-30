@@ -39,7 +39,7 @@ const VOTE_DEADLINE = SERVER_NOW + 19000;
  * duration. Its distance from `SERVER_NOW` has no meaning on its own; only `revealDeadlineFor`
  * and `revealPreviewNow` (below) care about it, and both route through it deliberately.
  */
-export const RON_REVEAL_PREVIEW_START = SERVER_NOW - RON_REVEAL.capMs - 500;
+export const RON_REVEAL_PREVIEW_START = SERVER_NOW - RON_REVEAL.capMs - RON_REVEAL.truthHoldMs - RON_REVEAL.standingsHoldMs - 500;
 
 /**
  * The `deadline` a reveal fixture needs so that `anchorAt` (in `@opg/ui`) resolves its own
@@ -515,7 +515,7 @@ function hostRoom(
  */
 function revealPreviewNow(reveal: RonReveal): number {
   const duration = revealDurationMs({ lies: planLiesOf(reveal) });
-  return RON_REVEAL_PREVIEW_START + duration - RON_REVEAL.standingsMs - 250;
+  return RON_REVEAL_PREVIEW_START + duration - RON_REVEAL.standingsMs - RON_REVEAL.standingsHoldMs - 250;
 }
 
 function hostRevealRoom(

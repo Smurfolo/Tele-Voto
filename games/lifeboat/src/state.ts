@@ -6,11 +6,11 @@ import type { GraceRestore } from "@opg/sdk";
 import type { PlayerId } from "@opg/protocol";
 
 export const QUESTION_MS = 25_000;
-export const REVEAL_MS = 7_000;
+export const REVEAL_MS = 12_000;
 export const REVEAL_LANDED_MS = 1_500;
 export const CHALLENGE_MS = 24_000;
-export const RESCUE_MS = 8_000;
-export const BOAT_MS = 8_000;
+export const RESCUE_MS = 12_000;
+export const BOAT_MS = 14_000;
 
 export const SEA_QUESTIONS = 8;
 export const QUICK_SEA_QUESTIONS = 5;

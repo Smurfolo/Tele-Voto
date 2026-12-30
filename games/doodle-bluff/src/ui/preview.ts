@@ -339,7 +339,7 @@ function phoneRevealPreview(label: string, you: PlayerId, view: DoodlePlayerView
 // slipping past.
 
 /** The longest prompt in any doodle-bluff pack (packs/doodle-bluff/doodle-absurd.json). */
-export const STRESS_TEXT = "an astronaut planting a flag on a giant cupcake";
+export const STRESS_TEXT = "an astronaut planting a flag on a gigantic cupcake";
 
 /** The longest house title in any doodle-bluff pack (packs/doodle-bluff/doodle-absurd.json). */
 const STRESS_HOUSE_TITLE = "pirates digging an island made of gingerbread";

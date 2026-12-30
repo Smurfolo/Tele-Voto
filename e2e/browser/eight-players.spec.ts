@@ -11,6 +11,7 @@ import {
   repeat,
   startGame,
   startRoom,
+  voteNext,
   type Phone,
 } from "./harness";
 import { assertLayout } from "./layout-check";
@@ -55,11 +56,15 @@ test("eight phones play a full Real or Nah game, with a reload and a reopened ta
   await reloaded.page.reload();
   await expect(reloaded.page.getByLabel("Your lie")).toBeVisible({ timeout: PHASE_MS });
   await playOneFact(tv, phones);
+  await voteNext(phones);
 
   await expect(reopened.page.getByLabel("Your lie")).toBeVisible({ timeout: PHASE_MS });
   await reopenTab(reopened, code);
   await expect(reopened.page.getByLabel("Your lie")).toBeVisible({ timeout: PHASE_MS });
-  await repeat(FACTS_PER_GAME - 1, () => playOneFact(tv, phones));
+  await repeat(FACTS_PER_GAME - 1, async () => {
+    await playOneFact(tv, phones);
+    await voteNext(phones);
+  });
 
   await expectEveryoneScored(tv);
   await Promise.all(phones.map((phone) => phone.context.close()));
@@ -75,6 +80,7 @@ test("eight phones play a full Most Likely To game", async ({ page: tv, browser 
     prompt += 1;
     await expect(tv.getByText(`Prompt ${prompt} of ${PROMPTS_PER_GAME}`)).toBeVisible({ timeout: PHASE_MS });
     await playOneRound(tv, phones);
+    await voteNext(phones);
   });
   await expectEveryoneScored(tv);
   await Promise.all(phones.map((phone) => phone.context.close()));

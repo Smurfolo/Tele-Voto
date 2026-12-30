@@ -180,7 +180,7 @@ async function expectResults(pages: Page[]): Promise<void> {
 }
 
 /** One drawing's title, vote and reveal: everyone but its artist writes and votes, then the VIP
- * skips the reveal instead of waiting out its fixed 12s deadline. */
+ * skips the reveal instead of waiting out its fixed deadline. */
 async function playRound(tv: Page, phones: Phone[], vip: Phone, vote: typeof voteWithPick): Promise<void> {
   await expect(tv.getByText("Who's written")).toBeVisible({ timeout: 45_000 });
   await assertLayout(tv, "tv", "doodle-bluff title phase (tv)");

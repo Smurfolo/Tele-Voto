@@ -1,0 +1,148 @@
+{
+  "id": "chi-potrebbe-al-ping-pong",
+  "name": "Chi potrebbe, al ping pong",
+  "kind": "superlatives",
+  "rating": "family",
+  "language": "it",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "dare-la-colpa-alla-racchetta",
+      "prompt": "dare la colpa alla racchetta"
+    },
+    {
+      "id": "chiedere-scusa-alla-pallina",
+      "prompt": "chiedere scusa alla pallina"
+    },
+    {
+      "id": "pestare-l-unica-pallina-rimasta",
+      "prompt": "pestare l'unica pallina rimasta"
+    },
+    {
+      "id": "fare-il-giro-d-onore-dopo-un-solo-punto",
+      "prompt": "fare il giro d'onore dopo un solo punto"
+    },
+    {
+      "id": "addormentarsi-in-tribuna-durante-la-finale",
+      "prompt": "addormentarsi in tribuna durante la finale"
+    },
+    {
+      "id": "tifare-per-la-squadra-sbagliata-tutta-la-sera",
+      "prompt": "tifare per la squadra sbagliata tutta la sera"
+    },
+    {
+      "id": "andare-a-un-torneo-per-caso-e-tornare-con-la-coppa",
+      "prompt": "andare a un torneo per caso e tornare con la coppa"
+    },
+    {
+      "id": "spendere-piu-in-racchette-che-in-regali",
+      "prompt": "spendere più in racchette che in regali"
+    },
+    {
+      "id": "portare-la-racchetta-al-mare-e-scordare-il-costume",
+      "prompt": "portare la racchetta al mare e scordare il costume"
+    },
+    {
+      "id": "dire-questa-e-l-ultima-e-giocarne-altre-cinque",
+      "prompt": "dire «questa è l'ultima» e giocarne altre cinque"
+    },
+    {
+      "id": "giocare-sul-tavolo-da-pranzo-ancora-apparecchiato",
+      "prompt": "giocare sul tavolo da pranzo ancora apparecchiato"
+    },
+    {
+      "id": "giocare-con-una-padella-se-dimentica-la-racchetta",
+      "prompt": "giocare con una padella se dimentica la racchetta"
+    },
+    {
+      "id": "dire-ping-pong-davanti-a-chi-si-offende",
+      "prompt": "dire «ping pong» davanti a chi si offende"
+    },
+    {
+      "id": "dare-un-nome-alla-propria-racchetta",
+      "prompt": "dare un nome alla propria racchetta"
+    },
+    {
+      "id": "sapere-un-punteggio-del-2009-e-non-che-giorno-e",
+      "prompt": "sapere un punteggio del 2009 e non che giorno è"
+    },
+    {
+      "id": "andare-a-un-torneo-con-un-cuscino-e-un-romanzo",
+      "prompt": "andare a un torneo con un cuscino e un romanzo"
+    },
+    {
+      "id": "allenarsi-davanti-allo-specchio-in-mutande",
+      "prompt": "allenarsi davanti allo specchio in mutande"
+    },
+    {
+      "id": "fare-amicizia-con-tutti-senza-guardare-la-partita",
+      "prompt": "fare amicizia con tutti senza guardare la partita"
+    },
+    {
+      "id": "discutere-dieci-minuti-per-un-punto-che-non-conta",
+      "prompt": "discutere dieci minuti per un punto che non conta"
+    },
+    {
+      "id": "sudare-piu-di-tutti-restando-in-panchina",
+      "prompt": "sudare più di tutti restando in panchina"
+    },
+    {
+      "id": "perdere-undici-a-zero-e-dire-che-era-tirata",
+      "prompt": "perdere undici a zero e dire che era tirata"
+    },
+    {
+      "id": "chiedere-chi-vince-a-partita-finita",
+      "prompt": "chiedere «chi vince?» a partita finita"
+    },
+    {
+      "id": "esultare-cosi-forte-da-fermare-il-tavolo-accanto",
+      "prompt": "esultare così forte da fermare il tavolo accanto"
+    },
+    {
+      "id": "servire-la-pizza-con-la-racchetta",
+      "prompt": "servire la pizza con la racchetta"
+    },
+    {
+      "id": "fingere-un-infortunio-per-andare-prima-a-cena",
+      "prompt": "fingere un infortunio per andare prima a cena"
+    },
+    {
+      "id": "mettere-la-coppa-al-posto-della-foto-del-matrimonio",
+      "prompt": "mettere la coppa al posto della foto del matrimonio"
+    },
+    {
+      "id": "incolpare-il-vento-in-una-palestra-chiusa",
+      "prompt": "incolpare il vento in una palestra chiusa"
+    },
+    {
+      "id": "soffiare-sulla-pallina-quando-nessuno-guarda",
+      "prompt": "soffiare sulla pallina quando nessuno guarda"
+    },
+    {
+      "id": "comprare-la-racchetta-del-campione-e-perdere-uguale",
+      "prompt": "comprare la racchetta del campione e perdere uguale"
+    },
+    {
+      "id": "chiedere-la-rivincita-alle-due-di-notte",
+      "prompt": "chiedere la rivincita alle due di notte"
+    },
+    {
+      "id": "parlare-di-rotazioni-e-di-effetto-a-un-matrimonio",
+      "prompt": "parlare di rotazioni e di effetto a un matrimonio"
+    },
+    {
+      "id": "fare-stretching-per-un-ora-e-giocare-cinque-minuti",
+      "prompt": "fare stretching per un'ora e giocare cinque minuti"
+    },
+    {
+      "id": "farsi-eliminare-da-un-bambino-di-otto-anni",
+      "prompt": "farsi eliminare da un bambino di otto anni"
+    },
+    {
+      "id": "dire-ti-lascio-vincere-e-perdere-davvero",
+      "prompt": "dire «ti lascio vincere» e perdere davvero"
+    }
+  ]
+}

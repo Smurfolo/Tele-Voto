@@ -65,6 +65,10 @@ export const picker = {
   skippingThisPart: "Skipping…",
   /** Moves a finished reveal on; not the emergency "Skip this part". */
   next: "Next",
+  /** The same button when it takes more than one player to move on: how many asked, of how many it takes. */
+  nextVotes: "Next · {votes} of {needed}",
+  /** On that button once this player has tapped it. */
+  nextVoted: "You voted · {votes} of {needed}",
   endGame: "End game",
   endGameConfirm: "End the game for everyone? Scores so far won't earn a crown.",
   yesEndIt: "Yes, end it",

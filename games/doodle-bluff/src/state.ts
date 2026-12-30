@@ -21,11 +21,11 @@ export const DRAW_MS = 130000;
 export const DRAW_SINGLE_MS = 80000;
 export const TITLE_MS = 35000;
 export const VOTE_MS = 30000;
-/** Fixed for every reveal, one storyboard, like Most Likely To's REVEAL_MS. */
-export const REVEAL_MS = 12000;
+/** Fixed for every reveal, one storyboard and time to read it, like Most Likely To's REVEAL_MS. */
+export const REVEAL_MS = 25000;
 /** Long enough to find a drawing on a phone and save it. The VIP can skip ahead, as in any phase. */
 export const GALLERY_MS = 45000;
-/** The points beat: the reveal has said everything, so the VIP may move on. */
+/** The points beat: the reveal has said everything, so the room may vote to move on. */
 export const REVEAL_LANDED_MS = 8600;
 /** Long enough for every drawing to ink in and be looked at before the VIP may close it. */
 export const GALLERY_LANDED_MS = 4000;
@@ -51,10 +51,10 @@ export function shownCount(playerCount: number, quick = false): number {
 
 export const DOODLE_MIN_PLAYERS = 3;
 export const DOODLE_MAX_PLAYERS = 8;
-/** Between the longest game (five players, ~15) and a full room's (~12). */
-export const DOODLE_MINUTES = 13;
+/** Between the longest game (five players, ~18) and a full room's (~14). */
+export const DOODLE_MINUTES = 15;
 /** One drawing each at the tables that otherwise draw two. */
-const DOODLE_QUICK_MINUTES = 8;
+const DOODLE_QUICK_MINUTES = 9;
 
 /** Null from six players up: everyone already draws one, so quick has nothing to take away. */
 export function quickMinutes(playerCount: number): number | null {

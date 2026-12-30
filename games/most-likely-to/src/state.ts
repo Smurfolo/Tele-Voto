@@ -7,15 +7,18 @@ import type { GraceRestore, Superlative } from "@opg/sdk";
 export const ROUNDS_PER_GAME = 10;
 export const QUICK_ROUNDS_PER_GAME = 6;
 export const VOTE_MS = 30000;
-/** The same for every outcome, so the TV and phones anchor one fixed storyboard. */
-export const REVEAL_MS = 12000;
-/** The points beat: the reveal has said everything, so the VIP may move on. */
+/**
+ * The same for every outcome, so the TV and phones anchor one fixed storyboard. Most of it comes
+ * after the last beat, for the room to say why; half the players can vote to cut it short.
+ */
+export const REVEAL_MS = 40000;
+/** The points beat: the reveal has said everything, so the room may vote to move on. */
 export const REVEAL_LANDED_MS = 9000;
 
 export const MLT_MIN_PLAYERS = 3;
 export const MLT_MAX_PLAYERS = 8;
-export const MLT_MINUTES = 7;
-export const MLT_QUICK_MINUTES = 4;
+export const MLT_MINUTES = 10;
+export const MLT_QUICK_MINUTES = 6;
 
 export const POINTS_PER_MATCH = 500;
 /** How many closing rounds pay double. */

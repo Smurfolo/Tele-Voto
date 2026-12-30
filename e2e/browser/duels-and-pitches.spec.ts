@@ -30,6 +30,7 @@ async function write(page: Page, label: string, text: string): Promise<void> {
 
 const wordsToSteal = (page: Page) => page.getByRole("group", { name: it.stolenWords.wordsToSteal }).getByRole("button");
 const answers = (page: Page) => page.locator("button[aria-pressed]:enabled");
+const nextVote = (page: Page) => page.getByRole("button", { name: /^Avanti ·/, disabled: false });
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
 interface Move {
@@ -64,6 +65,8 @@ const MOVES: readonly Move[] = [
       await button(page, it.pitchNight.invest).click();
     },
   },
+  // Every reveal, once this phone may vote it on.
+  { isAsked: (page) => nextVote(page).isVisible(), play: (page) => nextVote(page).click() },
   { isAsked: async (page) => (await answers(page).count()) === 2, play: (page) => answers(page).first().click() },
 ];
 

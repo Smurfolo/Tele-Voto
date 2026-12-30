@@ -264,11 +264,11 @@ export interface GameDefinition<State, Action, HostView, PlayerView, C extends G
   /** Epoch ms when the current phase times out, or null. */
   nextDeadline(state: State): number | null;
   /**
-   * How far into the current phase, in ms, its main beat has landed, so the VIP can be offered
+   * How far into the current phase, in ms, its main beat has landed, so players can be offered
    * "Next". Null (or no hook) in any phase that is not a reveal or a result.
    */
   nextAfterMs?(state: State): number | null;
-  /** Called when now >= nextDeadline(state), or when the VIP skips the phase. */
+  /** Called when now >= nextDeadline(state), or when the VIP skips the phase, or half the players vote to move on. */
   onDeadline(state: State, ctx: GameContext<C>): State;
   /** A player was kicked mid-game. ctx.players no longer contains them. */
   onPlayerRemoved(state: State, playerId: PlayerId, ctx: GameContext<C>): State;

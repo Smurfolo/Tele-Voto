@@ -181,7 +181,7 @@ describe("Imposter moments", () => {
   });
 
   it("gives every moment its own phase duration", () => {
-    expect(CAUGHT_REVEAL.durationMs).toBe(12_000);
+    expect(CAUGHT_REVEAL.durationMs).toBe(18_000);
     expect(momentOf("imposter", "typing").durationMs).toBe(25_000);
     expect(momentOf("imposter", "got it").durationMs).toBeGreaterThan(
       momentOf("imposter", "escaped").durationMs,

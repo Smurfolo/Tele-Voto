@@ -26,6 +26,7 @@ describe("parseClientMessage", () => {
       { t: "start-game" },
       { t: "skip-phase" },
       { t: "skip-phase", phaseStartedAt: 1_700_000_000_000 },
+      { t: "vote-next", phaseStartedAt: 1_700_000_000_000 },
       { t: "set-room-options", length: "quick" },
       { t: "set-room-options", length: "standard", pace: "relaxed" },
       { t: "end-game" },

@@ -6,7 +6,12 @@ export const RON_REVEAL = {
   lieMs: 3500,
   minLieMs: 2200,
   truthMs: 4000,
+  /** After the truth's last beat, to read it before the standings take the stage. */
+  truthHoldMs: 3000,
   standingsMs: 3500,
+  /** After the standings settle, for the room to look and talk; players can vote to cut it short. */
+  standingsHoldMs: 7000,
+  /** For everything but the two holds. */
   capMs: 30000,
 } as const;
 
@@ -100,13 +105,14 @@ function buildSegments(reveal: RevealInput): RevealSegment[] {
     atMs += perLie;
   }
 
-  segments.push({ kind: "truth", atMs, durationMs: RON_REVEAL.truthMs, optionId: null });
-  atMs += RON_REVEAL.truthMs;
+  const truthMs = RON_REVEAL.truthMs + RON_REVEAL.truthHoldMs;
+  segments.push({ kind: "truth", atMs, durationMs: truthMs, optionId: null });
+  atMs += truthMs;
 
   segments.push({
     kind: "standings",
     atMs,
-    durationMs: RON_REVEAL.standingsMs,
+    durationMs: RON_REVEAL.standingsMs + RON_REVEAL.standingsHoldMs,
     optionId: null,
   });
 
@@ -124,11 +130,11 @@ export function revealDurationMs(reveal: RevealInput): number {
   return last === undefined ? 0 : last.atMs + last.durationMs;
 }
 
-/** How far into the truth's segment the players who found it land, with their points. */
+/** How far into the truth's beats (`truthMs`) the players who found it land, with their points. */
 export const TRUTH_FINDERS_AT = 0.45;
 
 /** When the reveal has told its story: the truth is out and so is who found it. */
 export function revealLandedMs(reveal: RevealInput): number {
   const truth = revealPlan(reveal).find((segment) => segment.kind === "truth");
-  return truth === undefined ? 0 : Math.round(truth.atMs + TRUTH_FINDERS_AT * truth.durationMs);
+  return truth === undefined ? 0 : Math.round(truth.atMs + TRUTH_FINDERS_AT * RON_REVEAL.truthMs);
 }

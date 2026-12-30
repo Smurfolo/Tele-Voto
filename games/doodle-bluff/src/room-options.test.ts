@@ -50,7 +50,7 @@ describe("Doodle Bluff's length and pace", () => {
   });
 
   it("has no quick version from six players up, who already draw one each", () => {
-    expect([3, 5, 6, 8].map((n) => doodleBluff.quickMinutes?.(n) ?? null)).toEqual([8, 8, null, null]);
+    expect([3, 5, 6, 8].map((n) => doodleBluff.quickMinutes?.(n) ?? null)).toEqual([9, 9, null, null]);
     expect(visits("reveal", { length: "quick" }, 6)).toEqual(visits("reveal", {}, 6));
   });
 

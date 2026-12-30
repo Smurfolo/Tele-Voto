@@ -321,10 +321,11 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
     surface: "phone",
   },
   { appId: "vip-controls-topics", label: "Phone: VIP controls, a game that asks what to ask about", surface: "phone" },
-  { appId: "reveal-next", label: "Phone (no-TV): the VIP's Next under a reveal", surface: "phone" },
+  { appId: "reveal-next", label: "Phone (no-TV): Next under a reveal", surface: "phone" },
+  { appId: "reveal-next-votes", label: "Phone (no-TV): Next under a reveal, one vote in", surface: "phone" },
   {
     appId: "reveal-next-worst",
-    label: "Phone (no-TV): the VIP's Next, worst case (8 long names, longest prompt)",
+    label: "Phone (no-TV): Next under a reveal, worst case (8 long names, longest prompt)",
     surface: "phone",
   },
   {

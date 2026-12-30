@@ -6,7 +6,7 @@
 
 import { expect, type Page } from "@playwright/test";
 import { assertLayout } from "./layout-check";
-import { optionRows, repeat, type Phone } from "./harness";
+import { optionRows, repeat, voteNext, type Phone } from "./harness";
 
 const WORDS_PER_GAME = 6;
 const WRONG_GUESS = "definitely-not-the-word";
@@ -28,13 +28,16 @@ async function playWord(tv: Page, phones: Phone[]): Promise<void> {
       await takeClues(phones);
       await openVote(tv, phones);
       await voteOut(tv, phones, imposter);
+      // The reveal's closing line, so the vote to move on comes after it.
       await expect(tv.getByText(/One last chance/)).toBeVisible();
-      await assertLayout(tv, "tv", "imposter last-chance phase (tv)");
+      await assertLayout(tv, "tv", "imposter reveal phase (tv)");
+      await voteNext(phones);
       await sendWrongGuess(imposter);
       // The stamp slams in first; "The word was" follows about 1s later.
       await expect(tv.getByText(/nope/i).first()).toBeVisible();
       await expect(tv.getByText("The word was")).toBeVisible();
       await assertLayout(tv, "tv", "imposter result phase (tv)");
+      await voteNext(phones);
 }
 
 /** Every word card starts face down: hold to peek before its role text is readable. */

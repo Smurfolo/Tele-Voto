@@ -1,5 +1,5 @@
-// The VIP's controls: the lobby's length and pace, then in a game skip the current phase, move a
-// landed reveal on, and end the game.
+// The VIP's controls: the lobby's length and pace, then in a game skip the current phase and end the
+// game. And the vote every player has to move a landed reveal on.
 import { expect, test, type Page } from "@playwright/test";
 import { REVEAL_LANDED_MS } from "../../games/most-likely-to/src/state";
 import {
@@ -54,20 +54,18 @@ function roomOption(vip: Page, row: string, answer: string) {
   return vip.getByRole("group", { name: row }).getByRole("button", { name: answer });
 }
 
-/**
- * The Next button even while it is hidden. The VIP's is in the page from the start of the reveal,
- * so a phone with none, hidden or not, is one that never gets it.
- */
+/** The Next button even while it is hidden: it is in the page from the start of the reveal. */
 function mountedNext(phone: Page) {
-  return phone.getByRole("button", { name: "Next", exact: true, includeHidden: true });
+  return phone.getByRole("button", { name: /^Next ·/, includeHidden: true });
 }
 
-test("the VIP sets a quick, relaxed game and moves a landed reveal on with Next", async ({ page, browser }) => {
+test("the VIP sets a quick, relaxed game, and half the players move a landed reveal on with Next", async ({ page, browser }) => {
   const code = await startRoom(page);
   await expectTvLobby(page, code);
   const phones = await joinPhones(browser, page, code, ["Ava", "Ben", "Cleo"]);
   const vip = await findVip(phones);
-  const others = phones.filter((phone) => phone !== vip);
+  const other = phones.find((phone) => phone !== vip);
+  if (!other) throw new Error("expected a phone that is not the VIP's");
 
   await roomOption(vip.page, "Length", "Quick").click();
   await roomOption(vip.page, "Pace", "Relaxed").click();
@@ -79,7 +77,7 @@ test("the VIP sets a quick, relaxed game and moves a landed reveal on with Next"
   await expect(page.getByText("Prompt 1 of 6")).toBeVisible();
   await expect(page.getByRole("timer")).toContainText(/0:(3[1-9]|4\d)/);
 
-  const next = vip.page.getByRole("button", { name: "Next", exact: true });
+  const next = vip.page.getByRole("button", { name: "Next · 0 of 2" });
   await expect(mountedNext(vip.page)).toHaveCount(0);
 
   const beforeReveal = Date.now();
@@ -90,21 +88,17 @@ test("the VIP sets a quick, relaxed game and moves a landed reveal on with Next"
   await expect(next).toBeVisible();
   expect(Date.now() - beforeReveal).toBeGreaterThanOrEqual(REVEAL_LANDED_MS);
   await assertLayout(vip.page, "phone", "most-likely-to reveal with Next (VIP)");
-  await Promise.all(
-    others.map(async (phone) => {
-      await expect(phone.page.getByTestId("reveal-content")).toBeVisible();
-      await expect(mountedNext(phone.page)).toHaveCount(0);
-    }),
-  );
+  await Promise.all(phones.map((phone) => expect(mountedNext(phone.page)).toBeVisible()));
 
   // Both taps in one go: between the clicks of a `dblclick` the room could answer, and the second
-  // would land on nothing.
+  // would land on nothing. They are one vote, and the VIP's alone moves nothing on.
   await next.evaluate((button: HTMLElement) => {
     button.click();
     button.click();
   });
-  // The VIP's vote follows both taps down one socket. Had the second skipped as well, round 2's
-  // vote would be over and this one could only count in round 3.
+  await expect(vip.page.getByRole("button", { name: "You voted · 1 of 2" })).toBeDisabled();
+  await expect(page.getByText("Prompt 1 of 6")).toBeVisible();
+  await other.page.getByRole("button", { name: "Next · 1 of 2" }).click();
   await vip.page.getByRole("button", { name: /'s avatar/ }).first().click();
   await vip.page.getByRole("button", { name: /Lock in vote/ }).click();
   await expect(page.getByText("1 of 3 voted")).toBeVisible();

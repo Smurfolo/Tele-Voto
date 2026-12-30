@@ -7,7 +7,7 @@ import { reached } from "@opg/ui";
 import { format, formatNumber, joinNamesAnd } from "@opg/i18n";
 import { placeFor } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
-import { TRUTH_FINDERS_AT, type RevealSegment } from "../reveal-plan";
+import { RON_REVEAL, TRUTH_FINDERS_AT, type RevealSegment } from "../reveal-plan";
 import { POINTS_TRUTH, type RonReveal } from "../types";
 
 /** A card lands this long after the TV beat it follows. */
@@ -46,7 +46,7 @@ function lieBeats(segment: RevealSegment, index: number): Beat[] {
 }
 
 function truthBeats(segment: RevealSegment): Beat[] {
-  const d = segment.durationMs;
+  const d = RON_REVEAL.truthMs;
   return [
     { id: "truth-in", atMs: segment.atMs, cue: "drumroll" },
     {
@@ -63,7 +63,7 @@ function truthBeats(segment: RevealSegment): Beat[] {
 }
 
 function standingsBeats(segment: RevealSegment): Beat[] {
-  const d = segment.durationMs;
+  const d = RON_REVEAL.standingsMs;
   return [
     { id: "standings-in", atMs: segment.atMs, cue: "whoosh" },
     { id: "standings-count", atMs: Math.round(segment.atMs + 0.2 * d) },

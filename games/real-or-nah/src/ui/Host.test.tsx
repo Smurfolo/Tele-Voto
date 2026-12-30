@@ -131,7 +131,7 @@ describe("Host reveal phase", () => {
   });
 
   it("swaps to standings once they land, retiring the lies and the truth", () => {
-    renderHost("Host: reveal, 3 foolers", RON_REVEAL_PREVIEW_START + 21999);
+    renderHost("Host: reveal, 3 foolers", RON_REVEAL_PREVIEW_START + 24999);
     expect(screen.getByText("Standings")).toBeTruthy();
     expect(screen.queryByText("Let's see who fooled who")).toBeNull();
     expect(screen.queryByText("The truth")).toBeNull();

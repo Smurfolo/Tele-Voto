@@ -1,0 +1,132 @@
+{
+  "id": "botta-secca-al-ping-pong",
+  "name": "Ping pong senza pietà",
+  "kind": "quips",
+  "rating": "family",
+  "language": "it",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "startsOff": true,
+  "items": [
+    {
+      "id": "la-scusa-peggiore-dopo-aver-perso-undici-a-zero",
+      "prompt": "La scusa peggiore dopo aver perso undici a zero"
+    },
+    {
+      "id": "cosa-pensa-la-pallina-durante-la-partita",
+      "prompt": "Cosa pensa la pallina durante la partita"
+    },
+    {
+      "id": "cosa-urlare-dopo-un-punto-per-farsi-cacciare-dalla-palestra",
+      "prompt": "Cosa urlare dopo un punto per farsi cacciare dalla palestra"
+    },
+    {
+      "id": "il-nome-peggiore-per-una-squadra-di-ping-pong",
+      "prompt": "Il nome peggiore per una squadra di ping pong"
+    },
+    {
+      "id": "cosa-c-e-davvero-nella-borsa-di-chi-va-ai-tornei",
+      "prompt": "Cosa c'è davvero nella borsa di chi va ai tornei"
+    },
+    {
+      "id": "come-sopravvivere-a-un-torneo-che-dura-nove-ore",
+      "prompt": "Come sopravvivere a un torneo che dura nove ore"
+    },
+    {
+      "id": "l-oggetto-piu-umiliante-con-cui-farsi-battere-a-ping-pong",
+      "prompt": "L'oggetto più umiliante con cui farsi battere a ping pong"
+    },
+    {
+      "id": "la-frase-da-non-dire-a-chi-ha-appena-perso",
+      "prompt": "La frase da non dire a chi ha appena perso"
+    },
+    {
+      "id": "il-vero-motivo-per-cui-c-e-una-rete-in-mezzo-al-tavolo",
+      "prompt": "Il vero motivo per cui c'è una rete in mezzo al tavolo"
+    },
+    {
+      "id": "il-premio-piu-deludente-per-chi-vince-un-torneo",
+      "prompt": "Il premio più deludente per chi vince un torneo"
+    },
+    {
+      "id": "come-spiegheresti-il-ping-pong-a-un-alieno",
+      "prompt": "Come spiegheresti il ping pong a un alieno"
+    },
+    {
+      "id": "cosa-sussurra-la-racchetta-a-chi-la-impugna",
+      "prompt": "Cosa sussurra la racchetta a chi la impugna"
+    },
+    {
+      "id": "dove-finiscono-tutte-le-palline-perse",
+      "prompt": "Dove finiscono tutte le palline perse"
+    },
+    {
+      "id": "una-nuova-regola-che-renderebbe-il-ping-pong-pericoloso",
+      "prompt": "Una nuova regola che renderebbe il ping pong pericoloso"
+    },
+    {
+      "id": "il-messaggio-da-mandare-a-casa-se-il-torneo-finisce-a-mezzanotte",
+      "prompt": "Il messaggio da mandare a casa se il torneo finisce a mezzanotte"
+    },
+    {
+      "id": "cosa-dice-l-allenatore-quando-ha-perso-ogni-speranza",
+      "prompt": "Cosa dice l'allenatore quando ha perso ogni speranza"
+    },
+    {
+      "id": "il-titolo-di-un-film-d-amore-ambientato-a-un-torneo",
+      "prompt": "Il titolo di un film d'amore ambientato a un torneo"
+    },
+    {
+      "id": "il-peggior-regalo-per-chi-gioca-a-ping-pong",
+      "prompt": "Il peggior regalo per chi gioca a ping pong"
+    },
+    {
+      "id": "cos-altro-si-puo-fare-su-un-tavolo-da-ping-pong",
+      "prompt": "Cos'altro si può fare su un tavolo da ping pong"
+    },
+    {
+      "id": "cosa-scrivere-sulla-coppa-dell-ultimo-classificato",
+      "prompt": "Cosa scrivere sulla coppa dell'ultimo classificato"
+    },
+    {
+      "id": "l-annuncio-piu-strano-dall-altoparlante-del-palazzetto",
+      "prompt": "L'annuncio più strano dall'altoparlante del palazzetto"
+    },
+    {
+      "id": "il-soprannome-che-nessun-giocatore-vorrebbe",
+      "prompt": "Il soprannome che nessun giocatore vorrebbe"
+    },
+    {
+      "id": "il-rito-portafortuna-piu-imbarazzante-prima-di-una-finale",
+      "prompt": "Il rito portafortuna più imbarazzante prima di una finale"
+    },
+    {
+      "id": "cosa-pensa-davvero-chi-e-venuto-solo-ad-accompagnare",
+      "prompt": "Cosa pensa davvero chi è venuto solo ad accompagnare"
+    },
+    {
+      "id": "cosa-si-dicono-le-racchette-chiuse-nella-borsa",
+      "prompt": "Cosa si dicono le racchette chiuse nella borsa"
+    },
+    {
+      "id": "il-coro-da-stadio-meno-adatto-a-una-partita-di-ping-pong",
+      "prompt": "Il coro da stadio meno adatto a una partita di ping pong"
+    },
+    {
+      "id": "il-ping-pong-raccontato-da-chi-non-lo-sopporta",
+      "prompt": "Il ping pong raccontato da chi non lo sopporta"
+    },
+    {
+      "id": "cosa-c-e-scritto-nel-diario-segreto-dell-allenatore",
+      "prompt": "Cosa c'è scritto nel diario segreto dell'allenatore"
+    },
+    {
+      "id": "il-motivo-piu-assurdo-per-fermare-una-finale",
+      "prompt": "Il motivo più assurdo per fermare una finale"
+    },
+    {
+      "id": "come-convincere-la-tua-meta-a-passare-la-domenica-in-palestra",
+      "prompt": "Come convincere la tua metà a passare la domenica in palestra"
+    }
+  ]
+}

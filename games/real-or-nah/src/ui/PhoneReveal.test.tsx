@@ -96,7 +96,7 @@ describe("PhoneReveal, staged from the start", () => {
     advanceTo(15950);
     expect(screen.getByText("The truth: emus")).toBeTruthy();
 
-    advanceTo(19450);
+    advanceTo(22450);
     expect(screen.getByText(/You're \d/)).toBeTruthy();
   });
 });
@@ -129,7 +129,7 @@ describe("PhoneReveal, mounted late", () => {
   it("shows every reached card settled with no buzz", () => {
     vi.useFakeTimers();
     const vibrate = stubVibrate();
-    setup("Phone: reveal", 21999);
+    setup("Phone: reveal", 24999);
     expect(screen.getByText("Maya's lie got you")).toBeTruthy();
     expect(screen.getByText("You fooled Sam and Noa!")).toBeTruthy();
     expect(screen.getByText("The truth: emus")).toBeTruthy();
@@ -138,7 +138,7 @@ describe("PhoneReveal, mounted late", () => {
 
   it("shows the found-truth card for the player who found it", () => {
     vi.useFakeTimers();
-    setup("Phone: Dov found the truth", 21999);
+    setup("Phone: Dov found the truth", 24999);
     expect(screen.getByText("You found it!")).toBeTruthy();
   });
 });

@@ -24,7 +24,6 @@ const WORD_CHECK_DEADLINE = SERVER_NOW + 6000;
 const CLUES_DEADLINE = SERVER_NOW + 22000;
 const DISCUSS_DEADLINE = SERVER_NOW + DISCUSS_MS - 18000;
 const VOTE_DEADLINE = SERVER_NOW + 31000;
-const REVEAL_DEADLINE = SERVER_NOW + 1000;
 const REVEAL_HOLD_DEADLINE = SERVER_NOW + REVEAL_MS - 7000;
 const LAST_CHANCE_DEADLINE = SERVER_NOW + 12000;
 /** A few seconds on from the empty field, which is how long typing a guess takes. */
@@ -33,6 +32,7 @@ const RESULT_DEADLINE = SERVER_NOW + 7000;
 
 /** A reveal already at its 11s mark, so previews and tests render the settled end state. */
 export const REVEAL_PREVIEW_START = SERVER_NOW - 11000;
+const REVEAL_DEADLINE = REVEAL_PREVIEW_START + REVEAL_MS;
 
 /**
  * A last-chance with only 5 seconds left. No `timerStartedAt`: `HostLastChance` has no beat
@@ -48,18 +48,17 @@ const LAST_CHANCE_TYPING_DEADLINE = SERVER_NOW + 5000;
 /** A result already past its settle beat, so previews and tests render the settled end state. */
 export const RESULT_PREVIEW_START = SERVER_NOW - 12000;
 /**
- * `deadline - RESULT_CAUGHT_MS` (14000) reproduces `RESULT_PREVIEW_START` exactly, so a caught
+ * `deadline - RESULT_CAUGHT_MS` reproduces `RESULT_PREVIEW_START` exactly, so a caught
  * result fixture that passes only this deadline (no `timerStartedAt`) still anchors its beats
  * there -- see the note on the "Host: reveal" family for why the frozen dev-gallery clock needs
  * that indirection instead of a `timerStartedAt` set directly.
  */
-const RESULT_PREVIEW_DEADLINE = SERVER_NOW + 2000;
+const RESULT_PREVIEW_DEADLINE = RESULT_PREVIEW_START + resultDurationMs(true);
 /**
- * The escaped path is shorter (`RESULT_ESCAPED_MS`, 9000), so it needs its own deadline to land
- * on the same `RESULT_PREVIEW_START` anchor: `deadline - 9000 = RESULT_PREVIEW_START` gives
- * `SERVER_NOW - 3000`.
+ * The escaped path has a length of its own (`RESULT_ESCAPED_MS`), so it needs its own deadline to
+ * land on the same `RESULT_PREVIEW_START` anchor.
  */
-const RESULT_PREVIEW_DEADLINE_ESCAPED = SERVER_NOW - 3000;
+const RESULT_PREVIEW_DEADLINE_ESCAPED = RESULT_PREVIEW_START + resultDurationMs(false);
 
 function player(
   id: PlayerId,

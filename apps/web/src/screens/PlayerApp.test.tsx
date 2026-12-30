@@ -781,21 +781,16 @@ describe("PlayerApp", () => {
       const socket = joinPlayer();
       const room = realOrNahPreviews.find((p) => p.surface === "phone")?.room;
       if (room?.role !== "player" || room.game === null) throw new Error("missing phone preview");
-      const game = { ...room.game, timerStartedAt: 5000, nextAt: 6000 };
+      const game = { ...room.game, timerStartedAt: 5000, nextAt: 6000, nextVotes: { playerIds: [], needed: 2 } };
       const players = room.players.map((p) => Object.assign({}, p, { isVip: isVip && p.id === room.you }));
       act(() => socket.receive({ t: "state", view: { ...room, game, players } }));
       return socket;
     }
 
-    it("moves on the reveal the VIP is looking at, and names it", async () => {
-      const socket = receiveReveal(true);
-      await userEvent.click(screen.getByRole("button", { name: "Next" }));
-      expect(socket.sent).toContain(JSON.stringify({ t: "skip-phase", phaseStartedAt: 5000 }));
-    });
-
-    it("is not on anyone else's phone", () => {
-      receiveReveal(false);
-      expect(screen.queryByRole("button", { name: "Next", hidden: true })).toBeNull();
+    it.each([["the VIP", true], ["anyone else", false]])("is a vote on the reveal in view, from %s", async (_who, isVip) => {
+      const socket = receiveReveal(isVip);
+      await userEvent.click(screen.getByRole("button", { name: "Next · 0 of 2" }));
+      expect(socket.sent).toContain(JSON.stringify({ t: "vote-next", phaseStartedAt: 5000 }));
     });
   });
 

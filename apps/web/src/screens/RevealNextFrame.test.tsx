@@ -1,14 +1,15 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@opg/i18n";
+import type { NextVotes } from "@opg/protocol";
 import { RevealNextFrame } from "./RevealNextFrame";
 
 const clock = { now: () => Date.now() };
 
-function setup(nextAt: number | null) {
+function setup(nextAt: number | null, votes: NextVotes | null = null) {
   const onNext = vi.fn<() => void>();
   const frame = (at: number | null, settledBy: string) => (
-    <RevealNextFrame nextAt={at} clock={clock} settledBy={settledBy} onNext={onNext}>
+    <RevealNextFrame nextAt={at} votes={votes} me="maya" clock={clock} settledBy={settledBy} onNext={onNext}>
       <input aria-label="game" />
     </RevealNextFrame>
   );
@@ -56,6 +57,18 @@ describe("RevealNextFrame", () => {
     act(() => void vi.advanceTimersByTime(2_100));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(onNext).toHaveBeenCalledTimes(2);
+  });
+
+  it("counts the votes when it takes more than one", () => {
+    setup(9_000, { playerIds: ["leo"], needed: 2 });
+    fireEvent.click(screen.getByRole("button", { name: "Next · 1 of 2" }));
+    expect(screen.getByRole("button", { name: "You voted · 1 of 2" })).toHaveProperty("disabled", true);
+  });
+
+  it("remembers a vote cast before the page was reloaded", () => {
+    const { onNext } = setup(9_000, { playerIds: ["maya"], needed: 3 });
+    fireEvent.click(screen.getByRole("button", { name: "You voted · 1 of 3" }));
+    expect(onNext).not.toHaveBeenCalled();
   });
 
   it("keeps the game mounted as the bar comes and goes", () => {

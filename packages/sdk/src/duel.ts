@@ -15,8 +15,8 @@ export const DUEL_VOTE_MS = 25_000;
 export const DUEL_UNOPPOSED_MS = 5_000;
 /** The breath between the last vote and the reveal. */
 export const DUEL_LAST_VOTE_MS = 1_200;
-export const DUEL_REVEAL_MS = 11_000;
-/** The reveal has said everything by now, so the VIP may move on. */
+export const DUEL_REVEAL_MS = 22_000;
+/** The reveal has said everything by now, so the room may vote to move on. */
 export const DUEL_REVEAL_LANDED_MS = 6_000;
 /** Shared out between the two sides by their votes. */
 export const DUEL_POINTS = 1000;

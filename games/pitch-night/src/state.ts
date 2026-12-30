@@ -9,7 +9,7 @@ export const DRAW_MS = 120_000;
 export const PITCH_MS = 45_000;
 export const QUICK_PITCH_MS = 30_000;
 export const INVEST_MS = 60_000;
-export const RESULT_MS = 16_000;
+export const RESULT_MS = 28_000;
 /** From when "Next" is on the VIP's phone: every count has landed. */
 export const RESULT_LANDED_MS = 7_000;
 

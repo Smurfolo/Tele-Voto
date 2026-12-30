@@ -65,6 +65,8 @@ export const picker: Dictionary["picker"] = {
   skipThisPart: "Salta questa parte",
   skippingThisPart: "Salto…",
   next: "Avanti",
+  nextVotes: "Avanti · {votes} su {needed}",
+  nextVoted: "Hai votato · {votes} su {needed}",
   endGame: "Chiudi gioco",
   endGameConfirm: "Chiudere il gioco per tutti? Con i punti di adesso non si vince la corona.",
   yesEndIt: "Sì, chiudi",

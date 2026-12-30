@@ -1,5 +1,5 @@
 // On a phone with no TV, a reveal ends with one note: how it went for you. It is up for seconds,
-// so it has to be in view without a scroll, and the reaction buttons and the VIP's Next share that
+// so it has to be in view without a scroll, and the reaction buttons and the vote for Next share that
 // same bottom edge.
 import { expect, test } from "@playwright/test";
 import { SCREENS } from "../../apps/web/src/dev/screens";
@@ -13,11 +13,11 @@ const REVEALS = SCREENS.filter(
   (screen) =>
     (["imposter", "most-likely-to"].includes(screen.gameId) &&
       /^Phone \(no-TV\).*(reveal|result)/.test(screen.label)) ||
-    screen.label.startsWith("Phone (no-TV): the VIP's Next"),
+    screen.label.startsWith("Phone (no-TV): Next under a reveal"),
 );
 
 test("there are own-result notes to measure in both games and under Next", () => {
-  // Imposter, Most Likely To, and the app's own screens with the VIP's Next.
+  // Imposter, Most Likely To, and the app's own screens with the vote for Next.
   expect(new Set(REVEALS.map((screen) => screen.gameId)).size).toBe(3);
   expect(REVEALS.length).toBeGreaterThanOrEqual(10);
 });

@@ -8,7 +8,7 @@ Che cosa cambia rispetto a OpenPartyGames (commit `a740a18`). Per il resto valgo
 - Un pacchetto con `"startsOff": true` è un extra: in una stanza nuova parte spento. Il dato passa dalla colonna `starts_off` di D1 (migrazione `0003`) a `PackMeta.startsOff`; `RoomCore` conserva poi la scelta del VIP. Dopo aver cambiato i pacchetti: `db:migrate:local`, `db:seed:local` e riavvio.
 - `formatNumber` (`packages/i18n/src/number.ts`) scrive i punteggi: 1.000 in italiano, 1,000 altrove.
 - `answersMatch` (`packages/sdk/src/text.ts`) ignora articoli italiani e accenti.
-- Contenuti: `curiosita-italiane`, `capodanno-nel-mondo`, `animali-fuori-di-testa`, `storie-incredibili`, `strano-ma-vero`, `cultura-generale`, `scarabocchi-di-capodanno`, `chi-potrebbe-a-capodanno`, `scarabocchi-assurdi`, `vita-da-italiani`, `chi-potrebbe-tra-amici`, `parole-di-casa`, `cibo-e-luoghi`.
+- Contenuti: `curiosita-italiane`, `capodanno-nel-mondo`, `animali-fuori-di-testa`, `storie-incredibili`, `strano-ma-vero`, `cultura-generale`, `scarabocchi-di-capodanno`, `chi-potrebbe-a-capodanno`, `scarabocchi-assurdi`, `vita-da-italiani`, `chi-potrebbe-tra-amici`, `parole-di-casa`, `cibo-e-luoghi`; a tema ping pong, spenti in partenza, `chi-potrebbe-al-ping-pong`, `botta-secca-al-ping-pong`, `scarabocchi-da-ping-pong`.
 
 ## Disegni
 La copia del disegno sul telefono sta in `localStorage` (ultimi 8), non più in `sessionStorage`: chi chiude la scheda e la riapre ritrova i tratti. Prima il foglio appariva vuoto mentre la stanza li conservava.
@@ -24,6 +24,12 @@ La copia del disegno sul telefono sta in `localStorage` (ultimi 8), non più in 
 
 ### Robo e VIP
 I giocatori finti si alzano se per 20 secondi non c'è nessuna persona collegata, o se uno di loro diventa VIP, e tornano quando un telefono rientra. I loro posti sono salvati in `apps/worker/.wrangler/prova-tables.json`, così ritrovano la stanza dopo un riavvio.
+
+## Pause a fine round e voto «Avanti»
+- Dopo l'ultima animazione di una rivelazione resta tempo per parlarne. Durate totali: Chi Potrebbe 40 s, Invenzioni Assurde 28, Che Roba È? 25, L'Impostore 18 (rivelazione) e 22-25 (risultato), Botta Secca e Frasi Rubate 22, Contaballe fino a 40, Passaschizzo 12, Si Salvi Chi Sa 12-14. Le animazioni non cambiano: in Contaballe le attese sono `truthHoldMs` e `standingsHoldMs`. La classifica finale non scade.
+- Ogni giocatore ha «Avanti» sul telefono quando la rivelazione è arrivata in fondo (`nextAfterMs`). Il messaggio è `vote-next`; `RoomCore` passa oltre quando vota almeno metà dei giocatori collegati, arrotondata per eccesso. Chi si scollega non conta. I voti (`GameRuntime.nextVotes`, facoltativo) valgono solo per la fase in cui sono dati.
+- «Salta questa parte», nel menu del VIP, passa ancora subito.
+- I giocatori finti di `pnpm prova` votano solo dopo una persona.
 
 ## Musica
 `lobby.mp3` (attesa), `tension.mp3` (voto) e `fanfare.mp3` (corona, 2,9 secondi: la musica di attesa riparte dopo 3) sono originali e nascono da `node scripts/make-music.mjs`, che richiede ffmpeg. Le note sono nello script. Il giro è la zona `loopStartSec`–`loopEndSec` in `packages/ui/src/audio/credits.ts`: il file ha mezzo secondo in più ai lati, perché l'MP3 aggiunge silenzio ai bordi. Quando il nostro repository avrà un indirizzo, va messo in `assetUrl`.

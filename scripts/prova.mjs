@@ -165,6 +165,13 @@ function returnToTable(table, wait) {
   }, delay);
 }
 
+/** Bots never hurry a reveal, but once a person votes to move on they agree, or the vote could never pass. */
+function agreeToMoveOn(room, say) {
+  const votes = room?.game?.nextVotes;
+  const wanted = votes?.playerIds.some((id) => room.players.some((player) => player.id === id && !isBot(player)));
+  if (wanted && !votes.playerIds.includes(room.you)) say({ t: "vote-next", phaseStartedAt: room.game.timerStartedAt });
+}
+
 /** Only a person may lead the room: a bot can neither pick a game nor hand the crown on. */
 function keepCrownWithPeople(table, view) {
   const personHere = view.players.some((player) => player.connected && !isBot(player));
@@ -213,6 +220,7 @@ function sitDown(table, bot) {
     if (message.t === "state") {
       room = message.view;
       keepCrownWithPeople(table, room);
+      agreeToMoveOn(room, say);
     }
     if (message.t === "kicked") {
       table.bots = table.bots.filter((each) => each !== bot);

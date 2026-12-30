@@ -34,7 +34,7 @@ export const DESCRIBE_MS = 35_000;
  */
 export const PRESENT_MS = 25_000;
 export const VOTE_MS = 20_000;
-export const FAVOURITE_MS = 6_000;
+export const FAVOURITE_MS = 12_000;
 /** The favourite is on screen from the start; this is long enough to read whose it is. */
 export const FAVOURITE_LANDED_MS = 2_000;
 

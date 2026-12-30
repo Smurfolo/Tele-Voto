@@ -7,13 +7,13 @@ function lie(optionId: string, fooledCount: number) {
 
 describe("revealDurationMs", () => {
   const cases: Array<[string, RevealInput, number]> = [
-    ["no lies at all", { lies: [] }, 9500],
-    ["one dud, no foolers", { lies: [lie("o1", 0)] }, 11500],
-    ["two foolers with a dud", { lies: [lie("o1", 0), lie("o2", 1), lie("o3", 2)] }, 18500],
+    ["no lies at all", { lies: [] }, 19500],
+    ["one dud, no foolers", { lies: [lie("o1", 0)] }, 21500],
+    ["two foolers with a dud", { lies: [lie("o1", 0), lie("o2", 1), lie("o3", 2)] }, 28500],
     [
       "three foolers, no duds",
       { lies: [lie("o1", 1), lie("o2", 2), lie("o3", 3)] },
-      20000,
+      30000,
     ],
     [
       "eight foolers with a dud",
@@ -30,7 +30,7 @@ describe("revealDurationMs", () => {
           lie("o8", 8),
         ],
       },
-      29996,
+      39996,
     ],
     [
       "eight foolers, no duds",
@@ -46,13 +46,15 @@ describe("revealDurationMs", () => {
           lie("o8", 8),
         ],
       },
-      29996,
+      39996,
     ],
   ];
 
   it.each(cases)("%s -> %ims", (_name, input, expected) => {
     expect(revealDurationMs(input)).toBe(expected);
-    expect(revealDurationMs(input)).toBeLessThanOrEqual(RON_REVEAL.capMs);
+    expect(revealDurationMs(input)).toBeLessThanOrEqual(
+      RON_REVEAL.capMs + RON_REVEAL.truthHoldMs + RON_REVEAL.standingsHoldMs,
+    );
   });
 });
 

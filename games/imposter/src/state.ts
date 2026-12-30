@@ -28,13 +28,13 @@ export const DISCUSS_MS = 90000;
 export const TWO_LAP_MAX_PLAYERS = 5;
 
 export const VOTE_MS = 45000;
-export const REVEAL_MS = 12000;
+export const REVEAL_MS = 18000;
 export const LAST_CHANCE_MS = 25000;
-export const RESULT_CAUGHT_MS = 14000;
-export const RESULT_ESCAPED_MS = 9000;
-export const RESULT_CANCELLED_MS = 6000;
+export const RESULT_CAUGHT_MS = 25000;
+export const RESULT_ESCAPED_MS = 22000;
+export const RESULT_CANCELLED_MS = 10000;
 
-/** The unmask beat: the room knows who the imposter was, so the VIP may move on. */
+/** The unmask beat: the room knows who the imposter was, so the room may vote to move on. */
 export const REVEAL_LANDED_MS = 9000;
 /** When a result has counted its points up, on the caught and the escaped storyboards. */
 export const RESULT_CAUGHT_LANDED_MS = 7000;
@@ -60,8 +60,8 @@ export const TYPING_MIN_INTERVAL_MS = 150;
 
 export const IMPOSTER_MIN_PLAYERS = 3;
 export const IMPOSTER_MAX_PLAYERS = 8;
-export const IMPOSTER_MINUTES = 20;
-export const IMPOSTER_QUICK_MINUTES = 15;
+export const IMPOSTER_MINUTES = 23;
+export const IMPOSTER_QUICK_MINUTES = 16;
 export const MAX_GUESS_LENGTH = 40;
 
 /** The imposter was never caught. */

@@ -607,7 +607,7 @@ describe("mostLikelyTo definition", () => {
     expect(mostLikelyTo.id).toBe("most-likely-to");
     expect(mostLikelyTo.contentKind).toBe("superlatives");
     expect(mostLikelyTo.minPlayers).toBe(3);
-    expect(mostLikelyTo.minutes).toBe(7);
+    expect(mostLikelyTo.minutes).toBe(10);
     expect(ROUNDS_PER_GAME).toBe(10);
   });
 

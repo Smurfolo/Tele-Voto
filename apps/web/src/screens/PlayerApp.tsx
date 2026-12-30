@@ -377,6 +377,10 @@ function sendSkipPhase(socket: RoomSocket, game: ActiveGameView | null): void {
   });
 }
 
+function sendVoteNext(socket: RoomSocket, game: ActiveGameView): void {
+  if (game.timerStartedAt !== null) socket.send({ t: "vote-next", phaseStartedAt: game.timerStartedAt });
+}
+
 function canControlRunningGame(
   me: PlayerSummary | null,
   view: PlayerRoomView,
@@ -398,11 +402,6 @@ function vipBar(
       onEnd={() => socket.send({ t: "end-game" })}
     />
   );
-}
-
-/** When this phone may move the reveal on: only the VIP's, and only in a phase that has a "Next". */
-function nextAtFor(me: PlayerSummary | null, game: ActiveGameView): number | null {
-  return me?.isVip ? (game.nextAt ?? null) : null;
 }
 
 /** The reaction buttons, on every phone in the room while the game says it is time for them. */
@@ -436,10 +435,12 @@ function RunningGame({ view, game, me, socket, clock }: RunningGameProps) {
   return (
     <>
       <RevealNextFrame
-        nextAt={nextAtFor(me, game)}
+        nextAt={game.nextAt ?? null}
+        votes={game.nextVotes ?? null}
+        me={view.you}
         clock={clock}
         settledBy={settledKeyOf(view, socket.lastError?.code ?? null)}
-        onNext={() => sendSkipPhase(socket, game)}
+        onNext={() => sendVoteNext(socket, game)}
       >
         <Ui.Phone
           view={game.view}

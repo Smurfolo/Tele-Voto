@@ -177,10 +177,19 @@ export interface ActiveGameView {
   /** Epoch ms when `deadline` was last set to its current value; null when nothing is timed. */
   timerStartedAt: number | null;
   /**
-   * Epoch ms from which the VIP may be offered "Next": the main beat of the reveal on stage has
+   * Epoch ms from which players may be offered "Next": the main beat of the reveal on stage has
    * landed by then. Null or absent in any phase that is not a reveal or a result.
    */
   nextAt?: number | null;
+  /** The vote to move this reveal on. Null or absent whenever `nextAt` is. */
+  nextVotes?: NextVotes | null;
+}
+
+export interface NextVotes {
+  /** The connected players who asked for "Next". */
+  playerIds: PlayerId[];
+  /** How many of them it takes: half of the players who are connected, rounded up. */
+  needed: number;
 }
 
 export interface RoomViewBase {
@@ -249,6 +258,9 @@ export const clientMessageSchema = z.discriminatedUnion("t", [
   // `phaseStartedAt` is the `timerStartedAt` the sender was looking at. With it, a skip that
   // arrives after that phase already ended does nothing instead of skipping the next one.
   z.object({ t: z.literal("skip-phase"), phaseStartedAt: z.number().optional() }),
+  // Any player's vote to move a reveal on. The phase is always named, so a vote that arrives
+  // late never counts towards the next reveal.
+  z.object({ t: z.literal("vote-next"), phaseStartedAt: z.number() }),
   z.object({ t: z.literal("end-game") }),
   // The payload is JSON here; the game's own actionSchema parses it inside the room.
   z.object({ t: z.literal("game-action"), action: z.json() }),

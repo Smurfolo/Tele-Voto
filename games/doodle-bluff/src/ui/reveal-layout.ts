@@ -40,7 +40,7 @@ export interface RevealDensity {
 const ROOMY: RevealDensity = {
   cardWidth: 800,
   drawing: 620,
-  settled: 460,
+  settled: 416,
   lieText: 32,
   rowPadding: 10,
   rowGap: 12,

@@ -201,6 +201,8 @@ export interface GameEntry<HostView, PlayerView, Action extends z.core.util.JSON
   loadScreens: () => Promise<GameScreens<HostView, PlayerView, Action>>;
   /** Eager on purpose: the finale needs it synchronously. See the header comment. */
   awardCopy?: GameUi<HostView, PlayerView, Action>["awardCopy"];
+  /** False for a game with no `Watch`: someone waiting sees who is playing instead of a stage. */
+  hasWatch?: boolean;
   hostViewSchema: ZodType<HostView>;
   playerViewSchema: ZodType<PlayerView>;
 }
@@ -316,7 +318,7 @@ export function registerGame<
     ui: {
       Host: RegisteredHost,
       Phone: RegisteredPhone,
-      Watch: RegisteredWatch,
+      Watch: entry.hasWatch === false ? undefined : RegisteredWatch,
       awardCopy: entry.awardCopy,
     },
     preload: () => load().then(() => undefined),
@@ -375,6 +377,7 @@ const GAME_REGISTRY = new Map<string, RegisteredGame>([
   [
     "snap-back",
     registerGame({
+      hasWatch: false,
       loadScreens: () => import("@opg/game-snap-back/ui").then((m) => m.snapBackUi),
       awardCopy: snapBackAwardCopy,
       hostViewSchema: snapHostViewSchema,
@@ -384,6 +387,7 @@ const GAME_REGISTRY = new Map<string, RegisteredGame>([
   [
     "pitch-night",
     registerGame({
+      hasWatch: false,
       loadScreens: () => import("@opg/game-pitch-night/ui").then((m) => m.pitchNightUi),
       awardCopy: pitchNightAwardCopy,
       hostViewSchema: pitchHostViewSchema,
@@ -393,6 +397,7 @@ const GAME_REGISTRY = new Map<string, RegisteredGame>([
   [
     "stolen-words",
     registerGame({
+      hasWatch: false,
       loadScreens: () => import("@opg/game-stolen-words/ui").then((m) => m.stolenWordsUi),
       awardCopy: stolenWordsAwardCopy,
       hostViewSchema: stolenHostViewSchema,
@@ -402,6 +407,7 @@ const GAME_REGISTRY = new Map<string, RegisteredGame>([
   [
     "lifeboat",
     registerGame({
+      hasWatch: false,
       loadScreens: () => import("@opg/game-lifeboat/ui").then((m) => m.lifeboatUi),
       awardCopy: lifeboatAwardCopy,
       hostViewSchema: lifeboatHostViewSchema,

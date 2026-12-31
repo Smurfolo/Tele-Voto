@@ -215,7 +215,8 @@ function LiveNote({ name, t }: { name: string; t: Dictionary }) {
 
 /** The running game when it has a stage to show someone who is not in it. */
 function watchable(view: PlayerRoomView): ActiveGameView | null {
-  return view.game !== null && view.game.stage !== null ? view.game : null;
+  if (view.game === null || view.game.stage === null) return null;
+  return gameUiFor(view.game.id)?.Watch === undefined ? null : view.game;
 }
 
 /** The game's public stage: exactly what the shared screen shows, at phone size. */

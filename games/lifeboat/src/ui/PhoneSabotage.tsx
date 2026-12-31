@@ -155,6 +155,7 @@ export function SteadyPad({ waves, onDone }: { waves: number; onDone: (heldMs: n
       >
         <div
           aria-hidden="true"
+          data-testid="buoy"
           style={{
             position: "absolute", left: `${buoy.x * 100}%`, top: `${buoy.y * 100}%`, width: BUOY_PX, height: BUOY_PX, margin: `${-BUOY_PX / 2}px 0 0 ${-BUOY_PX / 2}px`, pointerEvents: "none",
           }}

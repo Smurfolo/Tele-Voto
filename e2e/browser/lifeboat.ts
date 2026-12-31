@@ -99,7 +99,7 @@ async function holdBreath({ page, view, isHopeless }: Turn): Promise<void> {
 
 /** Keeps the mouse on the ring as it swims about, until the phone says the time is up. */
 async function holdOn({ page, isHopeless }: Turn): Promise<void> {
-  const ring = page.locator('div[style*="dashed"]');
+  const ring = page.getByTestId("buoy");
   const follow = async (): Promise<void> => {
     const box = await ring.boundingBox({ timeout: 500 }).catch(() => null);
     if (box === null) return;

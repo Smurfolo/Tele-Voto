@@ -54,6 +54,7 @@ describe("tiles", () => {
     const tiles = [{ text: "a", by: "cy" }, { text: "b", by: null }, { text: "c", by: "cy" }];
     expect(withLenders(duel, 0, tiles).lenders).toEqual([{ cy: 2 }, {}]);
     expect(withLenders(duel, 1, tiles).lenders).toEqual([{}, { cy: 2 }]);
+    expect(withLenders(withLenders(duel, 1, tiles), 0, [{ text: "of course", by: "di" }]).wordsBy).toEqual([["di", "di"], ["cy", null, "cy"]]);
   });
 });
 

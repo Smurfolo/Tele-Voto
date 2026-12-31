@@ -65,6 +65,30 @@ describe("the TV", () => {
   });
 });
 
+describe("answers cut from other people's words", () => {
+  const cut = { ...reveals.won, answers: ["My cold tea", "right"] satisfies DuelView["answers"], wordsBy: [["p6", null, "p7"], ["p2"]] satisfies DuelView["wordsBy"] };
+  const faceOn = (word: string) => screen.getByText(word).querySelector("svg");
+
+  it("read as one sentence, and show whose words they were only with the winner", () => {
+    render(<LocaleProvider><DuelTvReveal duel={cut} {...common} timerStartedAt={PREVIEW_NOW} clipped /></LocaleProvider>);
+    expect(screen.getByText("My cold tea")).toBeDefined();
+    expect(faceOn("My")).toBeNull();
+    cleanup();
+    render(<LocaleProvider><DuelTvReveal duel={cut} {...common} clipped /></LocaleProvider>);
+    expect(faceOn("My")).not.toBeNull();
+    expect(faceOn("cold")).toBeNull();
+    expect(screen.getByText(/^Words lent by/)).toBeDefined();
+  });
+
+  it("stay words when the room does not say whose they were, and when none came", () => {
+    render(<LocaleProvider><DuelTvReveal duel={{ ...cut, wordsBy: null }} {...common} clipped /></LocaleProvider>);
+    expect(screen.getByText("My cold tea")).toBeDefined();
+    cleanup();
+    render(<LocaleProvider><DuelTvVote duel={unopposed} {...common} clipped /></LocaleProvider>);
+    expect(screen.getByText("No answer")).toBeDefined();
+  });
+});
+
 describe("a phone", () => {
   it("votes with one tap, and only when there is something to vote on", () => {
     const onVote = vi.fn<(vote: DuelVote) => void>();

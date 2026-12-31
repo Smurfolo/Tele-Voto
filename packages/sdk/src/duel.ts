@@ -37,6 +37,8 @@ export interface Duel {
   answers: [string | null, string | null];
   /** How many of each side's words came from whom, in a game where answers are built from others' words. */
   lenders?: [Record<PlayerId, number>, Record<PlayerId, number>];
+  /** In such a game, whose each word of each side's answer was, in order; null for nobody's. */
+  wordsBy?: [(PlayerId | null)[], (PlayerId | null)[]];
 }
 
 export const duelOutcomeSchema = z.enum(["won", "tie", "walkover", "no-votes"]);
@@ -291,6 +293,8 @@ export const duelViewSchema = z.object({
   reveal: duelRevealSchema.nullable(),
   /** What the reveal on stage paid; null before it. */
   points: z.record(z.string(), z.number()).nullable(),
+  /** Whose each word was, from the reveal on. Null in a game without lenders. */
+  wordsBy: z.tuple([z.array(z.string().nullable()), z.array(z.string().nullable())]).nullable(),
 });
 export type DuelView = z.infer<typeof duelViewSchema>;
 
@@ -328,6 +332,7 @@ export function duelView(state: DuelState): DuelView | null {
     voterCount: voters.length,
     reveal: state.reveal,
     points: state.phase === "reveal" ? state.pointsThisRound : null,
+    wordsBy: state.phase === "reveal" ? (duel.wordsBy ?? null) : null,
   };
 }
 

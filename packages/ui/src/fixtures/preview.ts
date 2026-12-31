@@ -79,7 +79,7 @@ const REVEAL: DuelReveal = {
 /** The room and everyone in it, for the duels of one game with this prompt and these answers. */
 export function duelPreviews(prompt: string, answers: [string, string], lenderIds: PlayerId[]) {
   const vote: DuelView = {
-    round: 1, index: 6, number: 7, count: 8, prompt, answers, votedIds: ["p2", "p4", "p5"], voterCount: 6, reveal: null, points: null,
+    round: 1, index: 6, number: 7, count: 8, prompt, answers, votedIds: ["p2", "p4", "p5"], voterCount: 6, reveal: null, points: null, wordsBy: null,
   };
   const shown = (reveal: Partial<DuelReveal>, points: Record<PlayerId, number>, over: Partial<DuelView> = {}): DuelView => ({
     ...vote, votedIds: [], reveal: { ...REVEAL, ...reveal }, points, ...over,

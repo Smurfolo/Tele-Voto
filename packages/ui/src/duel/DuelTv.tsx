@@ -9,12 +9,14 @@ import type { Dictionary } from "@opg/i18n";
 import { Avatar } from "../Avatar";
 import { useCue, useMusic } from "../audio/SoundProvider";
 import { formatPoints } from "../fx/count-up";
+import { SR_ONLY } from "../sr-only";
 import { FxIn } from "../fx/FxIn";
 import type { ServerClock } from "../game-ui";
 import { Card, Marker, Stamp, Tape } from "../primitives";
 import { Timer } from "../Timer";
 import { useDuelMoment } from "./beats";
 import type { DuelMoment } from "./beats";
+import { Clippings } from "./Clippings";
 import { playerAvatar, playerName, playerNames } from "./people";
 
 export interface DuelTvProps {
@@ -23,6 +25,8 @@ export interface DuelTvProps {
   deadline: number | null;
   timerStartedAt: number | null;
   clock: ServerClock;
+  /** Show the answers as clippings: see Clippings. */
+  clipped?: boolean;
 }
 
 const COLUMN: CSSProperties = { flexGrow: 1, minHeight: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 40 };
@@ -49,11 +53,49 @@ function answerSize(answer: string): number {
   return answer.length > LONG_ANSWER ? 44 : 54;
 }
 
-/** `stampRoom` keeps the bottom edge clear of words, for the stamp that may land there. */
-function AnswerCard({ duel, side, isWinner, stampRoom = false }: { duel: DuelView; side: DuelSide; isWinner: boolean; stampRoom?: boolean }) {
+/** How to show an answer made of clippings. */
+interface ClippingLook {
+  players: PlayerSummary[];
+  areLendersOut: boolean;
+  live: boolean;
+}
+
+/** The words themselves: typed out, or cut out of other people's. */
+function AnswerWords({ duel, side, clippings }: { duel: DuelView; side: DuelSide; clippings: ClippingLook | null }) {
   const { t } = useLocale();
   const written = duel.answers[side];
+  if (written !== null && clippings !== null) {
+    const lentBy = clippings.areLendersOut ? (duel.wordsBy?.[side] ?? null) : null;
+    return <Clippings answer={written} lentBy={lentBy} players={clippings.players} live={clippings.live} />;
+  }
   const answer = written ?? t.duel.noAnswer;
+  return (
+    <div
+      style={{
+        fontSize: answerSize(answer),
+        fontWeight: 700,
+        lineHeight: 1.2,
+        textAlign: "center",
+        overflowWrap: "anywhere",
+        minWidth: 0,
+        color: written === null ? "var(--opg-ink-secondary)" : undefined,
+      }}
+    >
+      {answer}
+    </div>
+  );
+}
+
+interface AnswerCardProps {
+  duel: DuelView;
+  side: DuelSide;
+  isWinner: boolean;
+  /** Keeps the bottom edge clear of words, for the stamp that may land there. */
+  stampRoom?: boolean;
+  clippings: ClippingLook | null;
+}
+
+function AnswerCard({ duel, side, isWinner, stampRoom = false, clippings }: AnswerCardProps) {
   return (
     <Card
       variant={side === 0 ? "M" : "Malt"}
@@ -61,19 +103,7 @@ function AnswerCard({ duel, side, isWinner, stampRoom = false }: { duel: DuelVie
       background={isWinner ? "var(--opg-highlight)" : undefined}
       style={{ flexGrow: 1, minHeight: 270, padding: stampRoom ? "28px 40px 62px" : "32px 40px", display: "flex", alignItems: "center", justifyContent: "center" }}
     >
-      <div
-        style={{
-          fontSize: answerSize(answer),
-          fontWeight: 700,
-          lineHeight: 1.2,
-          textAlign: "center",
-          overflowWrap: "anywhere",
-          minWidth: 0,
-          color: written === null ? "var(--opg-ink-secondary)" : undefined,
-        }}
-      >
-        {answer}
-      </div>
+      <AnswerWords duel={duel} side={side} clippings={clippings} />
     </Card>
   );
 }
@@ -119,24 +149,26 @@ export function duelVerdict(t: Dictionary, reveal: DuelReveal, players: readonly
   return verdicts[reveal.outcome];
 }
 
-function Verdict({ reveal, players, moment }: { reveal: DuelReveal; players: PlayerSummary[]; moment: DuelMoment }) {
+function Verdict({ reveal, players, moment, clipped }: { reveal: DuelReveal; players: PlayerSummary[]; moment: DuelMoment; clipped: boolean }) {
   const { t } = useLocale();
   const play = useCue();
   const { isWinnerOut, live } = moment;
+  const verdictHeight = clipped ? 84 : 124;
   useEffect(() => {
     if (live) play("slam");
   }, [live, play]);
-  if (!isWinnerOut) return <div style={{ ...SECONDARY, minHeight: 124 }}>{t.duel.votesAreIn}</div>;
+  if (!isWinnerOut) return <div style={{ ...SECONDARY, minHeight: verdictHeight }}>{t.duel.votesAreIn}</div>;
   return (
-    <div style={{ minHeight: 124, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+    <div style={{ minHeight: verdictHeight, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
       {/* A winner's stamp is on the winning card. */}
       {reveal.winner === null ? (
         <FxIn live={live} preset="pop">
           <Stamp size={52} tilt={-2}>{duelVerdict(t, reveal, players)}</Stamp>
         </FxIn>
       ) : null}
+      {/* Clippings show it themselves, with a face on each word. */}
       {reveal.lenderIds.length === 0 ? null : (
-        <div style={SECONDARY}>{format(t.duel.wordsFrom, { names: playerNames(players, reveal.lenderIds, t.common.someone) })}</div>
+        <div style={clipped ? SR_ONLY : SECONDARY}>{format(t.duel.wordsFrom, { names: playerNames(players, reveal.lenderIds, t.common.someone) })}</div>
       )}
     </div>
   );
@@ -156,14 +188,21 @@ function WinnerStamp({ live, children }: { live: boolean; children: string }) {
   );
 }
 
-function RevealSide({ duel, reveal, side, players, moment }: { duel: DuelView; reveal: DuelReveal; side: DuelSide; players: PlayerSummary[]; moment: DuelMoment }) {
+/** The verdict told by the cards themselves: the winner's steps forward and the other one fades. */
+function castOf(isWinnerOut: boolean, winner: DuelSide | null, side: DuelSide): CSSProperties {
+  const moving = { transition: "transform 0.45s ease-out, opacity 0.45s ease-out" };
+  if (!isWinnerOut || winner === null) return moving;
+  return winner === side ? { ...moving, transform: "scale(1.04)" } : { ...moving, opacity: 0.7, transform: "scale(0.96)" };
+}
+
+function RevealSide({ duel, reveal, side, players, moment, clipped }: { duel: DuelView; reveal: DuelReveal; side: DuelSide; players: PlayerSummary[]; moment: DuelMoment; clipped: boolean }) {
   const { t } = useLocale();
   const { isWinnerOut, live } = moment;
   const isWinner = isWinnerOut && reveal.winner === side;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div style={{ position: "relative", flexGrow: 1, display: "flex", flexDirection: "column", marginBottom: STAMP_OVERHANG }}>
-        <AnswerCard duel={duel} side={side} isWinner={isWinner} stampRoom />
+      <div style={{ position: "relative", flexGrow: 1, display: "flex", flexDirection: "column", marginBottom: STAMP_OVERHANG, ...castOf(isWinnerOut, reveal.winner, side) }}>
+        <AnswerCard duel={duel} side={side} isWinner={isWinner} stampRoom clippings={clipped ? { players, areLendersOut: isWinnerOut, live } : null} />
         {isWinner ? <WinnerStamp live={live}>{duelVerdict(t, reveal, players)}</WinnerStamp> : null}
       </div>
       <VoterRow ids={reveal.voterIds[side]} players={players} t={t} />
@@ -175,7 +214,7 @@ function RevealSide({ duel, reveal, side, players, moment }: { duel: DuelView; r
 }
 
 /** The two answers with their votes, then the winner and the authors. */
-export function DuelTvReveal({ duel, players, deadline, timerStartedAt, clock }: DuelTvProps) {
+export function DuelTvReveal({ duel, players, deadline, timerStartedAt, clock, clipped = false }: DuelTvProps) {
   const moment = useDuelMoment({ deadline, timerStartedAt, clock });
   const { reveal } = duel;
   if (reveal === null) return null;
@@ -184,16 +223,16 @@ export function DuelTvReveal({ duel, players, deadline, timerStartedAt, clock }:
       <PromptCard prompt={duel.prompt} />
       <div style={SIDES}>
         {SIDE_IDS.map((side) => (
-          <RevealSide key={side} duel={duel} reveal={reveal} side={side} players={players} moment={moment} />
+          <RevealSide key={side} duel={duel} reveal={reveal} side={side} players={players} moment={moment} clipped={clipped} />
         ))}
       </div>
-      <Verdict reveal={reveal} players={players} moment={moment} />
+      <Verdict reveal={reveal} players={players} moment={moment} clipped={clipped} />
     </div>
   );
 }
 
 /** The two answers, no names, while the room votes. */
-export function DuelTvVote({ duel, deadline, timerStartedAt, clock }: DuelTvProps) {
+export function DuelTvVote({ duel, players, deadline, timerStartedAt, clock, clipped = false }: DuelTvProps) {
   const { t } = useLocale();
   const voted = duel.votedIds.length;
   const before = useRef(voted);
@@ -211,7 +250,7 @@ export function DuelTvVote({ duel, deadline, timerStartedAt, clock }: DuelTvProp
       </div>
       <div style={SIDES}>
         {SIDE_IDS.map((side) => (
-          <AnswerCard key={side} duel={duel} side={side} isWinner={false} />
+          <AnswerCard key={side} duel={duel} side={side} isWinner={false} clippings={clipped ? { players, areLendersOut: false, live: false } : null} />
         ))}
       </div>
       <div style={SECONDARY}>

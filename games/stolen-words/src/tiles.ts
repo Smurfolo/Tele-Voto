@@ -55,11 +55,18 @@ export function sentenceOf(words: readonly string[]): string {
   return line.slice(0, 1).toUpperCase() + line.slice(1);
 }
 
-/** The duel with one side's lenders noted beside its answer. */
+/** The duel with one side's lenders noted beside its answer, and which words they lent. */
 export function withLenders(duel: Duel, side: 0 | 1, tiles: readonly Tile[]): Duel {
   const before = duel.lenders ?? [{}, {}];
   const counts = Object.fromEntries(
     tiles.flatMap(({ by }) => (by === null ? [] : [[by, tiles.filter((tile) => tile.by === by).length] as const])),
   );
-  return { ...duel, lenders: side === 0 ? [counts, before[1]] : [before[0], counts] };
+  // A tile may hold more than one word, and the answer is read back a word at a time.
+  const words = tiles.flatMap(({ text, by }) => text.split(" ").map(() => by));
+  const wordsBefore = duel.wordsBy ?? [[], []];
+  return {
+    ...duel,
+    lenders: side === 0 ? [counts, before[1]] : [before[0], counts],
+    wordsBy: side === 0 ? [words, wordsBefore[1]] : [wordsBefore[0], words],
+  };
 }

@@ -34,11 +34,13 @@ export interface DuelStageProps {
   deadline: number | null;
   timerStartedAt: number | null;
   clock: ServerClock;
+  /** The answers are made of other people's words, and look it. */
+  clipped?: boolean;
   /** What the TV shows while the room writes. */
   desk: ReactNode;
 }
 
-export function DuelStage({ gameName, view, room, deadline, timerStartedAt, clock, desk }: DuelStageProps) {
+export function DuelStage({ gameName, view, room, deadline, timerStartedAt, clock, clipped = false, desk }: DuelStageProps) {
   const { duel } = view;
   const progress = useDuelProgress(view, duel);
   const Shown = duel?.reveal === null ? DuelTvVote : DuelTvReveal;
@@ -46,7 +48,7 @@ export function DuelStage({ gameName, view, room, deadline, timerStartedAt, cloc
     <div style={{ height: "100%", padding: "44px 72px 40px", display: "flex", flexDirection: "column", gap: 28, overflow: "hidden" }}>
       <TvHeader variant="game" gameName={gameName} progress={progress} roomCode={room.code} finalRoundsLeft={duelFinalRounds(view)} />
       <PhaseEnter phaseKey={`${view.roundNumber}:${view.phase}:${duel?.index ?? ""}`}>
-        {duel === null ? desk : <Shown duel={duel} players={room.players} deadline={deadline} timerStartedAt={timerStartedAt} clock={clock} />}
+        {duel === null ? desk : <Shown duel={duel} players={room.players} deadline={deadline} timerStartedAt={timerStartedAt} clock={clock} clipped={clipped} />}
       </PhaseEnter>
     </div>
   );

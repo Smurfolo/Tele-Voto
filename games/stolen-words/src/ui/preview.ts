@@ -29,8 +29,15 @@ const PHONE: StolenPlayerView = {
 };
 const COMPOSING: StolenPlayerView = { ...PHONE, phase: "compose", openers: [], tasks: [TASK, { ...TASK, duel: 1 }] };
 
+/** Every third word is a small one, which nobody lent. */
+function lentBy(answer: string | null): (string | null)[] {
+  return (answer ?? "").split(" ").map((_, word) => (word % 3 === 2 ? null : `p${2 + (word % 6)}`));
+}
+
 function hostView(duel: DuelView): StolenHostView {
-  return { ...HOST, phase: duel.reveal === null ? "vote" : "reveal", roundNumber: 2, pointsMultiplier: 2, doneIds: [], duel };
+  const isOut = duel.reveal !== null;
+  const shown: DuelView = isOut ? { ...duel, wordsBy: [lentBy(duel.answers[0]), lentBy(duel.answers[1])] } : duel;
+  return { ...HOST, phase: isOut ? "reveal" : "vote", roundNumber: 2, pointsMultiplier: 2, doneIds: [], duel: shown };
 }
 
 function playerView(duel: DuelView, mine: MyDuel): StolenPlayerView {

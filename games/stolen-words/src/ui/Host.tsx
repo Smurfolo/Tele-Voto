@@ -17,6 +17,7 @@ export function Host({ view, room, deadline, timerStartedAt, clock }: HostProps)
       view={view}
       room={room}
       {...timing}
+      clipped
       desk={
         <WaitingTv
           title={isCollecting ? copy.collectTitle : copy.composeTitle}

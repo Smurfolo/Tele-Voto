@@ -37,7 +37,7 @@ export function CrewFace({ id, size, isDone, isShark, players }: CrewFaceProps) 
       {isShark ? <Fin /> : null}
       {isDone ? (
         <div style={{ position: "absolute", right: -10, bottom: -6, padding: 2, borderRadius: "50%", background: "var(--opg-card)", border: "3px solid var(--opg-ink)", display: "flex" }}>
-          <Icon name="check" size={24} color="var(--opg-marker)" />
+          <Icon name="check" size={24} color="var(--opg-done)" />
         </div>
       ) : null}
     </div>

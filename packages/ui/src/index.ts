@@ -76,7 +76,7 @@ export { SlamStamp } from "./fx/SlamStamp";
 export type { SlamStampProps } from "./fx/SlamStamp";
 export { TallyScratch } from "./fx/TallyScratch";
 export type { TallyScratchProps } from "./fx/TallyScratch";
-export { Spotlight, spotlightMaskCircles } from "./fx/Spotlight";
+export { aboveSpotlight, Spotlight, spotlightMaskCircles } from "./fx/Spotlight";
 export type { SpotlightProps, SpotlightTarget } from "./fx/Spotlight";
 export { FxIn } from "./fx/FxIn";
 export type { FxInProps } from "./fx/FxIn";

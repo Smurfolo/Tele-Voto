@@ -236,7 +236,7 @@ function VoteLocked(
             textAlign: "center",
           }}
         >
-          <Icon name="check" size={40} color="var(--opg-marker)" />
+          <Icon name="check" size={40} color="var(--opg-done)" />
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {/* A no-TV room's stage above already holds the h1 (the prompt). */}
             <Marker

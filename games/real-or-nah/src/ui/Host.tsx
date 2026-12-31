@@ -291,7 +291,7 @@ function LieStatus({ done, t }: { done: boolean; t: Dictionary }) {
       <Icon
         name={done ? "check" : "pencil"}
         size={28}
-        color={done ? "var(--opg-marker)" : undefined}
+        color={done ? "var(--opg-done)" : undefined}
       />
       <div>{done ? t.realOrNah.done : t.realOrNah.writing}</div>
     </div>
@@ -438,7 +438,7 @@ function VotedSide({
           fontWeight: 700,
         }}
       >
-        <Icon name="check" size={30} color="var(--opg-marker)" />
+        <Icon name="check" size={30} color="var(--opg-done)" />
         <div>
           {format(t.realOrNah.votedOfTotalTv, {
             voted: view.votedIds.length,

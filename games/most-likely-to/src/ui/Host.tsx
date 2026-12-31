@@ -146,7 +146,7 @@ function VoteStatus({
         <Icon
           name={hasVoted ? "check" : "pencil"}
           size={look.icon}
-          color={hasVoted ? "var(--opg-marker)" : "var(--opg-muted)"}
+          color={hasVoted ? "var(--opg-done)" : "var(--opg-muted)"}
         />
       ) : null}
       <div>{hasVoted ? t.mostLikelyTo.voted : t.mostLikelyTo.thinking}</div>

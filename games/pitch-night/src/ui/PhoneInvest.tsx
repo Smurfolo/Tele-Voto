@@ -1,10 +1,13 @@
 // Sharing out five coins, one tap at a time, before they go in for good.
 import { useRef, useState } from "react";
-import { Button, Card, Marker, PINNED_BAR_STYLE, PRESSABLE_CLASS, usePinnedBarScrollPadding } from "@opg/ui";
+import { Button, Card, fitTextSize, Marker, PINNED_BAR_STYLE, PRESSABLE_CLASS, usePinnedBarScrollPadding } from "@opg/ui";
 import { format, pickPluralByCount, useLocale } from "@opg/i18n";
 import { TOKENS, type Offer } from "../state";
 
 const STEP = { width: 48, height: 48, background: "var(--opg-card)", border: "3px solid var(--opg-ink)", borderRadius: "50%", color: "var(--opg-ink)", fontSize: 28, fontWeight: 700, lineHeight: 1 } as const;
+
+/** What a name has to itself on the narrowest phone we draw for. */
+const NAME_WIDTH = 264;
 
 interface OfferRowProps {
   offer: Offer;
@@ -18,20 +21,20 @@ function OfferRow({ offer, count, canAdd, onChange }: OfferRowProps) {
   const copy = t.pitchNight;
   const name = offer.name === "" ? copy.unnamed : offer.name;
   return (
-    <Card variant="M" background={count > 0 ? "var(--opg-highlight-soft)" : undefined} style={{ padding: "12px 14px", display: "flex", alignItems: "center", gap: 10 }}>
-      <div style={{ flex: "1 1 0", minWidth: 0 }}>
-        <Marker size={22} style={{ lineHeight: 1.15, overflowWrap: "anywhere" }}>{name}</Marker>
-        <div style={{ fontSize: 16, lineHeight: 1.25, overflowWrap: "anywhere" }}>{offer.problem}</div>
+    <Card variant="M" background={count > 0 ? "var(--opg-highlight-soft)" : undefined} style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: 4 }}>
+      <Marker size={fitTextSize(name, { max: 24, min: 18, widthPx: NAME_WIDTH })} style={{ lineHeight: 1.15, overflowWrap: "anywhere" }}>{name}</Marker>
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ flex: "1 1 0", minWidth: 0, fontSize: 16, lineHeight: 1.25, overflowWrap: "anywhere" }}>{offer.problem}</div>
+        {offer.isMine ? (
+          <div style={{ fontSize: 18, fontWeight: 700, color: "var(--opg-ink-secondary)" }}>{copy.mine}</div>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <button type="button" className={`opg-reset ${PRESSABLE_CLASS}`} style={STEP} disabled={count === 0} aria-label={format(copy.remove, { name })} onClick={() => onChange(-1)}>−</button>
+            <div style={{ minWidth: 22, textAlign: "center", fontSize: 24, fontWeight: 700 }}>{count}</div>
+            <button type="button" className={`opg-reset ${PRESSABLE_CLASS}`} style={STEP} disabled={!canAdd} aria-label={format(copy.add, { name })} onClick={() => onChange(1)}>+</button>
+          </div>
+        )}
       </div>
-      {offer.isMine ? (
-        <div style={{ fontSize: 18, fontWeight: 700, color: "var(--opg-ink-secondary)" }}>{copy.mine}</div>
-      ) : (
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <button type="button" className={`opg-reset ${PRESSABLE_CLASS}`} style={STEP} disabled={count === 0} aria-label={format(copy.remove, { name })} onClick={() => onChange(-1)}>−</button>
-          <div style={{ minWidth: 22, textAlign: "center", fontSize: 24, fontWeight: 700 }}>{count}</div>
-          <button type="button" className={`opg-reset ${PRESSABLE_CLASS}`} style={STEP} disabled={!canAdd} aria-label={format(copy.add, { name })} onClick={() => onChange(1)}>+</button>
-        </div>
-      )}
     </Card>
   );
 }

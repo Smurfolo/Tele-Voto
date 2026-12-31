@@ -21,6 +21,7 @@ import {
   Marker,
   reached,
   SlamStamp,
+  aboveSpotlight,
   Spotlight,
   StickyNote,
   TallyScratch,
@@ -718,9 +719,11 @@ export function HostReveal(props: HostRevealProps) {
 
   return (
     <div ref={rootRef} style={ROOT}>
-      <FxIn live={stage.introLive} preset="slideIn">
-        <PromptLine prompt={props.view.prompt} size={46} level={1} />
-      </FxIn>
+      <div style={aboveSpotlight(spotlightOn)}>
+        <FxIn live={stage.introLive} preset="slideIn">
+          <PromptLine prompt={props.view.prompt} size={46} level={1} />
+        </FxIn>
+      </div>
       <CenteredVerdict
         text={verdict.centeredStamp}
         live={stage.verdictLive}

@@ -49,7 +49,7 @@ function StageAvatar({ id, done, players, t }: { id: PlayerId; done: boolean; pl
     <div style={{ position: "relative", display: "flex" }} data-testid="stage-done">
       <Avatar id={avatarOf(players, id)} size={40} alt={alt} />
       <div style={BADGE}>
-        <Icon name="check" size={12} color="var(--opg-marker)" />
+        <Icon name="check" size={12} color="var(--opg-done)" />
       </div>
     </div>
   );

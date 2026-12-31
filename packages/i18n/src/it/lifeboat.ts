@@ -17,7 +17,7 @@ export const lifeboat: Dictionary["lifeboat"] = {
   signalsGo: "Ora toccateli nello stesso ordine",
   halfRule: "La metà migliore risale a bordo.",
   aloneRule: "Basta andarci vicino per risalire a bordo.",
-  itWas: "Era: {answer}",
+  itWas: "Risposta: {answer}",
   fishCount: "{count} pesci",
   heldFor: "{seconds} secondi",
   noTry: "Non ci ha provato",

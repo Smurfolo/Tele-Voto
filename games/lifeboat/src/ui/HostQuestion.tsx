@@ -43,7 +43,7 @@ function Option({ view, index, players }: { view: LifeboatHostView; index: numbe
       <Marker size={48}>{"ABCD".charAt(index)}</Marker>
       <div style={{ flex: "1 1 0", minWidth: 0, fontSize: text.length > LONG_OPTION ? 34 : 42, fontWeight: 700, lineHeight: 1.15, overflowWrap: "anywhere" }}>{text}</div>
       {picks === null ? null : <Pickers ids={view.playerIds.filter((id) => picks[id] === index)} players={players} />}
-      {isRight ? <Icon name="check" size={52} color="var(--opg-marker)" /> : null}
+      {isRight ? <Icon name="check" size={52} color="var(--opg-done)" /> : null}
     </Card>
   );
 }

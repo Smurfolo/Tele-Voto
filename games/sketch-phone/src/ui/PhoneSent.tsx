@@ -44,7 +44,7 @@ function SentCard({ view, room, players, clock }: BodyProps) {
       <Tape left={30} top={-20} width={150} height={40} />
       <WhatYouSent view={view} players={players} you={room.you} clock={clock} />
       <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-        <Icon name="check" size={30} color="var(--opg-marker)" />
+        <Icon name="check" size={30} color="var(--opg-done)" />
         <Marker size={28} level={1} style={{ minWidth: 0, overflowWrap: "anywhere" }}>
           {name === null ? t.sketchPhone.sent : format(t.sketchPhone.sentTo, { name })}
         </Marker>

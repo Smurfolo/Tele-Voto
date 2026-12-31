@@ -293,7 +293,9 @@ describe("the phone screens", () => {
         />
       </LocaleProvider>,
     );
-    expect(screen.getAllByText(en.sketchPhone.favourite).length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: en.sketchPhone.noFavourite })).toBeTruthy();
+    // The favourite's own stamp would say the opposite.
+    expect(screen.queryByText(en.sketchPhone.favourite)).toBeNull();
     expect(screen.queryByText(/\+\d/)).toBeNull();
   });
 

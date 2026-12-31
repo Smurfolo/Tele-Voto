@@ -64,7 +64,7 @@ function RealTitle({ reveal, look, live, t }: Omit<PartProps, "players" | "multi
       <div dir="auto" style={{ minWidth: 0, fontSize: size, fontWeight: 700, lineHeight: 1.16, overflowWrap: "anywhere" }}>
         <span style={MARKED}>{reveal.prompt}</span>
       </div>
-      <SlamStamp live={live} shake="none" size={look.compact ? 24 : 32}>{t.doodleBluff.realStamp}</SlamStamp>
+      <SlamStamp live={live} shake="none" size={look.compact ? 24 : 32} color="var(--opg-done)">{t.doodleBluff.realStamp}</SlamStamp>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 // The TV's favourite: the winning link on a yellow card, who voted for it, the words it came
 // from, and how everyone else did.
 import type { PlayerSummary } from "@opg/protocol";
-import { Card, Timer } from "@opg/ui";
+import { Card, Marker, Timer } from "@opg/ui";
 import type { ServerClock } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import { POINTS_PER_VOTE, type SketchLinkView } from "../state";
@@ -20,9 +20,8 @@ const LINK_SIZE = 480;
 function NoFavourite() {
   const { t } = useLocale();
   return (
-    <div style={{ ...BODY, gap: 40 }}>
-      <FavouriteStamp size={76} lift={0} />
-      <div style={{ fontSize: 36, fontWeight: 700, color: "var(--opg-ink-secondary)" }}>{t.sketchPhone.noFavourite}</div>
+    <div style={BODY}>
+      <Marker size={76} style={{ textAlign: "center" }}>{t.sketchPhone.noFavourite}</Marker>
     </div>
   );
 }

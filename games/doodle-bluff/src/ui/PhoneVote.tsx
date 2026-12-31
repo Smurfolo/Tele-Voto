@@ -135,7 +135,7 @@ function VoteLocked({ t }: { t: Dictionary }) {
       variant="M"
       style={{ padding: "24px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}
     >
-      <Icon name="check" size={40} color="var(--opg-marker)" />
+      <Icon name="check" size={40} color="var(--opg-done)" />
       <ControlsMarker size={30}>{t.doodleBluff.voteLockedIn}</ControlsMarker>
       <div style={{ fontSize: 18, fontWeight: 700 }}>{t.doodleBluff.holdTightForReveal}</div>
     </Card>
@@ -148,7 +148,7 @@ function FavouriteLocked({ text, t }: { text: string; t: Dictionary }) {
       variant="M"
       style={{ padding: "24px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center" }}
     >
-      <Icon name="check" size={40} color="var(--opg-marker)" />
+      <Icon name="check" size={40} color="var(--opg-done)" />
       <ControlsMarker size={30}>{t.doodleBluff.artistPickLockedIn}</ControlsMarker>
       <div dir="auto" style={{ maxWidth: "100%", fontSize: 21, fontWeight: 700, overflowWrap: "anywhere" }}>{text}</div>
       <div style={{ fontSize: 18 }}>{t.doodleBluff.artistPickSecret}</div>

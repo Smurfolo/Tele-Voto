@@ -112,7 +112,7 @@ function TitleLocked({ view, t }: { view: DoodlePlayerView; t: Dictionary }) {
       variant="M"
       style={{ padding: "24px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}
     >
-      <Icon name="check" size={40} color="var(--opg-marker)" />
+      <Icon name="check" size={40} color="var(--opg-done)" />
       <ControlsMarker size={30}>{t.doodleBluff.titleLockedIn}</ControlsMarker>
       <div style={{ fontSize: 18, fontWeight: 700 }}>
         <WaitingLine waiting={waiting} t={t} />

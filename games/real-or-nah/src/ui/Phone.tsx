@@ -305,7 +305,7 @@ function LieLocked({ view }: { view: RonPlayerView }) {
           textAlign: "center",
         }}
       >
-        <Icon name="check" size={40} color="var(--opg-marker)" />
+        <Icon name="check" size={40} color="var(--opg-done)" />
         <Marker size={32} level={1}>{t.realOrNah.lieLockedIn}</Marker>
         {/* A "Lie for me" lie is news to its own author, so the card says what was locked in. */}
         <div dir="auto" style={{ maxWidth: "100%", fontSize: 24, fontWeight: 700, overflowWrap: "anywhere" }}>
@@ -500,7 +500,7 @@ function VoteLocked({ view }: { view: RonPlayerView }) {
           textAlign: "center",
         }}
       >
-        <Icon name="check" size={40} color="var(--opg-marker)" />
+        <Icon name="check" size={40} color="var(--opg-done)" />
         <Marker size={32} level={2}>{t.realOrNah.voteLockedIn}</Marker>
         <div style={{ fontSize: 18, fontWeight: 700 }}>
           {t.realOrNah.holdTight}

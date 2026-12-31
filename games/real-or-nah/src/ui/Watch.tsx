@@ -131,7 +131,7 @@ function FactCard({ view, reveal, progress, room, t }: {
           <Highlight style={{ padding: "0 8px" }}>
             <span style={{ fontSize: 22, fontWeight: 700, overflowWrap: "anywhere" }}>{reveal.answer}</span>
           </Highlight>
-          {progress.truthStamped ? <Stamp size={22}>{t.realOrNah.realStamp}</Stamp> : null}
+          {progress.truthStamped ? <Stamp size={22} color="var(--opg-done)">{t.realOrNah.realStamp}</Stamp> : null}
         </div>
       ) : (
         <div style={QUIET}>{t.realOrNah.votesBeingRead}</div>

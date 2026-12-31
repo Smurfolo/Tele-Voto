@@ -243,7 +243,7 @@ function AnswerLine({
         </span>
       </Highlight>
       {progress.truthStamped ? (
-        <SlamStamp live={progress.truthStampedLive} shake="small" size={card.stampSize} tilt={-8}>
+        <SlamStamp live={progress.truthStampedLive} shake="small" size={card.stampSize} tilt={-8} color="var(--opg-done)">
           {t.realOrNah.realStamp}
         </SlamStamp>
       ) : null}

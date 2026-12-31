@@ -334,7 +334,7 @@ function ClueMark({
   compact: boolean;
 }) {
   const iconSize = compact ? CLUE_MARK_ICON_SIZE_COMPACT : CLUE_MARK_ICON_SIZE;
-  if (done) return <Icon name="check" size={iconSize} color="var(--opg-marker)" />;
+  if (done) return <Icon name="check" size={iconSize} color="var(--opg-done)" />;
   if (speaking)
     return <Icon name="arrow-right" size={iconSize + 2} color="var(--opg-marker)" />;
   const circle = compact ? CLUE_MARK_CIRCLE_SIZE_COMPACT : CLUE_MARK_CIRCLE_SIZE;
@@ -705,7 +705,7 @@ function voteNameSize(name: string, playerCount: number): number {
 /** A tick once they have voted; the pencil goes only where there is room for it beside the words. */
 function VoteMark({ hasVoted, compact }: { hasVoted: boolean; compact: boolean }) {
   const size = compact ? 28 : 36;
-  if (hasVoted) return <Icon name="check" size={size} color="var(--opg-marker)" />;
+  if (hasVoted) return <Icon name="check" size={size} color="var(--opg-done)" />;
   return compact ? null : <Icon name="pencil" size={size} color="var(--opg-muted)" />;
 }
 

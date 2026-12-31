@@ -83,7 +83,7 @@ function VoteAvatar({
     >
       <Avatar id={avatarOf(players, id)} size={40} alt={alt} />
       <div style={BADGE}>
-        <Icon name="check" size={12} color="var(--opg-marker)" />
+        <Icon name="check" size={12} color="var(--opg-done)" />
       </div>
     </div>
   );

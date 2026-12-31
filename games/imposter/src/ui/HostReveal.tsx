@@ -23,6 +23,7 @@ import {
   playFx,
   reached,
   SlamStamp,
+  aboveSpotlight,
   Spotlight,
   StickyNote,
   TallyScratch,
@@ -58,6 +59,8 @@ const CAPTION: CSSProperties = {
   fontWeight: 700,
   color: "var(--opg-ink-secondary)",
 };
+/** The caption while the veil is down: the color of the title beside it. */
+const LIT_CAPTION: CSSProperties = { ...CAPTION, color: "inherit" };
 const HIDDEN: CSSProperties = {
   position: "absolute",
   width: 1,
@@ -764,7 +767,7 @@ function TitleAside({
   // Once the imposter is stamped the sentence has its answer, and the caption steps aside.
   if (!stage.suspense || verdict.highlightedId !== null) return null;
   return (
-    <div data-testid="reveal-caption" style={CAPTION}>
+    <div data-testid="reveal-caption" style={stage.verdictReached ? CAPTION : LIT_CAPTION}>
       {t.imposter.reveal.andImposterIs}
     </div>
   );
@@ -924,7 +927,7 @@ function RevealStage(props: RevealStageProps) {
   const { view, players, plan, stage, verdict, shakeRef } = props;
   return (
     <>
-      <div style={{ display: "flex", alignItems: "center", gap: 48 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 48, ...aboveSpotlight(props.spotlightOn) }}>
         <FxIn live={stage.introLive} preset="slideIn">
           <Marker size={96} level={1}>{t.imposter.reveal.votesAreIn}</Marker>
         </FxIn>

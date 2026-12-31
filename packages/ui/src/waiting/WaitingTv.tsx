@@ -34,7 +34,7 @@ function PlayerTile({ id, isDone, players }: { id: PlayerId; isDone: boolean; pl
       <Avatar id={playerAvatar(players, id)} size={96} alt={format(t.kit.playerAvatarAlt, { name })} />
       <div style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.1, textAlign: "center", overflowWrap: "anywhere" }}>{name}</div>
       <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 28, fontWeight: 700, color: isDone ? undefined : "var(--opg-ink-secondary)" }}>
-        <Icon name={isDone ? "check" : "pencil"} size={28} color={isDone ? "var(--opg-marker)" : "var(--opg-muted)"} />
+        <Icon name={isDone ? "check" : "pencil"} size={28} color={isDone ? "var(--opg-done)" : "var(--opg-muted)"} />
         {isDone ? t.duel.ready : t.duel.busy}
       </div>
     </Card>

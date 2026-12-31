@@ -991,7 +991,7 @@ function VoteLocked(
             textAlign: "center",
           }}
         >
-          <Icon name="check" size={40} color="var(--opg-marker)" />
+          <Icon name="check" size={40} color="var(--opg-done)" />
           <Marker size={32} level={1}>{t.imposter.vote.lockedIn}</Marker>
           <div style={{ fontSize: 18, fontWeight: 700 }}>
             {votedFor

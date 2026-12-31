@@ -162,7 +162,7 @@ function ShownTag({ entry, t }: { entry: DoodleGalleryEntry; t: Dictionary }) {
   }
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 28, fontWeight: 700, lineHeight: STATUS_LINE_HEIGHT, color: "var(--opg-ink-secondary)" }}>
-      <Icon name="check" size={28} color="var(--opg-marker)" />
+      <Icon name="check" size={28} color="var(--opg-done)" />
       {shownLabel(t, entry)}
     </div>
   );

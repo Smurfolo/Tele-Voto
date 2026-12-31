@@ -34,9 +34,10 @@ const SECONDARY: CSSProperties = { fontSize: 32, fontWeight: 700, color: "var(--
 const SIDE_IDS: readonly DuelSide[] = [0, 1];
 const LONG_ANSWER = 60;
 
-function PromptCard({ prompt }: { prompt: string }) {
+/** `fill` is for a row, where it takes the width beside the timer; in a column it is as tall as its words. */
+function PromptCard({ prompt, fill = false }: { prompt: string; fill?: boolean }) {
   return (
-    <Card tilt={-0.6} style={{ flex: "1 1 0", minWidth: 0, padding: "40px 48px 34px" }}>
+    <Card tilt={-0.6} style={{ flex: fill ? "1 1 0" : "0 0 auto", minWidth: 0, padding: "40px 48px 34px" }}>
       <Tape left={72} top={-28} width={240} height={54} />
       <Marker size={prompt.length > LONG_ANSWER ? 48 : 60} level={1} style={{ lineHeight: 1.2 }}>{prompt}</Marker>
     </Card>
@@ -48,7 +49,8 @@ function answerSize(answer: string): number {
   return answer.length > LONG_ANSWER ? 44 : 54;
 }
 
-function AnswerCard({ duel, side, isWinner }: { duel: DuelView; side: DuelSide; isWinner: boolean }) {
+/** `stampRoom` keeps the bottom edge clear of words, for the stamp that may land there. */
+function AnswerCard({ duel, side, isWinner, stampRoom = false }: { duel: DuelView; side: DuelSide; isWinner: boolean; stampRoom?: boolean }) {
   const { t } = useLocale();
   const written = duel.answers[side];
   const answer = written ?? t.duel.noAnswer;
@@ -57,7 +59,7 @@ function AnswerCard({ duel, side, isWinner }: { duel: DuelView; side: DuelSide; 
       variant={side === 0 ? "M" : "Malt"}
       tilt={side === 0 ? -0.8 : 0.8}
       background={isWinner ? "var(--opg-highlight)" : undefined}
-      style={{ minHeight: 270, padding: "32px 40px", display: "flex", alignItems: "center", justifyContent: "center" }}
+      style={{ flexGrow: 1, minHeight: 270, padding: stampRoom ? "28px 40px 62px" : "32px 40px", display: "flex", alignItems: "center", justifyContent: "center" }}
     >
       <div
         style={{
@@ -127,9 +129,12 @@ function Verdict({ reveal, players, moment }: { reveal: DuelReveal; players: Pla
   if (!isWinnerOut) return <div style={{ ...SECONDARY, minHeight: 124 }}>{t.duel.votesAreIn}</div>;
   return (
     <div style={{ minHeight: 124, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-      <FxIn live={live} preset="pop">
-        <Stamp size={52} tilt={-2}>{duelVerdict(t, reveal, players)}</Stamp>
-      </FxIn>
+      {/* A winner's stamp is on the winning card. */}
+      {reveal.winner === null ? (
+        <FxIn live={live} preset="pop">
+          <Stamp size={52} tilt={-2}>{duelVerdict(t, reveal, players)}</Stamp>
+        </FxIn>
+      ) : null}
       {reveal.lenderIds.length === 0 ? null : (
         <div style={SECONDARY}>{format(t.duel.wordsFrom, { names: playerNames(players, reveal.lenderIds, t.common.someone) })}</div>
       )}
@@ -137,12 +142,30 @@ function Verdict({ reveal, players, moment }: { reveal: DuelReveal; players: Pla
   );
 }
 
+/** How far the winner's stamp hangs below its card; both cards keep the room, so nothing moves. */
+const STAMP_OVERHANG = 34;
+
+/** Stamped across the bottom edge of the winning card, clear of the words on it. */
+function WinnerStamp({ live, children }: { live: boolean; children: string }) {
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: -STAMP_OVERHANG, display: "flex", justifyContent: "center" }}>
+      <FxIn live={live} preset="slam">
+        <Stamp size={48} tilt={-2} style={{ background: "var(--opg-card)" }}>{children}</Stamp>
+      </FxIn>
+    </div>
+  );
+}
+
 function RevealSide({ duel, reveal, side, players, moment }: { duel: DuelView; reveal: DuelReveal; side: DuelSide; players: PlayerSummary[]; moment: DuelMoment }) {
   const { t } = useLocale();
   const { isWinnerOut, live } = moment;
+  const isWinner = isWinnerOut && reveal.winner === side;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <AnswerCard duel={duel} side={side} isWinner={isWinnerOut && reveal.winner === side} />
+      <div style={{ position: "relative", flexGrow: 1, display: "flex", flexDirection: "column", marginBottom: STAMP_OVERHANG }}>
+        <AnswerCard duel={duel} side={side} isWinner={isWinner} stampRoom />
+        {isWinner ? <WinnerStamp live={live}>{duelVerdict(t, reveal, players)}</WinnerStamp> : null}
+      </div>
       <VoterRow ids={reveal.voterIds[side]} players={players} t={t} />
       <div style={{ minHeight: 76 }}>
         {isWinnerOut ? <AuthorLine duel={duel} reveal={reveal} side={side} players={players} live={live} /> : null}
@@ -183,7 +206,7 @@ export function DuelTvVote({ duel, deadline, timerStartedAt, clock }: DuelTvProp
   return (
     <div style={COLUMN}>
       <div style={ROW}>
-        <PromptCard prompt={duel.prompt} />
+        <PromptCard prompt={duel.prompt} fill />
         <Timer deadline={deadline} clock={clock} size={170} startedAt={timerStartedAt} ticks />
       </div>
       <div style={SIDES}>

@@ -2,7 +2,7 @@
 // the player's own link earned.
 import type { ReactNode } from "react";
 import type { PlayerId, PlayerSummary } from "@opg/protocol";
-import { Button, Card, Icon, KeepsakeLabel, useKeepsake } from "@opg/ui";
+import { Button, Card, Icon, KeepsakeLabel, Marker, useKeepsake } from "@opg/ui";
 import type { ServerClock } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
@@ -53,9 +53,18 @@ function Winner({ link, view, players, clock }: {
   );
 }
 
-function FavouriteCard({ view, players, clock }: { view: FavouriteView; players: PlayerSummary[]; clock: ServerClock }) {
+function NoFavourite() {
   const { t } = useLocale();
+  return (
+    <Card tilt={-1} style={{ marginTop: 22, padding: "24px 18px", textAlign: "center" }}>
+      <Marker size={30} level={1}>{t.sketchPhone.noFavourite}</Marker>
+    </Card>
+  );
+}
+
+function FavouriteCard({ view, players, clock }: { view: FavouriteView; players: PlayerSummary[]; clock: ServerClock }) {
   const favourite = view.links?.find((link) => link.id === view.favouriteId);
+  if (favourite === undefined) return <NoFavourite />;
   return (
     <Card
       tilt={-1}
@@ -63,11 +72,7 @@ function FavouriteCard({ view, players, clock }: { view: FavouriteView; players:
       style={{ marginTop: 22, padding: "0 18px 16px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}
     >
       <FavouriteStamp size={34} lift={28} level={1} />
-      {favourite === undefined ? (
-        <div style={{ fontSize: 19, fontWeight: 700 }}>{t.sketchPhone.noFavourite}</div>
-      ) : (
-        <Winner link={favourite} view={view} players={players} clock={clock} />
-      )}
+      <Winner link={favourite} view={view} players={players} clock={clock} />
     </Card>
   );
 }

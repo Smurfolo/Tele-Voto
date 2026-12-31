@@ -39,14 +39,14 @@ function Outcome({ title, tiles, footer, cue, room }: OutcomeProps) {
             <Card
               key={id}
               variant="M"
-              background={isSafe ? "var(--opg-highlight)" : WATER}
+              background={isSafe ? "var(--opg-highlight-soft)" : WATER}
               style={{ width: 420, boxSizing: "border-box", padding: "18px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}
             >
               <Avatar id={playerAvatar(room.players, id)} size={92} alt={format(t.kit.playerAvatarAlt, { name })} />
               <div style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.1, overflowWrap: "anywhere" }}>{name}</div>
               {detail === null ? null : <div style={{ fontSize: 34, fontWeight: 700 }}>{detail}</div>}
               <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 30, fontWeight: 700 }}>
-                {isSafe ? <Icon name="check" size={30} color="var(--opg-marker)" /> : null}
+                {isSafe ? <Icon name="check" size={30} color="var(--opg-done)" /> : null}
                 {status}
               </div>
             </Card>

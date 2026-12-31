@@ -146,6 +146,8 @@ export const offerSchema = z.object({
   problem: z.string(),
   name: z.string(),
   isMine: z.boolean(),
+  /** A small copy of the drawing, only while this player still has to choose. */
+  thumbnail: doodleSchema.nullable(),
   /** Null until the result. */
   tokens: z.number().nullable(),
 });

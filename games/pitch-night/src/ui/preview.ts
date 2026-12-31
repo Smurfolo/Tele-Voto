@@ -45,11 +45,11 @@ const DRAWING: PitchPlayerView = { ...PHONE, phase: "draw", suggestions: [], tas
 const ON_STAGE = { problem: STRESS_TEXT, name: WIDE_NAME, isMine: false };
 const PITCHING: PitchPlayerView = { ...PHONE, phase: "pitch", suggestions: [], pitchNumber: 8, pitchCount: 8, presenterId: "p1", onStage: ON_STAGE };
 
-function offersWith(tokens: number | null): Offer[] {
-  return PREVIEW_IDS.map((_, slot) => ({ slot, problem: STRESS_TEXT, name: slot === 7 ? "" : WIDE_NAME, isMine: slot === 0, tokens }));
+function offersWith(tokens: number | null, thumbnail: Doodle | null = null): Offer[] {
+  return PREVIEW_IDS.map((_, slot) => ({ slot, problem: STRESS_TEXT, name: slot === 7 ? "" : WIDE_NAME, isMine: slot === 0, thumbnail, tokens }));
 }
 
-const INVESTING: PitchPlayerView = { ...PHONE, phase: "invest", suggestions: [], pitchCount: 8, offers: offersWith(null) };
+const INVESTING: PitchPlayerView = { ...PHONE, phase: "invest", suggestions: [], pitchCount: 8, offers: offersWith(null, DOODLE) };
 const EARNED: PitchPlayerView = { ...INVESTING, phase: "result", offers: offersWith(1), myInvestment: [0, 5, 0, 0, 0, 0, 0, 0], myPoints: 3300 };
 
 const still = (view: PitchHostView | PitchPlayerView) => ({ id: ID, canReact: false, view });

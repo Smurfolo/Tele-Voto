@@ -1,6 +1,6 @@
 // Sharing out five coins, one tap at a time, before they go in for good.
 import { useRef, useState } from "react";
-import { Button, Card, fitTextSize, Marker, PINNED_BAR_STYLE, PRESSABLE_CLASS, usePinnedBarScrollPadding } from "@opg/ui";
+import { Button, Card, DoodleView, fitTextSize, Marker, PINNED_BAR_STYLE, PRESSABLE_CLASS, usePinnedBarScrollPadding, type ServerClock } from "@opg/ui";
 import { format, pickPluralByCount, useLocale } from "@opg/i18n";
 import { TOKENS, type Offer } from "../state";
 
@@ -9,22 +9,28 @@ const STEP = { width: 48, height: 48, background: "var(--opg-card)", border: "3p
 /** What a name has to itself on the narrowest phone we draw for. */
 const NAME_WIDTH = 264;
 
+const THUMBNAIL = 92;
+
 interface OfferRowProps {
   offer: Offer;
+  clock: ServerClock;
   count: number;
   canAdd: boolean;
   onChange: (by: 1 | -1) => void;
 }
 
-function OfferRow({ offer, count, canAdd, onChange }: OfferRowProps) {
+function OfferRow({ offer, clock, count, canAdd, onChange }: OfferRowProps) {
   const { t } = useLocale();
   const copy = t.pitchNight;
   const name = offer.name === "" ? copy.unnamed : offer.name;
   return (
     <Card variant="M" background={count > 0 ? "var(--opg-highlight-soft)" : undefined} style={{ padding: "12px 14px", display: "flex", flexDirection: "column", gap: 4 }}>
       <Marker size={fitTextSize(name, { max: 24, min: 18, widthPx: NAME_WIDTH })} style={{ lineHeight: 1.15, overflowWrap: "anywhere" }}>{name}</Marker>
-      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <div style={{ flex: "1 1 0", minWidth: 0, fontSize: 16, lineHeight: 1.25, overflowWrap: "anywhere" }}>{offer.problem}</div>
+      <div style={{ fontSize: 16, lineHeight: 1.25, overflowWrap: "anywhere" }}>{offer.problem}</div>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+        {offer.thumbnail === null ? <div /> : (
+          <DoodleView doodle={offer.thumbnail} size={THUMBNAIL} label={name} clock={clock} style={{ flex: "none", boxSizing: "border-box", border: "2px solid var(--opg-ink)", borderRadius: 10, background: "var(--opg-paper)" }} />
+        )}
         {offer.isMine ? (
           <div style={{ fontSize: 18, fontWeight: 700, color: "var(--opg-ink-secondary)" }}>{copy.mine}</div>
         ) : (
@@ -39,7 +45,7 @@ function OfferRow({ offer, count, canAdd, onChange }: OfferRowProps) {
   );
 }
 
-export function PhoneInvest({ offers, onInvest }: { offers: readonly Offer[]; onInvest: (tokens: number[]) => void }) {
+export function PhoneInvest({ offers, clock, onInvest }: { offers: readonly Offer[]; clock: ServerClock; onInvest: (tokens: number[]) => void }) {
   const { t } = useLocale();
   const copy = t.pitchNight;
   const [tokens, setTokens] = useState<readonly number[]>(() => offers.map(() => 0));
@@ -53,6 +59,7 @@ export function PhoneInvest({ offers, onInvest }: { offers: readonly Offer[]; on
         <OfferRow
           key={offer.slot}
           offer={offer}
+          clock={clock}
           count={tokens[offer.slot] ?? 0}
           canAdd={left > 0}
           onChange={(by) => setTokens(tokens.map((count, slot) => (slot === offer.slot ? count + by : count)))}

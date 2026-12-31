@@ -88,9 +88,9 @@ function Pitch(props: PhoneProps) {
   return <EyesOnTv fill title={t.pitchNight.listen} />;
 }
 
-function Invest({ view, send }: PhoneProps) {
+function Invest({ view, clock, send }: PhoneProps) {
   if (view.myInvestment !== null || view.offers.every((offer) => offer.isMine)) return <SentCard />;
-  return <PhoneInvest offers={view.offers} onInvest={(tokens) => send({ type: "invest", tokens })} />;
+  return <PhoneInvest offers={view.offers} clock={clock} onInvest={(tokens) => send({ type: "invest", tokens })} />;
 }
 
 const PHASES = {

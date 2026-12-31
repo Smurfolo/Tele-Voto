@@ -1,6 +1,7 @@
 // View builders. Who invented what stays out of every view until the result, except the inventor's.
 import type { PlayerId } from "@opg/protocol";
 import { canInvest } from "./rules";
+import { thumbnailOf } from "./thumbnail";
 import type { DrawTask, Invention, InventionView, Offer, PitchHostView, PitchPlayerView, PitchState } from "./state";
 
 export function isPhaseDone(state: PitchState, playerId: PlayerId): boolean {
@@ -61,11 +62,13 @@ function onStageFor(state: PitchState, playerId: PlayerId): PitchPlayerView["onS
 
 function offersFor(state: PitchState, playerId: PlayerId): Offer[] {
   if (state.phase !== "invest" && state.phase !== "result") return [];
-  return state.inventions.map(({ problem, name, inventorId }, slot) => ({
+  const isChoosing = state.phase === "invest" && !isPhaseDone(state, playerId);
+  return state.inventions.map(({ problem, name, inventorId, doodle }, slot) => ({
     slot,
     problem,
     name,
     isMine: inventorId === playerId,
+    thumbnail: isChoosing ? thumbnailOf(doodle) : null,
     tokens: state.phase === "result" ? (state.funding?.[slot]?.tokens ?? 0) : null,
   }));
 }

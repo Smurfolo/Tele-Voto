@@ -1,4 +1,5 @@
 // design/TVFinalScores.dc.html — lobby results screen after a game, ending in the crown ceremony.
+import type { CSSProperties } from "react";
 import type {
   Award,
   GameResultSummary,
@@ -426,7 +427,7 @@ function AwardStrip({
     })
     .filter((card) => card !== null);
   if (cards.length === 0) return null;
-  return <div style={{ display: "flex", gap: 20 }}>{cards}</div>;
+  return <div style={{ display: "flex", justifyContent: "center", gap: 20 }}>{cards}</div>;
 }
 
 /**
@@ -630,83 +631,143 @@ function WinnerCard({
   );
 }
 
-function CrownIntro({ t, stage }: { t: Dictionary; stage: Stage }) {
-  if (!stage.crownIntroReached || stage.crownReached) return null;
+/** The line that opens the crown stage: a dark band, so it reads as the lights going down. */
+function CrownIntro({ t, live }: { t: Dictionary; live: boolean }) {
   return (
-    <div style={{ position: "relative" }}>
+    <FxIn live={live} preset="fadeIn">
       <div
-        aria-hidden="true"
         style={{
-          position: "absolute",
-          inset: -20,
-          background: "rgba(43,43,43,0.55)",
-          borderRadius: 24,
+          padding: "26px 40px 30px",
+          background: "var(--opg-ink)",
+          borderRadius: "var(--opg-radius-m)",
+          transform: "rotate(-1deg)",
         }}
-      />
-      <FxIn
-        live={stage.crownIntroLive}
-        preset="fadeIn"
-        style={{ position: "relative" }}
       >
-        <Marker level={1} size={64}>{t.results.crownGoesTo}</Marker>
-      </FxIn>
-    </div>
+        <Marker level={1} size={64} color="var(--opg-paper)" style={{ textAlign: "center", lineHeight: 1.15 }}>
+          {t.results.crownGoesTo}
+        </Marker>
+      </div>
+    </FxIn>
   );
 }
 
-function RankReveal({
+/** Past two players tied on one step of the podium, they stand as a list of small faces. */
+const MOST_BIG_FACES = 2;
+
+const STEP_LOOKS = {
+  big: { avatar: 110, name: 36, padding: "20px 24px", direction: "column" },
+  small: { avatar: 44, name: 28, padding: "4px 16px", direction: "row" },
+} as const;
+
+/** One step of the podium, at the side of the crown: everyone who shares that rank. */
+function PodiumStep({
   t,
-  ranked,
+  rows,
   players,
-  rank,
-  visible,
   live,
   label,
 }: {
   t: Dictionary;
-  ranked: RankedPlayer[];
+  rows: RankedPlayer[];
   players: PlayerSummary[];
-  rank: number;
-  visible: boolean;
   live: boolean;
   label: string;
 }) {
-  const rows = ranked.filter((row) => row.rank === rank);
-  if (!visible || rows.length === 0) return null;
+  const look = rows.length > MOST_BIG_FACES ? STEP_LOOKS.small : STEP_LOOKS.big;
   return (
     <FxIn live={live} preset="pop">
-      <div style={{ display: "flex", gap: 24 }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+        <Marker size={40}>{label}</Marker>
         {rows.map((row) => (
-          <div
+          <Card
             key={row.id}
-            style={{ display: "flex", alignItems: "center", gap: 14 }}
+            variant="M"
+            style={{
+              boxSizing: "border-box",
+              width: "100%",
+              padding: look.padding,
+              display: "flex",
+              alignItems: "center",
+              gap: 20,
+            }}
           >
-            <Avatar id={avatarOf(players, row.id)} size={64} />
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span
-                className="opg-marker"
-                style={{ fontSize: 28, color: "var(--opg-ink-secondary)" }}
-              >
-                {label}
-              </span>
-              <div style={{ fontSize: 32, fontWeight: 700 }}>
+            <Avatar id={avatarOf(players, row.id)} size={look.avatar} style={{ flexShrink: 0 }} />
+            <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: look.direction, justifyContent: "space-between" }}>
+              <div style={{ ...WRAPPING_TEXT, fontSize: look.name, fontWeight: 700, lineHeight: 1.15 }}>
                 {nameOf(players, row.id, t.common.someone)}
               </div>
-              <CountUp
-                from={0}
-                to={row.score}
-                live={live}
-                style={{ fontSize: 28, fontWeight: 700 }}
-              />
+              <CountUp from={0} to={row.score} live={live} style={{ fontSize: look.name, fontWeight: 700 }} />
             </div>
-          </div>
+          </Card>
         ))}
       </div>
     </FxIn>
   );
 }
 
+/** The biggest the winners' faces go with award cards above them: eight tied still share a row. */
+function crownFaceSize(count: number): number {
+  if (count === 1) return 220;
+  if (count === 2) return 180;
+  return 130;
+}
+
 function CrownReveal({
+  t,
+  live,
+  winners,
+  players,
+  crownLine,
+}: {
+  t: Dictionary;
+  live: boolean;
+  winners: RankedPlayer[];
+  players: PlayerSummary[];
+  crownLine: string | null;
+}) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+      <FxIn live={live} preset="slam">
+        <div style={{ display: "flex", justifyContent: "center", gap: 24 }}>
+          {winners.map((row) => (
+            <CrownedFace
+              key={row.id}
+              row={row}
+              players={players}
+              size={crownFaceSize(winners.length)}
+              someone={t.common.someone}
+            />
+          ))}
+        </div>
+      </FxIn>
+      {crownLine ? (
+        <Highlight>
+          <Marker level={1} size={56} style={{ ...WRAPPING_TEXT, lineHeight: 1.15, textAlign: "center" }}>
+            {crownLine}
+          </Marker>
+        </Highlight>
+      ) : null}
+    </div>
+  );
+}
+
+const PODIUM_SIDE: CSSProperties = { flex: "1 1 0", minWidth: 0 };
+
+/** Wide enough for the crown line, and for eight tied winners in a row when nobody stands beside. */
+function podiumCentreWidth(winnerCount: number): number {
+  return Math.max(720, winnerCount * 154);
+}
+
+/** The height the crown will need, held while the drumroll plays so the award cards stay put. */
+function podiumHeight(winnerCount: number): number {
+  return crownFaceSize(winnerCount) * 2.2;
+}
+
+/**
+ * 2nd place on the left, 3rd on the right, and between them first the drumroll line, then the
+ * crown. The three places are held from the start, so nothing jumps as each one is filled.
+ */
+function Podium({
   t,
   stage,
   ranked,
@@ -719,48 +780,27 @@ function CrownReveal({
   players: PlayerSummary[];
   crownLine: string | null;
 }) {
-  if (!stage.crownReached) return null;
-  const winners = ranked.filter((row) => row.rank === 1);
+  if (!stage.crownIntroReached) return null;
+  const [winners = [], seconds = [], thirds = []] = [1, 2, 3].map((rank) => ranked.filter((row) => row.rank === rank));
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 12,
-        position: "relative",
-      }}
-    >
-      {/* The crowns hang 50px above the avatars; the margin keeps them off the award cards. */}
-      <div style={{ display: "flex", gap: 24, marginTop: 50 }}>
-        {winners.map((row) => (
-          <div key={row.id} style={{ position: "relative" }}>
-            <FxIn
-              live={stage.crownLive}
-              preset="slam"
-              style={{
-                position: "absolute",
-                top: -50,
-                left: "50%",
-                transform: "translateX(-50%)",
-              }}
-            >
-              <Crown size={90} style={{ transform: "rotate(-8deg)" }} />
-            </FxIn>
-            <Avatar
-              id={avatarOf(players, row.id)}
-              size={140}
-              alt={nameOf(players, row.id, t.common.someone)}
-            />
-          </div>
-        ))}
+    <div style={{ minHeight: podiumHeight(winners.length), display: "flex", alignItems: "center", gap: 40 }}>
+      <div style={PODIUM_SIDE}>
+        {stage.secondReached && seconds.length > 0 ? (
+          <PodiumStep t={t} rows={seconds} players={players} live={stage.secondLive} label={t.results.secondPlaceLabel} />
+        ) : null}
       </div>
-      {crownLine ? (
-        <Marker level={1} size={56} style={{ ...WRAPPING_TEXT, textAlign: "center" }}>
-          {crownLine}
-        </Marker>
-      ) : null}
-      <Confetti live={stage.crownLive} surface="tv" />
+      <div style={{ width: podiumCentreWidth(winners.length) }}>
+        {stage.crownReached ? (
+          <CrownReveal t={t} live={stage.crownLive} winners={winners} players={players} crownLine={crownLine} />
+        ) : (
+          <CrownIntro t={t} live={stage.crownIntroLive} />
+        )}
+      </div>
+      <div style={PODIUM_SIDE}>
+        {stage.thirdReached && thirds.length > 0 ? (
+          <PodiumStep t={t} rows={thirds} players={players} live={stage.thirdLive} label={t.results.thirdPlaceLabel} />
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -847,6 +887,8 @@ function CeremonyLayout({
   return (
     <div
       style={{
+        // The confetti fills this box: the whole stage, not just the winner's column.
+        position: "relative",
         flexGrow: 1,
         display: "flex",
         flexDirection: "column",
@@ -862,32 +904,8 @@ function CeremonyLayout({
         gameId={gameId}
         players={view.players}
       />
-      <CrownIntro t={t} stage={stage} />
-      <RankReveal
-        t={t}
-        ranked={ranked}
-        players={view.players}
-        rank={3}
-        visible={stage.thirdReached}
-        live={stage.thirdLive}
-        label={t.results.thirdPlaceLabel}
-      />
-      <RankReveal
-        t={t}
-        ranked={ranked}
-        players={view.players}
-        rank={2}
-        visible={stage.secondReached}
-        live={stage.secondLive}
-        label={t.results.secondPlaceLabel}
-      />
-      <CrownReveal
-        t={t}
-        stage={stage}
-        ranked={ranked}
-        players={view.players}
-        crownLine={crownHeadline}
-      />
+      <Podium t={t} stage={stage} ranked={ranked} players={view.players} crownLine={crownHeadline} />
+      {stage.crownReached ? <Confetti live={stage.crownLive} surface="tv" /> : null}
     </div>
   );
 }

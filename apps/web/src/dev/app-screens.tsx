@@ -865,12 +865,11 @@ function TvFinalScoresWorstScreen({ count = 8 }: { count?: number }) {
   return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
 }
 
-/**
- * The crown stage just before the crown: the 3rd and 2nd place reveals stacked under three
- * award cards, with long names. awardCount 3 puts crown-intro at 11000ms and "second" 5000ms
- * after it; +200ms lands inside its live window.
- */
-function TvFinalScoresRanksScreen() {
+/** awardCount 3 puts crown-intro at 11000ms and "second" 5000ms after it; +200ms is inside its live window. */
+const SECOND_LIVE_ELAPSED_MS = 11_000 + 5_000 + 200;
+
+/** The podium under three award cards, with long names: just before the crown, or as it lands. */
+function TvFinalScoresRanksScreen({ elapsedMs }: { elapsedMs: number }) {
   const result = makeResultWithAwards({
     finishedAt: SERVER_NOW,
     scores: Object.fromEntries(
@@ -884,7 +883,7 @@ function TvFinalScoresRanksScreen() {
     ],
   });
   const view = makeHostView({ players: stressPlayers(), games: ALL_GAMES, lastResult: result });
-  return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 11_000 + 5_000 + 200)} />;
+  return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + elapsedMs)} />;
 }
 
 /**
@@ -1357,7 +1356,7 @@ const APP_SCREEN_COMPONENTS = {
   "tv-final-scores-pitch-night": TvFinalScoresPitchNightScreen,
   "tv-final-scores-lifeboat": TvFinalScoresLifeboatScreen,
   "tv-final-scores-lifeboat-sharks": TvFinalScoresLifeboatSharksScreen,
-  "tv-final-scores-ranks": TvFinalScoresRanksScreen,
+  "tv-final-scores-ranks": () => <TvFinalScoresRanksScreen elapsedMs={SECOND_LIVE_ELAPSED_MS} />,
   "tv-final-scores-all-tied": TvFinalScoresAllTiedScreen,
   "tv-final-scores-all-tied-crown": TvFinalScoresAllTiedCrownScreen,
   "tv-credits": TvCreditsScreen,
@@ -1383,6 +1382,7 @@ const APP_SCREEN_COMPONENTS = {
   "tv-game-picker-6": () => <TvGamePickerWith count={6} />,
   "tv-landing-10": () => <TvLandingWith count={10} />,
   "tv-game-picker-10": () => <TvGamePickerWith count={10} />,
+  "tv-final-scores-podium": () => <TvFinalScoresRanksScreen elapsedMs={CROWN_LIVE_ELAPSED_MS} />,
 } satisfies Record<string, () => JSX.Element>;
 
 /** A `Map` rather than the object itself, so a lookup by an arbitrary string needs no cast. */

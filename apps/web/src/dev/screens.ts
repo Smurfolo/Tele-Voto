@@ -408,6 +408,7 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
   { appId: "tv-landing-10", label: "TV: landing, 10 games", surface: "host" },
   { appId: "tv-game-picker-6", label: "TV: game picker, 6 games", surface: "host" },
   { appId: "tv-game-picker-10", label: "TV: game picker, 10 games", surface: "host" },
+  { appId: "tv-final-scores-podium", label: "TV: final scores, the crown lands on a full podium (8 long names, 3 awards)", surface: "host" },
   ...RULES_GAME_IDS.flatMap((id): AppScreenSpec[] => [
     { appId: `rules-${id}`, label: `Phone: the rules of ${id}`, surface: "phone" },
     { appId: `tv-about-${id}`, label: `TV: game picker, ${id} explained`, surface: "host" },

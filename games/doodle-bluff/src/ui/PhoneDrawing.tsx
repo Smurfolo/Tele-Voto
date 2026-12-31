@@ -2,8 +2,7 @@
 import type { CSSProperties } from "react";
 import type { Doodle } from "@opg/sdk";
 import type { ServerClock } from "@opg/ui";
-import { Card, DoodleView } from "@opg/ui";
-import { lineWidthFor } from "./DrawingSheet";
+import { Card, DoodleView, lineWidthFor } from "@opg/ui";
 
 export interface PhoneDrawingProps {
   doodle: Doodle | null;

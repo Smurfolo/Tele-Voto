@@ -6,12 +6,11 @@ import { useMemo } from "react";
 import type { CSSProperties } from "react";
 import type { PlayerId, PlayerSummary } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
-import { Avatar, Card, DoodleView, Icon, Marker, SlamStamp, Tape } from "@opg/ui";
+import { Avatar, Card, DoodleView, lineWidthFor, Icon, Marker, SlamStamp, Tape } from "@opg/ui";
 import { format, formatNumber, joinNamesAnd, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { POINTS_PER_FOUND, POINTS_TRUTH, type DoodleReveal } from "../state";
 import { avatarOf, drawingLabel, nameOf } from "./common";
-import { lineWidthFor } from "./DrawingSheet";
 import { showsFinderTags, titleSize } from "./reveal-layout";
 import type { RevealDensity, RevealLook } from "./reveal-layout";
 

@@ -8,12 +8,11 @@
 import type { CSSProperties } from "react";
 import type { PlayerSummary } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
-import { atMostFull, Avatar, Card, DoodleView, FxIn, Icon, Marker } from "@opg/ui";
+import { atMostFull, Avatar, Card, DoodleView, lineWidthFor, FxIn, Icon, Marker } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import type { DoodleGalleryEntry } from "../state";
 import { avatarOf, drawingLabel, nameOf, shownLabel } from "./common";
-import { lineWidthFor } from "./DrawingSheet";
 
 const CASCADE_STEP_MS = 70;
 const CASCADE_MAX_MS = 900;

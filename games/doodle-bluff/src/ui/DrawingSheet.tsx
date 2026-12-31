@@ -2,17 +2,8 @@
 // strip of tape. The title, vote and reveal screens all hang the drawing up this way.
 import type { ReactNode } from "react";
 import type { DoodleReplay, ServerClock } from "@opg/ui";
-import { Card, DoodleView, Tape } from "@opg/ui";
+import { Card, DoodleView, lineWidthFor, Tape } from "@opg/ui";
 import type { Doodle } from "@opg/sdk";
-
-/** The pad draws a 4px line on a 320px canvas. Shown bigger, the line has to grow with it. */
-const PAD_SIDE = 320;
-const PAD_LINE = 4;
-const MIN_LINE = 3;
-
-export function lineWidthFor(size: number): number {
-  return Math.max(MIN_LINE, Math.round((size / PAD_SIDE) * PAD_LINE));
-}
 
 export interface DrawingSheetProps {
   /** Null between drawings: the sheet hangs there empty rather than the layout jumping. */

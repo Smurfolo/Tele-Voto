@@ -2,11 +2,10 @@
 // screen; the artist sits tight. Follows Real or Nah's write-phase shape (games/real-or-nah/src/ui/Phone.tsx).
 import { useState } from "react";
 import type { ServerClock } from "@opg/ui";
-import { Button, Card, DoodleView, Highlight, Icon, Tape, TextInput } from "@opg/ui";
+import { Button, Card, DoodleView, lineWidthFor, Highlight, Icon, Tape, TextInput } from "@opg/ui";
 import { format, pickPluralByCount, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { ControlsMarker, useStaged } from "./common";
-import { lineWidthFor } from "./DrawingSheet";
 import { PhoneDrawing } from "./PhoneDrawing";
 import { TITLE_MAX_LENGTH, type DoodleAction, type DoodlePlayerView, type DoodleTitleError } from "../state";
 

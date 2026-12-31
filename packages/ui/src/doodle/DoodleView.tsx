@@ -19,6 +19,16 @@ import { REPLAY_MS } from "./replay";
 const MAX_BACKING_RATIO = 2;
 const DEFAULT_SIZE = 320;
 
+/** The pad's own side and line: what every other size is drawn in proportion to. */
+const PAD_SIDE = 320;
+const PAD_LINE = 4;
+const MIN_LINE = 3;
+
+/** The line that keeps a drawing as bold at this size as it was on the phone it was drawn on. */
+export function lineWidthFor(size: number): number {
+  return Math.max(MIN_LINE, Math.round((size / PAD_SIDE) * PAD_LINE));
+}
+
 export interface DoodleReplay {
   /** Epoch ms (server-clock) the replay started. */
   startedAt: number;

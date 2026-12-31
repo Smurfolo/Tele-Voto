@@ -195,7 +195,7 @@ export type { FitSquareInput } from "./doodle/fit-square";
 export { DoodlePad } from "./doodle/DoodlePad";
 export type { DoodlePadProps } from "./doodle/DoodlePad";
 export { atMostFull } from "./at-most-full";
-export { DoodleView } from "./doodle/DoodleView";
+export { DoodleView, lineWidthFor } from "./doodle/DoodleView";
 export type { DoodleReplay, DoodleViewProps } from "./doodle/DoodleView";
 
 export { KEEPSAKE_BODY_WIDTH } from "./doodle/keepsake-layout";

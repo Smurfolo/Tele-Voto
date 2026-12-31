@@ -77,7 +77,7 @@ function DrawnBy({ reveal, players, look, t }: PartProps) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, ...rule }}>
       <Avatar id={avatarOf(players, reveal.artistId)} size={look.compact ? 40 : 44} alt={format(t.doodleBluff.avatarAlt, { name })} />
-      <div style={{ flex: "1 1 100px", minWidth: 0, fontSize: look.text, fontWeight: 700, overflowWrap: "anywhere" }}>{format(t.doodleBluff.drawnBy, { name })}</div>
+      <div style={{ flex: look.compact ? "1 1 100px" : "1 1 160px", minWidth: 0, fontSize: look.text, fontWeight: 700, overflowWrap: "anywhere" }}>{format(t.doodleBluff.drawnBy, { name })}</div>
       {reveal.artistPoints > 0 ? (
         <Marker size={look.compact ? 26 : 38} color="var(--opg-marker)">
           <bdi dir="ltr">+{formatNumber(reveal.artistPoints)}</bdi>

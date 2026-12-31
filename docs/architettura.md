@@ -31,6 +31,13 @@ I giocatori finti si alzano se per 20 secondi non c'è nessuna persona collegata
 - «Salta questa parte», nel menu del VIP, passa ancora subito.
 - I giocatori finti di `pnpm prova` votano solo dopo una persona.
 
+## Finale, attese e icone
+- **Podio** (`apps/web/src/screens/TvFinalScores.tsx`, `Podium`): «E la corona va a…» su una fascia nera al centro, 2º posto a sinistra e 3º a destra, poi la corona al centro. I tre posti sono riservati dall'inizio, così niente si sposta. Oltre due giocatori alla pari sullo stesso gradino, le facce diventano piccole. Tempi e suoni sono quelli di prima.
+- **`MomentCard`** (`packages/ui/src/waiting`): la scheda a tutta altezza dei telefoni quando non c'è niente da toccare. La usano i nostri quattro giochi; `EyesOnTv` ha `fill` per lo stesso scopo.
+- **`lineWidthFor`** (`packages/ui/src/doodle/DoodleView.tsx`): tiene il tratto di un disegno in proporzione alla sua grandezza.
+- **Icone** dei nostri quattro giochi in `packages/ui/src/Icon.tsx`: fumetto con fulmine, lampadina, forbici, salvagente.
+- **Chi entra a partita iniziata:** i nostri quattro giochi non hanno una vista `Watch` per il telefono, quindi in `apps/web/src/games.tsx` hanno `hasWatch: false` e chi aspetta vede chi sta giocando. Se un gioco riceve una `Watch`, va tolto.
+
 ## Musica
 `lobby.mp3` (attesa), `tension.mp3` (voto) e `fanfare.mp3` (corona, 2,9 secondi: la musica di attesa riparte dopo 3) sono originali e nascono da `node scripts/make-music.mjs`, che richiede ffmpeg. Le note sono nello script. Il giro è la zona `loopStartSec`–`loopEndSec` in `packages/ui/src/audio/credits.ts`: il file ha mezzo secondo in più ai lati, perché l'MP3 aggiunge silenzio ai bordi. Quando il nostro repository avrà un indirizzo, va messo in `assetUrl`.
 

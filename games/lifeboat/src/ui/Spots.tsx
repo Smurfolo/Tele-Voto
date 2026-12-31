@@ -3,34 +3,48 @@ import type { ServerClock } from "@opg/ui";
 import { Marker } from "@opg/ui";
 import { format, formatNumber, useLocale } from "@opg/i18n";
 import { SPOT_COUNTS } from "../state";
-import { spotName, useElapsed } from "./common";
+import { Lifebuoy, ShipSide, SpotDrawing, Swell } from "./art";
+import { spotName, useElapsed, type SpotType } from "./common";
 
-const INK = "5px solid var(--opg-ink)";
+/** The letter or number of a spot, on a disc that reads over any drawing. */
+function Tag({ type, spot }: { type: SpotType; spot: number }) {
+  return (
+    <div style={{ position: "relative", width: 96, height: 96, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--opg-card)", border: "5px solid var(--opg-ink)", borderRadius: "50%" }}>
+      <Marker size={60}>{spotName(type, spot)}</Marker>
+    </div>
+  );
+}
 
 export function Ropes() {
   return (
-    <div style={{ alignSelf: "stretch", display: "flex", justifyContent: "space-evenly", width: "100%" }}>
-      {Array.from({ length: SPOT_COUNTS.ropes }, (_, rope) => (
-        <div key={rope} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <div style={{ width: 26, flexGrow: 1, boxSizing: "border-box", borderLeft: INK, borderRight: INK, background: "repeating-linear-gradient(-45deg, #e8c48a 0 14px, #b98a48 14px 20px)" }} />
-          <div style={{ width: 130, height: 130, marginBottom: 40, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--opg-card)", border: INK, borderRadius: "50%" }}>
-            <Marker size={72}>{spotName("ropes", rope)}</Marker>
+    <>
+      <Swell height={70} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 48, display: "flex", justifyContent: "space-evenly" }}>
+        {Array.from({ length: SPOT_COUNTS.ropes }, (_, rope) => (
+          <div key={rope} style={{ position: "relative", width: 112, display: "flex", justifyContent: "center" }}>
+            <SpotDrawing type="ropes" width={112} />
+            <div style={{ position: "absolute", top: 92, left: 8 }}><Tag type="ropes" spot={rope} /></div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+      <ShipSide />
+    </>
   );
 }
 
 export function Crates() {
   return (
-    <div style={{ display: "flex", justifyContent: "space-evenly", width: "100%" }}>
-      {Array.from({ length: SPOT_COUNTS.crates }, (_, crate) => (
-        <div key={crate} style={{ width: 190, height: 190, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", background: "#e8c48a", border: INK, borderRadius: 10, transform: `rotate(${crate % 2 === 0 ? -5 : 4}deg)` }}>
-          <Marker size={96}>{spotName("crates", crate)}</Marker>
-        </div>
-      ))}
-    </div>
+    <>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 60, display: "flex", justifyContent: "space-evenly" }}>
+        {Array.from({ length: SPOT_COUNTS.crates }, (_, crate) => (
+          <div key={crate} style={{ position: "relative", marginTop: crate % 2 === 0 ? 0 : 26, transform: `rotate(${crate % 2 === 0 ? -6 : 5}deg)` }}>
+            <SpotDrawing type="crates" width={230} />
+            <div style={{ position: "absolute", left: 67, top: 50 }}><Tag type="crates" spot={crate} /></div>
+          </div>
+        ))}
+      </div>
+      <Swell height={110} />
+    </>
   );
 }
 
@@ -42,13 +56,18 @@ export function Buoy({ clock, startedAt, waves }: { clock: ServerClock; startedA
   const { t } = useLocale();
   const elapsed = useElapsed(clock, startedAt);
   const sway = Math.min(MAX_SWAY, SWAY_PX + waves * SWAY_PER_WAVE);
+  const lean = Math.sin(elapsed / 700);
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 36 }}>
-      <Marker size={64}>{format(t.lifeboat.waves, { count: formatNumber(waves) })}</Marker>
-      <div
-        aria-hidden="true"
-        style={{ width: 130, height: 130, boxSizing: "border-box", border: "34px dashed #c73328", outline: INK, background: "var(--opg-card)", borderRadius: "50%", transform: `translateX(${Math.sin(elapsed / 700) * sway}px)`, transition: "transform 0.1s linear" }}
-      />
-    </div>
+    <>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 24 }}>
+        <Marker size={64}>{format(t.lifeboat.waves, { count: formatNumber(waves) })}</Marker>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 26, display: "flex", justifyContent: "center" }}>
+        <div style={{ transform: `translateX(${lean * sway}px) rotate(${lean * 18}deg)`, transition: "transform 0.1s linear" }}>
+          <Lifebuoy size={200} />
+        </div>
+      </div>
+      <Swell />
+    </>
   );
 }

@@ -12,7 +12,10 @@ const WIDE = "Mammut ammaccati e commendatori mammoni";
 const OPTIONS = [WIDE, "Commendatori mammoni e mammut ammaccati", "Mamme ammaccate e mammut commendatori", "Mammoni"];
 const ID = "lifeboat";
 const PICKS = Object.fromEntries(PREVIEW_IDS.map((id, index) => [id, index % 3]));
-const FISH: Fish[] = Array.from({ length: 37 }, (_, index) => ({ x: (index % 10) * 10 + 2, y: Math.floor(index / 10) * 20 + 4, size: 6, left: index % 2 === 0 }));
+const FISH: Fish[] = Array.from({ length: 37 }, (_, index) => {
+  const size = 4 + (index % 4);
+  return { x: (index % 10) * 10 + ((index * 5) % (11 - size)), y: Math.floor(index / 10) * 20 + ((index * 7) % Math.floor(21 - size * 2.7)), size, left: index % 3 === 0 };
+});
 
 const HOST: LifeboatHostView = {
   phase: "question", isRace: false, questionNumber: 7, questionCount: 8, questionIndex: 6, prompt: STRESS_TEXT, options: OPTIONS, correct: null, source: null,

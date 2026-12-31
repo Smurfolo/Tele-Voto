@@ -4,9 +4,13 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Button, Marker, PRESSABLE_CLASS } from "@opg/ui";
 import { format, formatNumber, useLocale } from "@opg/i18n";
 import { STEADY_MS, WAVES_EACH } from "../state";
+import { Lifebuoy, SpotDrawing } from "./art";
 import { spotName, type SpotType } from "./common";
 
 const COLUMN = { display: "flex", flexDirection: "column", gap: 16, textAlign: "center" } as const;
+
+/** A rope is almost three times as tall as it is wide. */
+const DRAWING_WIDTHS = { ropes: 28, crates: 58 } satisfies Record<SpotType, number>;
 
 interface SpotPickerProps {
   type: SpotType;
@@ -30,7 +34,10 @@ export function SpotPicker({ type, count, title, detail, onPick }: SpotPickerPro
             onClick={() => onPick(spot)}
             style={{ minHeight: 100, background: "var(--opg-card)", border: "4px solid var(--opg-ink)", borderRadius: "var(--opg-radius-m)", textAlign: "center" }}
           >
-            <Marker size={48}>{spotName(type, spot)}</Marker>
+            <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 14 }}>
+              <SpotDrawing type={type} width={DRAWING_WIDTHS[type]} />
+              <Marker size={48}>{spotName(type, spot)}</Marker>
+            </span>
           </button>
         ))}
       </div>
@@ -149,10 +156,11 @@ export function SteadyPad({ waves, onDone }: { waves: number; onDone: (heldMs: n
         <div
           aria-hidden="true"
           style={{
-            position: "absolute", left: `${buoy.x * 100}%`, top: `${buoy.y * 100}%`, width: BUOY_PX, height: BUOY_PX, margin: `${-BUOY_PX / 2}px 0 0 ${-BUOY_PX / 2}px`,
-            boxSizing: "border-box", border: "26px dashed #c73328", outline: "4px solid var(--opg-ink)", background: "var(--opg-card)", borderRadius: "50%", pointerEvents: "none",
+            position: "absolute", left: `${buoy.x * 100}%`, top: `${buoy.y * 100}%`, width: BUOY_PX, height: BUOY_PX, margin: `${-BUOY_PX / 2}px 0 0 ${-BUOY_PX / 2}px`, pointerEvents: "none",
           }}
-        />
+        >
+          <Lifebuoy size={BUOY_PX} />
+        </div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 18, fontWeight: 700 }}>
         <span>{format(t.lifeboat.timeLeft, { seconds: formatNumber(secondsLeft) })}</span>

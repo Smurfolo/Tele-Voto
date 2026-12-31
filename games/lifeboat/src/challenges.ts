@@ -11,16 +11,24 @@ const MIN_FISH = 14;
 const EXTRA_FISH = 24;
 const COLUMNS = 10;
 const ROWS = 5;
+const MIN_SIZE = 4;
+const SIZES = 4;
 
-/** Each fish gets its own cell of a grid and a little sway inside it, so none hides another. */
+/** A fish's height for each percent of its width, in percent of the water's own height. */
+const FISH_HEIGHT = 2.7;
+
+/** Small and big ones, each anywhere in its own cell of a grid, so none hides another. */
 function makeShoal(rng: Rng): Fish[] {
   const cells = Array.from({ length: COLUMNS * ROWS }, (_, cell) => cell);
-  return rng.shuffle(cells).slice(0, MIN_FISH + rng.int(EXTRA_FISH)).map((cell) => ({
-    x: (cell % COLUMNS) * 10 + 1 + rng.int(3),
-    y: Math.floor(cell / COLUMNS) * 20 + 2 + rng.int(6),
-    size: 5 + rng.int(2),
-    left: rng.int(2) === 0,
-  }));
+  return rng.shuffle(cells).slice(0, MIN_FISH + rng.int(EXTRA_FISH)).map((cell) => {
+    const size = MIN_SIZE + rng.int(SIZES);
+    return {
+      x: (cell % COLUMNS) * 10 + rng.int(11 - size),
+      y: Math.floor(cell / COLUMNS) * 20 + rng.int(Math.floor(21 - size * FISH_HEIGHT)),
+      size,
+      left: rng.int(2) === 0,
+    };
+  });
 }
 
 const MAKERS = {

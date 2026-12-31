@@ -1,7 +1,8 @@
 // The TV during a swimmers' challenge: the shoal, the signals or the breath to hold.
 import { Card, Marker, Timer, type ServerClock } from "@opg/ui";
 import { format, useLocale, type Dictionary } from "@opg/i18n";
-import { SHOAL_LEAD_MS, SHOAL_SHOWN_MS, SIGNAL_LEAD_MS, SIGNAL_MS, type Challenge, type Fish, type LifeboatHostView } from "../state";
+import { SHOAL_LEAD_MS, SHOAL_SHOWN_MS, SIGNAL_LEAD_MS, SIGNAL_MS, type Challenge, type LifeboatHostView } from "../state";
+import { Diver, FishDrawing, Seabed } from "./art";
 import { secondsText, SIGNALS, useElapsed } from "./common";
 import { Crew, WATER } from "./Crew";
 import type { HostProps } from "./Host";
@@ -13,26 +14,17 @@ const LIT_SHARE = 0.7;
 
 type Of<T extends Challenge["type"]> = { challenge: Extract<Challenge, { type: T }>; clock: ServerClock };
 
-function FishDrawing({ fish }: { fish: Fish }) {
-  return (
-    <svg
-      viewBox="0 0 60 34"
-      aria-hidden="true"
-      style={{ position: "absolute", left: `${fish.x}%`, top: `${fish.y}%`, width: `${fish.size}%`, transform: fish.left ? "scaleX(-1)" : undefined }}
-    >
-      <path d="M14 17 2 6v22z" fill="#ffbe7a" stroke="#2b2b2b" strokeWidth={3} strokeLinejoin="round" />
-      <ellipse cx="34" cy="17" rx="22" ry="13" fill="#ffbe7a" stroke="#2b2b2b" strokeWidth={3} />
-      <circle cx="46" cy="13" r="2.6" fill="#2b2b2b" />
-    </svg>
-  );
-}
-
 function Shoal({ challenge, clock }: Of<"shoal">) {
   const { t } = useLocale();
   const swimming = useElapsed(clock, challenge.startedAt) - SHOAL_LEAD_MS;
   if (swimming < 0) return <Marker size={72}>{t.lifeboat.shoalWatch}</Marker>;
   if (swimming >= SHOAL_SHOWN_MS) return <Marker size={72}>{t.lifeboat.shoalGone}</Marker>;
-  return <>{challenge.fish.map((fish) => <FishDrawing key={`${fish.x}:${fish.y}`} fish={fish} />)}</>;
+  return (
+    <>
+      <Seabed />
+      {challenge.fish.map((fish) => <FishDrawing key={`${fish.x}:${fish.y}`} fish={fish} />)}
+    </>
+  );
 }
 
 function Signals({ challenge, clock }: Of<"signals">) {
@@ -62,7 +54,15 @@ function Signals({ challenge, clock }: Of<"signals">) {
 
 function Breath({ challenge }: Of<"breath">) {
   const { t } = useLocale();
-  return <Marker size={150}>{format(t.lifeboat.heldFor, { seconds: secondsText(challenge.targetMs) })}</Marker>;
+  return (
+    <>
+      <Seabed />
+      <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 72 }}>
+        <Diver />
+        <Marker size={150}>{format(t.lifeboat.heldFor, { seconds: secondsText(challenge.targetMs) })}</Marker>
+      </div>
+    </>
+  );
 }
 
 function Arena({ challenge, clock, waves }: { challenge: Challenge; clock: ServerClock; waves: number }) {

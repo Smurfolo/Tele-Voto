@@ -171,6 +171,8 @@ function HeaderChips({
 
 export interface TvHeaderProps {
   variant: "brand" | "game";
+  /** False on a page that already says the name large. */
+  showsBrand?: boolean;
   /** Shown as a "Room CODE" chip when present. */
   roomCode?: string;
   /** Required for variant "game". */
@@ -204,6 +206,7 @@ export function TvHeader({
   progress,
   actions,
   finalRoundsLeft = null,
+  showsBrand = true,
 }: TvHeaderProps) {
   const { t } = useLocale();
   const play = useCue();
@@ -217,7 +220,7 @@ export function TvHeader({
           justifyContent: "space-between",
         }}
       >
-        <div style={{ position: "relative", padding: "0 8px" }}>
+        {showsBrand ? <div style={{ position: "relative", padding: "0 8px" }}>
           <div
             aria-hidden="true"
             style={{
@@ -237,7 +240,7 @@ export function TvHeader({
           >
             {t.join.brand}
           </div>
-        </div>
+        </div> : <div />}
         <HeaderChips roomCode={roomCode} actions={actions} />
       </div>
     );

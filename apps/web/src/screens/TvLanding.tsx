@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { format, gameLandingBlurb, gameName, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
+import { AVATARS } from "@opg/protocol";
+import type { AvatarId } from "@opg/protocol";
 import { ApiError, createRoom } from "../api";
 import { GameIcon, LANDING_GAMES, fewestPlayers, takesWholeRow } from "../games";
 import type { LandingGame } from "../games";
@@ -33,8 +35,19 @@ function steps(t: Dictionary["landing"], games: readonly LandingGame[]) {
   ];
 }
 
-/** The largest size that keeps "your TV and phones" on one line in the 760px hero column. */
-const HERO_SIZE = 76;
+/** The largest size that keeps the name on one line of the 760px hero column. */
+const NAME_SIZE = 132;
+const CAST: readonly AvatarId[] = AVATARS.slice(0, 8);
+const CAST_SIZE = 84;
+
+/** Eight players in a row, each leaning their own way. */
+function Cast() {
+  return (
+    <div aria-hidden="true" style={{ display: "flex", justifyContent: "space-between" }}>
+      {CAST.map((id, index) => <Avatar key={id} id={id} size={CAST_SIZE} alt="" style={{ transform: `rotate(${index % 2 === 0 ? -7 : 7}deg)` }} />)}
+    </div>
+  );
+}
 
 function LandingHero({
   busy,
@@ -42,8 +55,10 @@ function LandingHero({
   onStart,
   lastRoom,
   onResume,
+  brand,
   t,
 }: {
+  brand: string;
   busy: boolean;
   error: string | null;
   onStart: () => void;
@@ -52,21 +67,19 @@ function LandingHero({
   t: Dictionary["landing"];
 }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
-      {/* Split across two Markers so the highlighted half can sit on its own line; the real
-          heading tag wraps both, so a screen reader reads them as the one heading they form
-          together rather than as two. */}
-      <h1 style={{ margin: 0, display: "flex", flexDirection: "column", gap: 4 }}>
-        <Marker size={HERO_SIZE} style={{ lineHeight: 1.12 }}>
-          {t.heroLine1}
-        </Marker>
-        <Highlight style={{ alignSelf: "flex-start", padding: "0 14px" }}>
-          <Marker size={HERO_SIZE} style={{ lineHeight: 1.12 }}>
-            {t.heroTvAndPhones}
+    <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+      <h1 style={{ margin: 0, display: "flex" }}>
+        <Highlight style={{ padding: "0 24px", transform: "rotate(-1.5deg)" }}>
+          <Marker size={NAME_SIZE} style={{ lineHeight: 1.12, whiteSpace: "nowrap" }}>
+            {brand}
           </Marker>
         </Highlight>
       </h1>
-      <div style={{ maxWidth: 900, fontSize: 38, lineHeight: 1.35 }}>
+      <Marker size={48} style={{ lineHeight: 1.15 }}>
+        <span>{t.heroLine1}</span> <span>{t.heroTvAndPhones}</span>
+      </Marker>
+      <Cast />
+      <div style={{ maxWidth: 900, fontSize: 34, lineHeight: 1.35 }}>
         {t.tvTagline}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 40 }}>
@@ -90,7 +103,6 @@ function LandingHero({
             <path d="M4 12h15M13 6l6 6-6 6" />
           </svg>
         </Button>
-        <Avatar id="star" size={110} style={{ transform: "rotate(8deg)" }} />
       </div>
       {lastRoom === null ? null : (
         <Button size="xl" variant="secondary" style={{ alignSelf: "flex-start", fontSize: 34, padding: "0 32px" }} onClick={() => onResume(lastRoom)}>
@@ -366,7 +378,7 @@ export function TvLanding({ games = LANDING_GAMES, resumeCode }: TvLandingProps)
 
   return (
     <TvPage>
-      <TvHeader variant="brand" actions={<ShowOnTvChip />} />
+      <TvHeader variant="brand" showsBrand={false} actions={<ShowOnTvChip />} />
 
       <div
         style={{
@@ -381,7 +393,7 @@ export function TvLanding({ games = LANDING_GAMES, resumeCode }: TvLandingProps)
           alignItems: "center",
         }}
       >
-        <LandingHero busy={busy} error={error} onStart={handleStart} lastRoom={resumeCode ?? foundRoom} onResume={handleResume} t={t.landing} />
+        <LandingHero brand={t.join.brand} busy={busy} error={error} onStart={handleStart} lastRoom={resumeCode ?? foundRoom} onResume={handleResume} t={t.landing} />
         <GameShowcase games={games} playersRangeTemplate={t.lobby.playersRange} />
       </div>
 

@@ -13,6 +13,7 @@ import {
   Tape,
   Timer,
   TvHeader,
+  fitTextSize,
   playFx,
   useArrivals,
   useCue,
@@ -687,7 +688,28 @@ function VoteHeading({ view, deadline, timerStartedAt, clock }: SectionProps) {
   );
 }
 
-function VoteStatus({ hasVoted }: { hasVoted: boolean }) {
+/** The vote row's room for a name: the stage less its padding, the gaps, and each tile's inset. */
+const VOTE_ROW_WIDTH = 1776;
+const VOTE_TILE_GAP = 28;
+const VOTE_TILE_INSET = 32;
+/** Past this many, a tile is too narrow for the big face and a one-line status with a pencil. */
+const MOST_ROOMY_TILES = 6;
+
+/** The largest name size, down to the TV's 28px floor, that keeps each word inside its tile. */
+function voteNameSize(name: string, playerCount: number): number {
+  const count = Math.max(playerCount, 1);
+  const widthPx = (VOTE_ROW_WIDTH - VOTE_TILE_GAP * (count - 1)) / count - VOTE_TILE_INSET;
+  return fitTextSize(name, { max: 38, min: 28, widthPx, advance: 0.6 });
+}
+
+/** A tick once they have voted; the pencil goes only where there is room for it beside the words. */
+function VoteMark({ hasVoted, compact }: { hasVoted: boolean; compact: boolean }) {
+  const size = compact ? 28 : 36;
+  if (hasVoted) return <Icon name="check" size={size} color="var(--opg-marker)" />;
+  return compact ? null : <Icon name="pencil" size={size} color="var(--opg-muted)" />;
+}
+
+function VoteStatus({ hasVoted, compact }: { hasVoted: boolean; compact: boolean }) {
   const { t } = useLocale();
   return (
     <div
@@ -696,16 +718,13 @@ function VoteStatus({ hasVoted }: { hasVoted: boolean }) {
         alignItems: "center",
         gap: 8,
         height: 44,
-        fontSize: 30,
+        fontSize: compact ? 28 : 30,
         fontWeight: 700,
+        whiteSpace: "nowrap",
         color: hasVoted ? undefined : "var(--opg-ink-secondary)",
       }}
     >
-      <Icon
-        name={hasVoted ? "check" : "pencil"}
-        size={hasVoted ? 36 : 34}
-        color={hasVoted ? "var(--opg-marker)" : "var(--opg-muted)"}
-      />
+      <VoteMark hasVoted={hasVoted} compact={compact} />
       <div>{hasVoted ? t.imposter.vote.voted : t.imposter.vote.thinking}</div>
     </div>
   );
@@ -716,10 +735,12 @@ function VoteTile({
   index,
   hasVoted,
   justArrived,
+  playerCount,
   players,
 }: {
   id: PlayerId;
   index: number;
+  playerCount: number;
   hasVoted: boolean;
   justArrived: boolean;
   players: PlayerSummary[];
@@ -728,13 +749,15 @@ function VoteTile({
   const cardRef = useRef<HTMLDivElement>(null);
   const play = useCue();
   const reduced = useReducedMotion();
+  const compact = playerCount > MOST_ROOMY_TILES;
+  const name = nameOf(t, players, id);
   useEffect(() => {
     if (!justArrived) return;
     play("pop");
     playFx(cardRef.current, "pop", reduced);
   }, [justArrived, play, reduced]);
   return (
-    <div ref={cardRef}>
+    <div ref={cardRef} style={{ display: "flex", flexDirection: "column" }}>
       <Card
         variant={index % 2 === 0 ? "M" : "Malt"}
         tilt={TILTS[index % TILTS.length]}
@@ -742,6 +765,7 @@ function VoteTile({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
+          flexGrow: 1,
           gap: 12,
           padding: "26px 12px 24px",
           border: hasVoted
@@ -751,13 +775,25 @@ function VoteTile({
       >
         <Avatar
           id={avatarOf(players, id)}
-          size={150}
+          size={compact ? 120 : 150}
           alt={avatarLabel(t, players, id)}
         />
-        <div style={{ fontSize: 38, fontWeight: 700, lineHeight: 1.1 }}>
-          {nameOf(t, players, id)}
+        {/* Fills the height the row leaves, so one-line and two-line names line up. */}
+        <div
+          style={{
+            flexGrow: 1,
+            maxWidth: "100%",
+            display: "flex",
+            alignItems: "center",
+            fontSize: voteNameSize(name, playerCount),
+            fontWeight: 700,
+            lineHeight: 1.1,
+            textAlign: "center",
+          }}
+        >
+          {name}
         </div>
-        <VoteStatus hasVoted={hasVoted} />
+        <VoteStatus hasVoted={hasVoted} compact={compact} />
       </Card>
     </div>
   );
@@ -785,6 +821,7 @@ function Vote(props: SectionProps) {
             index={index}
             hasVoted={view.votedIds.includes(id)}
             justArrived={arrivals.includes(id)}
+            playerCount={view.playerIds.length}
             players={players}
           />
         ))}

@@ -112,7 +112,7 @@ type OwnChallenge = NonNullable<LifeboatPlayerView["challenge"]>;
 function Meddling({ view, send, challenge: { type, sabotage } }: Pick<PhoneProps, "view" | "send"> & { challenge: OwnChallenge }) {
   const { t } = useLocale();
   const { mySabotages, questionIndex: question } = view;
-  if (sabotage === null) return <EyesOnTv title={t.lifeboat.dryTitle} detail={t.lifeboat.dryDetail} />;
+  if (sabotage === null) return <EyesOnTv fill title={t.lifeboat.dryTitle} detail={t.lifeboat.dryDetail} />;
   const meddle = (spot: number) => send({ type: "sabotage", question, spot });
   if (!isSpotType(type)) return <WaveMaker sent={mySabotages} onWave={() => meddle(0)} />;
   if (mySabotages > 0) return <SentCard title={t.lifeboat.meddled} />;

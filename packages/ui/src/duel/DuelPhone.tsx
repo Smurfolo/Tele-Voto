@@ -11,9 +11,11 @@ import type { ServerClock } from "../game-ui";
 import { useBuzz } from "../haptics";
 import { Icon } from "../Icon";
 import { EyesOnTv } from "../moment/EyesOnTv";
-import { Card, Marker, PRESSABLE_CLASS } from "../primitives";
+import { Marker, PRESSABLE_CLASS } from "../primitives";
+import { MomentCard } from "../waiting/MomentCard";
 import { useDuelMoment } from "./beats";
 import { duelVerdict } from "./DuelTv";
+import { playerAvatar } from "./people";
 
 export interface DuelPhoneProps {
   duel: DuelView;
@@ -25,7 +27,6 @@ export interface DuelPhoneProps {
   clock: ServerClock;
 }
 
-const CENTERED_CARD: CSSProperties = { padding: "24px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center" };
 const DETAIL: CSSProperties = { fontSize: 18, lineHeight: 1.35, fontWeight: 700 };
 const SIDE_IDS: readonly DuelSide[] = [0, 1];
 
@@ -64,18 +65,18 @@ function AnswerButton({ answer, side, isPick, isLocked, onPick }: { answer: stri
 
 function MyDuelCard({ duel, side, t }: { duel: DuelView; side: DuelSide; t: Dictionary }) {
   return (
-    <Card variant="M" tilt={-0.6} style={CENTERED_CARD}>
-      <Marker size={30} level={1}>{t.duel.yourDuel}</Marker>
-      <div style={{ ...DETAIL, overflowWrap: "anywhere" }}>{duel.answers[side] ?? t.duel.noAnswer}</div>
+    <MomentCard tilt={-0.6}>
+      <Marker size={38} level={1}>{t.duel.yourDuel}</Marker>
+      <div style={{ ...DETAIL, fontSize: 24, maxWidth: "100%", overflowWrap: "anywhere" }}>{duel.answers[side] ?? t.duel.noAnswer}</div>
       <div style={{ fontSize: 17, color: "var(--opg-ink-secondary)" }}>{t.duel.keepAStraightFace}</div>
-    </Card>
+    </MomentCard>
   );
 }
 
 export function DuelPhoneVote({ duel, mine, onVote }: Pick<DuelPhoneProps, "duel" | "mine"> & { onVote: (vote: DuelVote) => void }) {
   const { t } = useLocale();
   if (mine.mySide !== null) return <MyDuelCard duel={duel} side={mine.mySide} t={t} />;
-  if (duel.voterCount === 0) return <EyesOnTv />;
+  if (duel.voterCount === 0) return <EyesOnTv fill />;
   const isLocked = mine.myVote !== null;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -113,14 +114,15 @@ function Result({ duel, reveal, mine, me, players, live }: Omit<DuelPhoneProps, 
   }, [buzz, live, won]);
   const points = duel.points?.[me] ?? 0;
   return (
-    <div ref={ref}>
-      <Card variant="L" tilt={-0.8} background={won ? "var(--opg-highlight-soft)" : undefined} style={CENTERED_CARD}>
-        <Marker size={34} level={1}>{duelHeadline(t, reveal, mine)}</Marker>
-        <div style={DETAIL}>{duelVerdict(t, reveal, players)}</div>
+    <div ref={ref} style={{ flexGrow: 1, display: "flex", flexDirection: "column" }}>
+      <MomentCard background={won ? "var(--opg-highlight-soft)" : undefined} avatar={playerAvatar(players, me)}>
+        <Marker size={40} level={1}>{duelHeadline(t, reveal, mine)}</Marker>
+        {/* The winner already knows who won. */}
+        {won ? null : <div style={DETAIL}>{duelVerdict(t, reveal, players)}</div>}
         {points > 0 ? (
-          <div style={{ fontSize: 26, fontWeight: 700, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(points) })}</div>
+          <div style={{ fontSize: 34, fontWeight: 700, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(points) })}</div>
         ) : null}
-      </Card>
+      </MomentCard>
     </div>
   );
 }
@@ -128,6 +130,6 @@ function Result({ duel, reveal, mine, me, players, live }: Omit<DuelPhoneProps, 
 export function DuelPhoneReveal(props: DuelPhoneProps) {
   const { isWinnerOut, live } = useDuelMoment(props);
   const { reveal } = props.duel;
-  if (reveal === null || !isWinnerOut) return <EyesOnTv />;
+  if (reveal === null || !isWinnerOut) return <EyesOnTv fill />;
   return <Result duel={props.duel} reveal={reveal} mine={props.mine} me={props.me} players={props.players} live={live} />;
 }

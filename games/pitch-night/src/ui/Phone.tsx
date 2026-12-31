@@ -1,6 +1,6 @@
 // Pitch Night on a phone. The drawing on stage is never here: everyone looks at the TV for that.
 import { useState, type ComponentProps, type ReactNode } from "react";
-import { Button, Card, EyesOnTv, Marker, PhaseEnter, PhoneScreen, PhoneStrip, PRESSABLE_CLASS, SentCard, TextInput, Timer, type GameUi } from "@opg/ui";
+import { Button, Card, EyesOnTv, Marker, MomentCard, PhaseEnter, PhoneScreen, PhoneStrip, playerAvatar, PRESSABLE_CLASS, SentCard, TextInput, Timer, type GameUi } from "@opg/ui";
 import { useLocale } from "@opg/i18n";
 import { PROBLEM_MAX_LENGTH, type PitchAction, type PitchHostView, type PitchPhase, type PitchPlayerView } from "../state";
 import { progressOf } from "./common";
@@ -55,22 +55,16 @@ function Draw(props: PhoneProps) {
   return <PhoneDraw {...props} task={task} />;
 }
 
-function Note({ title, detail }: { title: string; detail: string }) {
-  return (
-    <Card variant="L" tilt={-0.6} style={{ padding: "24px 20px", display: "flex", flexDirection: "column", gap: 10, textAlign: "center" }}>
-      <Marker size={38} level={1}>{title}</Marker>
-      <div style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.35 }}>{detail}</div>
-    </Card>
-  );
-}
-
-function Selling({ view, send }: PhoneProps) {
+function Selling({ view, room, send }: PhoneProps) {
   const { t } = useLocale();
   const copy = t.pitchNight;
   const name = view.onStage?.name ?? "";
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <Note title={copy.youPresent} detail={copy.youPresentHint} />
+    <div style={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: 18 }}>
+      <MomentCard avatar={playerAvatar(room.players, room.you)}>
+        <Marker size={38} level={1}>{copy.youPresent}</Marker>
+        <div style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.35 }}>{copy.youPresentHint}</div>
+      </MomentCard>
       <Card variant="M" style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: 6 }}>
         <Marker size={28}>{name === "" ? copy.unnamed : name}</Marker>
         <div style={{ fontSize: 18, lineHeight: 1.35, overflowWrap: "anywhere" }}>{view.onStage?.problem}</div>
@@ -83,8 +77,15 @@ function Selling({ view, send }: PhoneProps) {
 function Pitch(props: PhoneProps) {
   const { t } = useLocale();
   if (props.view.isPresenter) return <Selling {...props} />;
-  if (props.view.onStage?.isMine === true) return <Note title={t.pitchNight.yours} detail={t.pitchNight.yoursHint} />;
-  return <EyesOnTv title={t.pitchNight.listen} />;
+  if (props.view.onStage?.isMine === true) {
+    return (
+      <MomentCard avatar={playerAvatar(props.room.players, props.room.you)}>
+        <Marker size={38} level={1}>{t.pitchNight.yours}</Marker>
+        <div style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.35 }}>{t.pitchNight.yoursHint}</div>
+      </MomentCard>
+    );
+  }
+  return <EyesOnTv fill title={t.pitchNight.listen} />;
 }
 
 function Invest({ view, send }: PhoneProps) {

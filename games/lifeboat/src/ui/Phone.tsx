@@ -1,9 +1,10 @@
 // Lifeboat on a phone: tap an option, fight the water if you are in it, and see where you stand.
 import type { ComponentProps } from "react";
-import { Card, formatPoints, Icon, Marker, PhaseEnter, PhoneScreen, PhoneStrip, PRESSABLE_CLASS, Timer, type GameUi } from "@opg/ui";
+import { formatPoints, Icon, Marker, MomentCard, PhaseEnter, PhoneScreen, PhoneStrip, playerAvatar, PRESSABLE_CLASS, Timer, type GameUi } from "@opg/ui";
 import { format, pickPluralByCount, useLocale, type Dictionary } from "@opg/i18n";
 import type { LifeboatAction, LifeboatHostView, LifeboatPlayerView } from "../state";
 import { progressOf } from "./common";
+import { WATER } from "./Crew";
 import { PhoneChallenge } from "./PhoneChallenge";
 
 export type PhoneProps = ComponentProps<GameUi<LifeboatHostView, LifeboatPlayerView, LifeboatAction>["Phone"]>;
@@ -93,25 +94,32 @@ function boatVerdict(t: Dictionary, view: LifeboatPlayerView, me: string): Verdi
 
 const VERDICTS = { reveal: revealVerdict, rescue: rescueVerdict, boat: boatVerdict };
 
-function Outcome({ view, phase, me }: { view: LifeboatPlayerView; phase: keyof typeof VERDICTS; me: string }) {
+/** Yellow for good news, sea blue for anyone in the water, plain for the rest. */
+function outcomeColor(isGood: boolean, isInWater: boolean): string | undefined {
+  if (isGood) return "var(--opg-highlight-soft)";
+  return isInWater ? WATER : undefined;
+}
+
+function Outcome({ view, phase, room }: { view: LifeboatPlayerView; phase: keyof typeof VERDICTS; room: PhoneProps["room"] }) {
   const { t } = useLocale();
+  const me = room.you;
   const { title, detail, isGood } = VERDICTS[phase](t, view, me);
   const answer = phase === "reveal" && view.correct !== null ? view.options[view.correct] : undefined;
   const points = view.myPoints ?? 0;
   return (
-    <Card variant="L" tilt={-0.8} background={isGood ? "var(--opg-highlight-soft)" : undefined} style={{ padding: "24px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center" }}>
-      <Marker size={34} level={1} style={{ overflowWrap: "anywhere" }}>{title}</Marker>
-      {answer === undefined ? null : <div style={{ fontSize: 20, fontWeight: 700, overflowWrap: "anywhere" }}>{format(t.lifeboat.itWas, { answer })}</div>}
+    <MomentCard background={outcomeColor(isGood, view.isOverboard || view.sharks.includes(me))} avatar={playerAvatar(room.players, me)}>
+      <Marker size={40} level={1} style={{ maxWidth: "100%", overflowWrap: "anywhere" }}>{title}</Marker>
+      {answer === undefined ? null : <div style={{ maxWidth: "100%", fontSize: 22, fontWeight: 700, overflowWrap: "anywhere" }}>{format(t.lifeboat.itWas, { answer })}</div>}
       <div style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.35 }}>{detail}</div>
-      {points > 0 ? <div style={{ fontSize: 26, fontWeight: 700, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(points) })}</div> : null}
-    </Card>
+      {points > 0 ? <div style={{ fontSize: 34, fontWeight: 700, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(points) })}</div> : null}
+    </MomentCard>
   );
 }
 
 function Scene({ view, room, send }: PhoneProps) {
   if (view.phase === "question") return <Question view={view} send={send} />;
   if (view.phase === "challenge") return <PhoneChallenge view={view} send={send} />;
-  return <Outcome view={view} phase={view.phase} me={room.you} />;
+  return <Outcome view={view} phase={view.phase} room={room} />;
 }
 
 export function Phone(props: PhoneProps) {

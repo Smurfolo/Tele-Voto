@@ -13,6 +13,8 @@ export interface EyesOnTvProps {
   tempo?: HeartbeatTempo;
   /** Default "screen". "room" swaps the doodle and default copy for a no-shared-screen game. */
   variant?: EyesOnTvVariant;
+  /** Takes the height left in the column: for a phone with nothing else on it. */
+  fill?: boolean;
 }
 
 const EYES_PATHS = [
@@ -80,13 +82,18 @@ export function EyesOnTv({
   detail,
   tempo = "slow",
   variant = "screen",
+  fill = false,
 }: EyesOnTvProps) {
   const ref = useRef<HTMLOutputElement | null>(null);
   useHeartbeat(tempo, ref);
   const { t } = useLocale();
   const resolvedTitle = title ?? t.kit.eyesOnTv[variant];
   return (
-    <Card variant="L" tilt={-1} style={{ padding: "26px 22px" }}>
+    <Card
+      variant="L"
+      tilt={-1}
+      style={{ padding: "26px 22px", flexGrow: fill ? 1 : undefined, display: "flex", flexDirection: "column", justifyContent: "center" }}
+    >
       <div
         style={{
           display: "flex",

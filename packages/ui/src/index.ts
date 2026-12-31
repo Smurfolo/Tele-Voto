@@ -215,6 +215,8 @@ export type { DuelPhoneProps } from "./duel/DuelPhone";
 export { playerAvatar, playerName, playerNames } from "./duel/people";
 export { WaitingTv } from "./waiting/WaitingTv";
 export type { WaitingTvProps } from "./waiting/WaitingTv";
+export { MomentCard } from "./waiting/MomentCard";
+export type { MomentCardProps } from "./waiting/MomentCard";
 export { SentCard } from "./waiting/SentCard";
 export { DuelStage } from "./duel/DuelStage";
 export { DuelPhoneFrame } from "./duel/DuelPhoneFrame";

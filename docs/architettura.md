@@ -44,6 +44,9 @@ I giocatori finti si alzano se per 20 secondi non c'è nessuna persona collegata
 - **Minigiochi di Si Salvi Chi Sa:** tutti i disegni sono in `games/lifeboat/src/ui/art.tsx`. Forma e colore di un pesce si ricavano dalla sua posizione, quindi il server non manda niente in più.
 - **Chi entra a partita iniziata:** i nostri quattro giochi non hanno una vista `Watch` per il telefono, quindi in `apps/web/src/games.tsx` hanno `hasWatch: false` e chi aspetta vede chi sta giocando. Se un gioco riceve una `Watch`, va tolto.
 
+## Stanze salvate
+`scripts/saved-rooms.test.ts` apre le stanze salvate dalle versioni già uscite. **Non usare `pnpm saved-rooms` in questo repository:** confronta con `origin/main`, che è il progetto originale, quindi riscrive gli esempi dei nostri quattro giochi invece di aggiungerne uno. Quando il test chiede un esempio nuovo: `OPG_SAVE_ROOMS=1 pnpm exec vitest run --project scripts scripts/saved-rooms.test.ts`, che aggiunge soltanto il file col numero seguente.
+
 ## Musica
 `lobby.mp3` (attesa), `tension.mp3` (voto) e `fanfare.mp3` (corona, 2,9 secondi: la musica di attesa riparte dopo 3) sono originali e nascono da `node scripts/make-music.mjs`, che richiede ffmpeg. Le note sono nello script. Il giro è la zona `loopStartSec`–`loopEndSec` in `packages/ui/src/audio/credits.ts`: il file ha mezzo secondo in più ai lati, perché l'MP3 aggiunge silenzio ai bordi. Quando il nostro repository avrà un indirizzo, va messo in `assetUrl`.
 

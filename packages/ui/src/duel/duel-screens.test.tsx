@@ -65,9 +65,10 @@ describe("the TV", () => {
   });
 });
 
+const faceOn = (word: string) => screen.getByText(word).querySelector("svg");
+
 describe("answers cut from other people's words", () => {
   const cut = { ...reveals.won, answers: ["My cold tea", "right"] satisfies DuelView["answers"], wordsBy: [["p6", null, "p7"], ["p2"]] satisfies DuelView["wordsBy"] };
-  const faceOn = (word: string) => screen.getByText(word).querySelector("svg");
 
   it("read as one sentence, and show whose words they were only with the winner", () => {
     render(<LocaleProvider><DuelTvReveal duel={cut} {...common} timerStartedAt={PREVIEW_NOW} clipped /></LocaleProvider>);

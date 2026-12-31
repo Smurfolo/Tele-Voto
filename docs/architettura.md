@@ -36,6 +36,12 @@ I giocatori finti si alzano se per 20 secondi non c'è nessuna persona collegata
 - **`MomentCard`** (`packages/ui/src/waiting`): la scheda a tutta altezza dei telefoni quando non c'è niente da toccare. La usano i nostri quattro giochi; `EyesOnTv` ha `fill` per lo stesso scopo.
 - **`lineWidthFor`** (`packages/ui/src/doodle/DoodleView.tsx`): tiene il tratto di un disegno in proporzione alla sua grandezza.
 - **Icone** dei nostri quattro giochi in `packages/ui/src/Icon.tsx`: fumetto con fulmine, lampadina, forbici, salvagente.
+- **Copertina della TV** (`TvLanding.tsx`): il nome grande, otto personaggi in fila. `TvHeader` ha `showsBrand={false}` per non ripetere il nome in alto.
+- **Duelli in due tempi** (`packages/ui/src/duel/DuelTv.tsx`, `castOf`): prima i voti, poi la carta che vince avanza e l'altra sbiadisce. I tempi sono quelli di prima.
+- **Ritagli di Frasi Rubate** (`duel/Clippings.tsx`, acceso da `clipped` in `DuelStage`): ogni parola è un ritaglio. Di chi era lo dice `wordsBy`, che nella vista è `null` fino alla rivelazione e sulla TV compare insieme al vincitore.
+- **Che Roba È?**: nella rivelazione il disegno resta grande; le misure sono in `reveal-layout.ts` e con più di cinque balle si stringono. La tabella non ha più il timbro «Balla» su ogni riga: serviva la larghezza.
+- **Miniature negli investimenti:** `offers[].thumbnail` arriva al telefono solo finché quel giocatore deve scegliere. `games/pitch-night/src/thumbnail.ts` sfoltisce i punti del disegno per pesare meno sulla rete.
+- **Minigiochi di Si Salvi Chi Sa:** tutti i disegni sono in `games/lifeboat/src/ui/art.tsx`. Forma e colore di un pesce si ricavano dalla sua posizione, quindi il server non manda niente in più.
 - **Chi entra a partita iniziata:** i nostri quattro giochi non hanno una vista `Watch` per il telefono, quindi in `apps/web/src/games.tsx` hanno `hasWatch: false` e chi aspetta vede chi sta giocando. Se un gioco riceve una `Watch`, va tolto.
 
 ## Musica

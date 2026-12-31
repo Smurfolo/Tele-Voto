@@ -33,7 +33,6 @@ export const doodleBluff = {
   nobodyFoundItTricky: "Nobody found it! Tricky one.",
   theRealTitle: "The real title",
   realStamp: "REAL",
-  nahStamp: "NAH",
   foundByLabel: "Found by",
   pointsEach: "+{points} each",
   artistPointsRule: "+{points} per player who found it — nothing if nobody does. No penalty, just no bonus.",

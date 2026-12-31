@@ -61,19 +61,22 @@ function RealTitle({ reveal, look, live, t }: Omit<PartProps, "players" | "multi
       <h2 style={{ margin: 0, fontSize: look.text, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--opg-ink-secondary)" }}>
         {t.doodleBluff.theRealTitle}
       </h2>
-      <div dir="auto" style={{ minWidth: 0, fontSize: size, fontWeight: 700, lineHeight: 1.16, overflowWrap: "anywhere" }}>
-        <span style={MARKED}>{reveal.prompt}</span>
+      <div style={{ display: "flex", flexDirection: look.compact ? "column" : "row", alignItems: look.compact ? "flex-start" : "center", gap: look.compact ? 8 : 24, maxWidth: "100%" }}>
+        <div dir="auto" style={{ minWidth: 0, fontSize: size, fontWeight: 700, lineHeight: 1.16, overflowWrap: "anywhere" }}>
+          <span style={MARKED}>{reveal.prompt}</span>
+        </div>
+        <SlamStamp live={live} shake="none" size={look.compact ? 24 : 40} color="var(--opg-done)">{t.doodleBluff.realStamp}</SlamStamp>
       </div>
-      <SlamStamp live={live} shake="none" size={look.compact ? 24 : 32} color="var(--opg-done)">{t.doodleBluff.realStamp}</SlamStamp>
     </div>
   );
 }
 
 function DrawnBy({ reveal, players, look, t }: PartProps) {
   const name = nameOf(players, reveal.artistId, t.common.someone);
+  const rule: CSSProperties | undefined = look.compact ? { paddingTop: 12, borderTop: "3px solid var(--opg-grid)" } : undefined;
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, paddingTop: 12, borderTop: "3px solid var(--opg-grid)" }}>
-      <Avatar id={avatarOf(players, reveal.artistId)} size={look.compact ? 40 : 54} alt={format(t.doodleBluff.avatarAlt, { name })} />
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, ...rule }}>
+      <Avatar id={avatarOf(players, reveal.artistId)} size={look.compact ? 40 : 44} alt={format(t.doodleBluff.avatarAlt, { name })} />
       <div style={{ flex: "1 1 100px", minWidth: 0, fontSize: look.text, fontWeight: 700, overflowWrap: "anywhere" }}>{format(t.doodleBluff.drawnBy, { name })}</div>
       {reveal.artistPoints > 0 ? (
         <Marker size={look.compact ? 26 : 38} color="var(--opg-marker)">
@@ -155,19 +158,21 @@ export interface TruthCardProps {
 
 type CardBodyProps = TruthCardProps & { t: Dictionary };
 
-/** The TV: the drawing alone, then a thumbnail with the title beside it. */
+/** The TV: the drawing alone, then a little smaller, with its people beside it and its title under it. */
 function TvBody({ density, shown, live, clock, startedAt, ...parts }: CardBodyProps) {
   const art = { reveal: parts.reveal, players: parts.players, clock, startedAt };
   if (!shown) return <Drawing {...art} size={density.drawing} framed={false} />;
   return (
     <>
-      <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        <Drawing {...art} size={density.thumb} framed />
-        <RealTitle reveal={parts.reveal} look={parts.look} live={live} t={parts.t} />
+      <div style={{ display: "flex", alignItems: "flex-start", gap: 24 }}>
+        <Drawing {...art} size={density.settled} framed />
+        <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 26 }}>
+          <DrawnBy {...parts} />
+          <FoundBy {...parts} />
+        </div>
       </div>
-      <DrawnBy {...parts} />
+      <RealTitle reveal={parts.reveal} look={parts.look} live={live} t={parts.t} />
       {density.explains ? <PointsRule multiplier={parts.multiplier} t={parts.t} /> : null}
-      <FoundBy {...parts} />
     </>
   );
 }

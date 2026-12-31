@@ -141,7 +141,7 @@ describe("HostReveal, staged from the start", () => {
     const { advanceTo } = setup(0);
     advanceTo(2700);
     expect(screen.getByText("a cat riding a skateboard")).toBeTruthy();
-    expect(screen.getByText("NAH")).toBeTruthy();
+    expect(screen.getByText("The lies")).toBeTruthy();
     expect(screen.getByText("Written by")).toBeTruthy();
     expect(screen.getByText("Dov")).toBeTruthy();
     expect(screen.getByText("Maya")).toBeTruthy();

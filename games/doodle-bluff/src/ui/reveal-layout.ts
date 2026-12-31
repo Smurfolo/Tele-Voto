@@ -22,12 +22,12 @@ export function revealLook(compact: boolean): RevealLook {
 }
 
 export interface RevealDensity {
-  /** The truth card's column. Narrower in a full room: long lies need the width more. */
+  /** The truth card's column: the drawing is what everyone looks at, so it gets close to half the stage. A little less in a full room, for long lies. */
   cardWidth: number;
   /** The drawing before the truth lands, while it is the only thing on the card. */
   drawing: number;
-  /** The drawing once the real title sits beside it. */
-  thumb: number;
+  /** The drawing once who drew it and who found it sit beside it. */
+  settled: number;
   lieText: number;
   rowPadding: number;
   rowGap: number;
@@ -38,9 +38,9 @@ export interface RevealDensity {
 }
 
 const ROOMY: RevealDensity = {
-  cardWidth: 620,
-  drawing: 520,
-  thumb: 170,
+  cardWidth: 800,
+  drawing: 620,
+  settled: 460,
   lieText: 32,
   rowPadding: 10,
   rowGap: 12,
@@ -50,9 +50,9 @@ const ROOMY: RevealDensity = {
 };
 
 const TIGHT: RevealDensity = {
-  cardWidth: 540,
-  drawing: 460,
-  thumb: 150,
+  cardWidth: 706,
+  drawing: 580,
+  settled: 390,
   lieText: 28,
   rowPadding: 3,
   rowGap: 6,

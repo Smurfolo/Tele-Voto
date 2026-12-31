@@ -35,7 +35,6 @@ export const doodleBluff: Dictionary["doodleBluff"] = {
   nobodyFoundItTricky: "Non l'ha trovato nessuno! Era tosta.",
   theRealTitle: "Il titolo vero",
   realStamp: "VERO",
-  nahStamp: "BALLA",
   foundByLabel: "Trovato da",
   pointsEach: "+{points} a testa",
   artistPointsRule: "+{points} per ogni persona che lo trova, niente se non lo trova nessuno. Nessuna penalità, solo niente bonus.",

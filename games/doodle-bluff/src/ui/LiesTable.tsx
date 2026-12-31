@@ -3,7 +3,7 @@
 // Real or Nah's table (games/real-or-nah/src/ui/HostReveal.tsx).
 import type { CSSProperties } from "react";
 import type { PlayerId, PlayerSummary } from "@opg/protocol";
-import { Avatar, FxIn, Marker, Stamp } from "@opg/ui";
+import { Avatar, FxIn, Marker } from "@opg/ui";
 import { format, formatNumber, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import type { DoodleFooledTitle } from "../state";
@@ -12,12 +12,12 @@ import { PickStamp } from "./PickStamp";
 import { fooledAvatarSize } from "./reveal-layout";
 import type { RevealDensity } from "./reveal-layout";
 
-/** Title, NAH, written by, fooled, points. Rows are subgrids of it, so the columns line up. */
+/** Title, written by, fooled, points. Rows are subgrids of it, so the columns line up. */
 function gridStyle(density: RevealDensity): CSSProperties & Record<"--opg-row-tracks", string> {
   return {
     "--opg-row-tracks": ROW_TRACKS,
     display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, max-content) minmax(0, 236px) auto",
+    gridTemplateColumns: "minmax(0, 1fr) minmax(0, max-content) minmax(0, 222px) auto",
     columnGap: 14,
     rowGap: density.rowGap,
     alignContent: "start",
@@ -25,7 +25,7 @@ function gridStyle(density: RevealDensity): CSSProperties & Record<"--opg-row-tr
 }
 
 /** The same columns at fixed widths, for a browser whose rows cannot share the table's. */
-const ROW_TRACKS = "minmax(0, 1fr) 136px 210px 236px 110px";
+const ROW_TRACKS = "minmax(0, 1fr) 210px 222px 96px";
 
 /** Goes with the `opg-table-row` class, which gives the row its columns. */
 const ROW_SPAN: CSSProperties = {
@@ -87,7 +87,6 @@ function LieTableRow({ title, index, live, players, density }: { title: DoodleFo
         <div dir="auto" style={{ maxWidth: "100%", fontSize: density.lieText, fontWeight: 700, lineHeight: 1.12, overflowWrap: "anywhere" }}>{title.text}</div>
         <PickStamp title={title} size={28} />
       </div>
-      <Stamp size={28} style={{ padding: "0 10px", borderWidth: 4 }}>{t.doodleBluff.nahStamp}</Stamp>
       <Author title={title} players={players} t={t} />
       <Fooled ids={title.fooledIds} players={players} t={t} />
       <Marker size={34} color={dud ? "var(--opg-ink-secondary)" : undefined} style={{ justifySelf: "end" }}>
@@ -101,7 +100,6 @@ function HeaderRow({ t }: { t: Dictionary }) {
   return (
     <div className="opg-table-row" style={{ ...ROW_SPAN, padding: "0 22px" }}>
       <div style={QUIET}>{t.doodleBluff.colTitle}</div>
-      <div />
       <div style={QUIET}>{t.doodleBluff.colWrittenBy}</div>
       <div style={QUIET}>{t.doodleBluff.colFooled}</div>
       <div style={{ ...QUIET, justifySelf: "end" }}>{t.doodleBluff.colPoints}</div>

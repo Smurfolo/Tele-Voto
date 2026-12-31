@@ -14,6 +14,10 @@ export type IconName =
   | "reload"
   | "mask"
   | "cards"
+  | "bolt"
+  | "bulb"
+  | "scissors"
+  | "lifebuoy"
   | "monitor"
   | "monitor-off"
   | "expand"
@@ -35,6 +39,48 @@ interface IconSpec {
   nodes: ReactNode;
   /** The same drawing coloured in with `fill`, for the icons that stand for a game. */
   filled?: (fill: string) => ReactNode;
+}
+
+/** A comeback: a flash of lightning in a speech bubble. */
+function bolt(fill?: string) {
+  return (
+    <>
+      <path d="M16 10h68c6 0 10 4 10 10v42c0 6-4 10-10 10H50L30 91V72H16C10 72 6 68 6 62V20c0-6 4-10 10-10z" fill={fill} />
+      <path d="M56 18L34 44h15l-6 20 23-28H51z" fill={fill === undefined ? undefined : "var(--opg-paper)"} />
+    </>
+  );
+}
+
+/** A bright idea, or something sold as one. */
+function bulb(fill?: string) {
+  return (
+    <>
+      <path d="M50 7C31 7 19 20 19 37c0 13 8 19 13 27 2 3 3 6 3 10h30c0-4 1-7 3-10 5-8 13-14 13-27C81 20 69 7 50 7z" fill={fill} />
+      <path d="M38 40l12 9 12-9M50 49v25M37 84h26M43 94h14" />
+    </>
+  );
+}
+
+/** For cutting the words out of somebody else's sentence. */
+function scissors(fill?: string) {
+  return (
+    <>
+      <path d="M36 63L72 8M64 63L28 8" />
+      <circle cx="26" cy="77" r="15" fill={fill} />
+      <circle cx="74" cy="77" r="15" fill={fill} />
+    </>
+  );
+}
+
+/** Four coloured bands on a white ring: the dashes are an eighth of the way round each. */
+function lifebuoy(fill?: string) {
+  return (
+    <>
+      <circle cx="50" cy="50" r="42" fill={fill === undefined ? undefined : "var(--opg-card)"} />
+      {fill === undefined ? null : <circle cx="50" cy="50" r="29" stroke={fill} strokeWidth={22} strokeDasharray="22.78" strokeDashoffset={11.39} strokeLinecap="butt" />}
+      <circle cx="50" cy="50" r="17" />
+    </>
+  );
 }
 
 const ICONS = {
@@ -231,6 +277,30 @@ const ICONS = {
         <path d="M10 12H3M6 9l-3 3 3 3" />
       </>
     ),
+  },
+  bolt: {
+    viewBox: "0 0 100 100",
+    strokeWidth: 6,
+    nodes: bolt(),
+    filled: bolt,
+  },
+  bulb: {
+    viewBox: "0 0 100 100",
+    strokeWidth: 6,
+    nodes: bulb(),
+    filled: bulb,
+  },
+  scissors: {
+    viewBox: "0 0 100 100",
+    strokeWidth: 6,
+    nodes: scissors(),
+    filled: scissors,
+  },
+  lifebuoy: {
+    viewBox: "0 0 100 100",
+    strokeWidth: 6,
+    nodes: lifebuoy(),
+    filled: lifebuoy,
   },
   point: {
     viewBox: "0 0 100 100",

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { format, gameLandingBlurb, gameName, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { ApiError, createRoom } from "../api";
-import { LANDING_GAMES, fewestPlayers, takesWholeRow } from "../games";
+import { GameIcon, LANDING_GAMES, fewestPlayers, takesWholeRow } from "../games";
 import type { LandingGame } from "../games";
 import { GITHUB_URL } from "../links";
 import { rememberRoom, useLastRoom } from "../last-room";
@@ -125,7 +125,7 @@ interface ShowcaseMetrics {
   padding: string;
   gap: number;
   name: number;
-  avatar: number;
+  icon: number;
   /** Null leaves the description off the card: past six games there is no room for it. */
   blurb: number | null;
   blurbLineHeight: number;
@@ -138,7 +138,7 @@ const SHOWCASE_METRICS = {
     padding: "24px 32px",
     gap: 10,
     name: 56,
-    avatar: 76,
+    icon: 76,
     blurb: 30,
     blurbLineHeight: 1.3,
   },
@@ -148,7 +148,7 @@ const SHOWCASE_METRICS = {
     padding: "18px 22px",
     gap: 6,
     name: 38,
-    avatar: 48,
+    icon: 56,
     blurb: 28,
     blurbLineHeight: 1.3,
   },
@@ -158,7 +158,7 @@ const SHOWCASE_METRICS = {
     padding: "10px 22px",
     gap: 2,
     name: 34,
-    avatar: 44,
+    icon: 48,
     blurb: 28,
     blurbLineHeight: 1.2,
   },
@@ -168,7 +168,7 @@ const SHOWCASE_METRICS = {
     padding: "12px 22px",
     gap: 4,
     name: 36,
-    avatar: 44,
+    icon: 52,
     blurb: null,
     blurbLineHeight: 1.3,
   },
@@ -216,7 +216,7 @@ function GameShowcase({
             }}
           >
             <Marker size={metrics.name}>{gameName(t, game.id, game.name)}</Marker>
-            <Avatar id={game.avatar} size={metrics.avatar} />
+            <GameIcon id={game.id} size={metrics.icon} />
           </div>
           {metrics.blurb === null ? null : (
             <div style={{ fontSize: metrics.blurb, lineHeight: metrics.blurbLineHeight }}>

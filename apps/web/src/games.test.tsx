@@ -69,11 +69,6 @@ describe("LANDING_GAMES", () => {
     const ids = LANDING_GAMES.map((game) => game.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
-
-  it("gives every game its own avatar, so no two cards look alike", () => {
-    const avatars = LANDING_GAMES.map((game) => game.avatar);
-    expect(new Set(avatars).size).toBe(avatars.length);
-  });
 });
 
 describe("registry", () => {

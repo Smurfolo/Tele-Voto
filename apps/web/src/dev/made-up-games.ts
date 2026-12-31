@@ -17,7 +17,7 @@ interface MadeUpCopy {
   landingBlurb: string;
 }
 
-interface MadeUpGame extends Pick<LandingGame, "id" | "minutes" | "avatar"> {
+interface MadeUpGame extends Pick<LandingGame, "id" | "minutes"> {
   copy: Record<Locale, MadeUpCopy>;
 }
 
@@ -25,7 +25,6 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
   {
     id: "made-up-soundtrack",
     minutes: 15,
-    avatar: "robot",
     copy: {
       en: {
         name: "Soundtrack Showdown",
@@ -42,7 +41,6 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
   {
     id: "made-up-potluck",
     minutes: 20,
-    avatar: "mushroom",
     copy: {
       en: {
         name: "Suspicious Potluck",
@@ -59,7 +57,6 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
   {
     id: "made-up-museum",
     minutes: 12,
-    avatar: "cloud",
     copy: {
       en: {
         name: "Midnight Museum",
@@ -76,7 +73,6 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
   {
     id: "made-up-snacks",
     minutes: 10,
-    avatar: "blob",
     copy: {
       en: {
         name: "Snack Court",
@@ -93,7 +89,6 @@ const MADE_UP_GAMES: readonly MadeUpGame[] = [
   {
     id: "made-up-weather",
     minutes: 25,
-    avatar: "cat",
     copy: {
       en: {
         name: "Weather Or Not",
@@ -118,7 +113,7 @@ export function landingGamesUpTo(
   locale: Locale,
   real: readonly LandingGame[],
 ): LandingGame[] {
-  const madeUp = MADE_UP_GAMES.map(({ id, minutes, avatar, copy }): LandingGame => ({
+  const madeUp = MADE_UP_GAMES.map(({ id, minutes, copy }): LandingGame => ({
     id,
     name: copy[locale].name,
     blurb: copy[locale].landingBlurb,
@@ -127,7 +122,6 @@ export function landingGamesUpTo(
     minutes,
     icon: "cards",
     iconFill: "#FFE45C",
-    avatar,
   }));
   return [...madeUp, ...real].slice(0, count);
 }

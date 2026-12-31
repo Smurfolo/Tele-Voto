@@ -41,7 +41,7 @@ import { lifeboatAwardCopy } from "@opg/game-lifeboat/award-copy";
 import { lifeboatHostViewSchema, lifeboatPlayerViewSchema } from "@opg/game-lifeboat/views";
 import { stolenWordsAwardCopy } from "@opg/game-stolen-words/award-copy";
 import { stolenHostViewSchema, stolenPlayerViewSchema } from "@opg/game-stolen-words/views";
-import type { Award, AvatarId } from "@opg/protocol";
+import type { Award } from "@opg/protocol";
 import { Icon } from "@opg/ui";
 import type { GameUi, IconName, WatchProps } from "@opg/ui";
 import { lazy, Suspense, type ComponentProps, type ComponentType } from "react";
@@ -58,7 +58,6 @@ export interface LandingGame {
   icon: IconName;
   /** The icon's colour, from the avatar palette: games that share an icon differ by it. */
   iconFill: string;
-  avatar: AvatarId;
 }
 
 const FALLBACK_MIN_PLAYERS = 3;
@@ -81,7 +80,6 @@ export const LANDING_GAMES: LandingGame[] = [
     minutes: 23,
     icon: "mask",
     iconFill: "#CDB8FF",
-    avatar: "drop",
   },
   {
     id: "real-or-nah",
@@ -93,7 +91,6 @@ export const LANDING_GAMES: LandingGame[] = [
     minutes: 12,
     icon: "cards",
     iconFill: "#FFE45C",
-    avatar: "toast",
   },
   {
     id: "most-likely-to",
@@ -104,7 +101,6 @@ export const LANDING_GAMES: LandingGame[] = [
     minutes: 10,
     icon: "point",
     iconFill: "#FFBE7A",
-    avatar: "cat",
   },
   {
     id: "sketch-phone",
@@ -115,7 +111,6 @@ export const LANDING_GAMES: LandingGame[] = [
     minutes: 15,
     icon: "pencil",
     iconFill: "#A3CCFF",
-    avatar: "ghost",
   },
   {
     id: "doodle-bluff",
@@ -126,7 +121,6 @@ export const LANDING_GAMES: LandingGame[] = [
     minutes: 15,
     icon: "pencil",
     iconFill: "#FFA8A8",
-    avatar: "star",
   },
   {
     id: "snap-back",
@@ -135,9 +129,8 @@ export const LANDING_GAMES: LandingGame[] = [
     minPlayers: 3,
     maxPlayers: 8,
     minutes: 10,
-    icon: "cards",
+    icon: "bolt",
     iconFill: "#FFBE7A",
-    avatar: "robot",
   },
   {
     id: "pitch-night",
@@ -146,9 +139,8 @@ export const LANDING_GAMES: LandingGame[] = [
     minPlayers: 3,
     maxPlayers: 8,
     minutes: 10,
-    icon: "pencil",
+    icon: "bulb",
     iconFill: "#B8E6B0",
-    avatar: "mushroom",
   },
   {
     id: "stolen-words",
@@ -157,9 +149,8 @@ export const LANDING_GAMES: LandingGame[] = [
     minPlayers: 3,
     maxPlayers: 8,
     minutes: 14,
-    icon: "mask",
+    icon: "scissors",
     iconFill: "#FFA8A8",
-    avatar: "cloud",
   },
   {
     id: "lifeboat",
@@ -168,9 +159,8 @@ export const LANDING_GAMES: LandingGame[] = [
     minPlayers: 3,
     maxPlayers: 8,
     minutes: 12,
-    icon: "point",
-    iconFill: "#A3CCFF",
-    avatar: "sun",
+    icon: "lifebuoy",
+    iconFill: "#FF9C80",
   },
 ];
 

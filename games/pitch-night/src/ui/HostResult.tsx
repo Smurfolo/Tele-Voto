@@ -1,32 +1,11 @@
 // The results: the best funded invention large, the rest in a list, and who was behind each.
 import { useEffect } from "react";
-import { anchorAt, Card, DoodleView, FxIn, lineWidthFor, Marker, playerName, reached, Stamp, useCue, useMoment, type Beat } from "@opg/ui";
-import { format, pickPluralByCount, useLocale, type Dictionary } from "@opg/i18n";
+import { anchorAt, Card, DoodleView, FxIn, lineWidthFor, Marker, reached, Stamp, useCue, useMoment } from "@opg/ui";
+import { useLocale } from "@opg/i18n";
 import type { PlayerSummary } from "@opg/protocol";
 import { RESULT_MS, type InventionView } from "../state";
+import { coinsOf, creditsOf, nameOf, RESULT_BEATS, verdictOf } from "./common";
 import type { HostProps } from "./Host";
-
-const BEATS: readonly Beat[] = [
-  { id: "field", atMs: 0 },
-  { id: "winner", atMs: 3000 },
-];
-
-function coins(t: Dictionary, invention: InventionView): string {
-  const count = invention.funding?.tokens ?? 0;
-  return format(pickPluralByCount(count, t.pitchNight.tokens), { count });
-}
-
-function credits(t: Dictionary, { inventorId, presenterId }: InventionView, players: readonly PlayerSummary[]): string {
-  const lines = [
-    inventorId === null ? null : format(t.pitchNight.inventedBy, { name: playerName(players, inventorId, t.common.someone) }),
-    presenterId === null ? null : format(t.pitchNight.soldBy, { name: playerName(players, presenterId, t.common.someone) }),
-  ];
-  return lines.filter((line) => line !== null).join(" · ");
-}
-
-function nameOf(t: Dictionary, { name }: InventionView): string {
-  return name === "" ? t.pitchNight.unnamed : name;
-}
 
 const WINNER_DRAWING = 430;
 
@@ -43,20 +22,12 @@ function Row({ invention, size, players, clock }: { invention: InventionView; si
       <div style={{ flex: "1 1 0", minWidth: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 20, fontSize: 32, fontWeight: 700, lineHeight: 1.15 }}>
           <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>{nameOf(t, invention)}</div>
-          <div style={{ flexShrink: 0, color: "var(--opg-marker-text)" }}>{coins(t, invention)}</div>
+          <div style={{ flexShrink: 0, color: "var(--opg-marker-text)" }}>{coinsOf(t, invention)}</div>
         </div>
-        <div style={{ fontSize: 28, lineHeight: 1.2, color: "var(--opg-ink-secondary)" }}>{credits(t, invention, players)}</div>
+        <div style={{ fontSize: 28, lineHeight: 1.2, color: "var(--opg-ink-secondary)" }}>{creditsOf(t, invention, players)}</div>
       </div>
     </Card>
   );
-}
-
-/** Several can share the most coins; with none invested there is no winner at all. */
-function verdictOf(t: Dictionary, inventions: readonly InventionView[]): string {
-  const top = inventions[0]?.funding?.tokens ?? 0;
-  if (top === 0) return t.pitchNight.nobodyInvested;
-  const best = inventions.filter(({ funding }) => funding?.tokens === top);
-  return best.length > 1 ? t.pitchNight.winners : t.pitchNight.winner;
 }
 
 function Winner({ invention, players, clock }: { invention: InventionView; players: PlayerSummary[]; clock: HostProps["clock"] }) {
@@ -65,8 +36,8 @@ function Winner({ invention, players, clock }: { invention: InventionView; playe
     <Card tilt={-0.6} background="var(--opg-highlight-soft)" style={{ padding: "24px 28px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
       <DoodleView doodle={invention.doodle} size={WINNER_DRAWING} lineWidth={lineWidthFor(WINNER_DRAWING)} label={nameOf(t, invention)} clock={clock} />
       <Marker size={50} level={1} style={{ lineHeight: 1.1, overflowWrap: "anywhere" }}>{nameOf(t, invention)}</Marker>
-      <div style={{ fontSize: 44, fontWeight: 700, color: "var(--opg-marker-text)" }}>{coins(t, invention)}</div>
-      <div style={{ fontSize: 30, fontWeight: 700 }}>{credits(t, invention, players)}</div>
+      <div style={{ fontSize: 44, fontWeight: 700, color: "var(--opg-marker-text)" }}>{coinsOf(t, invention)}</div>
+      <div style={{ fontSize: 30, fontWeight: 700 }}>{creditsOf(t, invention, players)}</div>
     </Card>
   );
 }
@@ -74,8 +45,8 @@ function Winner({ invention, players, clock }: { invention: InventionView; playe
 export function HostResult({ view, room, deadline, timerStartedAt, clock }: HostProps) {
   const { t } = useLocale();
   const play = useCue();
-  const moment = useMoment(BEATS, anchorAt(timerStartedAt, deadline, RESULT_MS), clock);
-  const isOut = reached(moment, BEATS, "winner");
+  const moment = useMoment(RESULT_BEATS, anchorAt(timerStartedAt, deadline, RESULT_MS), clock);
+  const isOut = reached(moment, RESULT_BEATS, "winner");
   const live = isOut && moment.live;
   useEffect(() => {
     if (live) play("fanfare");

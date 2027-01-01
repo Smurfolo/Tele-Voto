@@ -1,7 +1,7 @@
 // Sample Pitch Night screens for the dev gallery and the layout suite, all of them the worst case.
 import type { Doodle } from "@opg/sdk";
 import type { PreviewMoment } from "@opg/ui";
-import { hostPreview, phonePreview, PREVIEW_IDS, PREVIEW_NOW, PREVIEW_SETTLED, PREVIEW_TOTALS } from "@opg/ui/preview";
+import { hostPreview, noTvPreview, phonePreview, PREVIEW_IDS, PREVIEW_NOW, PREVIEW_SETTLED, PREVIEW_TOTALS } from "@opg/ui/preview";
 import { RESULT_MS, type InventionView, type Offer, type PitchHostView, type PitchPlayerView } from "../state";
 
 /** As long as a problem gets, and wider than any we ship. */
@@ -59,6 +59,20 @@ const pitched = (over: Partial<InventionView>, presenterId: string | null) =>
 const ADD = { press: "button[aria-label]:last-child:not(:disabled)" };
 const JUST_BEGUN = PREVIEW_NOW + RESULT_MS - 500;
 
+const pitchHost = (presenterId: string | null): PitchHostView => ({ ...HOST, phase: "pitch", doneIds: [], pitchNumber: 8, pitchCount: 8, presenterId, inventions: [invention(0)] });
+
+/** The same phones with no TV in the room. */
+const NO_TV = [
+  noTvPreview(phonePreview("problem sent", "p0", still({ ...PHONE, myProblem: STRESS_TEXT })), HOST),
+  noTvPreview(phonePreview("drawing handed in", "p0", still({ ...DRAWING, task: { ...TASK, done: true } })), { ...HOST, phase: "draw" }),
+  noTvPreview(phonePreview("selling", "p1", settled({ ...PITCHING, isPresenter: true })), pitchHost("p1")),
+  noTvPreview(phonePreview("pitch of my own invention", "p0", settled({ ...PITCHING, onStage: { ...ON_STAGE, isMine: true } })), pitchHost("p1")),
+  noTvPreview(phonePreview("pitch, nobody to sell it", "p4", settled({ ...PITCHING, presenterId: null })), pitchHost(null)),
+  noTvPreview(phonePreview("invested", "p4", still({ ...INVESTING, myInvestment: [0, 5, 0, 0, 0, 0, 0, 0] })), { ...HOST, phase: "invest", pitchCount: 8, inventions: ALL }),
+  noTvPreview(phonePreview("result", "p0", settled(EARNED)), RESULT),
+  noTvPreview(phonePreview("result, coming up", "p2", { ...settled(EARNED), deadline: JUST_BEGUN }), RESULT),
+];
+
 export const pitchNightPreviews = [
   hostPreview("problems", still(HOST)),
   hostPreview("workshop", still({ ...HOST, phase: "draw" })),
@@ -86,8 +100,9 @@ export const pitchNightPreviews = [
   phonePreview("result, nothing of mine on show", "p3", settled({ ...EARNED, offers: offersWith(2).filter(({ isMine }) => !isMine), myPoints: 100 })),
   phonePreview("result, my invention had no name", "p0", settled({ ...EARNED, offers: offersWith(2).map((offer) => Object.assign(offer, { name: "" })) })),
   phonePreview("result, coming up", "p2", { ...settled(EARNED), deadline: JUST_BEGUN }),
+  ...NO_TV,
 ];
 
 export const pitchNightMoments: PreviewMoment[] = [
-  { host: "Host: result", chip: "result", durationMs: RESULT_MS, phones: ["Phone: result", "Phone: result, no points"], noTvPhones: [] },
+  { host: "Host: result", chip: "result", durationMs: RESULT_MS, phones: ["Phone: result", "Phone: result, no points"], noTvPhones: ["Phone (no-TV): result"] },
 ];

@@ -1,12 +1,13 @@
-// Pitch Night on a phone. The drawing on stage is never here: everyone looks at the TV for that.
+// Pitch Night on a phone. Beside a TV the drawing on stage is never here: everyone looks up for that.
 import { useState, type ComponentProps, type ReactNode } from "react";
-import { Button, Card, EyesOnTv, Marker, MomentCard, PhaseEnter, PhoneScreen, PhoneStrip, playerAvatar, PRESSABLE_CLASS, SentCard, TextInput, Timer, type GameUi } from "@opg/ui";
+import { Button, Card, EyesOnTv, Marker, MomentCard, PhaseEnter, PhoneProgress, phoneRoomCode, PhoneScreen, PhoneStrip, playerAvatar, PRESSABLE_CLASS, SentCard, TextInput, Timer, type GameUi } from "@opg/ui";
 import { useLocale } from "@opg/i18n";
 import { PROBLEM_MAX_LENGTH, type PitchAction, type PitchHostView, type PitchPhase, type PitchPlayerView } from "../state";
 import { progressOf } from "./common";
 import { PhoneDraw } from "./PhoneDraw";
 import { PhoneInvest } from "./PhoneInvest";
 import { PhoneResult } from "./PhoneResult";
+import { StagePitch } from "./PhoneStage";
 
 export type PhoneProps = ComponentProps<GameUi<PitchHostView, PitchPlayerView, PitchAction>["Phone"]>;
 
@@ -44,14 +45,29 @@ function ProblemForm({ suggestions, onSend }: { suggestions: readonly string[]; 
   );
 }
 
-function Problem({ view, send }: PhoneProps) {
-  if (view.myProblem !== null) return <SentCard />;
+/** With no TV, who the room is still waiting for. */
+function Progress({ stage, room }: PhoneProps) {
+  return stage === null ? null : <PhoneProgress playerIds={stage.playerIds} doneIds={stage.doneIds} players={room.players} />;
+}
+
+function Sent(props: PhoneProps) {
+  return (
+    <>
+      <SentCard />
+      <Progress {...props} />
+    </>
+  );
+}
+
+function Problem(props: PhoneProps) {
+  const { view, send } = props;
+  if (view.myProblem !== null) return <Sent {...props} />;
   return <ProblemForm suggestions={view.suggestions} onSend={(text) => send({ type: "problem", text })} />;
 }
 
 function Draw(props: PhoneProps) {
   const { task } = props.view;
-  if (task === null || task.done) return <SentCard />;
+  if (task === null || task.done) return <Sent {...props} />;
   return <PhoneDraw {...props} task={task} />;
 }
 
@@ -74,8 +90,30 @@ function Selling({ view, room, send }: PhoneProps) {
   );
 }
 
+/** How tall the rest of the screen gets around the drawing, the reactions at the bottom included. */
+const RESERVE = { selling: 480, listening: 430 };
+
+/** With no TV, the drawing is on every phone, and the seller's has the button under it. */
+function StagedPitch({ view, room, clock, send, stage }: PhoneProps) {
+  const { t } = useLocale();
+  const copy = t.pitchNight;
+  const invention = stage?.inventions[0];
+  if (invention === undefined) return null;
+  const { isPresenter, presenterId, onStage } = view;
+  return (
+    <div style={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: 10 }}>
+      {isPresenter ? <Marker size={28} level={1} style={{ textAlign: "center", lineHeight: 1.1 }}>{copy.youPresent}</Marker> : null}
+      <StagePitch invention={invention} clock={clock} reserve={isPresenter ? RESERVE.selling : RESERVE.listening} presenterId={presenterId} players={room.players} isPresenter={isPresenter} />
+      {onStage?.isMine === true && !isPresenter ? <div style={{ fontSize: 17, textAlign: "center" }}><b>{copy.yours}</b> {copy.yoursHint}</div> : null}
+      {isPresenter ? <Button fullWidth onClick={() => send({ type: "pitch-done", pitch: view.pitchNumber - 1 })}>{copy.finishPitch}</Button> : null}
+      {isPresenter ? <div style={{ fontSize: 17, lineHeight: 1.3, textAlign: "center" }}>{copy.youPresentHintPhones}</div> : null}
+    </div>
+  );
+}
+
 function Pitch(props: PhoneProps) {
   const { t } = useLocale();
+  if (props.stage !== null) return <StagedPitch {...props} />;
   if (props.view.isPresenter) return <Selling {...props} />;
   if (props.view.onStage?.isMine === true) {
     return (
@@ -88,8 +126,9 @@ function Pitch(props: PhoneProps) {
   return <EyesOnTv fill title={t.pitchNight.listen} />;
 }
 
-function Invest({ view, clock, send }: PhoneProps) {
-  if (view.myInvestment !== null || view.offers.every((offer) => offer.isMine)) return <SentCard />;
+function Invest(props: PhoneProps) {
+  const { view, clock, send } = props;
+  if (view.myInvestment !== null || view.offers.every((offer) => offer.isMine)) return <Sent {...props} />;
   return <PhoneInvest offers={view.offers} clock={clock} onInvest={(tokens) => send({ type: "invest", tokens })} />;
 }
 
@@ -103,11 +142,11 @@ const PHASES = {
 
 export function Phone(props: PhoneProps) {
   const { t } = useLocale();
-  const { view, deadline, clock } = props;
+  const { view, room, deadline, clock } = props;
   const Phase = PHASES[view.phase];
   const isDrawing = view.phase === "draw" && view.task?.done === false;
   return (
-    <PhoneScreen fit={isDrawing}>
+    <PhoneScreen fit={isDrawing} roomCode={phoneRoomCode(room)}>
       <PhoneStrip gameName={t.pitchNight.title} progress={progressOf(t, view)} right={<Timer deadline={deadline} clock={clock} />} />
       <PhaseEnter phaseKey={`${view.phase}:${view.pitchNumber}`}>
         <Phase {...props} />

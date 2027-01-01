@@ -20,13 +20,14 @@ function show(label: string) {
   const { room } = preview;
   if (room.game === null) throw new Error(`${label} has no game on`);
   const { view, deadline, timerStartedAt } = room.game;
+  const stage = room.sharedScreen ? null : pitchHostViewSchema.parse(room.game.stage);
   const timing = { deadline, timerStartedAt, clock: { now: () => room.serverNow } };
   render(
     <LocaleProvider>
       {room.role === "host" ? (
         <pitchNightUi.Host view={pitchHostViewSchema.parse(view)} room={room} {...timing} />
       ) : (
-        <pitchNightUi.Phone view={pitchPlayerViewSchema.parse(view)} room={room} {...timing} stage={null} send={send} />
+        <pitchNightUi.Phone view={pitchPlayerViewSchema.parse(view)} room={room} {...timing} stage={stage} send={send} />
       )}
     </LocaleProvider>,
   );
@@ -86,6 +87,29 @@ it("lets the presenter end their pitch", () => {
   const send = show("Phone: selling");
   fireEvent.click(screen.getByRole("button", { name: "I'm done" }));
   expect(send).toHaveBeenCalledWith({ type: "pitch-done", pitch: 7 });
+});
+
+it("puts the drawing on every phone when there is no TV, and the button on the seller's", () => {
+  const send = show("Phone (no-TV): selling");
+  expect(document.querySelector("canvas")).not.toBeNull();
+  expect(document.body.textContent).not.toContain("TV");
+  fireEvent.click(screen.getByRole("button", { name: "I'm done" }));
+  expect(send).toHaveBeenCalledWith({ type: "pitch-done", pitch: 7 });
+  cleanup();
+  show("Phone (no-TV): pitch of my own invention");
+  expect(document.querySelector("canvas")).not.toBeNull();
+  expect(screen.getByText("That one is yours")).toBeDefined();
+  expect(screen.queryByRole("button", { name: "I'm done" })).toBeNull();
+});
+
+it("holds the winner back on a phone with no TV, then names who was behind each invention", () => {
+  show("Phone (no-TV): result, coming up");
+  expect(screen.queryByText("14 coins")).toBeNull();
+  expect(screen.getByText("9 coins")).toBeDefined();
+  cleanup();
+  show("Phone (no-TV): result");
+  expect(screen.getByText("14 coins")).toBeDefined();
+  expect(screen.getByText(/Invented by Wilhelmina A/)).toBeDefined();
 });
 
 const adds = () => screen.getAllByRole("button", { name: /^Add a coin/ });

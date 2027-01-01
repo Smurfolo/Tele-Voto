@@ -23,6 +23,10 @@ describe("Pitch Night played by bots", () => {
     for (const award of result.awards) expect(AWARD_IDS).toContain(award.id);
   });
 
+  it("finishes with phones only", () => {
+    expect(runBotPlaythrough({ game: pitchNight, content: CONTENT, players: 5, seed: 12, sharedScreen: false }).finished).toBe(true);
+  });
+
   it("sends only views the web app can read, unchanged", () => {
     for (const json of viewsOfPlaythrough({ game: pitchNight, content: CONTENT, players: 4, seed: 9 })) {
       const parsed = [pitchHostViewSchema, pitchPlayerViewSchema].map((schema) => schema.safeParse(JSON.parse(json)));

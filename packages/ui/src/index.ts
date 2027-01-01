@@ -220,3 +220,4 @@ export type { MomentCardProps } from "./waiting/MomentCard";
 export { SentCard } from "./waiting/SentCard";
 export { DuelStage } from "./duel/DuelStage";
 export { DuelPhoneFrame } from "./duel/DuelPhoneFrame";
+export { PhoneProgress } from "./duel/DuelPhoneStage";

@@ -9,6 +9,8 @@ import { answersIn, playPhone, recordTv, sceneOf, type Player, type Table } from
 
 const NAMES = ["Anna", "Bruno", "Carla", "Dario", "Elisa", "Fabio", "Gaia", "Hugo"];
 const TITLE = it.lifeboat.title;
+/** Never right in the race, so the shark has somebody to catch even if one of them is a shark too. */
+const STRAGGLERS = new Set(["Elisa", "Fabio", "Gaia"]);
 
 test.use({ storageState: { cookies: [], origins: [] } });
 test.setTimeout(600_000);
@@ -103,7 +105,7 @@ test("eight phones play Si Salvi Chi Sa to the final scores", async ({ page: tv,
     isHopeless: phone.name === "Hugo",
     knows: ({ isRace, questionIndex }) => {
       if (phone.name === "Hugo") return isRace;
-      return isRace ? phone.name !== "Gaia" : (at + questionIndex) % 3 !== 0;
+      return isRace ? !STRAGGLERS.has(phone.name) : (at + questionIndex) % 3 !== 0;
     },
   }));
   await start(vip);

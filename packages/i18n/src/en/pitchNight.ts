@@ -25,6 +25,7 @@ export const pitchNight = {
   noPresenter: "Nobody is left to sell it",
   youPresent: "Sell it!",
   youPresentHint: "You did not invent it. Look at the TV and convince everybody.",
+  youPresentHintPhones: "You didn't invent it. The drawing is on every phone: convince them.",
   finishPitch: "I'm done",
   yours: "That one is yours",
   yoursHint: "Say nothing. Nobody knows.",

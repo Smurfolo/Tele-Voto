@@ -27,6 +27,7 @@ export const pitchNight: Dictionary["pitchNight"] = {
   noPresenter: "Nessuno può venderla",
   youPresent: "Vendila!",
   youPresentHint: "Non l'hai inventata tu. Guarda la TV e convinci tutti.",
+  youPresentHintPhones: "Non l'hai inventata tu. Il disegno è su tutti i telefoni: convincili.",
   finishPitch: "Ho finito",
   yours: "Questa è tua",
   yoursHint: "Zitto e mosca: nessuno lo sa.",

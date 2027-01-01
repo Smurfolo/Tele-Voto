@@ -227,5 +227,6 @@ export const pitchNight: GameDefinition<PitchState, PitchAction, PitchHostView, 
   scores: (state) => ({ ...state.scores }),
   bot,
   awards: pitchNightAwards,
+  noTv: true,
   canReact: (state) => isReactPhase(state.phase),
 };

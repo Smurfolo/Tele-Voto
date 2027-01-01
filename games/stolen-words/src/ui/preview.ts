@@ -1,6 +1,6 @@
 // Sample Stolen Words screens for the dev gallery and the layout suite, all of them the worst case.
 import type { DuelView, MyDuel } from "@opg/sdk";
-import { duelPreviews, duelScreens, hostPreview, phonePreview, PREVIEW_IDS, PREVIEW_TOTALS } from "@opg/ui/preview";
+import { duelPreviews, duelScreens, hostPreview, noTvPreview, phonePreview, PREVIEW_IDS, PREVIEW_TOTALS } from "@opg/ui/preview";
 import type { StolenHostView, StolenPlayerView } from "../state";
 
 /** As long as a prompt gets, and wider than any we ship. */
@@ -46,12 +46,18 @@ function playerView(duel: DuelView, mine: MyDuel): StolenPlayerView {
 
 const TAPPED = ["commendatore", "immediatamente", "sommergibile"].map((text) => ({ press: "fieldset button", text }));
 
+const COMPOSE_HOST: StolenHostView = { ...HOST, phase: "compose" };
+const COLLECT = phonePreview("collect", "p1", { id: ID, canReact: false, view: PHONE });
+const COMPOSE = phonePreview("compose", "p1", { id: ID, canReact: false, view: COMPOSING });
+
 export const stolenWordsPreviews = [
   hostPreview("collect", { id: ID, canReact: false, view: HOST }),
-  hostPreview("compose", { id: ID, canReact: false, view: { ...HOST, phase: "compose" } }),
-  phonePreview("collect", "p1", { id: ID, canReact: false, view: PHONE }),
+  hostPreview("compose", { id: ID, canReact: false, view: COMPOSE_HOST }),
+  COLLECT,
   phonePreview("collect, all sent", "p0", { id: ID, canReact: false, view: { ...PHONE, openers: [0, 1, 2].map((opener) => ({ opener, question: STRESS_TEXT, reply: "Sì" })) } }),
-  phonePreview("compose", "p1", { id: ID, canReact: false, view: COMPOSING }),
+  COMPOSE,
+  noTvPreview(COLLECT, HOST),
+  noTvPreview(COMPOSE, COMPOSE_HOST),
   { ...phonePreview("compose, words picked", "p1", { id: ID, canReact: false, view: COMPOSING }), steps: TAPPED },
   ...duelScreens(ID, duelPreviews(STRESS_TEXT, [WIDE_ANSWER, WIDE_ANSWER.slice(0, 80)], ["p2", "p3", "p4", "p5", "p6", "p7"]), hostView, playerView),
 ];

@@ -163,5 +163,6 @@ export const snapBack: GameDefinition<SnapState, SnapAction, SnapHostView, SnapP
   scores: (state) => state.scores,
   bot,
   awards: (state) => duelAwards(state),
+  noTv: true,
   canReact: (state) => isReactPhase(state.phase),
 };

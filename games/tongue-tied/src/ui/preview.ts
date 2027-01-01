@@ -1,6 +1,6 @@
 // Sample Tongue Tied screens for the dev gallery and the layout suite, all of them the worst case.
 import type { PreviewMoment } from "@opg/ui";
-import { hostPreview, phonePreview, PREVIEW_IDS, PREVIEW_SETTLED } from "@opg/ui/preview";
+import { hostPreview, noTvPreview, phonePreview, PREVIEW_IDS, PREVIEW_SETTLED } from "@opg/ui/preview";
 import { MAX_CARDS_PER_TURN, PASSES_PER_TURN, RECAP_MS, type Outcome, type PlayedCard, type TongueHostView, type TonguePlayerView } from "../state";
 
 /** As long as a word gets, and wider than any we ship. */
@@ -66,9 +66,7 @@ function phone(label: string, you: keyof typeof ROLES, host: TongueHostView) {
 
 /** The same phone in a room with no TV: it carries the host view as its stage. */
 function noTvPhone(label: string, you: keyof typeof ROLES, host: TongueHostView) {
-  const { room, ...preview } = phone(label, you, host);
-  const game = room.game === null ? null : { ...room.game, stage: host };
-  return { ...preview, label: `Phone (no-TV): ${label}`, room: { ...room, sharedScreen: false, hostConnected: false, game }, stage: host };
+  return noTvPreview(phone(label, you, host), host);
 }
 
 export const tongueTiedPreviews = [

@@ -18,6 +18,8 @@ export const duel: Dictionary["duel"] = {
   wordsFrom: "Parole prestate da {names}",
   tapToVote: "Tocca quella che preferisci",
   voteLocked: "Voto preso! Guarda la TV.",
+  voteTaken: "Voto preso! Aspettiamo gli altri.",
+  doneOfTotal: "Hanno finito: {done} su {total}",
   yourDuel: "Questo duello è tuo",
   keepAStraightFace: "Faccia seria mentre gli altri votano.",
   youWon: "Hai vinto!",

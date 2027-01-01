@@ -55,7 +55,7 @@ function Desk({ view, send }: Pick<PhoneProps, "view" | "send">) {
   );
 }
 
-export function Phone({ view, room, deadline, timerStartedAt, clock, send }: PhoneProps) {
+export function Phone({ view, room, deadline, timerStartedAt, clock, send, stage }: PhoneProps) {
   const { t } = useLocale();
   return (
     <DuelPhoneFrame
@@ -66,6 +66,7 @@ export function Phone({ view, room, deadline, timerStartedAt, clock, send }: Pho
       timerStartedAt={timerStartedAt}
       clock={clock}
       onVote={(vote) => send({ type: "vote", ...vote })}
+      stage={stage}
       desk={<Desk view={view} send={send} />}
     />
   );

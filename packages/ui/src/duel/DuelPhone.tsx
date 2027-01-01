@@ -1,5 +1,5 @@
 // A phone's half of a duel: tap the better answer, or sit tight if one of them is yours, then see
-// how it went once the TV has said it.
+// how it went once the TV has said it. With no TV in the room, the phone says what the TV would.
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import type { PlayerId, PlayerSummary } from "@opg/protocol";
@@ -13,7 +13,8 @@ import { Icon } from "../Icon";
 import { EyesOnTv } from "../moment/EyesOnTv";
 import { Marker, PRESSABLE_CLASS } from "../primitives";
 import { MomentCard } from "../waiting/MomentCard";
-import { useDuelMoment } from "./beats";
+import { useDuelMoment, type DuelMoment } from "./beats";
+import { DuelPhoneSides, DuelPhoneVoted } from "./DuelPhoneStage";
 import { duelVerdict } from "./DuelTv";
 import { playerAvatar } from "./people";
 
@@ -25,6 +26,8 @@ export interface DuelPhoneProps {
   deadline: number | null;
   timerStartedAt: number | null;
   clock: ServerClock;
+  /** No shared screen in the room: both answers, the votes and the authors are on the phone. */
+  isStaged?: boolean;
 }
 
 const DETAIL: CSSProperties = { fontSize: 18, lineHeight: 1.35, fontWeight: 700 };
@@ -73,10 +76,37 @@ function MyDuelCard({ duel, side, t }: { duel: DuelView; side: DuelSide; t: Dict
   );
 }
 
-export function DuelPhoneVote({ duel, mine, onVote }: Pick<DuelPhoneProps, "duel" | "mine"> & { onVote: (vote: DuelVote) => void }) {
+type VoteProps = Pick<DuelPhoneProps, "duel" | "mine" | "players" | "isStaged"> & { onVote: (vote: DuelVote) => void };
+
+/** With no TV, whoever has no vote in this duel reads it here. */
+function StagedDuel({ duel, mine, players }: Pick<DuelPhoneProps, "duel" | "mine" | "players">) {
   const { t } = useLocale();
-  if (mine.mySide !== null) return <MyDuelCard duel={duel} side={mine.mySide} t={t} />;
-  if (duel.voterCount === 0) return <EyesOnTv fill />;
+  const isMine = mine.mySide !== null;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {isMine ? (
+        <div style={{ textAlign: "center" }}>
+          <Marker size={30} level={1}>{t.duel.yourDuel}</Marker>
+          <div style={{ fontSize: 17, color: "var(--opg-ink-secondary)" }}>{t.duel.keepAStraightFace}</div>
+        </div>
+      ) : null}
+      <DuelPhoneSides duel={duel} moment={null} players={players} promptLevel={isMine ? 2 : 1} />
+      <DuelPhoneVoted duel={duel} />
+    </div>
+  );
+}
+
+/** What a phone with nothing to vote on shows. */
+function NoVote({ duel, mine, players, isStaged }: Omit<VoteProps, "onVote">) {
+  const { t } = useLocale();
+  if (isStaged === true) return <StagedDuel duel={duel} mine={mine} players={players} />;
+  return mine.mySide === null ? <EyesOnTv fill /> : <MyDuelCard duel={duel} side={mine.mySide} t={t} />;
+}
+
+export function DuelPhoneVote({ duel, mine, players, isStaged = false, onVote }: VoteProps) {
+  const { t } = useLocale();
+  if (mine.mySide !== null || duel.voterCount === 0) return <NoVote duel={duel} mine={mine} players={players} isStaged={isStaged} />;
+  const lockedText = isStaged ? t.duel.voteTaken : t.duel.voteLocked;
   const isLocked = mine.myVote !== null;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -91,7 +121,8 @@ export function DuelPhoneVote({ duel, mine, onVote }: Pick<DuelPhoneProps, "duel
           onPick={() => onVote({ round: duel.round, duel: duel.index, side })}
         />
       ))}
-      <div style={{ ...DETAIL, textAlign: "center" }} aria-live="polite">{isLocked ? t.duel.voteLocked : t.duel.tapToVote}</div>
+      <div style={{ ...DETAIL, textAlign: "center" }} aria-live="polite">{isLocked ? lockedText : t.duel.tapToVote}</div>
+      {isStaged ? <DuelPhoneVoted duel={duel} /> : null}
     </div>
   );
 }
@@ -104,7 +135,7 @@ export function duelHeadline(t: Dictionary, reveal: DuelReveal, mine: MyDuel): s
   return myVote === reveal.winner ? t.duel.pickedWinner : t.duel.watched;
 }
 
-function Result({ duel, reveal, mine, me, players, live }: Omit<DuelPhoneProps, "deadline" | "timerStartedAt" | "clock"> & { reveal: DuelReveal; live: boolean }) {
+function Result({ duel, reveal, mine, me, players, live, isStaged = false }: Omit<DuelPhoneProps, "deadline" | "timerStartedAt" | "clock"> & { reveal: DuelReveal; live: boolean }) {
   const { t } = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const buzz = useBuzz();
@@ -113,9 +144,11 @@ function Result({ duel, reveal, mine, me, players, live }: Omit<DuelPhoneProps, 
     if (live && won) buzz("award", ref.current);
   }, [buzz, live, won]);
   const points = duel.points?.[me] ?? 0;
+  // The stage below shows the faces, and needs the room.
+  const avatar = isStaged ? null : playerAvatar(players, me);
   return (
-    <div ref={ref} style={{ flexGrow: 1, display: "flex", flexDirection: "column" }}>
-      <MomentCard background={won ? "var(--opg-highlight-soft)" : undefined} avatar={playerAvatar(players, me)}>
+    <div ref={ref} style={{ flexGrow: isStaged ? 0 : 1, display: "flex", flexDirection: "column" }}>
+      <MomentCard background={won ? "var(--opg-highlight-soft)" : undefined} avatar={avatar}>
         <Marker size={40} level={1}>{duelHeadline(t, reveal, mine)}</Marker>
         {/* The winner already knows who won. */}
         {won ? null : <div style={DETAIL}>{duelVerdict(t, reveal, players)}</div>}
@@ -127,9 +160,27 @@ function Result({ duel, reveal, mine, me, players, live }: Omit<DuelPhoneProps, 
   );
 }
 
+/** With no TV: the votes, then this player's own news above the winner and the authors. */
+function StagedReveal({ duel, reveal, mine, me, players, moment }: Omit<DuelPhoneProps, "deadline" | "timerStartedAt" | "clock"> & { reveal: DuelReveal; moment: DuelMoment }) {
+  const { t } = useLocale();
+  return (
+    <>
+      {moment.isWinnerOut ? (
+        <Result duel={duel} reveal={reveal} mine={mine} me={me} players={players} live={moment.live} isStaged />
+      ) : (
+        <Marker size={30} level={1} style={{ textAlign: "center" }}>{t.duel.votesAreIn}</Marker>
+      )}
+      <DuelPhoneSides duel={duel} moment={moment} players={players} promptLevel={2} />
+    </>
+  );
+}
+
 export function DuelPhoneReveal(props: DuelPhoneProps) {
-  const { isWinnerOut, live } = useDuelMoment(props);
+  const moment = useDuelMoment(props);
+  const { isWinnerOut, live } = moment;
+  const { isStaged = false } = props;
   const { reveal } = props.duel;
+  if (isStaged && reveal !== null) return <StagedReveal {...props} reveal={reveal} moment={moment} />;
   if (reveal === null || !isWinnerOut) return <EyesOnTv fill />;
   return <Result duel={props.duel} reveal={reveal} mine={props.mine} me={props.me} players={props.players} live={live} />;
 }

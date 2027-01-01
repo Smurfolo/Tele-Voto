@@ -16,13 +16,14 @@ function show(label: string) {
   const { room } = preview;
   if (room.game === null) throw new Error(`${label} has no game on`);
   const { view, deadline, timerStartedAt } = room.game;
+  const stage = room.sharedScreen ? null : snapHostViewSchema.parse(room.game.stage);
   const timing = { deadline, timerStartedAt, clock: { now: () => room.serverNow } };
   render(
     <LocaleProvider>
       {room.role === "host" ? (
         <snapBackUi.Host view={snapHostViewSchema.parse(view)} room={room} {...timing} />
       ) : (
-        <snapBackUi.Phone view={snapPlayerViewSchema.parse(view)} room={room} {...timing} stage={null} send={send} />
+        <snapBackUi.Phone view={snapPlayerViewSchema.parse(view)} room={room} {...timing} stage={stage} send={send} />
       )}
     </LocaleProvider>,
   );

@@ -232,5 +232,6 @@ export const stolenWords: GameDefinition<StolenState, StolenAction, StolenHostVi
   scores: (state) => state.scores,
   bot,
   awards: (state) => duelAwards(state),
+  noTv: true,
   canReact: (state) => isReactPhase(state.phase),
 };

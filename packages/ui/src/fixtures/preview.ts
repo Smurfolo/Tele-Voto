@@ -62,6 +62,12 @@ export function phonePreview(label: string, you: PlayerId, game: PreviewGame) {
   return { label: `Phone: ${label}`, surface: "phone" as const, view: game.view, room };
 }
 
+/** The same phone in a room with no TV: it carries the host view as its stage. */
+export function noTvPreview<Stage>({ label, room, ...preview }: ReturnType<typeof phonePreview>, stage: Stage) {
+  const game = room.game === null ? null : { ...room.game, stage };
+  return { ...preview, label: label.replace("Phone:", "Phone (no-TV):"), room: { ...room, sharedScreen: false, hostConnected: false, game }, stage };
+}
+
 /** The deadline of a phase that is almost over: everything in it has landed. */
 export const PREVIEW_SETTLED = PREVIEW_NOW + 1000;
 
@@ -114,6 +120,7 @@ export function duelScreens(
   const seated = (duel: DuelView, mine: MyDuel) => ({ id, canReact: duel.reveal !== null, view: playerView(duel, mine), deadline: duel.reveal === null ? PREVIEW_DEADLINE : PREVIEW_SETTLED });
   const { vote, unopposed, reveals } = duels;
   const justBegun = PREVIEW_NOW + DUEL_REVEAL_MS - 500;
+  const noTv = (label: string, you: PlayerId, duel: DuelView, mine: MyDuel) => noTvPreview(phonePreview(label, you, seated(duel, mine)), hostView(duel));
   return [
     hostPreview("vote", voting(vote)),
     hostPreview("vote, one answer", voting(unopposed)),
@@ -131,11 +138,19 @@ export function duelScreens(
     phonePreview("reveal, picked the winner", "p2", seated(reveals.won, PREVIEW_SEATS.voted)),
     phonePreview("reveal, picked the other", "p6", seated(reveals.won, PREVIEW_SEATS.mistaken)),
     phonePreview("reveal, tie", "p0", seated(reveals.tie, PREVIEW_SEATS.author)),
+    noTv("vote open", "p3", vote, PREVIEW_SEATS.voter),
+    noTv("vote locked", "p2", vote, PREVIEW_SEATS.voted),
+    noTv("vote on my own duel", "p0", vote, PREVIEW_SEATS.author),
+    noTv("nothing to vote on", "p3", unopposed, PREVIEW_SEATS.voter),
+    noTvPreview(phonePreview("reveal, votes only", "p2", { ...seated(reveals.won, PREVIEW_SEATS.voted), deadline: justBegun }), hostView(reveals.won)),
+    noTv("reveal, won", "p0", reveals.won, PREVIEW_SEATS.author),
+    noTv("reveal, picked the winner", "p2", reveals.sweep, PREVIEW_SEATS.voted),
+    noTv("reveal, tie", "p0", reveals.tie, PREVIEW_SEATS.author),
   ];
 }
 
 /** The reveals of a duelling game's previews that `/dev/moments` replays. */
 export const duelMoments: PreviewMoment[] = [
-  { host: "Host: reveal, won", chip: "won", durationMs: DUEL_REVEAL_MS, phones: ["Phone: reveal, won", "Phone: reveal, lost", "Phone: reveal, picked the winner"], noTvPhones: [] },
-  { host: "Host: reveal, tie", chip: "tie", durationMs: DUEL_REVEAL_MS, phones: ["Phone: reveal, tie"], noTvPhones: [] },
+  { host: "Host: reveal, won", chip: "won", durationMs: DUEL_REVEAL_MS, phones: ["Phone: reveal, won", "Phone: reveal, lost", "Phone: reveal, picked the winner"], noTvPhones: ["Phone (no-TV): reveal, won"] },
+  { host: "Host: reveal, tie", chip: "tie", durationMs: DUEL_REVEAL_MS, phones: ["Phone: reveal, tie"], noTvPhones: ["Phone (no-TV): reveal, tie"] },
 ];

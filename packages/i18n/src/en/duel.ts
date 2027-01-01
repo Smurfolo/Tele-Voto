@@ -17,6 +17,8 @@ export const duel = {
   wordsFrom: "Words lent by {names}",
   tapToVote: "Tap the one you like more",
   voteLocked: "Vote in! Eyes on the TV.",
+  voteTaken: "Vote's in! Waiting for the others.",
+  doneOfTotal: "{done} of {total} are done",
   yourDuel: "This duel is yours",
   keepAStraightFace: "Keep a straight face while they vote.",
   youWon: "You won!",

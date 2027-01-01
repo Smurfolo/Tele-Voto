@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { en, LocaleProvider } from "@opg/i18n";
-import type { DuelView, DuelVote } from "@opg/sdk";
+import type { DuelView, DuelVote, MyDuel } from "@opg/sdk";
 import { duelPreviews, duelScreens, PREVIEW_NOW, PREVIEW_PLAYERS, PREVIEW_SEATS, PREVIEW_SETTLED } from "../fixtures/preview";
 import { SentCard } from "../waiting/SentCard";
 import { WaitingTv } from "../waiting/WaitingTv";
@@ -93,11 +93,11 @@ describe("answers cut from other people's words", () => {
 describe("a phone", () => {
   it("votes with one tap, and only when there is something to vote on", () => {
     const onVote = vi.fn<(vote: DuelVote) => void>();
-    render(<LocaleProvider><DuelPhoneVote duel={vote} mine={PREVIEW_SEATS.voter} onVote={onVote} /></LocaleProvider>);
+    render(<LocaleProvider><DuelPhoneVote duel={vote} mine={PREVIEW_SEATS.voter} players={PREVIEW_PLAYERS} onVote={onVote} /></LocaleProvider>);
     fireEvent.click(screen.getByRole("button", { name: "right" }));
     expect(onVote).toHaveBeenCalledWith({ round: 1, duel: 6, side: 1 });
     cleanup();
-    render(<LocaleProvider><DuelPhoneVote duel={unopposed} mine={PREVIEW_SEATS.voter} onVote={onVote} /></LocaleProvider>);
+    render(<LocaleProvider><DuelPhoneVote duel={unopposed} mine={PREVIEW_SEATS.voter} players={PREVIEW_PLAYERS} onVote={onVote} /></LocaleProvider>);
     expect(screen.queryAllByRole("button")).toEqual([]);
   });
 
@@ -105,6 +105,39 @@ describe("a phone", () => {
     render(<LocaleProvider><DuelPhoneReveal duel={reveals.won} mine={PREVIEW_SEATS.author} me="p0" {...common} /></LocaleProvider>);
     expect(screen.getByText("You won!")).toBeDefined();
     expect(screen.getByText("+1,333")).toBeDefined();
+  });
+});
+
+describe("a phone with no TV in the room", () => {
+  const phone = (duel: DuelView, mine: MyDuel, me = "p2", over = {}) => render(<LocaleProvider>{duel.reveal === null
+    ? <DuelPhoneVote duel={duel} mine={mine} players={PREVIEW_PLAYERS} isStaged onVote={vi.fn<(vote: DuelVote) => void>()} />
+    : <DuelPhoneReveal duel={duel} mine={mine} me={me} isStaged {...common} {...over} />}</LocaleProvider>);
+
+  it("never sends anyone to a TV once they have voted, and counts the votes", () => {
+    phone(vote, PREVIEW_SEATS.voted);
+    expect(screen.getByText("Vote's in! Waiting for the others.")).toBeDefined();
+    expect(screen.getByText("3 of 6 voted")).toBeDefined();
+    expect(document.body.textContent).not.toContain("TV");
+  });
+
+  it("shows the whole duel to its author and to whoever has no vote, and no names", () => {
+    phone(vote, PREVIEW_SEATS.author);
+    for (const text of ["Prompt?", "left", "right"]) expect(screen.getByText(text)).toBeDefined();
+    expect(document.body.textContent).not.toContain("Wilhelmina");
+    cleanup();
+    phone(unopposed, PREVIEW_SEATS.voter);
+    for (const text of ["Prompt?", "left", "No answer", "Nothing to vote on here."]) expect(screen.getByText(text)).toBeDefined();
+  });
+
+  it("holds the winner and the authors back until the votes are read, then shows both sides", () => {
+    phone(reveals.won, PREVIEW_SEATS.voted, "p2", { timerStartedAt: PREVIEW_NOW });
+    expect(screen.getByText("The votes are in…")).toBeDefined();
+    expect(screen.getByText("4 votes")).toBeDefined();
+    expect(screen.queryByText("Wilhelmina A")).toBeNull();
+    cleanup();
+    phone(reveals.won, PREVIEW_SEATS.voted);
+    for (const text of ["You picked the winner", "Wilhelmina A", "Wilhelmina B", "+1,333", "+667"]) expect(screen.getByText(text)).toBeDefined();
+    expect(screen.getByText(`Words lent by Wilhelmina G, ${en.common.someone}`)).toBeDefined();
   });
 });
 
@@ -127,8 +160,18 @@ describe("the frames around a duel", () => {
     expect(screen.getByText(text)).toBeDefined();
     cleanup();
     const mine = duel === null ? null : PREVIEW_SEATS.voter;
-    render(<LocaleProvider><DuelPhoneFrame gameName="Snap" view={{ ...view, mine }} room={phone} {...timing} onVote={vi.fn<(vote: DuelVote) => void>()} desk={<p>the desk</p>} /></LocaleProvider>);
+    render(<LocaleProvider><DuelPhoneFrame gameName="Snap" view={{ ...view, mine }} room={phone} {...timing} onVote={vi.fn<(vote: DuelVote) => void>()} stage={null} desk={<p>the desk</p>} /></LocaleProvider>);
     expect(screen.getByText(text)).toBeDefined();
+  });
+
+  it("show who is done below the desk on a phone with no TV", () => {
+    const room = roomOf("player");
+    if (room?.role !== "player") throw new Error("a phone was expected");
+    const view = { ...round, phase: "write", duel: null, mine: null };
+    render(<LocaleProvider><DuelPhoneFrame gameName="Snap" view={view} room={{ ...room, sharedScreen: false }} {...timing} onVote={vi.fn<(vote: DuelVote) => void>()} stage={{ playerIds: ["p0", "p1"], doneIds: ["p1"] }} desk={<p>the desk</p>} /></LocaleProvider>);
+    expect(screen.getByText("the desk")).toBeDefined();
+    expect(screen.getByText("1 of 2 are done")).toBeDefined();
+    expect(screen.getByText("Room BKTZ")).toBeDefined();
   });
 
   it("list who is done and who is still at it", () => {

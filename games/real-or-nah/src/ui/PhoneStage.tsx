@@ -17,9 +17,9 @@ function StandingsRow({ id, stage, room }: StandingsProps & { id: PlayerId }) {
   const { t } = useLocale();
   const isMe = id === room.you;
   return (
-    <li style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 8px", borderRadius: 10, border: isMe ? "3px solid var(--opg-ink)" : "3px solid transparent" }}>
+    <li style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 10px", padding: "4px 8px", borderRadius: 10, border: isMe ? "3px solid var(--opg-ink)" : "3px solid transparent" }}>
       <Avatar id={avatarOf(room.players, id)} size={30} alt="" />
-      <div style={{ flex: "1 1 0", minWidth: 0, fontSize: 17, fontWeight: 700, overflowWrap: "anywhere" }}>{nameOf(room.players, id, t.common.someone)}</div>
+      <div style={{ flex: "1 1 90px", minWidth: 0, fontSize: 17, fontWeight: 700, overflowWrap: "anywhere" }}>{nameOf(room.players, id, t.common.someone)}</div>
       <div style={{ fontSize: 16, color: "var(--opg-marker-text)", fontWeight: 700 }}>{format(t.duel.points, { points: formatPoints(stage.pointsThisFact?.[id] ?? 0) })}</div>
       <div style={{ minWidth: 52, textAlign: "end", fontSize: 18, fontWeight: 700 }}>{formatPoints(stage.totals[id] ?? 0)}</div>
     </li>

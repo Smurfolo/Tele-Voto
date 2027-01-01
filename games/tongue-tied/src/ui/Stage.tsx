@@ -50,7 +50,7 @@ function Team({ team, stage, players }: StageProps & { team: TeamIndex }) {
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 8px", fontWeight: 700 }}>
         <Icon name={icon} size={24} fill="var(--opg-card)" />
         <div style={{ fontSize: 24 }}>{formatPoints(score)}</div>
-        {gained === 0 ? null : <div style={{ fontSize: 17, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(gained) })}</div>}
+        {gained === 0 ? null : <div style={{ fontSize: 19, fontWeight: 700, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(gained) })}</div>}
       </div>
       {stage.gained === null ? <Members playerIds={playerIds} players={players} /> : null}
     </Card>

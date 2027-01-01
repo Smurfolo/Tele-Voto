@@ -177,8 +177,6 @@ export const NOT_YET_RENDERED: readonly string[] = [
   "realOrNah.everyoneIn",
   "realOrNah.hereItComes",
   "realOrNah.nobodyFoundIt",
-  "realOrNah.standingsLabel",
-  "realOrNah.votesBeingRead",
   "realOrNah.waitingForMore.one",
   "results.almostTime",
   "results.awardsComing",

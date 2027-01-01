@@ -67,7 +67,7 @@ function LandingHero({
   t: Dictionary["landing"];
 }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: lastRoom === null ? 28 : 24 }}>
       <h1 style={{ margin: 0, display: "flex" }}>
         <Highlight style={{ padding: "0 24px", transform: "rotate(-1.5deg)" }}>
           <Marker size={NAME_SIZE} style={{ lineHeight: 1.12, whiteSpace: "nowrap" }}>

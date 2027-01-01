@@ -18,6 +18,7 @@ export type IconName =
   | "bulb"
   | "scissors"
   | "lifebuoy"
+  | "hush"
   | "monitor"
   | "monitor-off"
   | "expand"
@@ -68,6 +69,16 @@ function scissors(fill?: string) {
       <path d="M36 63L72 8M64 63L28 8" />
       <circle cx="26" cy="77" r="15" fill={fill} />
       <circle cx="74" cy="77" r="15" fill={fill} />
+    </>
+  );
+}
+
+/** A word nobody may say: a speech bubble, crossed out. */
+function hush(fill?: string) {
+  return (
+    <>
+      <path d="M16 10h68c6 0 10 4 10 10v42c0 6-4 10-10 10H50L30 91V72H16C10 72 6 68 6 62V20c0-6 4-10 10-10z" fill={fill} />
+      <path d="M36 27l28 28M64 27L36 55" strokeWidth={9} />
     </>
   );
 }
@@ -301,6 +312,12 @@ const ICONS = {
     strokeWidth: 6,
     nodes: lifebuoy(),
     filled: lifebuoy,
+  },
+  hush: {
+    viewBox: "0 0 100 100",
+    strokeWidth: 6,
+    nodes: hush(),
+    filled: hush,
   },
   point: {
     viewBox: "0 0 100 100",

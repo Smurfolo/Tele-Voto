@@ -68,6 +68,10 @@ const MAKERS = {
       glue: list(12, (n) => `glue${i}x${n}`),
     })),
   }),
+  "forbidden-words": (count) => ({
+    kind: "forbidden-words",
+    items: Array.from({ length: count }, (_, i) => ({ id: `forbidden-${i}`, word: text("word", i, 24), forbidden: list(5, (n) => text(`no ${n}`, i, 20)) })),
+  }),
 } satisfies { [K in ContentKind]: Maker<K> };
 
 /** `count` made-up items of one kind. A new content kind fails typecheck until it has a maker. */

@@ -41,6 +41,8 @@ import { lifeboatAwardCopy } from "@opg/game-lifeboat/award-copy";
 import { lifeboatHostViewSchema, lifeboatPlayerViewSchema } from "@opg/game-lifeboat/views";
 import { stolenWordsAwardCopy } from "@opg/game-stolen-words/award-copy";
 import { stolenHostViewSchema, stolenPlayerViewSchema } from "@opg/game-stolen-words/views";
+import { tongueTiedAwardCopy } from "@opg/game-tongue-tied/award-copy";
+import { tongueHostViewSchema, tonguePlayerViewSchema } from "@opg/game-tongue-tied/views";
 import type { Award } from "@opg/protocol";
 import { Icon } from "@opg/ui";
 import type { GameUi, IconName, WatchProps } from "@opg/ui";
@@ -161,6 +163,16 @@ export const LANDING_GAMES: LandingGame[] = [
     minutes: 12,
     icon: "lifebuoy",
     iconFill: "#FF9C80",
+  },
+  {
+    id: "tongue-tied",
+    name: "Tongue Tied",
+    blurb: "Two teams. Describe the word without the forbidden ones.",
+    minPlayers: 4,
+    maxPlayers: 8,
+    minutes: 14,
+    icon: "hush",
+    iconFill: "#A3CCFF",
   },
 ];
 
@@ -412,6 +424,16 @@ const GAME_REGISTRY = new Map<string, RegisteredGame>([
       awardCopy: lifeboatAwardCopy,
       hostViewSchema: lifeboatHostViewSchema,
       playerViewSchema: lifeboatPlayerViewSchema,
+    }),
+  ],
+  [
+    "tongue-tied",
+    registerGame({
+      hasWatch: false,
+      loadScreens: () => import("@opg/game-tongue-tied/ui").then((m) => m.tongueTiedUi),
+      awardCopy: tongueTiedAwardCopy,
+      hostViewSchema: tongueHostViewSchema,
+      playerViewSchema: tonguePlayerViewSchema,
     }),
   ],
 ]);

@@ -18,6 +18,7 @@ import { snapBack } from "./en/snapBack";
 import { pitchNight } from "./en/pitchNight";
 import { stolenWords } from "./en/stolenWords";
 import { lifeboat } from "./en/lifeboat";
+import { tongueTied } from "./en/tongueTied";
 import { rules } from "./en/rules";
 import { results } from "./en/results";
 import { picker } from "./en/picker";
@@ -41,6 +42,7 @@ export const en = {
   pitchNight,
   stolenWords,
   lifeboat,
+  tongueTied,
   rules,
   results,
   picker,

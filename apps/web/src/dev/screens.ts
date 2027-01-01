@@ -17,6 +17,7 @@ import { snapBackPreviews } from "@opg/game-snap-back/preview";
 import { pitchNightPreviews } from "@opg/game-pitch-night/preview";
 import { lifeboatPreviews } from "@opg/game-lifeboat/preview";
 import { stolenWordsPreviews } from "@opg/game-stolen-words/preview";
+import { tongueTiedPreviews } from "@opg/game-tongue-tied/preview";
 import { LIVE_SCREENS } from "./live-screens";
 
 export type Surface = "host" | "phone";
@@ -132,6 +133,7 @@ const SOURCES: Array<[string, readonly PreviewEntry[]]> = [
   ["pitch-night", pitchNightPreviews],
   ["stolen-words", stolenWordsPreviews],
   ["lifeboat", lifeboatPreviews],
+  ["tongue-tied", tongueTiedPreviews],
 ];
 
 interface AppScreenSpec {
@@ -154,6 +156,7 @@ export const RULES_GAME_IDS: readonly string[] = [
   "pitch-night",
   "stolen-words",
   "lifeboat",
+  "tongue-tied",
 ];
 
 /**
@@ -337,6 +340,7 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
   { appId: "tv-final-scores-pitch-night", label: "TV: final scores, Pitch Night awards", surface: "host" },
   { appId: "tv-final-scores-lifeboat", label: "TV: final scores, Lifeboat awards", surface: "host" },
   { appId: "tv-final-scores-lifeboat-sharks", label: "TV: final scores, Lifeboat awards for sharks", surface: "host" },
+  { appId: "tv-final-scores-tongue-tied", label: "TV: final scores, Tongue Tied awards and a winning team", surface: "host" },
   { appId: "join-typed", label: "Phone: join, code and name typed", surface: "phone" },
   {
     appId: "avatar-picker-taken",

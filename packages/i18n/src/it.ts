@@ -18,6 +18,7 @@ import { snapBack } from "./it/snapBack";
 import { pitchNight } from "./it/pitchNight";
 import { stolenWords } from "./it/stolenWords";
 import { lifeboat } from "./it/lifeboat";
+import { tongueTied } from "./it/tongueTied";
 import { rules } from "./it/rules";
 import { results } from "./it/results";
 import { picker } from "./it/picker";
@@ -41,6 +42,7 @@ export const it: Dictionary = {
   pitchNight,
   stolenWords,
   lifeboat,
+  tongueTied,
   rules,
   results,
   picker,

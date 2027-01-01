@@ -67,4 +67,11 @@ export const rules = {
     points: "Right answer: 100, or 50 in the water. Climbing back or sabotaging: 50. Biting: 100. Reaching the lifeboat: 500.",
     tip: "Lose two minigames in a row and you're a shark: in the race, catch someone to take their place.",
   },
+  tongueTied: {
+    step1: "Two teams. In turn, one of you describes the word on their phone out loud.",
+    step2: "Teammates shout their guesses. The forbidden words can't be said.",
+    step3: "The other team sees the card too: when they hear one, they hit the button.",
+    points: "Word guessed: 200 to each teammate. Forbidden word: 200 to each opponent.",
+    tip: "No gestures, translations or words from the same family. You can pass three times a turn.",
+  },
 };

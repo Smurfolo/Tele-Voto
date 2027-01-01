@@ -92,6 +92,9 @@ importers:
       '@opg/game-stolen-words':
         specifier: workspace:*
         version: link:../../games/stolen-words
+      '@opg/game-tongue-tied':
+        specifier: workspace:*
+        version: link:../../games/tongue-tied
       '@opg/game-sketch-phone':
         specifier: workspace:*
         version: link:../../games/sketch-phone
@@ -159,6 +162,9 @@ importers:
       '@opg/game-stolen-words':
         specifier: workspace:*
         version: link:../../games/stolen-words
+      '@opg/game-tongue-tied':
+        specifier: workspace:*
+        version: link:../../games/tongue-tied
       '@opg/game-sketch-phone':
         specifier: workspace:*
         version: link:../../games/sketch-phone
@@ -386,6 +392,34 @@ importers:
         version: 19.3.0
 
   games/stolen-words:
+    dependencies:
+      '@opg/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@opg/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+      '@opg/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      '@opg/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: ^26.5.1
+        version: 26.5.1
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+
+  games/tongue-tied:
     dependencies:
       '@opg/i18n':
         specifier: workspace:*

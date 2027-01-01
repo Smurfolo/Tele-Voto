@@ -81,7 +81,7 @@ class Evening {
 
 describe.each(["en", "it"] as const)("an evening on the shipped packs, in %s", (language) => {
   it.each([
-    ["three players, in the order of GAMES", 3, GAMES],
+    ["three players, every game they are enough for, in the order of GAMES", 3, GAMES.filter((game) => game.minPlayers <= 3)],
     ["a full room, the other way round", 8, GAMES.toReversed()],
   ])("%s", (_name, players, games) => {
     const evening = new Evening(language, players);

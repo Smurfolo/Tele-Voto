@@ -98,6 +98,14 @@ export interface Scrap {
   glue: string[];
 }
 
+/** Something to describe out loud without saying its `forbidden` words, e.g. "pizza". */
+export interface ForbiddenCard {
+  id: string;
+  word: string;
+  /** The words that come to mind first, which whoever describes it may not say. */
+  forbidden: string[];
+}
+
 export interface WordPairContent {
   kind: "word-pairs";
   items: WordPair[];
@@ -138,6 +146,11 @@ export interface ScrapContent {
   items: Scrap[];
 }
 
+export interface ForbiddenCardContent {
+  kind: "forbidden-words";
+  items: ForbiddenCard[];
+}
+
 /**
  * Every content payload. Adding a kind here makes each per-kind table fail
  * typecheck until it has an entry.
@@ -150,7 +163,8 @@ export type GameContent =
   | DrawingPromptContent
   | QuipContent
   | ProblemContent
-  | ScrapContent;
+  | ScrapContent
+  | ForbiddenCardContent;
 
 export type ContentKind = GameContent["kind"];
 

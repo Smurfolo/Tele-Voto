@@ -1,0 +1,892 @@
+{
+  "id": "guai-a-dirlo-nostalgia",
+  "name": "Dagli anni '80 ai 2000",
+  "kind": "forbidden-words",
+  "language": "it",
+  "rating": "family",
+  "startsOff": true,
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "tamagotchi",
+      "word": "Tamagotchi",
+      "forbidden": [
+        "uovo",
+        "animaletto",
+        "morire",
+        "Giappone",
+        "tasti"
+      ]
+    },
+    {
+      "id": "game-boy",
+      "word": "Game Boy",
+      "forbidden": [
+        "Nintendo",
+        "Tetris",
+        "console",
+        "pile",
+        "portatile"
+      ]
+    },
+    {
+      "id": "tetris",
+      "word": "Tetris",
+      "forbidden": [
+        "blocchi",
+        "incastrare",
+        "righe",
+        "Russia",
+        "gioco"
+      ]
+    },
+    {
+      "id": "super-mario",
+      "word": "Super Mario",
+      "forbidden": [
+        "idraulico",
+        "funghi",
+        "baffi",
+        "Nintendo",
+        "Luigi"
+      ]
+    },
+    {
+      "id": "pac-man",
+      "word": "Pac-Man",
+      "forbidden": [
+        "giallo",
+        "fantasmi",
+        "mangiare",
+        "labirinto",
+        "palline"
+      ]
+    },
+    {
+      "id": "snake",
+      "word": "Snake",
+      "forbidden": [
+        "Nokia",
+        "serpente",
+        "telefono",
+        "gioco",
+        "allungarsi"
+      ]
+    },
+    {
+      "id": "nokia-3310",
+      "word": "Nokia 3310",
+      "forbidden": [
+        "telefono",
+        "indistruttibile",
+        "Snake",
+        "batteria",
+        "vecchio"
+      ]
+    },
+    {
+      "id": "sms",
+      "word": "SMS",
+      "forbidden": [
+        "messaggio",
+        "telefono",
+        "caratteri",
+        "scrivere",
+        "WhatsApp"
+      ]
+    },
+    {
+      "id": "squillo",
+      "word": "Squillo",
+      "forbidden": [
+        "telefono",
+        "chiamare",
+        "suonare",
+        "riattaccare",
+        "penso a te"
+      ]
+    },
+    {
+      "id": "cabina-telefonica",
+      "word": "Cabina telefonica",
+      "forbidden": [
+        "gettone",
+        "chiamare",
+        "strada",
+        "scheda",
+        "Superman"
+      ]
+    },
+    {
+      "id": "elenco-telefonico",
+      "word": "Elenco telefonico",
+      "forbidden": [
+        "numeri",
+        "nomi",
+        "casa",
+        "pagine",
+        "grosso"
+      ]
+    },
+    {
+      "id": "segreteria-telefonica",
+      "word": "Segreteria telefonica",
+      "forbidden": [
+        "messaggio",
+        "bip",
+        "assente",
+        "chiamare",
+        "voce"
+      ]
+    },
+    {
+      "id": "suoneria-polifonica",
+      "word": "Suoneria polifonica",
+      "forbidden": [
+        "cellulare",
+        "scaricare",
+        "musica",
+        "abbonamento",
+        "squillare"
+      ]
+    },
+    {
+      "id": "floppy-disk",
+      "word": "Floppy disk",
+      "forbidden": [
+        "computer",
+        "salvare",
+        "dischetto",
+        "quadrato",
+        "memoria"
+      ]
+    },
+    {
+      "id": "modem-56k",
+      "word": "Modem 56k",
+      "forbidden": [
+        "internet",
+        "rumore",
+        "telefono",
+        "lento",
+        "collegarsi"
+      ]
+    },
+    {
+      "id": "msn-messenger",
+      "word": "MSN Messenger",
+      "forbidden": [
+        "chat",
+        "trillo",
+        "Microsoft",
+        "contatti",
+        "internet"
+      ]
+    },
+    {
+      "id": "trillo",
+      "word": "Trillo",
+      "forbidden": [
+        "MSN",
+        "chat",
+        "vibrare",
+        "schermo",
+        "telefono"
+      ]
+    },
+    {
+      "id": "windows-95",
+      "word": "Windows 95",
+      "forbidden": [
+        "computer",
+        "Microsoft",
+        "Bill Gates",
+        "finestre",
+        "Start"
+      ]
+    },
+    {
+      "id": "campo-minato",
+      "word": "Campo minato",
+      "forbidden": [
+        "bombe",
+        "numeri",
+        "computer",
+        "cliccare",
+        "bandierine"
+      ]
+    },
+    {
+      "id": "solitario",
+      "word": "Solitario",
+      "forbidden": [
+        "carte",
+        "computer",
+        "solo",
+        "Windows",
+        "mazzo"
+      ]
+    },
+    {
+      "id": "internet-point",
+      "word": "Internet point",
+      "forbidden": [
+        "computer",
+        "pagare",
+        "navigare",
+        "locale",
+        "ore"
+      ]
+    },
+    {
+      "id": "masterizzatore",
+      "word": "Masterizzatore",
+      "forbidden": [
+        "CD",
+        "copiare",
+        "musica",
+        "bruciare",
+        "computer"
+      ]
+    },
+    {
+      "id": "walkman",
+      "word": "Walkman",
+      "forbidden": [
+        "musica",
+        "cassetta",
+        "cuffie",
+        "Sony",
+        "portatile"
+      ]
+    },
+    {
+      "id": "musicassetta",
+      "word": "Musicassetta",
+      "forbidden": [
+        "nastro",
+        "penna",
+        "lato B",
+        "registrare",
+        "ascoltare"
+      ]
+    },
+    {
+      "id": "giradischi",
+      "word": "Giradischi",
+      "forbidden": [
+        "vinile",
+        "puntina",
+        "musica",
+        "piatto",
+        "LP"
+      ]
+    },
+    {
+      "id": "jukebox",
+      "word": "Jukebox",
+      "forbidden": [
+        "canzone",
+        "moneta",
+        "bar",
+        "scegliere",
+        "musica"
+      ]
+    },
+    {
+      "id": "lettore-mp3",
+      "word": "Lettore MP3",
+      "forbidden": [
+        "musica",
+        "cuffie",
+        "iPod",
+        "canzoni",
+        "portatile"
+      ]
+    },
+    {
+      "id": "videocassetta",
+      "word": "Videocassetta",
+      "forbidden": [
+        "nastro",
+        "film",
+        "registrare",
+        "riavvolgere",
+        "VHS"
+      ]
+    },
+    {
+      "id": "videoteca",
+      "word": "Videoteca",
+      "forbidden": [
+        "film",
+        "noleggiare",
+        "Blockbuster",
+        "negozio",
+        "cassette"
+      ]
+    },
+    {
+      "id": "pellicola-fotografica",
+      "word": "Pellicola fotografica",
+      "forbidden": [
+        "rullino",
+        "sviluppare",
+        "macchina",
+        "Kodak",
+        "negativi"
+      ]
+    },
+    {
+      "id": "polaroid",
+      "word": "Polaroid",
+      "forbidden": [
+        "foto",
+        "istantanea",
+        "sventolare",
+        "macchina",
+        "stampare"
+      ]
+    },
+    {
+      "id": "usa-e-getta",
+      "word": "Usa e getta",
+      "forbidden": [
+        "macchina",
+        "foto",
+        "gita",
+        "buttare",
+        "rasoio"
+      ]
+    },
+    {
+      "id": "televideo",
+      "word": "Televideo",
+      "forbidden": [
+        "TV",
+        "pagina",
+        "notizie",
+        "Rai",
+        "numeri"
+      ]
+    },
+    {
+      "id": "mai-dire-gol",
+      "word": "Mai dire Gol",
+      "forbidden": [
+        "Gialappa's",
+        "TV",
+        "calcio",
+        "comici",
+        "risate"
+      ]
+    },
+    {
+      "id": "karaoke-di-fiorello",
+      "word": "Karaoke di Fiorello",
+      "forbidden": [
+        "codino",
+        "piazza",
+        "cantare",
+        "TV",
+        "microfono"
+      ]
+    },
+    {
+      "id": "festivalbar",
+      "word": "Festivalbar",
+      "forbidden": [
+        "estate",
+        "canzoni",
+        "Arena",
+        "Verona",
+        "cantanti"
+      ]
+    },
+    {
+      "id": "non-e-la-rai",
+      "word": "Non è la Rai",
+      "forbidden": [
+        "Ambra",
+        "ragazze",
+        "Boncompagni",
+        "ballare",
+        "TV"
+      ]
+    },
+    {
+      "id": "bim-bum-bam",
+      "word": "Bim Bum Bam",
+      "forbidden": [
+        "cartoni",
+        "Uan",
+        "Bonolis",
+        "pomeriggio",
+        "pupazzo"
+      ]
+    },
+    {
+      "id": "sigla-dei-cartoni",
+      "word": "Sigla dei cartoni",
+      "forbidden": [
+        "Cristina D'Avena",
+        "cantare",
+        "inizio",
+        "TV",
+        "bambini"
+      ]
+    },
+    {
+      "id": "cristina-d-avena",
+      "word": "Cristina D'Avena",
+      "forbidden": [
+        "cantante",
+        "cartoni",
+        "sigle",
+        "Puffi",
+        "Zecchino"
+      ]
+    },
+    {
+      "id": "i-puffi",
+      "word": "I Puffi",
+      "forbidden": [
+        "blu",
+        "Gargamella",
+        "piccoli",
+        "funghi",
+        "Birba"
+      ]
+    },
+    {
+      "id": "holly-e-benji",
+      "word": "Holly e Benji",
+      "forbidden": [
+        "calcio",
+        "campo",
+        "cartone",
+        "portiere",
+        "infinito"
+      ]
+    },
+    {
+      "id": "dragon-ball",
+      "word": "Dragon Ball",
+      "forbidden": [
+        "Goku",
+        "sfere",
+        "Vegeta",
+        "combattere",
+        "capelli"
+      ]
+    },
+    {
+      "id": "sailor-moon",
+      "word": "Sailor Moon",
+      "forbidden": [
+        "luna",
+        "marinaretta",
+        "cartone",
+        "trasformarsi",
+        "guerriera"
+      ]
+    },
+    {
+      "id": "pokemon",
+      "word": "Pokémon",
+      "forbidden": [
+        "Pikachu",
+        "catturare",
+        "sfera",
+        "Ash",
+        "carte"
+      ]
+    },
+    {
+      "id": "lady-oscar",
+      "word": "Lady Oscar",
+      "forbidden": [
+        "Francia",
+        "spada",
+        "Versailles",
+        "uomo",
+        "rosa"
+      ]
+    },
+    {
+      "id": "ken-il-guerriero",
+      "word": "Ken il guerriero",
+      "forbidden": [
+        "stelle",
+        "petto",
+        "pugni",
+        "morto",
+        "Hokuto"
+      ]
+    },
+    {
+      "id": "lupin",
+      "word": "Lupin",
+      "forbidden": [
+        "ladro",
+        "Jigen",
+        "Fujiko",
+        "giacca",
+        "Zenigata"
+      ]
+    },
+    {
+      "id": "kiss-me-licia",
+      "word": "Kiss me Licia",
+      "forbidden": [
+        "Mirko",
+        "Giuliano",
+        "gatto",
+        "capelli",
+        "polpette"
+      ]
+    },
+    {
+      "id": "heidi",
+      "word": "Heidi",
+      "forbidden": [
+        "montagna",
+        "nonno",
+        "caprette",
+        "Peter",
+        "ciao"
+      ]
+    },
+    {
+      "id": "mila-e-shiro",
+      "word": "Mila e Shiro",
+      "forbidden": [
+        "pallavolo",
+        "cuore",
+        "cartone",
+        "squadra",
+        "schiacciata"
+      ]
+    },
+    {
+      "id": "tartarughe-ninja",
+      "word": "Tartarughe Ninja",
+      "forbidden": [
+        "pizza",
+        "fogne",
+        "Splinter",
+        "verdi",
+        "gusci"
+      ]
+    },
+    {
+      "id": "cavalieri-dello-zodiaco",
+      "word": "Cavalieri dello zodiaco",
+      "forbidden": [
+        "Pegasus",
+        "armatura",
+        "segni",
+        "Atena",
+        "cartone"
+      ]
+    },
+    {
+      "id": "furby",
+      "word": "Furby",
+      "forbidden": [
+        "peluche",
+        "parlare",
+        "occhi",
+        "orecchie",
+        "elettronico"
+      ]
+    },
+    {
+      "id": "dirty-dancing",
+      "word": "Dirty Dancing",
+      "forbidden": [
+        "ballare",
+        "Baby",
+        "Swayze",
+        "angolo",
+        "sollevare"
+      ]
+    },
+    {
+      "id": "ritorno-al-futuro",
+      "word": "Ritorno al futuro",
+      "forbidden": [
+        "DeLorean",
+        "tempo",
+        "Marty",
+        "Doc",
+        "macchina"
+      ]
+    },
+    {
+      "id": "ghostbusters",
+      "word": "Ghostbusters",
+      "forbidden": [
+        "fantasmi",
+        "chiamare",
+        "acchiappare",
+        "New York",
+        "zaini"
+      ]
+    },
+    {
+      "id": "e-t",
+      "word": "E.T.",
+      "forbidden": [
+        "telefono",
+        "casa",
+        "alieno",
+        "dito",
+        "bicicletta"
+      ]
+    },
+    {
+      "id": "mamma-ho-perso-l-aereo",
+      "word": "Mamma ho perso l'aereo",
+      "forbidden": [
+        "Kevin",
+        "Natale",
+        "ladri",
+        "casa",
+        "solo"
+      ]
+    },
+    {
+      "id": "baywatch",
+      "word": "Baywatch",
+      "forbidden": [
+        "bagnini",
+        "Pamela",
+        "rosso",
+        "correre",
+        "spiaggia"
+      ]
+    },
+    {
+      "id": "beverly-hills-90210",
+      "word": "Beverly Hills 90210",
+      "forbidden": [
+        "Brandon",
+        "Dylan",
+        "liceo",
+        "telefilm",
+        "America"
+      ]
+    },
+    {
+      "id": "friends",
+      "word": "Friends",
+      "forbidden": [
+        "Rachel",
+        "Ross",
+        "divano",
+        "New York",
+        "amici"
+      ]
+    },
+    {
+      "id": "spice-girls",
+      "word": "Spice Girls",
+      "forbidden": [
+        "cinque",
+        "inglesi",
+        "cantanti",
+        "Victoria",
+        "Wannabe"
+      ]
+    },
+    {
+      "id": "backstreet-boys",
+      "word": "Backstreet Boys",
+      "forbidden": [
+        "gruppo",
+        "cantare",
+        "cinque",
+        "ragazzine",
+        "poster"
+      ]
+    },
+    {
+      "id": "883",
+      "word": "883",
+      "forbidden": [
+        "Max Pezzali",
+        "Pavia",
+        "uomo ragno",
+        "cantare",
+        "Repetto"
+      ]
+    },
+    {
+      "id": "macarena",
+      "word": "Macarena",
+      "forbidden": [
+        "ballo",
+        "mani",
+        "estate",
+        "Spagna",
+        "fianchi"
+      ]
+    },
+    {
+      "id": "ballo-di-gruppo",
+      "word": "Ballo di gruppo",
+      "forbidden": [
+        "villaggio",
+        "estate",
+        "insieme",
+        "passi",
+        "animatore"
+      ]
+    },
+    {
+      "id": "smemoranda",
+      "word": "Smemoranda",
+      "forbidden": [
+        "diario",
+        "scuola",
+        "scrivere",
+        "agenda",
+        "zaino"
+      ]
+    },
+    {
+      "id": "zaino-invicta",
+      "word": "Zaino Invicta",
+      "forbidden": [
+        "scuola",
+        "spalle",
+        "colorato",
+        "libri",
+        "Jolly"
+      ]
+    },
+    {
+      "id": "penna-cancellabile",
+      "word": "Penna cancellabile",
+      "forbidden": [
+        "gomma",
+        "scrivere",
+        "scuola",
+        "Replay",
+        "inchiostro"
+      ]
+    },
+    {
+      "id": "gettoni-del-telefono",
+      "word": "Gettoni del telefono",
+      "forbidden": [
+        "moneta",
+        "cabina",
+        "chiamare",
+        "lire",
+        "metallo"
+      ]
+    },
+    {
+      "id": "lira",
+      "word": "Lira",
+      "forbidden": [
+        "euro",
+        "moneta",
+        "soldi",
+        "mille",
+        "prima"
+      ]
+    },
+    {
+      "id": "crystal-ball",
+      "word": "Crystal Ball",
+      "forbidden": [
+        "palloncino",
+        "tubetto",
+        "soffiare",
+        "colla",
+        "cannuccia"
+      ]
+    },
+    {
+      "id": "yo-yo",
+      "word": "Yo-yo",
+      "forbidden": [
+        "filo",
+        "su e giù",
+        "girare",
+        "dito",
+        "giocattolo"
+      ]
+    },
+    {
+      "id": "ciao-della-piaggio",
+      "word": "Ciao della Piaggio",
+      "forbidden": [
+        "motorino",
+        "pedali",
+        "miscela",
+        "quattordici",
+        "salutare"
+      ]
+    },
+    {
+      "id": "figurine-panini",
+      "word": "Figurine Panini",
+      "forbidden": [
+        "album",
+        "calciatori",
+        "scambiare",
+        "celo manca",
+        "bustine"
+      ]
+    },
+    {
+      "id": "sorpresa-nell-ovetto",
+      "word": "Sorpresa nell'ovetto",
+      "forbidden": [
+        "Kinder",
+        "cioccolato",
+        "montare",
+        "giallo",
+        "Pasqua"
+      ]
+    },
+    {
+      "id": "vita-bassa",
+      "word": "Vita bassa",
+      "forbidden": [
+        "jeans",
+        "pantaloni",
+        "ombelico",
+        "moda",
+        "perizoma"
+      ]
+    },
+    {
+      "id": "spalline",
+      "word": "Spalline",
+      "forbidden": [
+        "giacca",
+        "anni Ottanta",
+        "moda",
+        "larghe",
+        "imbottite"
+      ]
+    },
+    {
+      "id": "scaldamuscoli",
+      "word": "Scaldamuscoli",
+      "forbidden": [
+        "gambe",
+        "danza",
+        "lana",
+        "aerobica",
+        "caviglie"
+      ]
+    }
+  ]
+}

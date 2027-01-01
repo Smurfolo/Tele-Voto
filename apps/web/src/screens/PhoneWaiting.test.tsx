@@ -129,7 +129,7 @@ describe("PhoneWaiting", () => {
     expect(screen.queryByText("Who's playing (3)")).toBeNull();
   });
 
-  it.each(["snap-back", "pitch-night", "stolen-words", "lifeboat"])("keeps the roster for %s, which has nothing to watch on a phone", (id) => {
+  it.each(["snap-back", "pitch-night", "stolen-words", "lifeboat", "tongue-tied"])("keeps the roster for %s, which has nothing to watch on a phone", (id) => {
     setup({ game: { id, view: null, stage: {}, canReact: true, deadline: null, timerStartedAt: null } });
     expect(screen.getByText("Who's playing (2)")).toBeTruthy();
     expect(screen.queryByText("You'll play in the next game. Here's this one, live.")).toBeNull();

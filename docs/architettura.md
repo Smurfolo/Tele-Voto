@@ -77,6 +77,19 @@ Nella corsa finale di Si Salvi Chi Sa, `ui/Race.tsx` disegna un solo tratto di m
 - I pesci compaiono dopo 3 secondi di avviso (`SHOAL_LEAD_MS`), presi dai 24 della prova.
 - La stanza mostra solo i primi tre premi: in `awards` i più rari vengono per primi.
 
+## Guai a Dirlo
+`games/tongue-tied`, solo con TV, 4–8 giocatori, due squadre estratte a sorte. A turno uno descrive a voce la parola che ha sul telefono; i compagni indovinano a voce, gli avversari vedono la stessa carta e premono «L'ha detta!» se sentono una parola vietata.
+
+- Fasi: `ready` (25 s, parte con «Via!» o da sola), `talk` (60 s), `recap` (20 s, con «Avanti»). Quattro turni per squadra, due nella partita veloce. Al massimo 3 passi e 16 carte a turno.
+- Punti: 200 per parola indovinata a tutta la squadra che parla, 200 per parola vietata a tutta l'altra. Arrivano nel riepilogo. Una squadra vince insieme: con più di tre vincitori il finale mostra il pari merito.
+- **Segreti:** la carta in gioco sta solo nella vista di chi parla e degli avversari (`src/views.ts`). La TV mostra soltanto le parole già uscite.
+- Ogni tocco porta turno e numero della carta: due tocchi sulla stessa carta contano una volta. Quando arriva una carta nuova i tasti restano spenti un istante (`ui/useSettled.ts`: mezzo secondo per chi parla, uno e mezzo per chi ascolta), così chi segnala in ritardo la parola di prima non boccia quella dopo.
+- Chi deve parlare e si è scollegato viene sostituito da un compagno. Se viene espulso a turno iniziato, il turno si chiude e le parole valgono. Le squadre si pareggiano al turno dopo. Sotto i 4 giocatori la partita finisce.
+- Niente musica mentre si parla: copre le voci. Restano il ticchettio finale e un suono per carta.
+- Contenuti: tipo `forbidden-words` (parola fino a 24 caratteri, cinque vietate fino a 20, controllate da `scripts/pack-rules.mjs`). Pacchetti italiani in `packs/tongue-tied`: `guai-a-dirlo` (500 carte), `guai-a-dirlo-nostalgia` (80) e `guai-a-dirlo-piccante` (80, per adulti), gli ultimi due spenti in partenza. Una partita ne usa 80, una veloce 40. Quello inglese serve ai test. Nelle carte una parola vietata non ha la stessa radice di quella da indovinare: è già proibita dalle regole.
+- Il nome del gioco da tavolo a cui si ispira è un marchio: non usarlo nel codice, nei testi o nei commit.
+- Test: regole, partite con bot e schermate in `games/tongue-tied/src`; suite di sicurezza e stanza salvata come gli altri; partita vera in otto in `e2e/browser/duels-and-pitches.spec.ts`.
+
 ## Frasi già viste
 La memoria vale per tutte le stanze: tabella `played_content` (migrazione `0004`), letta e scritta da `apps/worker/src/played.ts`. Una frase torna solo quando i pacchetti accesi non ne hanno abbastanza di nuove. Se la lettura fallisce, vale la memoria della singola stanza. È pensata per un solo gruppo: con più gruppi andrebbe divisa.
 
@@ -107,4 +120,4 @@ Provato con Chromium 69, 76, 85 e 94 veri: tutti i giochi partono senza errori. 
 - `last-room.ts` ricorda l'ultima stanza ospitata da quello schermo. Se è ancora aperta, la pagina iniziale offre «Riprendi la stanza».
 
 ## Pacchetti piccanti
-Quattro pacchetti con `rating: "adult"`, spenti finché il VIP non li accende: `botta-secca-piccante`, `chi-potrebbe-piccante`, `domande-piccanti`, `problemi-piccanti`. In 8 persone una partita usa 16 frasi in Botta Secca e Frasi Rubate, 10 in Chi Potrebbe, 24 in Invenzioni Assurde: ogni pacchetto ne ha per almeno due partite.
+Cinque pacchetti con `rating: "adult"`, spenti finché il VIP non li accende: `botta-secca-piccante`, `chi-potrebbe-piccante`, `domande-piccanti`, `problemi-piccanti`, `guai-a-dirlo-piccante`. In 8 persone una partita usa 16 frasi in Botta Secca e Frasi Rubate, 10 in Chi Potrebbe, 24 in Invenzioni Assurde: ogni pacchetto ne ha per almeno due partite. Quello di Guai a Dirlo basta per una, o due veloci.

@@ -9,6 +9,7 @@ import type {
   Fact,
   GameContent,
   Superlative,
+  ForbiddenCard,
   Trivia,
   WordPair,
 } from "./types";
@@ -39,6 +40,10 @@ function drawingPromptIdentity(item: DrawingPrompt): string {
 }
 function promptIdentity(item: { prompt: string }): string {
   return normalizeAnswer(item.prompt);
+}
+
+function forbiddenCardIdentity(item: ForbiddenCard): string {
+  return normalizeAnswer(item.word);
 }
 
 /**
@@ -83,6 +88,10 @@ const CONTENT_FILTERS = {
   scraps: (content, keep) => ({
     kind: "scraps",
     items: content.kind === "scraps" ? content.items.filter(keep) : [],
+  }),
+  "forbidden-words": (content, keep) => ({
+    kind: "forbidden-words",
+    items: content.kind === "forbidden-words" ? content.items.filter(keep) : [],
   }),
 } satisfies { [K in ContentKind]: (content: GameContent, keep: Keep) => ContentOf<K> };
 
@@ -159,6 +168,13 @@ const CONTENT_MERGERS = {
     items: dedupeItems(
       contents.flatMap((c) => (c.kind === "scraps" ? c.items : [])),
       promptIdentity,
+    ),
+  }),
+  "forbidden-words": (contents) => ({
+    kind: "forbidden-words",
+    items: dedupeItems(
+      contents.flatMap((c) => (c.kind === "forbidden-words" ? c.items : [])),
+      forbiddenCardIdentity,
     ),
   }),
 } satisfies { [K in ContentKind]: Merger<K> };

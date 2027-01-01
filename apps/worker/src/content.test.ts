@@ -208,6 +208,17 @@ describe("createContentSource.loadContent", () => {
     ).rejects.toThrow("pack item is not a superlative");
   });
 
+  it("loads a card of forbidden words, and nothing else in its place", async () => {
+    const card = { id: "pizza", word: "Pizza", forbidden: ["cheese", "oven", "slice", "Italy", "tomato"] };
+    const { reader: cards } = reader(() => rowsOf(card));
+    expect(await createContentSource(cards).loadContent("forbidden-words", ["a"])).toEqual({ kind: "forbidden-words", items: [card] });
+
+    const { reader: prompts } = reader(() => rowsOf({ id: "cats", prompt: "adopt a dozen cats" }));
+    await expect(createContentSource(prompts).loadContent("forbidden-words", ["a"])).rejects.toThrow(
+      "pack item is not a card of forbidden words",
+    );
+  });
+
   it("does not load a superlative as a fact", async () => {
     const { reader: source } = reader(() =>
       rowsOf({ id: "cats", prompt: "adopt a dozen cats" }),

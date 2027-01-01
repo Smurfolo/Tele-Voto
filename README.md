@@ -1,6 +1,6 @@
 # Tele-Voto!
 
-Versione modificata di [OpenPartyGames](https://github.com/asaf-shitrit/openpartygames), a partire dal commit `a740a18` e modificata da dicembre 2026: solo in italiano, con quattro giochi, contenuti e musiche nuovi. Codice AGPL-3.0 come l'originale, contenuti con la licenza indicata in ogni pacchetto. Licenze di caratteri e librerie: [licenze.txt](apps/web/public/licenze.txt). Quello che segue è il README originale.
+Versione modificata di [OpenPartyGames](https://github.com/asaf-shitrit/openpartygames), a partire dal commit `a740a18` e modificata da dicembre 2026: solo in italiano, con cinque giochi, contenuti e musiche nuovi. Codice AGPL-3.0 come l'originale, contenuti con la licenza indicata in ogni pacchetto. Licenze di caratteri e librerie: [licenze.txt](apps/web/public/licenze.txt). Quello che segue è il README originale.
 
 # OpenPartyGames
 
@@ -197,6 +197,7 @@ games/doodle-bluff/   Doodle Bluff rules and Host/Phone UI
 games/snap-back/      Snap Back rules and Host/Phone UI
 games/pitch-night/    Pitch Night rules and Host/Phone UI
 games/stolen-words/   Stolen Words rules and Host/Phone UI
+games/tongue-tied/    Tongue Tied rules and Host/Phone UI
 packs/imposter/       word-pair packs (JSON)
 packs/real-or-nah/    fact packs (JSON)
 packs/most-likely-to/ superlative prompt packs (JSON)
@@ -204,6 +205,7 @@ packs/doodle-bluff/   drawing-prompt packs (JSON)
 packs/snap-back/      joke prompt packs (JSON)
 packs/pitch-night/    silly problem packs (JSON)
 packs/stolen-words/   awkward question packs (JSON)
+packs/tongue-tied/    forbidden-word card packs (JSON)
 design/               screen designs (.dc.html), and their canvas layout
 scripts/              pack validation, pack seed, icons, share card and design previews
 ```

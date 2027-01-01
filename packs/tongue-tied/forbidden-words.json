@@ -1,0 +1,891 @@
+{
+  "id": "forbidden-words",
+  "name": "Forbidden words",
+  "kind": "forbidden-words",
+  "rating": "family",
+  "language": "en",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Original content by OpenPartyGames contributors",
+  "items": [
+    {
+      "id": "cupcake",
+      "word": "Cupcake",
+      "forbidden": [
+        "frosting",
+        "sweet",
+        "bake",
+        "muffin",
+        "wrapper"
+      ]
+    },
+    {
+      "id": "coffee",
+      "word": "Coffee",
+      "forbidden": [
+        "cup",
+        "drink",
+        "morning",
+        "bean",
+        "espresso"
+      ]
+    },
+    {
+      "id": "ice-cream",
+      "word": "Ice cream",
+      "forbidden": [
+        "cold",
+        "cone",
+        "summer",
+        "scoop",
+        "vanilla"
+      ]
+    },
+    {
+      "id": "strawberry",
+      "word": "Strawberry",
+      "forbidden": [
+        "red",
+        "fruit",
+        "cream",
+        "seeds",
+        "jam"
+      ]
+    },
+    {
+      "id": "onion",
+      "word": "Onion",
+      "forbidden": [
+        "cry",
+        "layers",
+        "chop",
+        "vegetable",
+        "rings"
+      ]
+    },
+    {
+      "id": "pineapple",
+      "word": "Pineapple",
+      "forbidden": [
+        "fruit",
+        "tropical",
+        "spiky",
+        "Hawaii",
+        "juice"
+      ]
+    },
+    {
+      "id": "birthday-cake",
+      "word": "Birthday cake",
+      "forbidden": [
+        "candles",
+        "party",
+        "blow",
+        "slice",
+        "age"
+      ]
+    },
+    {
+      "id": "sandwich",
+      "word": "Sandwich",
+      "forbidden": [
+        "bread",
+        "lunch",
+        "slice",
+        "ham",
+        "fill"
+      ]
+    },
+    {
+      "id": "lemon",
+      "word": "Lemon",
+      "forbidden": [
+        "yellow",
+        "sour",
+        "fruit",
+        "juice",
+        "lime"
+      ]
+    },
+    {
+      "id": "pancake",
+      "word": "Pancake",
+      "forbidden": [
+        "flip",
+        "syrup",
+        "breakfast",
+        "flat",
+        "batter"
+      ]
+    },
+    {
+      "id": "giraffe",
+      "word": "Giraffe",
+      "forbidden": [
+        "neck",
+        "tall",
+        "Africa",
+        "long",
+        "spots"
+      ]
+    },
+    {
+      "id": "elephant",
+      "word": "Elephant",
+      "forbidden": [
+        "trunk",
+        "big",
+        "tusks",
+        "grey",
+        "memory"
+      ]
+    },
+    {
+      "id": "penguin",
+      "word": "Penguin",
+      "forbidden": [
+        "ice",
+        "bird",
+        "black",
+        "white",
+        "waddle"
+      ]
+    },
+    {
+      "id": "shark",
+      "word": "Shark",
+      "forbidden": [
+        "teeth",
+        "ocean",
+        "fin",
+        "fish",
+        "Jaws"
+      ]
+    },
+    {
+      "id": "kangaroo",
+      "word": "Kangaroo",
+      "forbidden": [
+        "Australia",
+        "jump",
+        "pouch",
+        "hop",
+        "joey"
+      ]
+    },
+    {
+      "id": "parrot",
+      "word": "Parrot",
+      "forbidden": [
+        "talk",
+        "bird",
+        "repeat",
+        "pirate",
+        "colorful"
+      ]
+    },
+    {
+      "id": "octopus",
+      "word": "Octopus",
+      "forbidden": [
+        "eight",
+        "arms",
+        "sea",
+        "ink",
+        "tentacles"
+      ]
+    },
+    {
+      "id": "bee",
+      "word": "Bee",
+      "forbidden": [
+        "honey",
+        "sting",
+        "hive",
+        "buzz",
+        "flower"
+      ]
+    },
+    {
+      "id": "snail",
+      "word": "Snail",
+      "forbidden": [
+        "slow",
+        "shell",
+        "slime",
+        "garden",
+        "race"
+      ]
+    },
+    {
+      "id": "dinosaur",
+      "word": "Dinosaur",
+      "forbidden": [
+        "extinct",
+        "big",
+        "fossil",
+        "Jurassic",
+        "lizard"
+      ]
+    },
+    {
+      "id": "cat",
+      "word": "Cat",
+      "forbidden": [
+        "meow",
+        "dog",
+        "pet",
+        "purr",
+        "mouse"
+      ]
+    },
+    {
+      "id": "bat",
+      "word": "Bat",
+      "forbidden": [
+        "night",
+        "vampire",
+        "fly",
+        "cave",
+        "ball"
+      ]
+    },
+    {
+      "id": "frog",
+      "word": "Frog",
+      "forbidden": [
+        "green",
+        "jump",
+        "pond",
+        "croak",
+        "prince"
+      ]
+    },
+    {
+      "id": "owl",
+      "word": "Owl",
+      "forbidden": [
+        "night",
+        "hoot",
+        "bird",
+        "wise",
+        "eyes"
+      ]
+    },
+    {
+      "id": "dentist",
+      "word": "Dentist",
+      "forbidden": [
+        "teeth",
+        "drill",
+        "cavity",
+        "mouth",
+        "doctor"
+      ]
+    },
+    {
+      "id": "firefighter",
+      "word": "Firefighter",
+      "forbidden": [
+        "fire",
+        "hose",
+        "truck",
+        "burn",
+        "water"
+      ]
+    },
+    {
+      "id": "astronaut",
+      "word": "Astronaut",
+      "forbidden": [
+        "space",
+        "moon",
+        "rocket",
+        "suit",
+        "stars"
+      ]
+    },
+    {
+      "id": "waiter",
+      "word": "Waiter",
+      "forbidden": [
+        "restaurant",
+        "food",
+        "tip",
+        "serve",
+        "order"
+      ]
+    },
+    {
+      "id": "magician",
+      "word": "Magician",
+      "forbidden": [
+        "rabbit",
+        "hat",
+        "trick",
+        "wand",
+        "cards"
+      ]
+    },
+    {
+      "id": "pirate",
+      "word": "Pirate",
+      "forbidden": [
+        "ship",
+        "treasure",
+        "patch",
+        "parrot",
+        "sea"
+      ]
+    },
+    {
+      "id": "vampire",
+      "word": "Vampire",
+      "forbidden": [
+        "blood",
+        "bite",
+        "Dracula",
+        "garlic",
+        "fangs"
+      ]
+    },
+    {
+      "id": "ghost",
+      "word": "Ghost",
+      "forbidden": [
+        "scary",
+        "sheet",
+        "dead",
+        "boo",
+        "haunt"
+      ]
+    },
+    {
+      "id": "cinderella",
+      "word": "Cinderella",
+      "forbidden": [
+        "slipper",
+        "prince",
+        "midnight",
+        "pumpkin",
+        "ball"
+      ]
+    },
+    {
+      "id": "snow-white",
+      "word": "Snow White",
+      "forbidden": [
+        "apple",
+        "dwarfs",
+        "seven",
+        "queen",
+        "poison"
+      ]
+    },
+    {
+      "id": "mermaid",
+      "word": "Mermaid",
+      "forbidden": [
+        "fish",
+        "tail",
+        "sea",
+        "Ariel",
+        "half"
+      ]
+    },
+    {
+      "id": "spy",
+      "word": "Spy",
+      "forbidden": [
+        "secret",
+        "Bond",
+        "agent",
+        "mission",
+        "disguise"
+      ]
+    },
+    {
+      "id": "umbrella",
+      "word": "Umbrella",
+      "forbidden": [
+        "rain",
+        "wet",
+        "open",
+        "cover",
+        "handle"
+      ]
+    },
+    {
+      "id": "toothbrush",
+      "word": "Toothbrush",
+      "forbidden": [
+        "teeth",
+        "paste",
+        "clean",
+        "mouth",
+        "bathroom"
+      ]
+    },
+    {
+      "id": "mirror",
+      "word": "Mirror",
+      "forbidden": [
+        "reflection",
+        "look",
+        "glass",
+        "see",
+        "broken"
+      ]
+    },
+    {
+      "id": "sofa",
+      "word": "Sofa",
+      "forbidden": [
+        "sit",
+        "couch",
+        "living room",
+        "cushion",
+        "comfy"
+      ]
+    },
+    {
+      "id": "fridge",
+      "word": "Fridge",
+      "forbidden": [
+        "cold",
+        "food",
+        "kitchen",
+        "door",
+        "milk"
+      ]
+    },
+    {
+      "id": "washing-machine",
+      "word": "Washing machine",
+      "forbidden": [
+        "clothes",
+        "clean",
+        "laundry",
+        "spin",
+        "socks"
+      ]
+    },
+    {
+      "id": "remote-control",
+      "word": "Remote control",
+      "forbidden": [
+        "TV",
+        "channel",
+        "button",
+        "batteries",
+        "lost"
+      ]
+    },
+    {
+      "id": "alarm-clock",
+      "word": "Alarm clock",
+      "forbidden": [
+        "wake",
+        "morning",
+        "ring",
+        "sleep",
+        "time"
+      ]
+    },
+    {
+      "id": "pillow",
+      "word": "Pillow",
+      "forbidden": [
+        "head",
+        "bed",
+        "sleep",
+        "soft",
+        "fight"
+      ]
+    },
+    {
+      "id": "scissors",
+      "word": "Scissors",
+      "forbidden": [
+        "cut",
+        "paper",
+        "rock",
+        "sharp",
+        "hair"
+      ]
+    },
+    {
+      "id": "ladder",
+      "word": "Ladder",
+      "forbidden": [
+        "climb",
+        "up",
+        "steps",
+        "tall",
+        "bad luck"
+      ]
+    },
+    {
+      "id": "candle",
+      "word": "Candle",
+      "forbidden": [
+        "wax",
+        "light",
+        "flame",
+        "burn",
+        "cake"
+      ]
+    },
+    {
+      "id": "suitcase",
+      "word": "Suitcase",
+      "forbidden": [
+        "travel",
+        "pack",
+        "clothes",
+        "airport",
+        "trip"
+      ]
+    },
+    {
+      "id": "backpack",
+      "word": "Backpack",
+      "forbidden": [
+        "school",
+        "carry",
+        "books",
+        "bag",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "socks",
+      "word": "Socks",
+      "forbidden": [
+        "feet",
+        "shoes",
+        "pair",
+        "wear",
+        "hole"
+      ]
+    },
+    {
+      "id": "tattoo",
+      "word": "Tattoo",
+      "forbidden": [
+        "ink",
+        "skin",
+        "needle",
+        "permanent",
+        "arm"
+      ]
+    },
+    {
+      "id": "beard",
+      "word": "Beard",
+      "forbidden": [
+        "face",
+        "hair",
+        "shave",
+        "man",
+        "Santa"
+      ]
+    },
+    {
+      "id": "sneeze",
+      "word": "Sneeze",
+      "forbidden": [
+        "nose",
+        "bless",
+        "cold",
+        "achoo",
+        "allergy"
+      ]
+    },
+    {
+      "id": "yawn",
+      "word": "Yawn",
+      "forbidden": [
+        "tired",
+        "sleepy",
+        "mouth",
+        "bored",
+        "open"
+      ]
+    },
+    {
+      "id": "snoring",
+      "word": "Snoring",
+      "forbidden": [
+        "sleep",
+        "loud",
+        "night",
+        "nose",
+        "noise"
+      ]
+    },
+    {
+      "id": "hug",
+      "word": "Hug",
+      "forbidden": [
+        "arms",
+        "squeeze",
+        "love",
+        "hold",
+        "friend"
+      ]
+    },
+    {
+      "id": "soccer",
+      "word": "Soccer",
+      "forbidden": [
+        "ball",
+        "goal",
+        "kick",
+        "foot",
+        "team"
+      ]
+    },
+    {
+      "id": "basketball",
+      "word": "Basketball",
+      "forbidden": [
+        "hoop",
+        "dunk",
+        "bounce",
+        "tall",
+        "court"
+      ]
+    },
+    {
+      "id": "skiing",
+      "word": "Skiing",
+      "forbidden": [
+        "snow",
+        "mountain",
+        "slope",
+        "poles",
+        "winter"
+      ]
+    },
+    {
+      "id": "bicycle",
+      "word": "Bicycle",
+      "forbidden": [
+        "pedal",
+        "wheels",
+        "ride",
+        "two",
+        "helmet"
+      ]
+    },
+    {
+      "id": "marathon",
+      "word": "Marathon",
+      "forbidden": [
+        "run",
+        "long",
+        "miles",
+        "race",
+        "tired"
+      ]
+    },
+    {
+      "id": "drums",
+      "word": "Drums",
+      "forbidden": [
+        "sticks",
+        "beat",
+        "play",
+        "loud",
+        "band"
+      ]
+    },
+    {
+      "id": "guitar",
+      "word": "Guitar",
+      "forbidden": [
+        "strings",
+        "play",
+        "music",
+        "rock",
+        "instrument"
+      ]
+    },
+    {
+      "id": "piano",
+      "word": "Piano",
+      "forbidden": [
+        "keys",
+        "play",
+        "black",
+        "white",
+        "music"
+      ]
+    },
+    {
+      "id": "chess",
+      "word": "Chess",
+      "forbidden": [
+        "king",
+        "queen",
+        "board",
+        "pawn",
+        "checkmate"
+      ]
+    },
+    {
+      "id": "hide-and-seek",
+      "word": "Hide and seek",
+      "forbidden": [
+        "count",
+        "find",
+        "game",
+        "kids",
+        "behind"
+      ]
+    },
+    {
+      "id": "camera",
+      "word": "Camera",
+      "forbidden": [
+        "photo",
+        "picture",
+        "lens",
+        "click",
+        "flash"
+      ]
+    },
+    {
+      "id": "keyboard",
+      "word": "Keyboard",
+      "forbidden": [
+        "type",
+        "computer",
+        "keys",
+        "letters",
+        "mouse"
+      ]
+    },
+    {
+      "id": "television",
+      "word": "Television",
+      "forbidden": [
+        "watch",
+        "screen",
+        "show",
+        "channel",
+        "remote"
+      ]
+    },
+    {
+      "id": "calculator",
+      "word": "Calculator",
+      "forbidden": [
+        "math",
+        "numbers",
+        "add",
+        "buttons",
+        "school"
+      ]
+    },
+    {
+      "id": "traffic-light",
+      "word": "Traffic light",
+      "forbidden": [
+        "red",
+        "green",
+        "stop",
+        "cars",
+        "go"
+      ]
+    },
+    {
+      "id": "ambulance",
+      "word": "Ambulance",
+      "forbidden": [
+        "hospital",
+        "siren",
+        "emergency",
+        "sick",
+        "van"
+      ]
+    },
+    {
+      "id": "airplane",
+      "word": "Airplane",
+      "forbidden": [
+        "fly",
+        "wings",
+        "pilot",
+        "sky",
+        "travel"
+      ]
+    },
+    {
+      "id": "submarine",
+      "word": "Submarine",
+      "forbidden": [
+        "underwater",
+        "yellow",
+        "sea",
+        "ship",
+        "periscope"
+      ]
+    },
+    {
+      "id": "school",
+      "word": "School",
+      "forbidden": [
+        "learn",
+        "teacher",
+        "kids",
+        "class",
+        "homework"
+      ]
+    },
+    {
+      "id": "vacation",
+      "word": "Vacation",
+      "forbidden": [
+        "trip",
+        "holiday",
+        "work",
+        "beach",
+        "travel"
+      ]
+    },
+    {
+      "id": "lottery",
+      "word": "Lottery",
+      "forbidden": [
+        "win",
+        "ticket",
+        "money",
+        "numbers",
+        "luck"
+      ]
+    },
+    {
+      "id": "wedding",
+      "word": "Wedding",
+      "forbidden": [
+        "bride",
+        "marry",
+        "ring",
+        "church",
+        "dress"
+      ]
+    },
+    {
+      "id": "rainbow",
+      "word": "Rainbow",
+      "forbidden": [
+        "colors",
+        "rain",
+        "sky",
+        "sun",
+        "pot of gold"
+      ]
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import { realOrNahMoments, realOrNahPreviews } from "@opg/game-real-or-nah/previ
 import { snapBackMoments, snapBackPreviews } from "@opg/game-snap-back/preview";
 import { lifeboatMoments, lifeboatPreviews } from "@opg/game-lifeboat/preview";
 import { stolenWordsMoments, stolenWordsPreviews } from "@opg/game-stolen-words/preview";
+import { tongueTiedMoments, tongueTiedPreviews } from "@opg/game-tongue-tied/preview";
 import { gameUiFor } from "../games";
 import { TvPage } from "../screens/shared";
 import { casesFor } from "./screens";
@@ -39,6 +40,7 @@ export const MOMENT_SOURCES: readonly MomentSource[] = [
   { gameId: "pitch-night", previews: pitchNightPreviews, moments: pitchNightMoments },
   { gameId: "stolen-words", previews: stolenWordsPreviews, moments: stolenWordsMoments },
   { gameId: "lifeboat", previews: lifeboatPreviews, moments: lifeboatMoments },
+  { gameId: "tongue-tied", previews: tongueTiedPreviews, moments: tongueTiedMoments },
 ];
 
 export interface DevMoment {

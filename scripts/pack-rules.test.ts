@@ -378,6 +378,40 @@ describe("validatePack facts", () => {
   });
 });
 
+describe("validatePack forbidden words", () => {
+  const card = { id: "pizza", word: "Pizza", forbidden: ["cheese", "oven", "slice", "Italy", "tomato"] };
+  const errorsOf = (...items: unknown[]) =>
+    validatePack(
+      { ...validWordPack(), kind: "forbidden-words", items },
+      { folder: "tongue-tied", filename: "sample-pack.json" },
+    ).join("\n");
+
+  it("accepts a card with a word and five forbidden ones", () => {
+    expect(errorsOf(card)).toBe("");
+  });
+
+  it("requires items to be objects", () => {
+    expect(errorsOf(null)).toMatch(/item must be an object/);
+  });
+
+  it("requires a word that fits a phone, once per pack", () => {
+    expect(errorsOf({ ...card, word: " " })).toMatch(/\.word: must be a non-empty string/);
+    expect(errorsOf({ ...card, word: "x".repeat(25) })).toMatch(/max 24/);
+    expect(errorsOf(card, { ...card, id: "again", word: "PIZZA" })).toMatch(/duplicate word/);
+  });
+
+  it.each([
+    ["none", undefined],
+    ["too few", ["cheese"]],
+    ["an empty one", ["cheese", "oven", "slice", "Italy", " "]],
+    ["the same one twice", ["cheese", "oven", "slice", "Italy", "Cheese"]],
+    ["the word itself", ["cheese", "oven", "slice", "Italy", "pizza"]],
+    ["one too long to read", ["cheese", "oven", "slice", "Italy", "x".repeat(21)]],
+  ])("turns down %s among the forbidden words", (_, forbidden) => {
+    expect(errorsOf({ ...card, forbidden })).toMatch(/forbidden/);
+  });
+});
+
 describe("validatePack superlatives", () => {
   it("accepts a valid pack", () => {
     expect(

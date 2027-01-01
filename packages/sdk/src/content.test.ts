@@ -40,9 +40,21 @@ const PAYLOADS: GameContent[] = [
       },
     ],
   },
+  { kind: "forbidden-words", items: [{ id: "pizza", word: "Pizza", forbidden: ["cheese", "oven"] }] },
+  { kind: "forbidden-words", items: [{ id: "pizza-again", word: "  PIZZA ", forbidden: ["slice", "Naples"] }, { id: "cat", word: "Cat", forbidden: ["meow", "purr"] }] },
 ];
 
 describe("mergeContent", () => {
+  it("merges forbidden-word cards, and keeps one card for a word two packs share", () => {
+    expect(mergeContent("forbidden-words", PAYLOADS)).toEqual({
+      kind: "forbidden-words",
+      items: [
+        { id: "pizza", word: "Pizza", forbidden: ["cheese", "oven"] },
+        { id: "cat", word: "Cat", forbidden: ["meow", "purr"] },
+      ],
+    });
+  });
+
   it("merges word pairs in order and skips other kinds", () => {
     expect(mergeContent("word-pairs", PAYLOADS)).toEqual({
       kind: "word-pairs",

@@ -68,4 +68,11 @@ export const rules: Dictionary["rules"] = {
     points: "Risposta giusta: 100, o 50 in acqua. Risalire o sabotare: 50. Mordere: 100. Arrivare alla scialuppa: 500.",
     tip: "Due minigiochi persi di fila e sei uno squalo: nella corsa, raggiungi qualcuno e gli rubi il posto.",
   },
+  tongueTied: {
+    step1: "Due squadre. A turno, uno descrive a voce la parola che ha sul telefono.",
+    step2: "I compagni la indovinano a voce. Le parole vietate non si possono dire.",
+    step3: "Gli avversari vedono la carta: se ne sentono una, premono il tasto.",
+    points: "Parola indovinata: 200 a ogni compagno. Parola vietata: 200 a ogni avversario.",
+    tip: "Niente gesti, traduzioni o parole della stessa famiglia. Si può passare tre volte a turno.",
+  },
 };

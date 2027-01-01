@@ -71,6 +71,7 @@ export const LIVE_SCREENS: readonly LiveScreenSpec[] = [
   waiting("live-pitch-night", "Pitch Night pitch", "pitch-night", "Host: pitch"),
   waiting("live-stolen-words", "Stolen Words reveal", "stolen-words", "Host: reveal, won"),
   waiting("live-lifeboat", "Lifeboat reveal", "lifeboat", "Host: reveal"),
+  waiting("live-tongue-tied", "Tongue Tied recap", "tongue-tied", "Host: recap"),
   {
     appId: "tv-reactions",
     label: "TV: reactions on a reveal",

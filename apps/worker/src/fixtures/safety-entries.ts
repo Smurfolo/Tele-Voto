@@ -9,6 +9,7 @@ import { sketchPhoneSafety } from "@opg/game-sketch-phone/safety";
 import { snapBackSafety } from "@opg/game-snap-back/safety";
 import { lifeboatSafety } from "@opg/game-lifeboat/safety";
 import { stolenWordsSafety } from "@opg/game-stolen-words/safety";
+import { tongueTiedSafety } from "@opg/game-tongue-tied/safety";
 import type { AnyGameSafety } from "@opg/sdk/safety";
 
 export const SAFETY: AnyGameSafety[] = [
@@ -21,4 +22,5 @@ export const SAFETY: AnyGameSafety[] = [
   pitchNightSafety,
   stolenWordsSafety,
   lifeboatSafety,
+  tongueTiedSafety,
 ];

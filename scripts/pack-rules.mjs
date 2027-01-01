@@ -15,6 +15,7 @@ export const KIND_BY_FOLDER = Object.freeze({
   "snap-back": "quips",
   "pitch-night": "problems",
   "stolen-words": "scraps",
+  "tongue-tied": "forbidden-words",
 });
 
 export const ALLOWED_RATINGS = Object.freeze(["family", "teen", "adult"]);
@@ -48,6 +49,8 @@ export const MAX_GLUE_LENGTH = 12;
 export const MIN_OPENERS = 3;
 export const MIN_GLUE_WORDS = 10;
 export const MIN_HOUSE_TITLES = 4;
+export const MAX_FORBIDDEN_LENGTH = 20;
+export const FORBIDDEN_WORDS = 5;
 
 const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PLACEHOLDER = "____";
@@ -161,6 +164,7 @@ const ITEM_ERRORS_BY_KIND = Object.freeze({
   quips: quipErrors,
   problems: problemErrors,
   scraps: scrapErrors,
+  "forbidden-words": forbiddenCardErrors,
 });
 
 function idErrors(pack, filename) {
@@ -502,6 +506,8 @@ const CROSS_PACK_IDENTITY = Object.freeze({
   problems: promptIdentity,
   trivia: promptIdentity,
   scraps: promptIdentity,
+  "forbidden-words": (item) =>
+    isText(item.word) ? { key: normalizeAnswer(item.word), value: item.word, field: "word" } : null,
   "word-pairs": (item) =>
     isText(item.crew) && item.crew.trim() !== ""
       ? { key: item.crew, value: item.crew, field: "crew" }
@@ -613,6 +619,45 @@ function textListErrors(list, at, minCount, maxLength) {
     ...(new Set(list).size < list.length ? [`${at}: has the same entry twice`] : []),
     ...(list.length < minCount ? [`${at}: must have at least ${minCount} entries (found ${list.length})`] : []),
   ];
+}
+
+// ---------- forbidden words (Tongue Tied) ----------
+
+function forbiddenCardErrors(items) {
+  const seenIds = new Set();
+  const seenWords = new Set();
+  return items.flatMap((item, index) => {
+    const at = `items[${index}]`;
+    if (!isRecord(item)) return [`${at}: item must be an object`];
+    return [
+      ...itemIdErrors(item.id, at, seenIds),
+      ...cardWordErrors(item.word, at, seenWords),
+      ...forbiddenErrors(item, at),
+    ];
+  });
+}
+
+function cardWordErrors(word, at, seenWords) {
+  if (!isText(word) || word.trim() === "") return [`${at}.word: must be a non-empty string`];
+  const length = codePoints(word).length;
+  const key = normalizeAnswer(word);
+  const errors = [
+    ...(length > MAX_WORD_LENGTH ? [`${at}.word: "${word}" is ${length} characters (max ${MAX_WORD_LENGTH})`] : []),
+    ...(seenWords.has(key) ? [`${at}.word: duplicate word "${word}"`] : []),
+  ];
+  seenWords.add(key);
+  return errors;
+}
+
+/** Every card forbids the same number of words, and never the word itself: that one goes without saying. */
+function forbiddenErrors({ word, forbidden }, at) {
+  const errors = textListErrors(forbidden, `${at}.forbidden`, FORBIDDEN_WORDS, MAX_FORBIDDEN_LENGTH);
+  if (!isArray(forbidden)) return errors;
+  if (forbidden.length > FORBIDDEN_WORDS) errors.push(`${at}.forbidden: must have ${FORBIDDEN_WORDS} entries (found ${forbidden.length})`);
+  const keys = forbidden.filter(isText).map(normalizeAnswer);
+  if (new Set(keys).size < keys.length) errors.push(`${at}.forbidden: must not hold the same word twice`);
+  if (isText(word) && keys.includes(normalizeAnswer(word))) errors.push(`${at}.forbidden: must not hold the word itself`);
+  return errors;
 }
 
 // ---------- drawing prompts (Doodle Bluff) ----------

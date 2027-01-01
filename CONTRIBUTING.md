@@ -150,12 +150,13 @@ Packs are JSON files under `packs/`. The rules live in `scripts/pack-rules.mjs`;
 - `packs/snap-back/*.json` holds prompts to answer with a joke (`kind: "quips"`).
 - `packs/pitch-night/*.json` holds silly problems to solve (`kind: "problems"`).
 - `packs/stolen-words/*.json` holds awkward questions with their harmless ones (`kind: "scraps"`).
+- `packs/tongue-tied/*.json` holds words to describe, each with the five nobody may say (`kind: "forbidden-words"`).
 
 Every pack declares:
 
 - `id` — kebab-case, and it must match the filename.
 - `name`, `attribution`. `attribution` must be non-empty for `CC-BY-4.0` and `CC-BY-SA-4.0` packs.
-- `kind` — `word-pairs` in `packs/imposter/`, `facts` in `packs/real-or-nah/`, `superlatives` in `packs/most-likely-to/`, `drawing-prompts` in `packs/doodle-bluff/`, `quips` in `packs/snap-back/`, `problems` in `packs/pitch-night/`, `scraps` in `packs/stolen-words/`.
+- `kind` — `word-pairs` in `packs/imposter/`, `facts` in `packs/real-or-nah/`, `superlatives` in `packs/most-likely-to/`, `drawing-prompts` in `packs/doodle-bluff/`, `quips` in `packs/snap-back/`, `problems` in `packs/pitch-night/`, `scraps` in `packs/stolen-words/`, `forbidden-words` in `packs/tongue-tied/`.
 - `rating` — `family`, `teen` or `adult`.
 - `startsOff` — `true` for an extra: a new room starts with it off, until the VIP turns it on. Leave it out otherwise.
 - `language` — `en` or `it`. An Italian room lists only Italian packs.

@@ -12,6 +12,7 @@ import type {
   Quip,
   Scrap,
   Superlative,
+  ForbiddenCard,
   Trivia,
   WordPair,
 } from "@opg/sdk";
@@ -107,6 +108,7 @@ const CONTENT_FROM_ROWS = {
   quips: (rows) => ({ kind: "quips", items: rows.map(quipFromRow) }),
   problems: (rows) => ({ kind: "problems", items: rows.map(quipFromRow) }),
   scraps: (rows) => ({ kind: "scraps", items: rows.map(scrapFromRow) }),
+  "forbidden-words": (rows) => ({ kind: "forbidden-words", items: rows.map(forbiddenCardFromRow) }),
 } satisfies { [K in ContentKind]: (rows: ItemRow[]) => ContentOf<K> };
 
 function contentFromRows(kind: ContentKind, rows: ItemRow[]): GameContent {
@@ -149,6 +151,12 @@ function scrapFromRow(row: ItemRow): Scrap {
   throw new Error("pack item is not a scrap");
 }
 
+function forbiddenCardFromRow(row: ItemRow): ForbiddenCard {
+  const item = parseItem(row.data);
+  if ("forbidden" in item) return item;
+  throw new Error("pack item is not a card of forbidden words");
+}
+
 function superlativeFromRow(row: ItemRow): Superlative {
   const item = parseItem(row.data);
   if (isBarePrompt(item)) return item;
@@ -161,7 +169,7 @@ function drawingPromptFromRow(row: ItemRow): DrawingPrompt {
   throw new Error("pack item is not a drawing prompt");
 }
 
-type PackItem = WordPair | Fact | Superlative | DrawingPrompt | Scrap;
+type PackItem = WordPair | Fact | Superlative | DrawingPrompt | Scrap | ForbiddenCard;
 
 /** Parses one pack item; malformed JSON aborts the game start (fail loudly). */
 function parseItem(data: string): PackItem {

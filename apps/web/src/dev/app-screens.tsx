@@ -987,6 +987,24 @@ function TvFinalScoresSnapBackScreen() {
   return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
 }
 
+/** Tongue Tied's own awards. A team wins together, so four share the crown. */
+function TvFinalScoresTongueTiedScreen() {
+  const avatars = ["drop", "star", "cat", "toast", "cloud", "mushroom", "ghost", "robot"] as const;
+  const players = avatars.map((avatar, at) => makePlayer({ id: `p${at}`, name: `Wilhelmina ${"ABCDEFGH".charAt(at)}`, avatar }));
+  const result = makeResultWithAwards({
+    gameId: "tongue-tied",
+    scores: Object.fromEntries(players.map(({ id }, at) => [id, at % 2 === 0 ? 5200 : 4400])),
+    winnerIds: ["p0", "p2", "p4", "p6"],
+    awards: [
+      { id: "golden-voice", playerIds: ["p0"], value: 11 },
+      { id: "sharp-ears", playerIds: ["p3"], value: 4 },
+      { id: "big-mouth", playerIds: ["p6"], value: 3 },
+    ],
+  });
+  const view = makeHostView({ players, games: ALL_GAMES, lastResult: result });
+  return <TvFinalScores view={view} clock={clockAt(SERVER_NOW + 40_000)} />;
+}
+
 /** Pitch Night's own awards. */
 function TvFinalScoresPitchNightScreen() {
   const result = makeResultWithAwards({
@@ -1356,6 +1374,7 @@ const APP_SCREEN_COMPONENTS = {
   "tv-final-scores-pitch-night": TvFinalScoresPitchNightScreen,
   "tv-final-scores-lifeboat": TvFinalScoresLifeboatScreen,
   "tv-final-scores-lifeboat-sharks": TvFinalScoresLifeboatSharksScreen,
+  "tv-final-scores-tongue-tied": TvFinalScoresTongueTiedScreen,
   "tv-final-scores-ranks": () => <TvFinalScoresRanksScreen elapsedMs={SECOND_LIVE_ELAPSED_MS} />,
   "tv-final-scores-all-tied": TvFinalScoresAllTiedScreen,
   "tv-final-scores-all-tied-crown": TvFinalScoresAllTiedCrownScreen,

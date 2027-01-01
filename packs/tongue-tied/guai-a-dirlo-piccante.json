@@ -1,0 +1,891 @@
+{
+  "id": "guai-a-dirlo-piccante",
+  "name": "Parole proibite piccanti",
+  "kind": "forbidden-words",
+  "language": "it",
+  "rating": "adult",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "preservativo",
+      "word": "Preservativo",
+      "forbidden": [
+        "sesso",
+        "protezione",
+        "gravidanza",
+        "lattice",
+        "Durex"
+      ]
+    },
+    {
+      "id": "reggiseno",
+      "word": "Reggiseno",
+      "forbidden": [
+        "tette",
+        "gancio",
+        "intimo",
+        "coppa",
+        "donna"
+      ]
+    },
+    {
+      "id": "perizoma",
+      "word": "Perizoma",
+      "forbidden": [
+        "mutande",
+        "filo",
+        "sedere",
+        "intimo",
+        "sexy"
+      ]
+    },
+    {
+      "id": "lingerie",
+      "word": "Lingerie",
+      "forbidden": [
+        "intimo",
+        "pizzo",
+        "donna",
+        "sexy",
+        "mutande"
+      ]
+    },
+    {
+      "id": "autoreggenti",
+      "word": "Autoreggenti",
+      "forbidden": [
+        "calze",
+        "gambe",
+        "pizzo",
+        "sexy",
+        "giarrettiera"
+      ]
+    },
+    {
+      "id": "spogliarello",
+      "word": "Spogliarello",
+      "forbidden": [
+        "vestiti",
+        "palo",
+        "togliere",
+        "nudo",
+        "locale"
+      ]
+    },
+    {
+      "id": "lap-dance",
+      "word": "Lap dance",
+      "forbidden": [
+        "palo",
+        "locale",
+        "ballare",
+        "soldi",
+        "nuda"
+      ]
+    },
+    {
+      "id": "addio-al-nubilato",
+      "word": "Addio al nubilato",
+      "forbidden": [
+        "sposa",
+        "amiche",
+        "festa",
+        "spogliarello",
+        "matrimonio"
+      ]
+    },
+    {
+      "id": "addio-al-celibato",
+      "word": "Addio al celibato",
+      "forbidden": [
+        "sposo",
+        "amici",
+        "festa",
+        "spogliarello",
+        "matrimonio"
+      ]
+    },
+    {
+      "id": "manette-rosa",
+      "word": "Manette rosa",
+      "forbidden": [
+        "letto",
+        "legare",
+        "polizia",
+        "peluche",
+        "polsi"
+      ]
+    },
+    {
+      "id": "vibratore",
+      "word": "Vibratore",
+      "forbidden": [
+        "pile",
+        "donna",
+        "piacere",
+        "giocattolo",
+        "sexy shop"
+      ]
+    },
+    {
+      "id": "sexy-shop",
+      "word": "Sexy shop",
+      "forbidden": [
+        "negozio",
+        "giocattoli",
+        "sesso",
+        "vibratore",
+        "comprare"
+      ]
+    },
+    {
+      "id": "kamasutra",
+      "word": "Kamasutra",
+      "forbidden": [
+        "posizioni",
+        "India",
+        "libro",
+        "sesso",
+        "letto"
+      ]
+    },
+    {
+      "id": "sessantanove",
+      "word": "Sessantanove",
+      "forbidden": [
+        "numero",
+        "posizione",
+        "sesso",
+        "insieme",
+        "coppia"
+      ]
+    },
+    {
+      "id": "missionario",
+      "word": "Missionario",
+      "forbidden": [
+        "posizione",
+        "Africa",
+        "sopra",
+        "chiesa",
+        "sesso"
+      ]
+    },
+    {
+      "id": "orgasmo",
+      "word": "Orgasmo",
+      "forbidden": [
+        "piacere",
+        "venire",
+        "fingere",
+        "sesso",
+        "urlare"
+      ]
+    },
+    {
+      "id": "preliminari",
+      "word": "Preliminari",
+      "forbidden": [
+        "prima",
+        "sesso",
+        "baci",
+        "toccarsi",
+        "qualificazioni"
+      ]
+    },
+    {
+      "id": "sveltina",
+      "word": "Sveltina",
+      "forbidden": [
+        "veloce",
+        "sesso",
+        "fretta",
+        "bagno",
+        "minuti"
+      ]
+    },
+    {
+      "id": "punto-g",
+      "word": "Punto G",
+      "forbidden": [
+        "trovare",
+        "donna",
+        "piacere",
+        "lettera",
+        "sesso"
+      ]
+    },
+    {
+      "id": "viagra",
+      "word": "Viagra",
+      "forbidden": [
+        "pillola",
+        "blu",
+        "uomo",
+        "erezione",
+        "anziani"
+      ]
+    },
+    {
+      "id": "afrodisiaco",
+      "word": "Afrodisiaco",
+      "forbidden": [
+        "ostriche",
+        "cibo",
+        "voglia",
+        "eccitare",
+        "peperoncino"
+      ]
+    },
+    {
+      "id": "ostriche",
+      "word": "Ostriche",
+      "forbidden": [
+        "mare",
+        "perla",
+        "afrodisiache",
+        "limone",
+        "crude"
+      ]
+    },
+    {
+      "id": "succhiotto",
+      "word": "Succhiotto",
+      "forbidden": [
+        "collo",
+        "bacio",
+        "segno",
+        "sciarpa",
+        "viola"
+      ]
+    },
+    {
+      "id": "bacio-alla-francese",
+      "word": "Bacio alla francese",
+      "forbidden": [
+        "lingua",
+        "Parigi",
+        "bocca",
+        "limone",
+        "labbra"
+      ]
+    },
+    {
+      "id": "limonare",
+      "word": "Limonare",
+      "forbidden": [
+        "lingua",
+        "bacio",
+        "giallo",
+        "bocca",
+        "discoteca"
+      ]
+    },
+    {
+      "id": "petting",
+      "word": "Petting",
+      "forbidden": [
+        "toccare",
+        "preliminari",
+        "mani",
+        "macchina",
+        "sesso"
+      ]
+    },
+    {
+      "id": "camporella",
+      "word": "Camporella",
+      "forbidden": [
+        "macchina",
+        "boschetto",
+        "coppia",
+        "finestrini",
+        "sesso"
+      ]
+    },
+    {
+      "id": "motel",
+      "word": "Motel",
+      "forbidden": [
+        "ore",
+        "stanza",
+        "autostrada",
+        "amanti",
+        "albergo"
+      ]
+    },
+    {
+      "id": "amante",
+      "word": "Amante",
+      "forbidden": [
+        "moglie",
+        "tradire",
+        "nascosto",
+        "armadio",
+        "marito"
+      ]
+    },
+    {
+      "id": "cornuto",
+      "word": "Cornuto",
+      "forbidden": [
+        "tradito",
+        "toro",
+        "marito",
+        "testa",
+        "moglie"
+      ]
+    },
+    {
+      "id": "scappatella",
+      "word": "Scappatella",
+      "forbidden": [
+        "tradire",
+        "notte",
+        "moglie",
+        "amante",
+        "una volta"
+      ]
+    },
+    {
+      "id": "avventura",
+      "word": "Avventura",
+      "forbidden": [
+        "una notte",
+        "estate",
+        "sesso",
+        "viaggio",
+        "storia"
+      ]
+    },
+    {
+      "id": "trombamico",
+      "word": "Trombamico",
+      "forbidden": [
+        "benefici",
+        "sesso",
+        "impegno",
+        "letto",
+        "coppia"
+      ]
+    },
+    {
+      "id": "coppia-aperta",
+      "word": "Coppia aperta",
+      "forbidden": [
+        "tradire",
+        "altri",
+        "gelosia",
+        "regole",
+        "insieme"
+      ]
+    },
+    {
+      "id": "scambio-di-coppie",
+      "word": "Scambio di coppie",
+      "forbidden": [
+        "club",
+        "quattro",
+        "marito",
+        "moglie",
+        "privé"
+      ]
+    },
+    {
+      "id": "cosa-a-tre",
+      "word": "Cosa a tre",
+      "forbidden": [
+        "due",
+        "persone",
+        "letto",
+        "ménage",
+        "sesso"
+      ]
+    },
+    {
+      "id": "orgia",
+      "word": "Orgia",
+      "forbidden": [
+        "tanti",
+        "sesso",
+        "Roma",
+        "nudi",
+        "Bacco"
+      ]
+    },
+    {
+      "id": "tinder",
+      "word": "Tinder",
+      "forbidden": [
+        "app",
+        "appuntamento",
+        "destra",
+        "foto",
+        "match"
+      ]
+    },
+    {
+      "id": "primo-appuntamento",
+      "word": "Primo appuntamento",
+      "forbidden": [
+        "cena",
+        "conoscersi",
+        "uscire",
+        "Tinder",
+        "bacio"
+      ]
+    },
+    {
+      "id": "rimorchiare",
+      "word": "Rimorchiare",
+      "forbidden": [
+        "ragazze",
+        "discoteca",
+        "provarci",
+        "camion",
+        "trattore"
+      ]
+    },
+    {
+      "id": "due-di-picche",
+      "word": "Due di picche",
+      "forbidden": [
+        "rifiuto",
+        "carte",
+        "no",
+        "provarci",
+        "ragazza"
+      ]
+    },
+    {
+      "id": "friendzone",
+      "word": "Friendzone",
+      "forbidden": [
+        "amico",
+        "innamorato",
+        "zona",
+        "amore",
+        "rifiuto"
+      ]
+    },
+    {
+      "id": "ex",
+      "word": "Ex",
+      "forbidden": [
+        "lasciarsi",
+        "prima",
+        "fidanzato",
+        "messaggio",
+        "passato"
+      ]
+    },
+    {
+      "id": "messaggio-all-ex",
+      "word": "Messaggio all'ex",
+      "forbidden": [
+        "ubriaco",
+        "notte",
+        "telefono",
+        "pentirsi",
+        "WhatsApp"
+      ]
+    },
+    {
+      "id": "foto-nuda",
+      "word": "Foto nuda",
+      "forbidden": [
+        "mandare",
+        "telefono",
+        "vestiti",
+        "corpo",
+        "nascondere"
+      ]
+    },
+    {
+      "id": "sexting",
+      "word": "Sexting",
+      "forbidden": [
+        "messaggi",
+        "telefono",
+        "foto",
+        "spinto",
+        "scrivere"
+      ]
+    },
+    {
+      "id": "linea-erotica",
+      "word": "Linea erotica",
+      "forbidden": [
+        "telefono",
+        "voce",
+        "pagare",
+        "chiamare",
+        "899"
+      ]
+    },
+    {
+      "id": "film-porno",
+      "word": "Film porno",
+      "forbidden": [
+        "sesso",
+        "internet",
+        "attori",
+        "guardare",
+        "nudi"
+      ]
+    },
+    {
+      "id": "cronologia",
+      "word": "Cronologia",
+      "forbidden": [
+        "internet",
+        "cancellare",
+        "siti",
+        "computer",
+        "nascondere"
+      ]
+    },
+    {
+      "id": "calendario-sexy",
+      "word": "Calendario sexy",
+      "forbidden": [
+        "meccanico",
+        "donne",
+        "mesi",
+        "nude",
+        "camionista"
+      ]
+    },
+    {
+      "id": "playboy",
+      "word": "Playboy",
+      "forbidden": [
+        "coniglietta",
+        "rivista",
+        "villa",
+        "Hefner",
+        "nuda"
+      ]
+    },
+    {
+      "id": "nudista",
+      "word": "Nudista",
+      "forbidden": [
+        "spiaggia",
+        "vestiti",
+        "costume",
+        "corpo",
+        "campeggio"
+      ]
+    },
+    {
+      "id": "topless",
+      "word": "Topless",
+      "forbidden": [
+        "spiaggia",
+        "seno",
+        "costume",
+        "sopra",
+        "donna"
+      ]
+    },
+    {
+      "id": "seno-rifatto",
+      "word": "Seno rifatto",
+      "forbidden": [
+        "silicone",
+        "chirurgo",
+        "tette",
+        "grande",
+        "finto"
+      ]
+    },
+    {
+      "id": "depilazione-intima",
+      "word": "Depilazione intima",
+      "forbidden": [
+        "ceretta",
+        "peli",
+        "brasiliana",
+        "dolore",
+        "sotto"
+      ]
+    },
+    {
+      "id": "sedere",
+      "word": "Sedere",
+      "forbidden": [
+        "culo",
+        "mutande",
+        "chiappe",
+        "dietro",
+        "natiche"
+      ]
+    },
+    {
+      "id": "capezzolo",
+      "word": "Capezzolo",
+      "forbidden": [
+        "seno",
+        "petto",
+        "latte",
+        "punta",
+        "freddo"
+      ]
+    },
+    {
+      "id": "pacco",
+      "word": "Pacco",
+      "forbidden": [
+        "regalo",
+        "uomo",
+        "pantaloni",
+        "Amazon",
+        "sotto"
+      ]
+    },
+    {
+      "id": "erezione",
+      "word": "Erezione",
+      "forbidden": [
+        "uomo",
+        "duro",
+        "Viagra",
+        "mattina",
+        "alzarsi"
+      ]
+    },
+    {
+      "id": "alzabandiera",
+      "word": "Alzabandiera",
+      "forbidden": [
+        "mattina",
+        "uomo",
+        "militari",
+        "erezione",
+        "tenda"
+      ]
+    },
+    {
+      "id": "cintura-di-castita",
+      "word": "Cintura di castità",
+      "forbidden": [
+        "Medioevo",
+        "chiave",
+        "ferro",
+        "cavaliere",
+        "sesso"
+      ]
+    },
+    {
+      "id": "verginita",
+      "word": "Verginità",
+      "forbidden": [
+        "prima volta",
+        "perdere",
+        "sesso",
+        "olio",
+        "illibata"
+      ]
+    },
+    {
+      "id": "prima-volta",
+      "word": "Prima volta",
+      "forbidden": [
+        "sesso",
+        "ricordare",
+        "emozione",
+        "verginità",
+        "inizio"
+      ]
+    },
+    {
+      "id": "test-di-gravidanza",
+      "word": "Test di gravidanza",
+      "forbidden": [
+        "incinta",
+        "pipì",
+        "lineette",
+        "bagno",
+        "farmacia"
+      ]
+    },
+    {
+      "id": "pillola-del-giorno-dopo",
+      "word": "Pillola del giorno dopo",
+      "forbidden": [
+        "farmacia",
+        "gravidanza",
+        "notte",
+        "emergenza",
+        "sesso"
+      ]
+    },
+    {
+      "id": "ciclo",
+      "word": "Ciclo",
+      "forbidden": [
+        "mese",
+        "donna",
+        "assorbente",
+        "sangue",
+        "giorni"
+      ]
+    },
+    {
+      "id": "sbronza",
+      "word": "Sbronza",
+      "forbidden": [
+        "bere",
+        "alcol",
+        "vomitare",
+        "mal di testa",
+        "festa"
+      ]
+    },
+    {
+      "id": "postumi",
+      "word": "Postumi",
+      "forbidden": [
+        "sbronza",
+        "mattina",
+        "testa",
+        "bere",
+        "dopo"
+      ]
+    },
+    {
+      "id": "shot",
+      "word": "Shot",
+      "forbidden": [
+        "bicchierino",
+        "bere",
+        "tequila",
+        "sorso",
+        "giro"
+      ]
+    },
+    {
+      "id": "tequila",
+      "word": "Tequila",
+      "forbidden": [
+        "sale",
+        "limone",
+        "Messico",
+        "bere",
+        "bum bum"
+      ]
+    },
+    {
+      "id": "obbligo-o-verita",
+      "word": "Obbligo o verità",
+      "forbidden": [
+        "gioco",
+        "bottiglia",
+        "scegliere",
+        "domanda",
+        "baciare"
+      ]
+    },
+    {
+      "id": "gioco-della-bottiglia",
+      "word": "Gioco della bottiglia",
+      "forbidden": [
+        "girare",
+        "baciare",
+        "cerchio",
+        "festa",
+        "vetro"
+      ]
+    },
+    {
+      "id": "strip-poker",
+      "word": "Strip poker",
+      "forbidden": [
+        "carte",
+        "vestiti",
+        "togliere",
+        "perdere",
+        "nudi"
+      ]
+    },
+    {
+      "id": "doccia-in-due",
+      "word": "Doccia in due",
+      "forbidden": [
+        "acqua",
+        "insieme",
+        "sapone",
+        "coppia",
+        "bagno"
+      ]
+    },
+    {
+      "id": "massaggio-con-olio",
+      "word": "Massaggio con olio",
+      "forbidden": [
+        "schiena",
+        "mani",
+        "rilassarsi",
+        "corpo",
+        "coppia"
+      ]
+    },
+    {
+      "id": "panna-montata",
+      "word": "Panna montata",
+      "forbidden": [
+        "leccare",
+        "corpo",
+        "dolce",
+        "spray",
+        "fragole"
+      ]
+    },
+    {
+      "id": "cigolio-del-letto",
+      "word": "Cigolio del letto",
+      "forbidden": [
+        "rumore",
+        "molle",
+        "vicini",
+        "notte",
+        "sesso"
+      ]
+    },
+    {
+      "id": "pareti-sottili",
+      "word": "Pareti sottili",
+      "forbidden": [
+        "vicini",
+        "sentire",
+        "rumore",
+        "muro",
+        "urla"
+      ]
+    },
+    {
+      "id": "camminata-della-vergogna",
+      "word": "Camminata della vergogna",
+      "forbidden": [
+        "mattina",
+        "casa",
+        "tacchi",
+        "notte",
+        "vestiti"
+      ]
+    },
+    {
+      "id": "feticista-dei-piedi",
+      "word": "Feticista dei piedi",
+      "forbidden": [
+        "dita",
+        "scarpe",
+        "eccitare",
+        "calze",
+        "foto"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5511 @@
+{
+  "id": "guai-a-dirlo",
+  "name": "Parole proibite",
+  "kind": "forbidden-words",
+  "language": "it",
+  "rating": "family",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Testi originali dei collaboratori del progetto.",
+  "items": [
+    {
+      "id": "pizza",
+      "word": "Pizza",
+      "forbidden": [
+        "margherita",
+        "forno",
+        "mozzarella",
+        "Napoli",
+        "pomodoro"
+      ]
+    },
+    {
+      "id": "lasagne",
+      "word": "Lasagne",
+      "forbidden": [
+        "pasta",
+        "strati",
+        "besciamella",
+        "ragù",
+        "forno"
+      ]
+    },
+    {
+      "id": "tiramisu",
+      "word": "Tiramisù",
+      "forbidden": [
+        "caffè",
+        "mascarpone",
+        "savoiardi",
+        "dolce",
+        "cacao"
+      ]
+    },
+    {
+      "id": "carbonara",
+      "word": "Carbonara",
+      "forbidden": [
+        "uova",
+        "guanciale",
+        "pecorino",
+        "pasta",
+        "Roma"
+      ]
+    },
+    {
+      "id": "caffe",
+      "word": "Caffè",
+      "forbidden": [
+        "tazzina",
+        "bar",
+        "moka",
+        "nero",
+        "espresso"
+      ]
+    },
+    {
+      "id": "gelato",
+      "word": "Gelato",
+      "forbidden": [
+        "cono",
+        "freddo",
+        "estate",
+        "gusti",
+        "coppetta"
+      ]
+    },
+    {
+      "id": "panettone",
+      "word": "Panettone",
+      "forbidden": [
+        "Natale",
+        "canditi",
+        "uvetta",
+        "dolce",
+        "Milano"
+      ]
+    },
+    {
+      "id": "nutella",
+      "word": "Nutella",
+      "forbidden": [
+        "cioccolato",
+        "nocciole",
+        "pane",
+        "spalmare",
+        "barattolo"
+      ]
+    },
+    {
+      "id": "prosciutto",
+      "word": "Prosciutto",
+      "forbidden": [
+        "maiale",
+        "Parma",
+        "crudo",
+        "cotto",
+        "affettato"
+      ]
+    },
+    {
+      "id": "insalata",
+      "word": "Insalata",
+      "forbidden": [
+        "lattuga",
+        "verde",
+        "olio",
+        "contorno",
+        "pomodori"
+      ]
+    },
+    {
+      "id": "polenta",
+      "word": "Polenta",
+      "forbidden": [
+        "mais",
+        "gialla",
+        "nord",
+        "farina",
+        "funghi"
+      ]
+    },
+    {
+      "id": "risotto",
+      "word": "Risotto",
+      "forbidden": [
+        "cremoso",
+        "zafferano",
+        "Milano",
+        "mescolare",
+        "brodo"
+      ]
+    },
+    {
+      "id": "arancino",
+      "word": "Arancino",
+      "forbidden": [
+        "Sicilia",
+        "riso",
+        "fritto",
+        "palla",
+        "ragù"
+      ]
+    },
+    {
+      "id": "parmigiano",
+      "word": "Parmigiano",
+      "forbidden": [
+        "formaggio",
+        "grattugia",
+        "Reggio",
+        "pasta",
+        "stagionato"
+      ]
+    },
+    {
+      "id": "uovo",
+      "word": "Uovo",
+      "forbidden": [
+        "gallina",
+        "tuorlo",
+        "frittata",
+        "guscio",
+        "Pasqua"
+      ]
+    },
+    {
+      "id": "cipolla",
+      "word": "Cipolla",
+      "forbidden": [
+        "piangere",
+        "strati",
+        "tagliare",
+        "soffritto",
+        "ortaggio"
+      ]
+    },
+    {
+      "id": "aglio",
+      "word": "Aglio",
+      "forbidden": [
+        "vampiro",
+        "spicchio",
+        "alito",
+        "olio",
+        "peperoncino"
+      ]
+    },
+    {
+      "id": "peperoncino",
+      "word": "Peperoncino",
+      "forbidden": [
+        "piccante",
+        "rosso",
+        "Calabria",
+        "bruciare",
+        "spezia"
+      ]
+    },
+    {
+      "id": "banana",
+      "word": "Banana",
+      "forbidden": [
+        "gialla",
+        "scimmia",
+        "buccia",
+        "frutto",
+        "scivolare"
+      ]
+    },
+    {
+      "id": "anguria",
+      "word": "Anguria",
+      "forbidden": [
+        "estate",
+        "rossa",
+        "semi",
+        "frutto",
+        "fetta"
+      ]
+    },
+    {
+      "id": "limone",
+      "word": "Limone",
+      "forbidden": [
+        "giallo",
+        "aspro",
+        "frutto",
+        "spremere",
+        "tè"
+      ]
+    },
+    {
+      "id": "patatine",
+      "word": "Patatine",
+      "forbidden": [
+        "fritte",
+        "sacchetto",
+        "ketchup",
+        "sale",
+        "snack"
+      ]
+    },
+    {
+      "id": "panino",
+      "word": "Panino",
+      "forbidden": [
+        "maionese",
+        "prosciutto",
+        "imbottito",
+        "merenda",
+        "mangiare"
+      ]
+    },
+    {
+      "id": "spaghetti",
+      "word": "Spaghetti",
+      "forbidden": [
+        "pasta",
+        "forchetta",
+        "lunghi",
+        "sugo",
+        "arrotolare"
+      ]
+    },
+    {
+      "id": "zucchero",
+      "word": "Zucchero",
+      "forbidden": [
+        "dolce",
+        "caffè",
+        "bianco",
+        "bustina",
+        "sale"
+      ]
+    },
+    {
+      "id": "brodo",
+      "word": "Brodo",
+      "forbidden": [
+        "zuppa",
+        "caldo",
+        "tortellini",
+        "malato",
+        "pollo"
+      ]
+    },
+    {
+      "id": "cornetto",
+      "word": "Cornetto",
+      "forbidden": [
+        "colazione",
+        "bar",
+        "cappuccino",
+        "crema",
+        "sfoglia"
+      ]
+    },
+    {
+      "id": "birra",
+      "word": "Birra",
+      "forbidden": [
+        "alcol",
+        "schiuma",
+        "bionda",
+        "boccale",
+        "luppolo"
+      ]
+    },
+    {
+      "id": "vino",
+      "word": "Vino",
+      "forbidden": [
+        "uva",
+        "rosso",
+        "bottiglia",
+        "bicchiere",
+        "cantina"
+      ]
+    },
+    {
+      "id": "spumante",
+      "word": "Spumante",
+      "forbidden": [
+        "brindisi",
+        "tappo",
+        "bollicine",
+        "Capodanno",
+        "bottiglia"
+      ]
+    },
+    {
+      "id": "grigliata",
+      "word": "Grigliata",
+      "forbidden": [
+        "carne",
+        "brace",
+        "amici",
+        "estate",
+        "salsiccia"
+      ]
+    },
+    {
+      "id": "torta",
+      "word": "Torta",
+      "forbidden": [
+        "compleanno",
+        "candeline",
+        "dolce",
+        "fetta",
+        "forno"
+      ]
+    },
+    {
+      "id": "popcorn",
+      "word": "Popcorn",
+      "forbidden": [
+        "cinema",
+        "mais",
+        "scoppiare",
+        "film",
+        "salati"
+      ]
+    },
+    {
+      "id": "fragola",
+      "word": "Fragola",
+      "forbidden": [
+        "rossa",
+        "frutto",
+        "panna",
+        "bosco",
+        "primavera"
+      ]
+    },
+    {
+      "id": "lenticchie",
+      "word": "Lenticchie",
+      "forbidden": [
+        "Capodanno",
+        "cotechino",
+        "soldi",
+        "legumi",
+        "fortuna"
+      ]
+    },
+    {
+      "id": "gatto",
+      "word": "Gatto",
+      "forbidden": [
+        "miao",
+        "cane",
+        "felino",
+        "topo",
+        "fusa"
+      ]
+    },
+    {
+      "id": "cane",
+      "word": "Cane",
+      "forbidden": [
+        "abbaiare",
+        "guinzaglio",
+        "gatto",
+        "cuccia",
+        "osso"
+      ]
+    },
+    {
+      "id": "giraffa",
+      "word": "Giraffa",
+      "forbidden": [
+        "collo",
+        "lungo",
+        "Africa",
+        "alta",
+        "macchie"
+      ]
+    },
+    {
+      "id": "elefante",
+      "word": "Elefante",
+      "forbidden": [
+        "proboscide",
+        "grande",
+        "zanne",
+        "memoria",
+        "grigio"
+      ]
+    },
+    {
+      "id": "pinguino",
+      "word": "Pinguino",
+      "forbidden": [
+        "Polo",
+        "ghiaccio",
+        "bianco",
+        "nero",
+        "uccello"
+      ]
+    },
+    {
+      "id": "zanzara",
+      "word": "Zanzara",
+      "forbidden": [
+        "pungere",
+        "estate",
+        "sangue",
+        "ronzio",
+        "prurito"
+      ]
+    },
+    {
+      "id": "squalo",
+      "word": "Squalo",
+      "forbidden": [
+        "mare",
+        "denti",
+        "pinna",
+        "film",
+        "pesce"
+      ]
+    },
+    {
+      "id": "tartaruga",
+      "word": "Tartaruga",
+      "forbidden": [
+        "lenta",
+        "guscio",
+        "Ninja",
+        "mare",
+        "lepre"
+      ]
+    },
+    {
+      "id": "coccodrillo",
+      "word": "Coccodrillo",
+      "forbidden": [
+        "denti",
+        "borsa",
+        "fiume",
+        "lacrime",
+        "rettile"
+      ]
+    },
+    {
+      "id": "canguro",
+      "word": "Canguro",
+      "forbidden": [
+        "Australia",
+        "saltare",
+        "tasca",
+        "marsupio",
+        "cucciolo"
+      ]
+    },
+    {
+      "id": "pappagallo",
+      "word": "Pappagallo",
+      "forbidden": [
+        "parlare",
+        "ripetere",
+        "colorato",
+        "uccello",
+        "pirata"
+      ]
+    },
+    {
+      "id": "pipistrello",
+      "word": "Pipistrello",
+      "forbidden": [
+        "notte",
+        "vampiro",
+        "volare",
+        "grotta",
+        "testa in giù"
+      ]
+    },
+    {
+      "id": "polpo",
+      "word": "Polpo",
+      "forbidden": [
+        "tentacoli",
+        "otto",
+        "mare",
+        "ventose",
+        "inchiostro"
+      ]
+    },
+    {
+      "id": "ape",
+      "word": "Ape",
+      "forbidden": [
+        "miele",
+        "pungere",
+        "alveare",
+        "fiore",
+        "gialla"
+      ]
+    },
+    {
+      "id": "mucca",
+      "word": "Mucca",
+      "forbidden": [
+        "latte",
+        "muggire",
+        "pascolo",
+        "macchie",
+        "campanaccio"
+      ]
+    },
+    {
+      "id": "maiale",
+      "word": "Maiale",
+      "forbidden": [
+        "rosa",
+        "fango",
+        "prosciutto",
+        "grufolare",
+        "fattoria"
+      ]
+    },
+    {
+      "id": "gallina",
+      "word": "Gallina",
+      "forbidden": [
+        "uova",
+        "pollaio",
+        "chioccia",
+        "coccodè",
+        "piume"
+      ]
+    },
+    {
+      "id": "cavallo",
+      "word": "Cavallo",
+      "forbidden": [
+        "galoppo",
+        "sella",
+        "criniera",
+        "ippica",
+        "stalla"
+      ]
+    },
+    {
+      "id": "scimmia",
+      "word": "Scimmia",
+      "forbidden": [
+        "banana",
+        "albero",
+        "gorilla",
+        "uomo",
+        "zoo"
+      ]
+    },
+    {
+      "id": "leone",
+      "word": "Leone",
+      "forbidden": [
+        "re",
+        "criniera",
+        "savana",
+        "ruggire",
+        "felino"
+      ]
+    },
+    {
+      "id": "lumaca",
+      "word": "Lumaca",
+      "forbidden": [
+        "lenta",
+        "guscio",
+        "bava",
+        "pioggia",
+        "antenne"
+      ]
+    },
+    {
+      "id": "farfalla",
+      "word": "Farfalla",
+      "forbidden": [
+        "ali",
+        "bruco",
+        "volare",
+        "colorata",
+        "stomaco"
+      ]
+    },
+    {
+      "id": "serpente",
+      "word": "Serpente",
+      "forbidden": [
+        "velenoso",
+        "strisciare",
+        "rettile",
+        "lingua",
+        "mela"
+      ]
+    },
+    {
+      "id": "piccione",
+      "word": "Piccione",
+      "forbidden": [
+        "piazza",
+        "uccello",
+        "briciole",
+        "viaggiatore",
+        "grigio"
+      ]
+    },
+    {
+      "id": "dinosauro",
+      "word": "Dinosauro",
+      "forbidden": [
+        "estinto",
+        "rettile",
+        "Jurassic",
+        "enorme",
+        "fossile"
+      ]
+    },
+    {
+      "id": "unicorno",
+      "word": "Unicorno",
+      "forbidden": [
+        "bianco",
+        "cavallo",
+        "magico",
+        "arcobaleno",
+        "fronte"
+      ]
+    },
+    {
+      "id": "riccio",
+      "word": "Riccio",
+      "forbidden": [
+        "spine",
+        "palla",
+        "pungere",
+        "animale",
+        "mare"
+      ]
+    },
+    {
+      "id": "colosseo",
+      "word": "Colosseo",
+      "forbidden": [
+        "Roma",
+        "gladiatori",
+        "antico",
+        "leoni",
+        "monumento"
+      ]
+    },
+    {
+      "id": "torre-di-pisa",
+      "word": "Torre di Pisa",
+      "forbidden": [
+        "pendente",
+        "storta",
+        "Toscana",
+        "foto",
+        "cadere"
+      ]
+    },
+    {
+      "id": "venezia",
+      "word": "Venezia",
+      "forbidden": [
+        "gondola",
+        "canali",
+        "acqua",
+        "ponti",
+        "Carnevale"
+      ]
+    },
+    {
+      "id": "vesuvio",
+      "word": "Vesuvio",
+      "forbidden": [
+        "vulcano",
+        "Napoli",
+        "Pompei",
+        "eruzione",
+        "lava"
+      ]
+    },
+    {
+      "id": "sicilia",
+      "word": "Sicilia",
+      "forbidden": [
+        "isola",
+        "Etna",
+        "Palermo",
+        "cannoli",
+        "arancini"
+      ]
+    },
+    {
+      "id": "parigi",
+      "word": "Parigi",
+      "forbidden": [
+        "Francia",
+        "Torre Eiffel",
+        "capitale",
+        "amore",
+        "croissant"
+      ]
+    },
+    {
+      "id": "londra",
+      "word": "Londra",
+      "forbidden": [
+        "Inghilterra",
+        "Big Ben",
+        "regina",
+        "bus",
+        "capitale"
+      ]
+    },
+    {
+      "id": "egitto",
+      "word": "Egitto",
+      "forbidden": [
+        "piramidi",
+        "faraone",
+        "deserto",
+        "Nilo",
+        "mummia"
+      ]
+    },
+    {
+      "id": "luna",
+      "word": "Luna",
+      "forbidden": [
+        "notte",
+        "cielo",
+        "piena",
+        "astronauta",
+        "satellite"
+      ]
+    },
+    {
+      "id": "sole",
+      "word": "Sole",
+      "forbidden": [
+        "caldo",
+        "giallo",
+        "stella",
+        "cielo",
+        "abbronzatura"
+      ]
+    },
+    {
+      "id": "spiaggia",
+      "word": "Spiaggia",
+      "forbidden": [
+        "mare",
+        "sabbia",
+        "ombrellone",
+        "estate",
+        "asciugamano"
+      ]
+    },
+    {
+      "id": "montagna",
+      "word": "Montagna",
+      "forbidden": [
+        "neve",
+        "scalare",
+        "alta",
+        "sci",
+        "cima"
+      ]
+    },
+    {
+      "id": "deserto",
+      "word": "Deserto",
+      "forbidden": [
+        "sabbia",
+        "cammello",
+        "caldo",
+        "Sahara",
+        "oasi"
+      ]
+    },
+    {
+      "id": "isola-deserta",
+      "word": "Isola deserta",
+      "forbidden": [
+        "naufrago",
+        "mare",
+        "palma",
+        "solo",
+        "portare"
+      ]
+    },
+    {
+      "id": "aeroporto",
+      "word": "Aeroporto",
+      "forbidden": [
+        "pista",
+        "volo",
+        "valigia",
+        "partire",
+        "imbarco"
+      ]
+    },
+    {
+      "id": "ospedale",
+      "word": "Ospedale",
+      "forbidden": [
+        "medico",
+        "malato",
+        "infermiera",
+        "ambulanza",
+        "letto"
+      ]
+    },
+    {
+      "id": "cinema",
+      "word": "Cinema",
+      "forbidden": [
+        "film",
+        "schermo",
+        "popcorn",
+        "biglietto",
+        "poltrona"
+      ]
+    },
+    {
+      "id": "discoteca",
+      "word": "Discoteca",
+      "forbidden": [
+        "ballare",
+        "musica",
+        "notte",
+        "DJ",
+        "luci"
+      ]
+    },
+    {
+      "id": "supermercato",
+      "word": "Supermercato",
+      "forbidden": [
+        "spesa",
+        "carrello",
+        "cassa",
+        "comprare",
+        "scaffali"
+      ]
+    },
+    {
+      "id": "stazione",
+      "word": "Stazione",
+      "forbidden": [
+        "treno",
+        "binario",
+        "ritardo",
+        "partenza",
+        "biglietto"
+      ]
+    },
+    {
+      "id": "ascensore",
+      "word": "Ascensore",
+      "forbidden": [
+        "salire",
+        "piano",
+        "palazzo",
+        "pulsante",
+        "scale"
+      ]
+    },
+    {
+      "id": "condominio",
+      "word": "Condominio",
+      "forbidden": [
+        "palazzo",
+        "riunione",
+        "vicini",
+        "amministratore",
+        "scale"
+      ]
+    },
+    {
+      "id": "autogrill",
+      "word": "Autogrill",
+      "forbidden": [
+        "autostrada",
+        "panino",
+        "sosta",
+        "viaggio",
+        "benzina"
+      ]
+    },
+    {
+      "id": "dentista",
+      "word": "Dentista",
+      "forbidden": [
+        "molare",
+        "trapano",
+        "carie",
+        "bocca",
+        "paura"
+      ]
+    },
+    {
+      "id": "parrucchiere",
+      "word": "Parrucchiere",
+      "forbidden": [
+        "capelli",
+        "taglio",
+        "forbici",
+        "tinta",
+        "salone"
+      ]
+    },
+    {
+      "id": "idraulico",
+      "word": "Idraulico",
+      "forbidden": [
+        "tubo",
+        "acqua",
+        "perdita",
+        "rubinetto",
+        "Super Mario"
+      ]
+    },
+    {
+      "id": "poliziotto",
+      "word": "Poliziotto",
+      "forbidden": [
+        "ladro",
+        "divisa",
+        "arrestare",
+        "manette",
+        "multa"
+      ]
+    },
+    {
+      "id": "pompiere",
+      "word": "Pompiere",
+      "forbidden": [
+        "fuoco",
+        "incendio",
+        "acqua",
+        "sirena",
+        "scala"
+      ]
+    },
+    {
+      "id": "astronauta",
+      "word": "Astronauta",
+      "forbidden": [
+        "spazio",
+        "luna",
+        "razzo",
+        "tuta",
+        "stelle"
+      ]
+    },
+    {
+      "id": "cameriere",
+      "word": "Cameriere",
+      "forbidden": [
+        "ristorante",
+        "tavolo",
+        "ordinare",
+        "piatti",
+        "mancia"
+      ]
+    },
+    {
+      "id": "arbitro",
+      "word": "Arbitro",
+      "forbidden": [
+        "calcio",
+        "fischietto",
+        "cartellino",
+        "partita",
+        "rigore"
+      ]
+    },
+    {
+      "id": "bagnino",
+      "word": "Bagnino",
+      "forbidden": [
+        "spiaggia",
+        "salvare",
+        "mare",
+        "torretta",
+        "nuotare"
+      ]
+    },
+    {
+      "id": "mago",
+      "word": "Mago",
+      "forbidden": [
+        "illusione",
+        "coniglio",
+        "cappello",
+        "bacchetta",
+        "trucco"
+      ]
+    },
+    {
+      "id": "pirata",
+      "word": "Pirata",
+      "forbidden": [
+        "nave",
+        "benda",
+        "tesoro",
+        "uncino",
+        "mare"
+      ]
+    },
+    {
+      "id": "vampiro",
+      "word": "Vampiro",
+      "forbidden": [
+        "sangue",
+        "Dracula",
+        "denti",
+        "aglio",
+        "notte"
+      ]
+    },
+    {
+      "id": "fantasma",
+      "word": "Fantasma",
+      "forbidden": [
+        "lenzuolo",
+        "paura",
+        "morto",
+        "castello",
+        "bu"
+      ]
+    },
+    {
+      "id": "strega",
+      "word": "Strega",
+      "forbidden": [
+        "scopa",
+        "magia",
+        "calderone",
+        "pozione",
+        "cappello"
+      ]
+    },
+    {
+      "id": "zombie",
+      "word": "Zombie",
+      "forbidden": [
+        "morto",
+        "cervello",
+        "vivente",
+        "mordere",
+        "film"
+      ]
+    },
+    {
+      "id": "befana",
+      "word": "Befana",
+      "forbidden": [
+        "Epifania",
+        "scopa",
+        "calza",
+        "carbone",
+        "gennaio"
+      ]
+    },
+    {
+      "id": "babbo-natale",
+      "word": "Babbo Natale",
+      "forbidden": [
+        "regali",
+        "renne",
+        "rosso",
+        "barba",
+        "camino"
+      ]
+    },
+    {
+      "id": "cenerentola",
+      "word": "Cenerentola",
+      "forbidden": [
+        "scarpetta",
+        "principe",
+        "mezzanotte",
+        "zucca",
+        "sorellastre"
+      ]
+    },
+    {
+      "id": "pinocchio",
+      "word": "Pinocchio",
+      "forbidden": [
+        "naso",
+        "bugie",
+        "Geppetto",
+        "legno",
+        "burattino"
+      ]
+    },
+    {
+      "id": "biancaneve",
+      "word": "Biancaneve",
+      "forbidden": [
+        "nani",
+        "mela",
+        "sette",
+        "strega",
+        "specchio"
+      ]
+    },
+    {
+      "id": "cappuccetto-rosso",
+      "word": "Cappuccetto Rosso",
+      "forbidden": [
+        "lupo",
+        "nonna",
+        "bosco",
+        "cestino",
+        "cacciatore"
+      ]
+    },
+    {
+      "id": "robinson-crusoe",
+      "word": "Robinson Crusoe",
+      "forbidden": [
+        "isola",
+        "naufrago",
+        "Venerdì",
+        "solo",
+        "libro"
+      ]
+    },
+    {
+      "id": "sherlock-holmes",
+      "word": "Sherlock Holmes",
+      "forbidden": [
+        "detective",
+        "Watson",
+        "Londra",
+        "indizi",
+        "pipa"
+      ]
+    },
+    {
+      "id": "batman",
+      "word": "Batman",
+      "forbidden": [
+        "pipistrello",
+        "Robin",
+        "Joker",
+        "Gotham",
+        "mantello"
+      ]
+    },
+    {
+      "id": "superman",
+      "word": "Superman",
+      "forbidden": [
+        "volare",
+        "mantello",
+        "kryptonite",
+        "S",
+        "eroe"
+      ]
+    },
+    {
+      "id": "spider-man",
+      "word": "Spider-Man",
+      "forbidden": [
+        "ragno",
+        "ragnatela",
+        "Peter Parker",
+        "eroe",
+        "muri"
+      ]
+    },
+    {
+      "id": "harry-potter",
+      "word": "Harry Potter",
+      "forbidden": [
+        "mago",
+        "Hogwarts",
+        "cicatrice",
+        "bacchetta",
+        "occhiali"
+      ]
+    },
+    {
+      "id": "titanic",
+      "word": "Titanic",
+      "forbidden": [
+        "nave",
+        "iceberg",
+        "affondare",
+        "DiCaprio",
+        "film"
+      ]
+    },
+    {
+      "id": "suocera",
+      "word": "Suocera",
+      "forbidden": [
+        "moglie",
+        "marito",
+        "madre",
+        "nuora",
+        "parente"
+      ]
+    },
+    {
+      "id": "nonna",
+      "word": "Nonna",
+      "forbidden": [
+        "vecchia",
+        "madre",
+        "nipote",
+        "cucinare",
+        "pensione"
+      ]
+    },
+    {
+      "id": "sposa",
+      "word": "Sposa",
+      "forbidden": [
+        "matrimonio",
+        "abito",
+        "bianco",
+        "marito",
+        "velo"
+      ]
+    },
+    {
+      "id": "testimone",
+      "word": "Testimone",
+      "forbidden": [
+        "matrimonio",
+        "anelli",
+        "processo",
+        "amico",
+        "sposi"
+      ]
+    },
+    {
+      "id": "bebe",
+      "word": "Bebè",
+      "forbidden": [
+        "piangere",
+        "pannolino",
+        "piccolo",
+        "latte",
+        "culla"
+      ]
+    },
+    {
+      "id": "gemelli",
+      "word": "Gemelli",
+      "forbidden": [
+        "uguali",
+        "due",
+        "fratelli",
+        "identici",
+        "segno"
+      ]
+    },
+    {
+      "id": "vicino-di-casa",
+      "word": "Vicino di casa",
+      "forbidden": [
+        "rumore",
+        "accanto",
+        "palazzo",
+        "porta",
+        "abitare"
+      ]
+    },
+    {
+      "id": "ombrello",
+      "word": "Ombrello",
+      "forbidden": [
+        "pioggia",
+        "aprire",
+        "bagnato",
+        "manico",
+        "coprire"
+      ]
+    },
+    {
+      "id": "occhiali",
+      "word": "Occhiali",
+      "forbidden": [
+        "vedere",
+        "lenti",
+        "naso",
+        "sole",
+        "vista"
+      ]
+    },
+    {
+      "id": "spazzolino",
+      "word": "Spazzolino",
+      "forbidden": [
+        "denti",
+        "dentifricio",
+        "lavare",
+        "bagno",
+        "setole"
+      ]
+    },
+    {
+      "id": "phon",
+      "word": "Phon",
+      "forbidden": [
+        "capelli",
+        "asciugare",
+        "aria",
+        "calda",
+        "bagno"
+      ]
+    },
+    {
+      "id": "specchio",
+      "word": "Specchio",
+      "forbidden": [
+        "riflesso",
+        "guardarsi",
+        "rompere",
+        "bagno",
+        "sfortuna"
+      ]
+    },
+    {
+      "id": "divano",
+      "word": "Divano",
+      "forbidden": [
+        "sedersi",
+        "salotto",
+        "TV",
+        "cuscini",
+        "comodo"
+      ]
+    },
+    {
+      "id": "frigorifero",
+      "word": "Frigorifero",
+      "forbidden": [
+        "freddo",
+        "cucina",
+        "cibo",
+        "elettrodomestico",
+        "aprire"
+      ]
+    },
+    {
+      "id": "lavatrice",
+      "word": "Lavatrice",
+      "forbidden": [
+        "panni",
+        "centrifuga",
+        "calzini",
+        "cestello",
+        "bucato"
+      ]
+    },
+    {
+      "id": "lavastoviglie",
+      "word": "Lavastoviglie",
+      "forbidden": [
+        "piatti",
+        "brillantante",
+        "cucina",
+        "bicchieri",
+        "sporchi"
+      ]
+    },
+    {
+      "id": "aspirapolvere",
+      "word": "Aspirapolvere",
+      "forbidden": [
+        "pulire",
+        "tappeto",
+        "sporco",
+        "casa",
+        "rumore"
+      ]
+    },
+    {
+      "id": "telecomando",
+      "word": "Telecomando",
+      "forbidden": [
+        "TV",
+        "canale",
+        "pile",
+        "cambiare",
+        "divano"
+      ]
+    },
+    {
+      "id": "sveglia",
+      "word": "Sveglia",
+      "forbidden": [
+        "mattina",
+        "suonare",
+        "dormire",
+        "orario",
+        "alzarsi"
+      ]
+    },
+    {
+      "id": "cuscino",
+      "word": "Cuscino",
+      "forbidden": [
+        "testa",
+        "letto",
+        "dormire",
+        "morbido",
+        "piume"
+      ]
+    },
+    {
+      "id": "forbici",
+      "word": "Forbici",
+      "forbidden": [
+        "tagliare",
+        "carta",
+        "sasso",
+        "lame",
+        "parrucchiere"
+      ]
+    },
+    {
+      "id": "martello",
+      "word": "Martello",
+      "forbidden": [
+        "chiodo",
+        "battere",
+        "attrezzo",
+        "Thor",
+        "falce"
+      ]
+    },
+    {
+      "id": "cacciavite",
+      "word": "Cacciavite",
+      "forbidden": [
+        "ferramenta",
+        "attrezzo",
+        "punta",
+        "girare",
+        "stella"
+      ]
+    },
+    {
+      "id": "scala",
+      "word": "Scala",
+      "forbidden": [
+        "salire",
+        "gradini",
+        "sfortuna",
+        "alta",
+        "pioli"
+      ]
+    },
+    {
+      "id": "chiave",
+      "word": "Chiave",
+      "forbidden": [
+        "porta",
+        "aprire",
+        "serratura",
+        "casa",
+        "mazzo"
+      ]
+    },
+    {
+      "id": "candela",
+      "word": "Candela",
+      "forbidden": [
+        "cera",
+        "accendere",
+        "luce",
+        "fiamma",
+        "torta"
+      ]
+    },
+    {
+      "id": "accendino",
+      "word": "Accendino",
+      "forbidden": [
+        "fuoco",
+        "sigaretta",
+        "fiamma",
+        "tabaccaio",
+        "gas"
+      ]
+    },
+    {
+      "id": "valigia",
+      "word": "Valigia",
+      "forbidden": [
+        "viaggio",
+        "vestiti",
+        "aereo",
+        "rotelle",
+        "chiudere"
+      ]
+    },
+    {
+      "id": "zaino",
+      "word": "Zaino",
+      "forbidden": [
+        "scuola",
+        "spalle",
+        "libri",
+        "portare",
+        "montagna"
+      ]
+    },
+    {
+      "id": "borsa",
+      "word": "Borsa",
+      "forbidden": [
+        "donna",
+        "portare",
+        "mano",
+        "pelle",
+        "tracolla"
+      ]
+    },
+    {
+      "id": "portafoglio",
+      "word": "Portafoglio",
+      "forbidden": [
+        "soldi",
+        "tasca",
+        "carte",
+        "rubare",
+        "documenti"
+      ]
+    },
+    {
+      "id": "orologio",
+      "word": "Orologio",
+      "forbidden": [
+        "cucù",
+        "polso",
+        "lancette",
+        "tempo",
+        "svizzero"
+      ]
+    },
+    {
+      "id": "anello",
+      "word": "Anello",
+      "forbidden": [
+        "dito",
+        "matrimonio",
+        "oro",
+        "diamante",
+        "signore"
+      ]
+    },
+    {
+      "id": "cravatta",
+      "word": "Cravatta",
+      "forbidden": [
+        "collo",
+        "nodo",
+        "giacca",
+        "elegante",
+        "ufficio"
+      ]
+    },
+    {
+      "id": "calzini",
+      "word": "Calzini",
+      "forbidden": [
+        "piedi",
+        "scarpe",
+        "spaiati",
+        "lavatrice",
+        "buco"
+      ]
+    },
+    {
+      "id": "ciabatte",
+      "word": "Ciabatte",
+      "forbidden": [
+        "piedi",
+        "casa",
+        "mamma",
+        "mare",
+        "lanciare"
+      ]
+    },
+    {
+      "id": "mutande",
+      "word": "Mutande",
+      "forbidden": [
+        "intimo",
+        "sotto",
+        "pantaloni",
+        "slip",
+        "indossare"
+      ]
+    },
+    {
+      "id": "costume-da-bagno",
+      "word": "Costume da bagno",
+      "forbidden": [
+        "mare",
+        "piscina",
+        "bikini",
+        "nuotare",
+        "estate"
+      ]
+    },
+    {
+      "id": "pigiama",
+      "word": "Pigiama",
+      "forbidden": [
+        "dormire",
+        "notte",
+        "letto",
+        "indossare",
+        "casa"
+      ]
+    },
+    {
+      "id": "tacchi",
+      "word": "Tacchi",
+      "forbidden": [
+        "scarpe",
+        "alti",
+        "donna",
+        "camminare",
+        "spillo"
+      ]
+    },
+    {
+      "id": "cappello",
+      "word": "Cappello",
+      "forbidden": [
+        "testa",
+        "indossare",
+        "sole",
+        "coprire",
+        "cilindro"
+      ]
+    },
+    {
+      "id": "tatuaggio",
+      "word": "Tatuaggio",
+      "forbidden": [
+        "pelle",
+        "ago",
+        "disegno",
+        "inchiostro",
+        "permanente"
+      ]
+    },
+    {
+      "id": "barba",
+      "word": "Barba",
+      "forbidden": [
+        "faccia",
+        "radere",
+        "uomo",
+        "lunga",
+        "peli"
+      ]
+    },
+    {
+      "id": "parrucca",
+      "word": "Parrucca",
+      "forbidden": [
+        "capelli",
+        "finti",
+        "testa",
+        "calvo",
+        "carnevale"
+      ]
+    },
+    {
+      "id": "ruga",
+      "word": "Ruga",
+      "forbidden": [
+        "pelle",
+        "vecchio",
+        "viso",
+        "crema",
+        "età"
+      ]
+    },
+    {
+      "id": "ombelico",
+      "word": "Ombelico",
+      "forbidden": [
+        "pancia",
+        "buco",
+        "corpo",
+        "cordone",
+        "mondo"
+      ]
+    },
+    {
+      "id": "gomito",
+      "word": "Gomito",
+      "forbidden": [
+        "braccio",
+        "piegare",
+        "ginocchio",
+        "corpo",
+        "alzare"
+      ]
+    },
+    {
+      "id": "alluce",
+      "word": "Alluce",
+      "forbidden": [
+        "dito",
+        "piede",
+        "grosso",
+        "unghia",
+        "pollice"
+      ]
+    },
+    {
+      "id": "baffi",
+      "word": "Baffi",
+      "forbidden": [
+        "labbro",
+        "peli",
+        "gatto",
+        "Super Mario",
+        "uomo"
+      ]
+    },
+    {
+      "id": "starnuto",
+      "word": "Starnuto",
+      "forbidden": [
+        "naso",
+        "salute",
+        "raffreddore",
+        "etciù",
+        "allergia"
+      ]
+    },
+    {
+      "id": "sbadiglio",
+      "word": "Sbadiglio",
+      "forbidden": [
+        "sonno",
+        "bocca",
+        "noia",
+        "contagioso",
+        "stanco"
+      ]
+    },
+    {
+      "id": "singhiozzo",
+      "word": "Singhiozzo",
+      "forbidden": [
+        "hic",
+        "spavento",
+        "bere",
+        "respiro",
+        "acqua"
+      ]
+    },
+    {
+      "id": "russare",
+      "word": "Russare",
+      "forbidden": [
+        "dormire",
+        "notte",
+        "rumore",
+        "naso",
+        "marito"
+      ]
+    },
+    {
+      "id": "solletico",
+      "word": "Solletico",
+      "forbidden": [
+        "ridere",
+        "piedi",
+        "toccare",
+        "piuma",
+        "ascelle"
+      ]
+    },
+    {
+      "id": "abbraccio",
+      "word": "Abbraccio",
+      "forbidden": [
+        "forte",
+        "stringere",
+        "affetto",
+        "amico",
+        "salutare"
+      ]
+    },
+    {
+      "id": "bacio",
+      "word": "Bacio",
+      "forbidden": [
+        "labbra",
+        "amore",
+        "bocca",
+        "innamorati",
+        "Perugina"
+      ]
+    },
+    {
+      "id": "mal-di-testa",
+      "word": "Mal di testa",
+      "forbidden": [
+        "aspirina",
+        "dolore",
+        "medicina",
+        "tempie",
+        "emicrania"
+      ]
+    },
+    {
+      "id": "febbre",
+      "word": "Febbre",
+      "forbidden": [
+        "termometro",
+        "caldo",
+        "malato",
+        "influenza",
+        "temperatura"
+      ]
+    },
+    {
+      "id": "gesso",
+      "word": "Gesso",
+      "forbidden": [
+        "gamba",
+        "rotto",
+        "bianco",
+        "lavagna",
+        "firmare"
+      ]
+    },
+    {
+      "id": "abbronzatura",
+      "word": "Abbronzatura",
+      "forbidden": [
+        "sole",
+        "pelle",
+        "mare",
+        "crema",
+        "scura"
+      ]
+    },
+    {
+      "id": "dieta",
+      "word": "Dieta",
+      "forbidden": [
+        "dimagrire",
+        "mangiare",
+        "peso",
+        "lunedì",
+        "bilancia"
+      ]
+    },
+    {
+      "id": "palestra",
+      "word": "Palestra",
+      "forbidden": [
+        "pesi",
+        "muscoli",
+        "allenarsi",
+        "abbonamento",
+        "fitness"
+      ]
+    },
+    {
+      "id": "calcio",
+      "word": "Calcio",
+      "forbidden": [
+        "pallone",
+        "gol",
+        "squadra",
+        "piedi",
+        "partita"
+      ]
+    },
+    {
+      "id": "rigore",
+      "word": "Rigore",
+      "forbidden": [
+        "gol",
+        "portiere",
+        "undici metri",
+        "tirare",
+        "calcio"
+      ]
+    },
+    {
+      "id": "tennis",
+      "word": "Tennis",
+      "forbidden": [
+        "racchetta",
+        "Sinner",
+        "pallina",
+        "rete",
+        "campo"
+      ]
+    },
+    {
+      "id": "ping-pong",
+      "word": "Ping pong",
+      "forbidden": [
+        "tavolo",
+        "racchetta",
+        "pallina",
+        "rete",
+        "Cina"
+      ]
+    },
+    {
+      "id": "pallavolo",
+      "word": "Pallavolo",
+      "forbidden": [
+        "rete",
+        "schiacciata",
+        "mani",
+        "alzatore",
+        "spiaggia"
+      ]
+    },
+    {
+      "id": "nuoto",
+      "word": "Nuoto",
+      "forbidden": [
+        "acqua",
+        "piscina",
+        "stile libero",
+        "cuffia",
+        "rana"
+      ]
+    },
+    {
+      "id": "sci",
+      "word": "Sci",
+      "forbidden": [
+        "neve",
+        "montagna",
+        "bastoncini",
+        "inverno",
+        "pista"
+      ]
+    },
+    {
+      "id": "bicicletta",
+      "word": "Bicicletta",
+      "forbidden": [
+        "pedali",
+        "ruote",
+        "sella",
+        "Giro",
+        "casco"
+      ]
+    },
+    {
+      "id": "maratona",
+      "word": "Maratona",
+      "forbidden": [
+        "correre",
+        "lunga",
+        "chilometri",
+        "sport",
+        "stanco"
+      ]
+    },
+    {
+      "id": "boxe",
+      "word": "Boxe",
+      "forbidden": [
+        "pugni",
+        "guantoni",
+        "ring",
+        "combattere",
+        "Rocky"
+      ]
+    },
+    {
+      "id": "karaoke",
+      "word": "Karaoke",
+      "forbidden": [
+        "cantare",
+        "microfono",
+        "canzone",
+        "testo",
+        "stonato"
+      ]
+    },
+    {
+      "id": "chitarra",
+      "word": "Chitarra",
+      "forbidden": [
+        "corde",
+        "suonare",
+        "musica",
+        "strumento",
+        "spiaggia"
+      ]
+    },
+    {
+      "id": "pianoforte",
+      "word": "Pianoforte",
+      "forbidden": [
+        "tasti",
+        "suonare",
+        "bianchi",
+        "neri",
+        "strumento"
+      ]
+    },
+    {
+      "id": "batteria",
+      "word": "Batteria",
+      "forbidden": [
+        "suonare",
+        "bacchette",
+        "scarica",
+        "tamburi",
+        "telefono"
+      ]
+    },
+    {
+      "id": "sanremo",
+      "word": "Sanremo",
+      "forbidden": [
+        "festival",
+        "canzoni",
+        "Ariston",
+        "fiori",
+        "cantanti"
+      ]
+    },
+    {
+      "id": "scacchi",
+      "word": "Scacchi",
+      "forbidden": [
+        "re",
+        "regina",
+        "torre",
+        "pedone",
+        "mossa"
+      ]
+    },
+    {
+      "id": "nascondino",
+      "word": "Nascondino",
+      "forbidden": [
+        "gioco",
+        "contare",
+        "cercare",
+        "bambini",
+        "tana"
+      ]
+    },
+    {
+      "id": "tombola",
+      "word": "Tombola",
+      "forbidden": [
+        "numeri",
+        "Natale",
+        "cartella",
+        "ambo",
+        "vincere"
+      ]
+    },
+    {
+      "id": "briscola",
+      "word": "Briscola",
+      "forbidden": [
+        "carte",
+        "giocare",
+        "asso",
+        "mazzo",
+        "bar"
+      ]
+    },
+    {
+      "id": "cruciverba",
+      "word": "Cruciverba",
+      "forbidden": [
+        "parole",
+        "caselle",
+        "enigmistica",
+        "orizzontale",
+        "penna"
+      ]
+    },
+    {
+      "id": "videogioco",
+      "word": "Videogioco",
+      "forbidden": [
+        "console",
+        "joystick",
+        "PlayStation",
+        "schermo",
+        "livello"
+      ]
+    },
+    {
+      "id": "fuochi-d-artificio",
+      "word": "Fuochi d'artificio",
+      "forbidden": [
+        "botti",
+        "Capodanno",
+        "cielo",
+        "scoppiare",
+        "colori"
+      ]
+    },
+    {
+      "id": "karate",
+      "word": "Karate",
+      "forbidden": [
+        "cintura",
+        "nera",
+        "Giappone",
+        "calci",
+        "arti marziali"
+      ]
+    },
+    {
+      "id": "smartphone",
+      "word": "Smartphone",
+      "forbidden": [
+        "telefono",
+        "chiamare",
+        "schermo",
+        "app",
+        "cellulare"
+      ]
+    },
+    {
+      "id": "selfie",
+      "word": "Selfie",
+      "forbidden": [
+        "foto",
+        "telefono",
+        "sé stessi",
+        "bastone",
+        "scattare"
+      ]
+    },
+    {
+      "id": "password",
+      "word": "Password",
+      "forbidden": [
+        "segreta",
+        "dimenticare",
+        "accesso",
+        "computer",
+        "caratteri"
+      ]
+    },
+    {
+      "id": "wi-fi",
+      "word": "Wi-Fi",
+      "forbidden": [
+        "internet",
+        "password",
+        "connessione",
+        "rete",
+        "modem"
+      ]
+    },
+    {
+      "id": "emoji",
+      "word": "Emoji",
+      "forbidden": [
+        "faccina",
+        "messaggio",
+        "WhatsApp",
+        "ridere",
+        "telefono"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "word": "WhatsApp",
+      "forbidden": [
+        "messaggio",
+        "gruppo",
+        "spunte",
+        "telefono",
+        "vocale"
+      ]
+    },
+    {
+      "id": "messaggio-vocale",
+      "word": "Messaggio vocale",
+      "forbidden": [
+        "WhatsApp",
+        "audio",
+        "lungo",
+        "ascoltare",
+        "registrare"
+      ]
+    },
+    {
+      "id": "fotografia",
+      "word": "Fotografia",
+      "forbidden": [
+        "macchina",
+        "scattare",
+        "immagine",
+        "ricordo",
+        "album"
+      ]
+    },
+    {
+      "id": "televisione",
+      "word": "Televisione",
+      "forbidden": [
+        "guardare",
+        "canale",
+        "schermo",
+        "divano",
+        "programma"
+      ]
+    },
+    {
+      "id": "telegiornale",
+      "word": "Telegiornale",
+      "forbidden": [
+        "notizie",
+        "TV",
+        "edizione",
+        "sera",
+        "informazione"
+      ]
+    },
+    {
+      "id": "oroscopo",
+      "word": "Oroscopo",
+      "forbidden": [
+        "segno",
+        "zodiaco",
+        "stelle",
+        "futuro",
+        "Paolo Fox"
+      ]
+    },
+    {
+      "id": "pubblicita",
+      "word": "Pubblicità",
+      "forbidden": [
+        "spot",
+        "TV",
+        "vendere",
+        "prodotto",
+        "interrompere"
+      ]
+    },
+    {
+      "id": "internet",
+      "word": "Internet",
+      "forbidden": [
+        "rete",
+        "computer",
+        "Google",
+        "navigare",
+        "connessione"
+      ]
+    },
+    {
+      "id": "robot",
+      "word": "Robot",
+      "forbidden": [
+        "macchina",
+        "metallo",
+        "umano",
+        "automatico",
+        "intelligenza"
+      ]
+    },
+    {
+      "id": "automobile",
+      "word": "Automobile",
+      "forbidden": [
+        "guidare",
+        "macchina",
+        "volante",
+        "strada",
+        "benzina"
+      ]
+    },
+    {
+      "id": "patente",
+      "word": "Patente",
+      "forbidden": [
+        "guidare",
+        "auto",
+        "esame",
+        "documento",
+        "punti"
+      ]
+    },
+    {
+      "id": "parcheggio",
+      "word": "Parcheggio",
+      "forbidden": [
+        "auto",
+        "posto",
+        "strisce",
+        "cercare",
+        "multa"
+      ]
+    },
+    {
+      "id": "semaforo",
+      "word": "Semaforo",
+      "forbidden": [
+        "rosso",
+        "verde",
+        "incrocio",
+        "fermarsi",
+        "strada"
+      ]
+    },
+    {
+      "id": "casello",
+      "word": "Casello",
+      "forbidden": [
+        "autostrada",
+        "pagare",
+        "Telepass",
+        "auto",
+        "sbarra"
+      ]
+    },
+    {
+      "id": "taxi",
+      "word": "Taxi",
+      "forbidden": [
+        "auto",
+        "bianco",
+        "giallo",
+        "tassametro",
+        "chiamare"
+      ]
+    },
+    {
+      "id": "treno",
+      "word": "Treno",
+      "forbidden": [
+        "binari",
+        "stazione",
+        "viaggio",
+        "ritardo",
+        "vagone"
+      ]
+    },
+    {
+      "id": "aereo",
+      "word": "Aereo",
+      "forbidden": [
+        "volare",
+        "ali",
+        "pilota",
+        "cielo",
+        "viaggio"
+      ]
+    },
+    {
+      "id": "sottomarino",
+      "word": "Sottomarino",
+      "forbidden": [
+        "acqua",
+        "Beatles",
+        "periscopio",
+        "giallo",
+        "nave"
+      ]
+    },
+    {
+      "id": "vespa",
+      "word": "Vespa",
+      "forbidden": [
+        "moto",
+        "due ruote",
+        "insetto",
+        "Piaggio",
+        "casco"
+      ]
+    },
+    {
+      "id": "mongolfiera",
+      "word": "Mongolfiera",
+      "forbidden": [
+        "aria",
+        "calda",
+        "volare",
+        "cesto",
+        "pallone"
+      ]
+    },
+    {
+      "id": "scuola",
+      "word": "Scuola",
+      "forbidden": [
+        "studiare",
+        "classe",
+        "maestra",
+        "bambini",
+        "compiti"
+      ]
+    },
+    {
+      "id": "interrogazione",
+      "word": "Interrogazione",
+      "forbidden": [
+        "scuola",
+        "professore",
+        "voto",
+        "studiare",
+        "domande"
+      ]
+    },
+    {
+      "id": "laurea",
+      "word": "Laurea",
+      "forbidden": [
+        "università",
+        "studiare",
+        "tesi",
+        "corona",
+        "dottore"
+      ]
+    },
+    {
+      "id": "lavagna",
+      "word": "Lavagna",
+      "forbidden": [
+        "gesso",
+        "scrivere",
+        "scuola",
+        "nera",
+        "cancellare"
+      ]
+    },
+    {
+      "id": "recita",
+      "word": "Recita",
+      "forbidden": [
+        "teatro",
+        "bambini",
+        "scuola",
+        "parte",
+        "genitori"
+      ]
+    },
+    {
+      "id": "ferie",
+      "word": "Ferie",
+      "forbidden": [
+        "vacanza",
+        "lavoro",
+        "agosto",
+        "riposo",
+        "mare"
+      ]
+    },
+    {
+      "id": "stipendio",
+      "word": "Stipendio",
+      "forbidden": [
+        "soldi",
+        "lavoro",
+        "mese",
+        "pagare",
+        "banca"
+      ]
+    },
+    {
+      "id": "tasse",
+      "word": "Tasse",
+      "forbidden": [
+        "pagare",
+        "Stato",
+        "soldi",
+        "evasione",
+        "IVA"
+      ]
+    },
+    {
+      "id": "mutuo",
+      "word": "Mutuo",
+      "forbidden": [
+        "casa",
+        "banca",
+        "pagare",
+        "rate",
+        "anni"
+      ]
+    },
+    {
+      "id": "lotteria",
+      "word": "Lotteria",
+      "forbidden": [
+        "vincere",
+        "biglietto",
+        "soldi",
+        "numeri",
+        "fortuna"
+      ]
+    },
+    {
+      "id": "banca",
+      "word": "Banca",
+      "forbidden": [
+        "soldi",
+        "conto",
+        "rapina",
+        "cassaforte",
+        "prestito"
+      ]
+    },
+    {
+      "id": "multa",
+      "word": "Multa",
+      "forbidden": [
+        "pagare",
+        "vigile",
+        "auto",
+        "parcheggio",
+        "velocità"
+      ]
+    },
+    {
+      "id": "sciopero",
+      "word": "Sciopero",
+      "forbidden": [
+        "lavoro",
+        "treni",
+        "venerdì",
+        "protestare",
+        "sindacato"
+      ]
+    },
+    {
+      "id": "riunione",
+      "word": "Riunione",
+      "forbidden": [
+        "lavoro",
+        "ufficio",
+        "colleghi",
+        "sala",
+        "noiosa"
+      ]
+    },
+    {
+      "id": "matrimonio",
+      "word": "Matrimonio",
+      "forbidden": [
+        "sposi",
+        "chiesa",
+        "anelli",
+        "sì",
+        "invitati"
+      ]
+    },
+    {
+      "id": "divorzio",
+      "word": "Divorzio",
+      "forbidden": [
+        "matrimonio",
+        "separarsi",
+        "avvocato",
+        "lasciarsi",
+        "marito"
+      ]
+    },
+    {
+      "id": "compleanno",
+      "word": "Compleanno",
+      "forbidden": [
+        "torta",
+        "spegnere",
+        "festa",
+        "regalo",
+        "candeline"
+      ]
+    },
+    {
+      "id": "regalo",
+      "word": "Regalo",
+      "forbidden": [
+        "pacco",
+        "Natale",
+        "compleanno",
+        "scartare",
+        "fiocco"
+      ]
+    },
+    {
+      "id": "carnevale",
+      "word": "Carnevale",
+      "forbidden": [
+        "maschera",
+        "coriandoli",
+        "Venezia",
+        "febbraio",
+        "scherzo"
+      ]
+    },
+    {
+      "id": "pasqua",
+      "word": "Pasqua",
+      "forbidden": [
+        "uovo",
+        "coniglio",
+        "colomba",
+        "domenica",
+        "agnello"
+      ]
+    },
+    {
+      "id": "ferragosto",
+      "word": "Ferragosto",
+      "forbidden": [
+        "grigliata",
+        "estate",
+        "quindici",
+        "mare",
+        "festa"
+      ]
+    },
+    {
+      "id": "trasloco",
+      "word": "Trasloco",
+      "forbidden": [
+        "casa",
+        "scatoloni",
+        "cambiare",
+        "mobili",
+        "furgone"
+      ]
+    },
+    {
+      "id": "arcobaleno",
+      "word": "Arcobaleno",
+      "forbidden": [
+        "colori",
+        "pioggia",
+        "sole",
+        "cielo",
+        "sette"
+      ]
+    },
+    {
+      "id": "nebbia",
+      "word": "Nebbia",
+      "forbidden": [
+        "vedere",
+        "grigia",
+        "Milano",
+        "guidare",
+        "fari"
+      ]
+    },
+    {
+      "id": "terremoto",
+      "word": "Terremoto",
+      "forbidden": [
+        "tremare",
+        "scossa",
+        "sisma",
+        "Richter",
+        "crollo"
+      ]
+    },
+    {
+      "id": "temporale",
+      "word": "Temporale",
+      "forbidden": [
+        "pioggia",
+        "tuono",
+        "fulmine",
+        "nuvole",
+        "lampo"
+      ]
+    },
+    {
+      "id": "neve",
+      "word": "Neve",
+      "forbidden": [
+        "bianca",
+        "fredda",
+        "inverno",
+        "fiocchi",
+        "pupazzo"
+      ]
+    },
+    {
+      "id": "mozzarella",
+      "word": "Mozzarella",
+      "forbidden": [
+        "bufala",
+        "bianca",
+        "latte",
+        "pizza",
+        "caprese"
+      ]
+    },
+    {
+      "id": "gnocchi",
+      "word": "Gnocchi",
+      "forbidden": [
+        "patate",
+        "giovedì",
+        "pasta",
+        "ragù",
+        "impasto"
+      ]
+    },
+    {
+      "id": "ravioli",
+      "word": "Ravioli",
+      "forbidden": [
+        "pasta",
+        "ripieno",
+        "ricotta",
+        "spinaci",
+        "quadrati"
+      ]
+    },
+    {
+      "id": "minestrone",
+      "word": "Minestrone",
+      "forbidden": [
+        "verdure",
+        "zuppa",
+        "cucchiaio",
+        "inverno",
+        "bambini"
+      ]
+    },
+    {
+      "id": "cotoletta",
+      "word": "Cotoletta",
+      "forbidden": [
+        "Milano",
+        "impanata",
+        "carne",
+        "fritta",
+        "pollo"
+      ]
+    },
+    {
+      "id": "polpette",
+      "word": "Polpette",
+      "forbidden": [
+        "carne",
+        "sugo",
+        "rotonde",
+        "nonna",
+        "fritte"
+      ]
+    },
+    {
+      "id": "mortadella",
+      "word": "Mortadella",
+      "forbidden": [
+        "Bologna",
+        "rosa",
+        "affettato",
+        "pistacchio",
+        "panino"
+      ]
+    },
+    {
+      "id": "salame",
+      "word": "Salame",
+      "forbidden": [
+        "maiale",
+        "fette",
+        "affettato",
+        "cioccolato",
+        "tagliere"
+      ]
+    },
+    {
+      "id": "sushi",
+      "word": "Sushi",
+      "forbidden": [
+        "Giappone",
+        "pesce",
+        "riso",
+        "crudo",
+        "bacchette"
+      ]
+    },
+    {
+      "id": "kebab",
+      "word": "Kebab",
+      "forbidden": [
+        "turco",
+        "carne",
+        "panino",
+        "piadina",
+        "cipolla"
+      ]
+    },
+    {
+      "id": "hamburger",
+      "word": "Hamburger",
+      "forbidden": [
+        "carne",
+        "panino",
+        "McDonald's",
+        "ketchup",
+        "americano"
+      ]
+    },
+    {
+      "id": "frittata",
+      "word": "Frittata",
+      "forbidden": [
+        "uova",
+        "padella",
+        "rigirare",
+        "cipolle",
+        "omelette"
+      ]
+    },
+    {
+      "id": "bruschetta",
+      "word": "Bruschetta",
+      "forbidden": [
+        "pane",
+        "pomodoro",
+        "aglio",
+        "olio",
+        "antipasto"
+      ]
+    },
+    {
+      "id": "pesto",
+      "word": "Pesto",
+      "forbidden": [
+        "basilico",
+        "Genova",
+        "verde",
+        "pinoli",
+        "pasta"
+      ]
+    },
+    {
+      "id": "tartufo",
+      "word": "Tartufo",
+      "forbidden": [
+        "cane",
+        "terra",
+        "Alba",
+        "costoso",
+        "profumo"
+      ]
+    },
+    {
+      "id": "funghi",
+      "word": "Funghi",
+      "forbidden": [
+        "bosco",
+        "cappello",
+        "velenosi",
+        "porcini",
+        "raccogliere"
+      ]
+    },
+    {
+      "id": "melanzana",
+      "word": "Melanzana",
+      "forbidden": [
+        "viola",
+        "ortaggio",
+        "parmigiana",
+        "fritta",
+        "Norma"
+      ]
+    },
+    {
+      "id": "carciofo",
+      "word": "Carciofo",
+      "forbidden": [
+        "spine",
+        "cuore",
+        "verdura",
+        "Roma",
+        "giudia"
+      ]
+    },
+    {
+      "id": "zucca",
+      "word": "Zucca",
+      "forbidden": [
+        "Halloween",
+        "arancione",
+        "ortaggio",
+        "carrozza",
+        "tortelli"
+      ]
+    },
+    {
+      "id": "carota",
+      "word": "Carota",
+      "forbidden": [
+        "arancione",
+        "coniglio",
+        "vista",
+        "ortaggio",
+        "radice"
+      ]
+    },
+    {
+      "id": "patata",
+      "word": "Patata",
+      "forbidden": [
+        "tubero",
+        "fritta",
+        "purè",
+        "terra",
+        "sbucciare"
+      ]
+    },
+    {
+      "id": "ananas",
+      "word": "Ananas",
+      "forbidden": [
+        "pizza",
+        "tropicale",
+        "frutto",
+        "esotico",
+        "ciuffo"
+      ]
+    },
+    {
+      "id": "cocco",
+      "word": "Cocco",
+      "forbidden": [
+        "spiaggia",
+        "palma",
+        "bello",
+        "bianco",
+        "tropicale"
+      ]
+    },
+    {
+      "id": "ciliegia",
+      "word": "Ciliegia",
+      "forbidden": [
+        "rossa",
+        "frutto",
+        "nocciolo",
+        "una tira l'altra",
+        "albero"
+      ]
+    },
+    {
+      "id": "castagne",
+      "word": "Castagne",
+      "forbidden": [
+        "autunno",
+        "riccio",
+        "caldarroste",
+        "bosco",
+        "marroni"
+      ]
+    },
+    {
+      "id": "cannolo",
+      "word": "Cannolo",
+      "forbidden": [
+        "Sicilia",
+        "ricotta",
+        "dolce",
+        "tubo",
+        "fritto"
+      ]
+    },
+    {
+      "id": "baba",
+      "word": "Babà",
+      "forbidden": [
+        "Napoli",
+        "rum",
+        "dolce",
+        "fungo",
+        "imbevuto"
+      ]
+    },
+    {
+      "id": "bigne",
+      "word": "Bignè",
+      "forbidden": [
+        "crema",
+        "dolce",
+        "pasticceria",
+        "piccolo",
+        "farcito"
+      ]
+    },
+    {
+      "id": "crepe",
+      "word": "Crêpe",
+      "forbidden": [
+        "Francia",
+        "Nutella",
+        "sottile",
+        "padella",
+        "farcita"
+      ]
+    },
+    {
+      "id": "liquirizia",
+      "word": "Liquirizia",
+      "forbidden": [
+        "nera",
+        "radice",
+        "caramella",
+        "Calabria",
+        "Haribo"
+      ]
+    },
+    {
+      "id": "gomma-da-masticare",
+      "word": "Gomma da masticare",
+      "forbidden": [
+        "bolla",
+        "menta",
+        "bocca",
+        "sputare",
+        "appiccicosa"
+      ]
+    },
+    {
+      "id": "limoncello",
+      "word": "Limoncello",
+      "forbidden": [
+        "giallo",
+        "alcolico",
+        "Sorrento",
+        "digestivo",
+        "freddo"
+      ]
+    },
+    {
+      "id": "grappa",
+      "word": "Grappa",
+      "forbidden": [
+        "uva",
+        "alcol",
+        "digestivo",
+        "Veneto",
+        "forte"
+      ]
+    },
+    {
+      "id": "camomilla",
+      "word": "Camomilla",
+      "forbidden": [
+        "calmare",
+        "dormire",
+        "tisana",
+        "fiore",
+        "sera"
+      ]
+    },
+    {
+      "id": "stuzzicadenti",
+      "word": "Stuzzicadenti",
+      "forbidden": [
+        "legno",
+        "bocca",
+        "pulire",
+        "olive",
+        "sottile"
+      ]
+    },
+    {
+      "id": "scolapasta",
+      "word": "Scolapasta",
+      "forbidden": [
+        "buchi",
+        "acqua",
+        "spaghetti",
+        "cucina",
+        "lavandino"
+      ]
+    },
+    {
+      "id": "grembiule",
+      "word": "Grembiule",
+      "forbidden": [
+        "cucina",
+        "sporcarsi",
+        "scuola",
+        "cuoco",
+        "indossare"
+      ]
+    },
+    {
+      "id": "padella",
+      "word": "Padella",
+      "forbidden": [
+        "cucina",
+        "manico",
+        "friggere",
+        "antiaderente",
+        "fuoco"
+      ]
+    },
+    {
+      "id": "tovagliolo",
+      "word": "Tovagliolo",
+      "forbidden": [
+        "bocca",
+        "tavola",
+        "pulire",
+        "carta",
+        "collo"
+      ]
+    },
+    {
+      "id": "lupo",
+      "word": "Lupo",
+      "forbidden": [
+        "bosco",
+        "luna",
+        "branco",
+        "cane",
+        "ululare"
+      ]
+    },
+    {
+      "id": "volpe",
+      "word": "Volpe",
+      "forbidden": [
+        "furba",
+        "rossa",
+        "uva",
+        "coda",
+        "pelliccia"
+      ]
+    },
+    {
+      "id": "orso",
+      "word": "Orso",
+      "forbidden": [
+        "miele",
+        "letargo",
+        "bosco",
+        "peluche",
+        "Yoghi"
+      ]
+    },
+    {
+      "id": "coniglio",
+      "word": "Coniglio",
+      "forbidden": [
+        "carote",
+        "orecchie",
+        "saltare",
+        "cappello",
+        "Pasqua"
+      ]
+    },
+    {
+      "id": "criceto",
+      "word": "Criceto",
+      "forbidden": [
+        "ruota",
+        "gabbia",
+        "roditore",
+        "piccolo",
+        "guance"
+      ]
+    },
+    {
+      "id": "topo",
+      "word": "Topo",
+      "forbidden": [
+        "formaggio",
+        "gatto",
+        "computer",
+        "trappola",
+        "Mickey"
+      ]
+    },
+    {
+      "id": "rana",
+      "word": "Rana",
+      "forbidden": [
+        "verde",
+        "saltare",
+        "stagno",
+        "principe",
+        "gracidare"
+      ]
+    },
+    {
+      "id": "delfino",
+      "word": "Delfino",
+      "forbidden": [
+        "mare",
+        "intelligente",
+        "saltare",
+        "Flipper",
+        "acquario"
+      ]
+    },
+    {
+      "id": "balena",
+      "word": "Balena",
+      "forbidden": [
+        "mare",
+        "enorme",
+        "Pinocchio",
+        "spruzzo",
+        "mammifero"
+      ]
+    },
+    {
+      "id": "medusa",
+      "word": "Medusa",
+      "forbidden": [
+        "mare",
+        "bruciare",
+        "tentacoli",
+        "trasparente",
+        "serpenti"
+      ]
+    },
+    {
+      "id": "granchio",
+      "word": "Granchio",
+      "forbidden": [
+        "chele",
+        "spiaggia",
+        "laterale",
+        "rosso",
+        "mare"
+      ]
+    },
+    {
+      "id": "cicala",
+      "word": "Cicala",
+      "forbidden": [
+        "estate",
+        "formica",
+        "cantare",
+        "albero",
+        "rumore"
+      ]
+    },
+    {
+      "id": "formica",
+      "word": "Formica",
+      "forbidden": [
+        "piccola",
+        "cicala",
+        "lavorare",
+        "briciole",
+        "fila"
+      ]
+    },
+    {
+      "id": "ragno",
+      "word": "Ragno",
+      "forbidden": [
+        "otto",
+        "tela",
+        "zampe",
+        "aracnide",
+        "paura"
+      ]
+    },
+    {
+      "id": "mosca",
+      "word": "Mosca",
+      "forbidden": [
+        "insetto",
+        "volare",
+        "Russia",
+        "fastidiosa",
+        "capitale"
+      ]
+    },
+    {
+      "id": "scarafaggio",
+      "word": "Scarafaggio",
+      "forbidden": [
+        "insetto",
+        "schifo",
+        "cucina",
+        "nero",
+        "Kafka"
+      ]
+    },
+    {
+      "id": "pavone",
+      "word": "Pavone",
+      "forbidden": [
+        "coda",
+        "ruota",
+        "colori",
+        "vanitoso",
+        "uccello"
+      ]
+    },
+    {
+      "id": "gufo",
+      "word": "Gufo",
+      "forbidden": [
+        "notte",
+        "saggio",
+        "occhi",
+        "uccello",
+        "bosco"
+      ]
+    },
+    {
+      "id": "cigno",
+      "word": "Cigno",
+      "forbidden": [
+        "bianco",
+        "lago",
+        "brutto anatroccolo",
+        "uccello",
+        "elegante"
+      ]
+    },
+    {
+      "id": "struzzo",
+      "word": "Struzzo",
+      "forbidden": [
+        "sabbia",
+        "testa",
+        "correre",
+        "uccello",
+        "collo"
+      ]
+    },
+    {
+      "id": "cammello",
+      "word": "Cammello",
+      "forbidden": [
+        "gobbe",
+        "deserto",
+        "acqua",
+        "dromedario",
+        "sete"
+      ]
+    },
+    {
+      "id": "ippopotamo",
+      "word": "Ippopotamo",
+      "forbidden": [
+        "acqua",
+        "grosso",
+        "Africa",
+        "bocca",
+        "pannolini"
+      ]
+    },
+    {
+      "id": "panda",
+      "word": "Panda",
+      "forbidden": [
+        "Cina",
+        "bambù",
+        "nero",
+        "estinzione",
+        "Fiat"
+      ]
+    },
+    {
+      "id": "koala",
+      "word": "Koala",
+      "forbidden": [
+        "Australia",
+        "albero",
+        "eucalipto",
+        "dormire",
+        "grigio"
+      ]
+    },
+    {
+      "id": "bradipo",
+      "word": "Bradipo",
+      "forbidden": [
+        "lento",
+        "pigro",
+        "dormire",
+        "albero",
+        "unghie"
+      ]
+    },
+    {
+      "id": "asino",
+      "word": "Asino",
+      "forbidden": [
+        "Shrek",
+        "ragliare",
+        "orecchie",
+        "ignorante",
+        "volare"
+      ]
+    },
+    {
+      "id": "pecora",
+      "word": "Pecora",
+      "forbidden": [
+        "lana",
+        "contare",
+        "dormire",
+        "gregge",
+        "bianca"
+      ]
+    },
+    {
+      "id": "capra",
+      "word": "Capra",
+      "forbidden": [
+        "barba",
+        "formaggio",
+        "Heidi",
+        "corna",
+        "belare"
+      ]
+    },
+    {
+      "id": "cinghiale",
+      "word": "Cinghiale",
+      "forbidden": [
+        "bosco",
+        "selvatico",
+        "Roma",
+        "Obelix",
+        "ragù"
+      ]
+    },
+    {
+      "id": "piranha",
+      "word": "Piranha",
+      "forbidden": [
+        "pesce",
+        "denti",
+        "fiume",
+        "carnivoro",
+        "Amazzonia"
+      ]
+    },
+    {
+      "id": "milano",
+      "word": "Milano",
+      "forbidden": [
+        "Duomo",
+        "nebbia",
+        "moda",
+        "Navigli",
+        "Lombardia"
+      ]
+    },
+    {
+      "id": "firenze",
+      "word": "Firenze",
+      "forbidden": [
+        "Toscana",
+        "Dante",
+        "Uffizi",
+        "Arno",
+        "bistecca"
+      ]
+    },
+    {
+      "id": "torino",
+      "word": "Torino",
+      "forbidden": [
+        "Mole",
+        "Juventus",
+        "Piemonte",
+        "gianduiotti",
+        "Fiat"
+      ]
+    },
+    {
+      "id": "bologna",
+      "word": "Bologna",
+      "forbidden": [
+        "Emilia",
+        "tortellini",
+        "università",
+        "torri",
+        "portici"
+      ]
+    },
+    {
+      "id": "sardegna",
+      "word": "Sardegna",
+      "forbidden": [
+        "isola",
+        "mare",
+        "pecorino",
+        "Cagliari",
+        "nuraghi"
+      ]
+    },
+    {
+      "id": "pompei",
+      "word": "Pompei",
+      "forbidden": [
+        "Vesuvio",
+        "eruzione",
+        "lava",
+        "rovine",
+        "antica"
+      ]
+    },
+    {
+      "id": "fontana-di-trevi",
+      "word": "Fontana di Trevi",
+      "forbidden": [
+        "Roma",
+        "moneta",
+        "acqua",
+        "desiderio",
+        "Totò"
+      ]
+    },
+    {
+      "id": "etna",
+      "word": "Etna",
+      "forbidden": [
+        "Sicilia",
+        "vulcano",
+        "lava",
+        "Catania",
+        "eruzione"
+      ]
+    },
+    {
+      "id": "vaticano",
+      "word": "Vaticano",
+      "forbidden": [
+        "Papa",
+        "Roma",
+        "San Pietro",
+        "stato",
+        "guardie"
+      ]
+    },
+    {
+      "id": "new-york",
+      "word": "New York",
+      "forbidden": [
+        "America",
+        "grattacieli",
+        "Mela",
+        "taxi",
+        "Manhattan"
+      ]
+    },
+    {
+      "id": "las-vegas",
+      "word": "Las Vegas",
+      "forbidden": [
+        "casinò",
+        "America",
+        "deserto",
+        "sposarsi",
+        "roulette"
+      ]
+    },
+    {
+      "id": "giappone",
+      "word": "Giappone",
+      "forbidden": [
+        "sushi",
+        "Tokyo",
+        "manga",
+        "Asia",
+        "samurai"
+      ]
+    },
+    {
+      "id": "brasile",
+      "word": "Brasile",
+      "forbidden": [
+        "samba",
+        "Rio",
+        "calcio",
+        "carnevale",
+        "Amazzonia"
+      ]
+    },
+    {
+      "id": "australia",
+      "word": "Australia",
+      "forbidden": [
+        "canguri",
+        "Sydney",
+        "lontano",
+        "surf",
+        "continente"
+      ]
+    },
+    {
+      "id": "grecia",
+      "word": "Grecia",
+      "forbidden": [
+        "Atene",
+        "isole",
+        "filosofi",
+        "yogurt",
+        "Olimpiadi"
+      ]
+    },
+    {
+      "id": "spagna",
+      "word": "Spagna",
+      "forbidden": [
+        "Madrid",
+        "paella",
+        "corrida",
+        "flamenco",
+        "Barcellona"
+      ]
+    },
+    {
+      "id": "russia",
+      "word": "Russia",
+      "forbidden": [
+        "Mosca",
+        "vodka",
+        "freddo",
+        "matrioska",
+        "zar"
+      ]
+    },
+    {
+      "id": "cina",
+      "word": "Cina",
+      "forbidden": [
+        "Pechino",
+        "muraglia",
+        "riso",
+        "drago",
+        "Asia"
+      ]
+    },
+    {
+      "id": "polo-nord",
+      "word": "Polo Nord",
+      "forbidden": [
+        "freddo",
+        "ghiaccio",
+        "orsi",
+        "Babbo Natale",
+        "bussola"
+      ]
+    },
+    {
+      "id": "statua-della-liberta",
+      "word": "Statua della Libertà",
+      "forbidden": [
+        "New York",
+        "fiaccola",
+        "America",
+        "corona",
+        "verde"
+      ]
+    },
+    {
+      "id": "museo",
+      "word": "Museo",
+      "forbidden": [
+        "quadri",
+        "arte",
+        "visitare",
+        "statue",
+        "biglietto"
+      ]
+    },
+    {
+      "id": "biblioteca",
+      "word": "Biblioteca",
+      "forbidden": [
+        "libri",
+        "silenzio",
+        "studiare",
+        "leggere",
+        "prestito"
+      ]
+    },
+    {
+      "id": "farmacia",
+      "word": "Farmacia",
+      "forbidden": [
+        "medicine",
+        "croce",
+        "verde",
+        "ricetta",
+        "malato"
+      ]
+    },
+    {
+      "id": "panetteria",
+      "word": "Panetteria",
+      "forbidden": [
+        "baguette",
+        "farina",
+        "forno",
+        "focaccia",
+        "mattina"
+      ]
+    },
+    {
+      "id": "edicola",
+      "word": "Edicola",
+      "forbidden": [
+        "giornali",
+        "riviste",
+        "figurine",
+        "chiosco",
+        "comprare"
+      ]
+    },
+    {
+      "id": "tabaccaio",
+      "word": "Tabaccaio",
+      "forbidden": [
+        "sigarette",
+        "accendini",
+        "T",
+        "gratta e vinci",
+        "bolli"
+      ]
+    },
+    {
+      "id": "agriturismo",
+      "word": "Agriturismo",
+      "forbidden": [
+        "campagna",
+        "mangiare",
+        "animali",
+        "camere",
+        "weekend"
+      ]
+    },
+    {
+      "id": "campeggio",
+      "word": "Campeggio",
+      "forbidden": [
+        "tenda",
+        "sacco a pelo",
+        "natura",
+        "picchetti",
+        "vacanza"
+      ]
+    },
+    {
+      "id": "piscina",
+      "word": "Piscina",
+      "forbidden": [
+        "nuotare",
+        "acqua",
+        "cloro",
+        "cuffia",
+        "tuffo"
+      ]
+    },
+    {
+      "id": "zoo",
+      "word": "Zoo",
+      "forbidden": [
+        "animali",
+        "gabbie",
+        "leoni",
+        "visitare",
+        "bambini"
+      ]
+    },
+    {
+      "id": "circo",
+      "word": "Circo",
+      "forbidden": [
+        "pagliaccio",
+        "tendone",
+        "leoni",
+        "acrobati",
+        "trapezio"
+      ]
+    },
+    {
+      "id": "luna-park",
+      "word": "Luna park",
+      "forbidden": [
+        "giostre",
+        "ruota",
+        "zucchero filato",
+        "montagne russe",
+        "bambini"
+      ]
+    },
+    {
+      "id": "cimitero",
+      "word": "Cimitero",
+      "forbidden": [
+        "morti",
+        "tombe",
+        "fiori",
+        "croci",
+        "novembre"
+      ]
+    },
+    {
+      "id": "prigione",
+      "word": "Prigione",
+      "forbidden": [
+        "sbarre",
+        "ladro",
+        "cella",
+        "evadere",
+        "manette"
+      ]
+    },
+    {
+      "id": "castello",
+      "word": "Castello",
+      "forbidden": [
+        "re",
+        "torre",
+        "ponte levatoio",
+        "principessa",
+        "sabbia"
+      ]
+    },
+    {
+      "id": "faro",
+      "word": "Faro",
+      "forbidden": [
+        "luce",
+        "mare",
+        "nave",
+        "auto",
+        "guardiano"
+      ]
+    },
+    {
+      "id": "cantina",
+      "word": "Cantina",
+      "forbidden": [
+        "vino",
+        "sotto",
+        "buia",
+        "scale",
+        "bottiglie"
+      ]
+    },
+    {
+      "id": "soffitta",
+      "word": "Soffitta",
+      "forbidden": [
+        "tetto",
+        "polvere",
+        "sopra",
+        "vecchio",
+        "scatoloni"
+      ]
+    },
+    {
+      "id": "balcone",
+      "word": "Balcone",
+      "forbidden": [
+        "Romeo",
+        "piante",
+        "affacciarsi",
+        "ringhiera",
+        "casa"
+      ]
+    },
+    {
+      "id": "garage",
+      "word": "Garage",
+      "forbidden": [
+        "auto",
+        "box",
+        "parcheggiare",
+        "saracinesca",
+        "attrezzi"
+      ]
+    },
+    {
+      "id": "avvocato",
+      "word": "Avvocato",
+      "forbidden": [
+        "tribunale",
+        "difendere",
+        "causa",
+        "legge",
+        "cliente"
+      ]
+    },
+    {
+      "id": "giudice",
+      "word": "Giudice",
+      "forbidden": [
+        "tribunale",
+        "martelletto",
+        "sentenza",
+        "toga",
+        "colpevole"
+      ]
+    },
+    {
+      "id": "chirurgo",
+      "word": "Chirurgo",
+      "forbidden": [
+        "operare",
+        "bisturi",
+        "medico",
+        "sala",
+        "ospedale"
+      ]
+    },
+    {
+      "id": "veterinario",
+      "word": "Veterinario",
+      "forbidden": [
+        "animali",
+        "medico",
+        "cane",
+        "gatto",
+        "curare"
+      ]
+    },
+    {
+      "id": "cuoco",
+      "word": "Cuoco",
+      "forbidden": [
+        "chef",
+        "ristorante",
+        "cappello",
+        "piatti",
+        "padelle"
+      ]
+    },
+    {
+      "id": "muratore",
+      "word": "Muratore",
+      "forbidden": [
+        "casa",
+        "cemento",
+        "mattoni",
+        "costruire",
+        "cantiere"
+      ]
+    },
+    {
+      "id": "elettricista",
+      "word": "Elettricista",
+      "forbidden": [
+        "corrente",
+        "fili",
+        "lampadina",
+        "scossa",
+        "riparare"
+      ]
+    },
+    {
+      "id": "meccanico",
+      "word": "Meccanico",
+      "forbidden": [
+        "auto",
+        "officina",
+        "motore",
+        "riparare",
+        "grasso"
+      ]
+    },
+    {
+      "id": "postino",
+      "word": "Postino",
+      "forbidden": [
+        "lettere",
+        "consegnare",
+        "cane",
+        "bicicletta",
+        "cassetta"
+      ]
+    },
+    {
+      "id": "contadino",
+      "word": "Contadino",
+      "forbidden": [
+        "campagna",
+        "trattore",
+        "terra",
+        "raccolto",
+        "scarpe grosse"
+      ]
+    },
+    {
+      "id": "pescatore",
+      "word": "Pescatore",
+      "forbidden": [
+        "canna",
+        "mare",
+        "amo",
+        "barca",
+        "rete"
+      ]
+    },
+    {
+      "id": "giornalista",
+      "word": "Giornalista",
+      "forbidden": [
+        "notizie",
+        "articolo",
+        "intervista",
+        "scrivere",
+        "TV"
+      ]
+    },
+    {
+      "id": "fotografo",
+      "word": "Fotografo",
+      "forbidden": [
+        "macchina",
+        "scattare",
+        "matrimonio",
+        "flash",
+        "obiettivo"
+      ]
+    },
+    {
+      "id": "influencer",
+      "word": "Influencer",
+      "forbidden": [
+        "Instagram",
+        "follower",
+        "social",
+        "sponsor",
+        "pubblicità"
+      ]
+    },
+    {
+      "id": "babysitter",
+      "word": "Babysitter",
+      "forbidden": [
+        "bambini",
+        "genitori",
+        "guardare",
+        "sera",
+        "pagare"
+      ]
+    },
+    {
+      "id": "maggiordomo",
+      "word": "Maggiordomo",
+      "forbidden": [
+        "assassino",
+        "servire",
+        "ricchi",
+        "villa",
+        "guanti"
+      ]
+    },
+    {
+      "id": "carabiniere",
+      "word": "Carabiniere",
+      "forbidden": [
+        "barzelletta",
+        "divisa",
+        "maresciallo",
+        "caserma",
+        "Pinocchio"
+      ]
+    },
+    {
+      "id": "vigile-urbano",
+      "word": "Vigile urbano",
+      "forbidden": [
+        "multa",
+        "traffico",
+        "fischietto",
+        "strada",
+        "paletta"
+      ]
+    },
+    {
+      "id": "spia",
+      "word": "Spia",
+      "forbidden": [
+        "James Bond",
+        "segreto",
+        "agente",
+        "missione",
+        "microfono"
+      ]
+    },
+    {
+      "id": "ninja",
+      "word": "Ninja",
+      "forbidden": [
+        "Giappone",
+        "nero",
+        "tartaruga",
+        "silenzioso",
+        "stelle"
+      ]
+    },
+    {
+      "id": "cowboy",
+      "word": "Cowboy",
+      "forbidden": [
+        "cavallo",
+        "cappello",
+        "Far West",
+        "pistola",
+        "mucche"
+      ]
+    },
+    {
+      "id": "faraone",
+      "word": "Faraone",
+      "forbidden": [
+        "Egitto",
+        "piramide",
+        "mummia",
+        "Tutankhamon",
+        "re"
+      ]
+    },
+    {
+      "id": "gladiatore",
+      "word": "Gladiatore",
+      "forbidden": [
+        "Roma",
+        "arena",
+        "leoni",
+        "combattere",
+        "Russell Crowe"
+      ]
+    },
+    {
+      "id": "mummia",
+      "word": "Mummia",
+      "forbidden": [
+        "bende",
+        "Egitto",
+        "sarcofago",
+        "morta",
+        "piramide"
+      ]
+    },
+    {
+      "id": "sirena",
+      "word": "Sirena",
+      "forbidden": [
+        "coda",
+        "pesce",
+        "mare",
+        "Ariel",
+        "polizia"
+      ]
+    },
+    {
+      "id": "drago",
+      "word": "Drago",
+      "forbidden": [
+        "fuoco",
+        "volare",
+        "sputare",
+        "San Giorgio",
+        "squame"
+      ]
+    },
+    {
+      "id": "folletto",
+      "word": "Folletto",
+      "forbidden": [
+        "piccolo",
+        "verde",
+        "dispetti",
+        "bosco",
+        "aspirapolvere"
+      ]
+    },
+    {
+      "id": "angelo",
+      "word": "Angelo",
+      "forbidden": [
+        "ali",
+        "custode",
+        "aureola",
+        "cielo",
+        "diavolo"
+      ]
+    },
+    {
+      "id": "diavolo",
+      "word": "Diavolo",
+      "forbidden": [
+        "corna",
+        "inferno",
+        "rosso",
+        "coda",
+        "angelo"
+      ]
+    },
+    {
+      "id": "aladino",
+      "word": "Aladino",
+      "forbidden": [
+        "lampada",
+        "genio",
+        "tappeto",
+        "desideri",
+        "Jasmine"
+      ]
+    },
+    {
+      "id": "peter-pan",
+      "word": "Peter Pan",
+      "forbidden": [
+        "volare",
+        "Uncino",
+        "bambino",
+        "isola",
+        "crescere"
+      ]
+    },
+    {
+      "id": "topolino",
+      "word": "Topolino",
+      "forbidden": [
+        "Minnie",
+        "Disney",
+        "orecchie",
+        "Paperino",
+        "fumetto"
+      ]
+    },
+    {
+      "id": "paperino",
+      "word": "Paperino",
+      "forbidden": [
+        "Disney",
+        "marinaio",
+        "Qui Quo Qua",
+        "zio",
+        "sfortunato"
+      ]
+    },
+    {
+      "id": "zorro",
+      "word": "Zorro",
+      "forbidden": [
+        "maschera",
+        "Z",
+        "spada",
+        "nero",
+        "mantello"
+      ]
+    },
+    {
+      "id": "robin-hood",
+      "word": "Robin Hood",
+      "forbidden": [
+        "ricchi",
+        "rubare",
+        "poveri",
+        "arco",
+        "foresta"
+      ]
+    },
+    {
+      "id": "tarzan",
+      "word": "Tarzan",
+      "forbidden": [
+        "giungla",
+        "liana",
+        "urlo",
+        "Jane",
+        "scimmie"
+      ]
+    },
+    {
+      "id": "king-kong",
+      "word": "King Kong",
+      "forbidden": [
+        "gorilla",
+        "grattacielo",
+        "enorme",
+        "film",
+        "bionda"
+      ]
+    },
+    {
+      "id": "shrek",
+      "word": "Shrek",
+      "forbidden": [
+        "orco",
+        "verde",
+        "asino",
+        "palude",
+        "Fiona"
+      ]
+    },
+    {
+      "id": "barbie",
+      "word": "Barbie",
+      "forbidden": [
+        "bambola",
+        "bionda",
+        "Ken",
+        "rosa",
+        "giocare"
+      ]
+    },
+    {
+      "id": "zia",
+      "word": "Zia",
+      "forbidden": [
+        "nipote",
+        "sorella",
+        "madre",
+        "parente",
+        "cugini"
+      ]
+    },
+    {
+      "id": "cugino",
+      "word": "Cugino",
+      "forbidden": [
+        "zio",
+        "parente",
+        "figlio",
+        "famiglia",
+        "secondo"
+      ]
+    },
+    {
+      "id": "cognato",
+      "word": "Cognato",
+      "forbidden": [
+        "moglie",
+        "fratello",
+        "parente",
+        "marito",
+        "sorella"
+      ]
+    },
+    {
+      "id": "fidanzata",
+      "word": "Fidanzata",
+      "forbidden": [
+        "ragazza",
+        "anello",
+        "amore",
+        "coppia",
+        "moglie"
+      ]
+    },
+    {
+      "id": "single",
+      "word": "Single",
+      "forbidden": [
+        "solo",
+        "coppia",
+        "sposato",
+        "libero",
+        "San Valentino"
+      ]
+    },
+    {
+      "id": "tradimento",
+      "word": "Tradimento",
+      "forbidden": [
+        "corna",
+        "coppia",
+        "amante",
+        "fedele",
+        "bugia"
+      ]
+    },
+    {
+      "id": "san-valentino",
+      "word": "San Valentino",
+      "forbidden": [
+        "innamorati",
+        "febbraio",
+        "cena",
+        "cuore",
+        "rose"
+      ]
+    },
+    {
+      "id": "luna-di-miele",
+      "word": "Luna di miele",
+      "forbidden": [
+        "viaggio",
+        "sposi",
+        "matrimonio",
+        "Maldive",
+        "dopo"
+      ]
+    },
+    {
+      "id": "serenata",
+      "word": "Serenata",
+      "forbidden": [
+        "balcone",
+        "chitarra",
+        "amore",
+        "cantare",
+        "finestra"
+      ]
+    },
+    {
+      "id": "pannolino",
+      "word": "Pannolino",
+      "forbidden": [
+        "neonato",
+        "cacca",
+        "cambiare",
+        "puzza",
+        "sedere"
+      ]
+    },
+    {
+      "id": "ciuccio",
+      "word": "Ciuccio",
+      "forbidden": [
+        "neonato",
+        "bocca",
+        "piangere",
+        "succhiare",
+        "mamma"
+      ]
+    },
+    {
+      "id": "passeggino",
+      "word": "Passeggino",
+      "forbidden": [
+        "bambino",
+        "spingere",
+        "ruote",
+        "portare",
+        "neonato"
+      ]
+    },
+    {
+      "id": "altalena",
+      "word": "Altalena",
+      "forbidden": [
+        "parco",
+        "spingere",
+        "bambini",
+        "dondolare",
+        "sedersi"
+      ]
+    },
+    {
+      "id": "scivolo",
+      "word": "Scivolo",
+      "forbidden": [
+        "parco",
+        "scendere",
+        "bambini",
+        "scala",
+        "piscina"
+      ]
+    },
+    {
+      "id": "palloncino",
+      "word": "Palloncino",
+      "forbidden": [
+        "elio",
+        "gonfiare",
+        "scoppiare",
+        "festa",
+        "volare"
+      ]
+    },
+    {
+      "id": "lego",
+      "word": "Lego",
+      "forbidden": [
+        "mattoncini",
+        "costruire",
+        "Danimarca",
+        "piede",
+        "colorati"
+      ]
+    },
+    {
+      "id": "orsacchiotto",
+      "word": "Orsacchiotto",
+      "forbidden": [
+        "peluche",
+        "bambino",
+        "dormire",
+        "morbido",
+        "abbracciare"
+      ]
+    },
+    {
+      "id": "trottola",
+      "word": "Trottola",
+      "forbidden": [
+        "girare",
+        "giocattolo",
+        "terra",
+        "veloce",
+        "legno"
+      ]
+    },
+    {
+      "id": "aquilone",
+      "word": "Aquilone",
+      "forbidden": [
+        "vento",
+        "volare",
+        "filo",
+        "cielo",
+        "spiaggia"
+      ]
+    },
+    {
+      "id": "monopoli",
+      "word": "Monopoli",
+      "forbidden": [
+        "soldi",
+        "case",
+        "prigione",
+        "dadi",
+        "parco"
+      ]
+    },
+    {
+      "id": "dadi",
+      "word": "Dadi",
+      "forbidden": [
+        "sei",
+        "lanciare",
+        "numeri",
+        "cubo",
+        "gioco"
+      ]
+    },
+    {
+      "id": "poker",
+      "word": "Poker",
+      "forbidden": [
+        "carte",
+        "bluff",
+        "scala reale",
+        "fiches",
+        "asso"
+      ]
+    },
+    {
+      "id": "freccette",
+      "word": "Freccette",
+      "forbidden": [
+        "bersaglio",
+        "pub",
+        "lanciare",
+        "centro",
+        "muro"
+      ]
+    },
+    {
+      "id": "bowling",
+      "word": "Bowling",
+      "forbidden": [
+        "birilli",
+        "palla",
+        "strike",
+        "scarpe",
+        "pista"
+      ]
+    },
+    {
+      "id": "biliardo",
+      "word": "Biliardo",
+      "forbidden": [
+        "palle",
+        "stecca",
+        "tavolo",
+        "buca",
+        "verde"
+      ]
+    },
+    {
+      "id": "fantacalcio",
+      "word": "Fantacalcio",
+      "forbidden": [
+        "squadra",
+        "asta",
+        "giocatori",
+        "voti",
+        "lega"
+      ]
+    },
+    {
+      "id": "pallacanestro",
+      "word": "Pallacanestro",
+      "forbidden": [
+        "cesto",
+        "NBA",
+        "alti",
+        "palleggio",
+        "schiacciare"
+      ]
+    },
+    {
+      "id": "golf",
+      "word": "Golf",
+      "forbidden": [
+        "buca",
+        "mazza",
+        "prato",
+        "pallina",
+        "caddie"
+      ]
+    },
+    {
+      "id": "surf",
+      "word": "Surf",
+      "forbidden": [
+        "onde",
+        "tavola",
+        "mare",
+        "California",
+        "equilibrio"
+      ]
+    },
+    {
+      "id": "yoga",
+      "word": "Yoga",
+      "forbidden": [
+        "India",
+        "tappetino",
+        "respirare",
+        "posizioni",
+        "rilassarsi"
+      ]
+    },
+    {
+      "id": "paracadute",
+      "word": "Paracadute",
+      "forbidden": [
+        "aereo",
+        "lanciarsi",
+        "zaino",
+        "cielo",
+        "aprire"
+      ]
+    },
+    {
+      "id": "trampolino",
+      "word": "Trampolino",
+      "forbidden": [
+        "saltare",
+        "piscina",
+        "tuffo",
+        "elastico",
+        "lancio"
+      ]
+    },
+    {
+      "id": "olimpiadi",
+      "word": "Olimpiadi",
+      "forbidden": [
+        "cerchi",
+        "sport",
+        "quattro anni",
+        "medaglie",
+        "fiaccola"
+      ]
+    },
+    {
+      "id": "medaglia",
+      "word": "Medaglia",
+      "forbidden": [
+        "oro",
+        "vincere",
+        "collo",
+        "argento",
+        "podio"
+      ]
+    },
+    {
+      "id": "violino",
+      "word": "Violino",
+      "forbidden": [
+        "archetto",
+        "corde",
+        "strumento",
+        "musica",
+        "spalla"
+      ]
+    },
+    {
+      "id": "flauto",
+      "word": "Flauto",
+      "forbidden": [
+        "soffiare",
+        "scuola",
+        "buchi",
+        "magico",
+        "strumento"
+      ]
+    },
+    {
+      "id": "tromba",
+      "word": "Tromba",
+      "forbidden": [
+        "soffiare",
+        "ottone",
+        "strumento",
+        "jazz",
+        "squillare"
+      ]
+    },
+    {
+      "id": "microfono",
+      "word": "Microfono",
+      "forbidden": [
+        "cantare",
+        "voce",
+        "palco",
+        "karaoke",
+        "parlare"
+      ]
+    },
+    {
+      "id": "concerto",
+      "word": "Concerto",
+      "forbidden": [
+        "musica",
+        "palco",
+        "cantante",
+        "biglietto",
+        "folla"
+      ]
+    },
+    {
+      "id": "ballerina",
+      "word": "Ballerina",
+      "forbidden": [
+        "danza",
+        "tutù",
+        "punte",
+        "scarpe",
+        "scala"
+      ]
+    },
+    {
+      "id": "tango",
+      "word": "Tango",
+      "forbidden": [
+        "ballo",
+        "Argentina",
+        "rosa",
+        "passione",
+        "coppia"
+      ]
+    },
+    {
+      "id": "opera-lirica",
+      "word": "Opera lirica",
+      "forbidden": [
+        "cantare",
+        "Verdi",
+        "teatro",
+        "soprano",
+        "Arena"
+      ]
+    },
+    {
+      "id": "pagliaccio",
+      "word": "Pagliaccio",
+      "forbidden": [
+        "naso",
+        "rosso",
+        "circo",
+        "ridere",
+        "trucco"
+      ]
+    },
+    {
+      "id": "barzelletta",
+      "word": "Barzelletta",
+      "forbidden": [
+        "ridere",
+        "raccontare",
+        "carabinieri",
+        "battuta",
+        "divertente"
+      ]
+    },
+    {
+      "id": "indovinello",
+      "word": "Indovinello",
+      "forbidden": [
+        "domanda",
+        "risposta",
+        "Sfinge",
+        "pensare",
+        "soluzione"
+      ]
+    },
+    {
+      "id": "segreto",
+      "word": "Segreto",
+      "forbidden": [
+        "dire",
+        "nessuno",
+        "orecchio",
+        "confidare",
+        "mantenere"
+      ]
+    },
+    {
+      "id": "bugia",
+      "word": "Bugia",
+      "forbidden": [
+        "naso",
+        "Pinocchio",
+        "verità",
+        "gambe corte",
+        "falso"
+      ]
+    },
+    {
+      "id": "scherzo",
+      "word": "Scherzo",
+      "forbidden": [
+        "aprile",
+        "ridere",
+        "prendere in giro",
+        "pesce",
+        "telefonico"
+      ]
+    },
+    {
+      "id": "figuraccia",
+      "word": "Figuraccia",
+      "forbidden": [
+        "vergogna",
+        "imbarazzo",
+        "brutta",
+        "rosso",
+        "pubblico"
+      ]
+    },
+    {
+      "id": "incubo",
+      "word": "Incubo",
+      "forbidden": [
+        "sogno",
+        "notte",
+        "brutto",
+        "svegliarsi",
+        "paura"
+      ]
+    },
+    {
+      "id": "sogno",
+      "word": "Sogno",
+      "forbidden": [
+        "dormire",
+        "notte",
+        "cassetto",
+        "realtà",
+        "Freud"
+      ]
+    },
+    {
+      "id": "insonnia",
+      "word": "Insonnia",
+      "forbidden": [
+        "dormire",
+        "notte",
+        "pecore",
+        "sveglio",
+        "letto"
+      ]
+    },
+    {
+      "id": "pisolino",
+      "word": "Pisolino",
+      "forbidden": [
+        "dormire",
+        "pomeriggio",
+        "divano",
+        "breve",
+        "pranzo"
+      ]
+    },
+    {
+      "id": "raffreddore",
+      "word": "Raffreddore",
+      "forbidden": [
+        "naso",
+        "fazzoletto",
+        "starnuto",
+        "inverno",
+        "malato"
+      ]
+    },
+    {
+      "id": "allergia",
+      "word": "Allergia",
+      "forbidden": [
+        "polline",
+        "starnuti",
+        "primavera",
+        "gatto",
+        "occhi"
+      ]
+    },
+    {
+      "id": "cerotto",
+      "word": "Cerotto",
+      "forbidden": [
+        "ferita",
+        "taglio",
+        "dito",
+        "appiccicare",
+        "sangue"
+      ]
+    },
+    {
+      "id": "siringa",
+      "word": "Siringa",
+      "forbidden": [
+        "ago",
+        "puntura",
+        "vaccino",
+        "infermiera",
+        "braccio"
+      ]
+    },
+    {
+      "id": "termometro",
+      "word": "Termometro",
+      "forbidden": [
+        "febbre",
+        "temperatura",
+        "ascella",
+        "gradi",
+        "mercurio"
+      ]
+    },
+    {
+      "id": "stampelle",
+      "word": "Stampelle",
+      "forbidden": [
+        "gamba",
+        "rotta",
+        "camminare",
+        "gesso",
+        "appoggiarsi"
+      ]
+    },
+    {
+      "id": "apparecchio",
+      "word": "Apparecchio",
+      "forbidden": [
+        "denti",
+        "ferretto",
+        "dentista",
+        "dritti",
+        "sorriso"
+      ]
+    },
+    {
+      "id": "sudore",
+      "word": "Sudore",
+      "forbidden": [
+        "caldo",
+        "ascelle",
+        "puzza",
+        "correre",
+        "bagnato"
+      ]
+    },
+    {
+      "id": "doccia",
+      "word": "Doccia",
+      "forbidden": [
+        "acqua",
+        "lavarsi",
+        "bagno",
+        "sapone",
+        "cantare"
+      ]
+    },
+    {
+      "id": "vasca-da-bagno",
+      "word": "Vasca da bagno",
+      "forbidden": [
+        "acqua",
+        "schiuma",
+        "doccia",
+        "rilassarsi",
+        "papera"
+      ]
+    },
+    {
+      "id": "carta-igienica",
+      "word": "Carta igienica",
+      "forbidden": [
+        "bagno",
+        "rotolo",
+        "pulirsi",
+        "finita",
+        "strappi"
+      ]
+    },
+    {
+      "id": "bidet",
+      "word": "Bidet",
+      "forbidden": [
+        "bagno",
+        "lavarsi",
+        "Francia",
+        "stranieri",
+        "sedersi"
+      ]
+    },
+    {
+      "id": "sapone",
+      "word": "Sapone",
+      "forbidden": [
+        "lavare",
+        "mani",
+        "bolle",
+        "scivoloso",
+        "pulito"
+      ]
+    },
+    {
+      "id": "profumo",
+      "word": "Profumo",
+      "forbidden": [
+        "odore",
+        "spruzzare",
+        "Chanel",
+        "collo",
+        "buono"
+      ]
+    },
+    {
+      "id": "rossetto",
+      "word": "Rossetto",
+      "forbidden": [
+        "labbra",
+        "trucco",
+        "specchio",
+        "bacio",
+        "donna"
+      ]
+    },
+    {
+      "id": "smalto",
+      "word": "Smalto",
+      "forbidden": [
+        "unghie",
+        "colore",
+        "rosso",
+        "pennello",
+        "denti"
+      ]
+    },
+    {
+      "id": "ceretta",
+      "word": "Ceretta",
+      "forbidden": [
+        "peli",
+        "strappo",
+        "gambe",
+        "dolore",
+        "estetista"
+      ]
+    },
+    {
+      "id": "calvizie",
+      "word": "Calvizie",
+      "forbidden": [
+        "capelli",
+        "testa",
+        "pelato",
+        "perdere",
+        "parrucca"
+      ]
+    },
+    {
+      "id": "lentiggini",
+      "word": "Lentiggini",
+      "forbidden": [
+        "viso",
+        "puntini",
+        "rossi",
+        "naso",
+        "pelle"
+      ]
+    },
+    {
+      "id": "coccinella",
+      "word": "Coccinella",
+      "forbidden": [
+        "rossa",
+        "fortuna",
+        "puntini",
+        "volare",
+        "insetto"
+      ]
+    },
+    {
+      "id": "quadrifoglio",
+      "word": "Quadrifoglio",
+      "forbidden": [
+        "fortuna",
+        "verde",
+        "quattro",
+        "prato",
+        "raro"
+      ]
+    },
+    {
+      "id": "ferro-di-cavallo",
+      "word": "Ferro di cavallo",
+      "forbidden": [
+        "fortuna",
+        "porta",
+        "zoccolo",
+        "U",
+        "appendere"
+      ]
+    },
+    {
+      "id": "girasole",
+      "word": "Girasole",
+      "forbidden": [
+        "fiore",
+        "giallo",
+        "Van Gogh",
+        "semi",
+        "campo"
+      ]
+    },
+    {
+      "id": "rosa",
+      "word": "Rosa",
+      "forbidden": [
+        "fiore",
+        "spine",
+        "rossa",
+        "innamorati",
+        "colore"
+      ]
+    },
+    {
+      "id": "cactus",
+      "word": "Cactus",
+      "forbidden": [
+        "spine",
+        "deserto",
+        "pianta",
+        "pungere",
+        "Messico"
+      ]
+    },
+    {
+      "id": "albero-di-natale",
+      "word": "Albero di Natale",
+      "forbidden": [
+        "palline",
+        "luci",
+        "abete",
+        "dicembre",
+        "stella"
+      ]
+    },
+    {
+      "id": "presepe",
+      "word": "Presepe",
+      "forbidden": [
+        "Gesù",
+        "pastori",
+        "Natale",
+        "capanna",
+        "Napoli"
+      ]
+    },
+    {
+      "id": "calendario",
+      "word": "Calendario",
+      "forbidden": [
+        "giorni",
+        "mesi",
+        "anno",
+        "appendere",
+        "data"
+      ]
+    },
+    {
+      "id": "capodanno",
+      "word": "Capodanno",
+      "forbidden": [
+        "dicembre",
+        "mezzanotte",
+        "brindisi",
+        "botti",
+        "conto alla rovescia"
+      ]
+    },
+    {
+      "id": "halloween",
+      "word": "Halloween",
+      "forbidden": [
+        "zucca",
+        "ottobre",
+        "costume",
+        "dolcetto",
+        "streghe"
+      ]
+    },
+    {
+      "id": "lampadina",
+      "word": "Lampadina",
+      "forbidden": [
+        "luce",
+        "Edison",
+        "accendere",
+        "idea",
+        "vetro"
+      ]
+    },
+    {
+      "id": "calamita",
+      "word": "Calamita",
+      "forbidden": [
+        "frigo",
+        "attirare",
+        "ferro",
+        "poli",
+        "souvenir"
+      ]
+    },
+    {
+      "id": "bussola",
+      "word": "Bussola",
+      "forbidden": [
+        "nord",
+        "ago",
+        "direzione",
+        "orientarsi",
+        "perdersi"
+      ]
+    },
+    {
+      "id": "binocolo",
+      "word": "Binocolo",
+      "forbidden": [
+        "guardare",
+        "lontano",
+        "occhi",
+        "lenti",
+        "uccelli"
+      ]
+    },
+    {
+      "id": "ventilatore",
+      "word": "Ventilatore",
+      "forbidden": [
+        "aria",
+        "pale",
+        "estate",
+        "caldo",
+        "fresco"
+      ]
+    },
+    {
+      "id": "condizionatore",
+      "word": "Condizionatore",
+      "forbidden": [
+        "aria",
+        "freddo",
+        "estate",
+        "caldo",
+        "telecomando"
+      ]
+    },
+    {
+      "id": "termosifone",
+      "word": "Termosifone",
+      "forbidden": [
+        "caldo",
+        "inverno",
+        "casa",
+        "acqua",
+        "metallo"
+      ]
+    },
+    {
+      "id": "camino",
+      "word": "Camino",
+      "forbidden": [
+        "fuoco",
+        "legna",
+        "Babbo Natale",
+        "inverno",
+        "fumo"
+      ]
+    },
+    {
+      "id": "ferro-da-stiro",
+      "word": "Ferro da stiro",
+      "forbidden": [
+        "camicia",
+        "caldo",
+        "pieghe",
+        "vapore",
+        "asse"
+      ]
+    },
+    {
+      "id": "trapano",
+      "word": "Trapano",
+      "forbidden": [
+        "buco",
+        "muro",
+        "rumore",
+        "dentista",
+        "punta"
+      ]
+    },
+    {
+      "id": "graffetta",
+      "word": "Graffetta",
+      "forbidden": [
+        "fogli",
+        "metallo",
+        "ufficio",
+        "tenere",
+        "carta"
+      ]
+    },
+    {
+      "id": "post-it",
+      "word": "Post-it",
+      "forbidden": [
+        "giallo",
+        "attaccare",
+        "biglietto",
+        "ufficio",
+        "ricordare"
+      ]
+    },
+    {
+      "id": "busta",
+      "word": "Busta",
+      "forbidden": [
+        "lettera",
+        "francobollo",
+        "chiudere",
+        "paga",
+        "spedire"
+      ]
+    },
+    {
+      "id": "passaporto",
+      "word": "Passaporto",
+      "forbidden": [
+        "viaggio",
+        "documento",
+        "frontiera",
+        "estero",
+        "foto"
+      ]
+    },
+    {
+      "id": "autobus",
+      "word": "Autobus",
+      "forbidden": [
+        "fermata",
+        "biglietto",
+        "mezzo",
+        "autista",
+        "pubblico"
+      ]
+    },
+    {
+      "id": "monopattino",
+      "word": "Monopattino",
+      "forbidden": [
+        "ruote",
+        "elettrico",
+        "città",
+        "marciapiede",
+        "spingere"
+      ]
+    },
+    {
+      "id": "navigatore",
+      "word": "Navigatore",
+      "forbidden": [
+        "strada",
+        "auto",
+        "GPS",
+        "voce",
+        "destinazione"
+      ]
+    },
+    {
+      "id": "autostrada",
+      "word": "Autostrada",
+      "forbidden": [
+        "casello",
+        "Telepass",
+        "corsie",
+        "veloce",
+        "A1"
+      ]
+    },
+    {
+      "id": "autovelox",
+      "word": "Autovelox",
+      "forbidden": [
+        "multa",
+        "radar",
+        "foto",
+        "strada",
+        "limite"
+      ]
+    }
+  ]
+}

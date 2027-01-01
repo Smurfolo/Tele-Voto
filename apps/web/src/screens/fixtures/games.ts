@@ -19,6 +19,8 @@ import { lifeboat } from "@opg/game-lifeboat";
 import { lifeboatPhaseSchema } from "@opg/game-lifeboat/views";
 import { stolenWords } from "@opg/game-stolen-words";
 import { stolenPhaseSchema } from "@opg/game-stolen-words/views";
+import { tongueTied } from "@opg/game-tongue-tied";
+import { tonguePhaseSchema } from "@opg/game-tongue-tied/views";
 
 export const REGISTERED_GAMES = [
   { definition: imposter, phases: imposterPhaseSchema.options },
@@ -30,4 +32,5 @@ export const REGISTERED_GAMES = [
   { definition: pitchNight, phases: pitchPhaseSchema.options },
   { definition: stolenWords, phases: stolenPhaseSchema.options },
   { definition: lifeboat, phases: lifeboatPhaseSchema.options },
+  { definition: tongueTied, phases: tonguePhaseSchema.options },
 ];

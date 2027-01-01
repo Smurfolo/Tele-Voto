@@ -18,6 +18,7 @@ import { STRESS_TEXT as snapBackStress } from "../games/snap-back/src/ui/preview
 import { STRESS_TEXT as pitchNightStress } from "../games/pitch-night/src/ui/preview";
 import { STRESS_TEXT as stolenWordsStress } from "../games/stolen-words/src/ui/preview";
 import { STRESS_TEXT as lifeboatStress } from "../games/lifeboat/src/ui/preview";
+import { STRESS_TEXT as tongueTiedStress } from "../games/tongue-tied/src/ui/preview";
 import { KIND_BY_FOLDER } from "./pack-rules.mjs";
 
 const PACKS_DIR = fileURLToPath(new URL("../packs", import.meta.url));
@@ -32,6 +33,8 @@ interface PackItem {
   decoys?: string[];
   houseTitles?: string[];
   openers?: string[];
+  word?: string;
+  forbidden?: string[];
 }
 
 interface PackFile {
@@ -127,6 +130,10 @@ const RULES = new Map<string, ContentRule>([
   [
     "stolen-words",
     { stress: stolenWordsStress, face: "marker", metric: "value", visibleTexts: (item) => [item.prompt, ...(item.openers ?? [])] },
+  ],
+  [
+    "tongue-tied",
+    { stress: tongueTiedStress, face: "marker", metric: "value", visibleTexts: (item) => [item.word, ...(item.forbidden ?? [])] },
   ],
 ]);
 

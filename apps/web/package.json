@@ -19,6 +19,7 @@
     "@opg/game-pitch-night": "workspace:*",
     "@opg/game-snap-back": "workspace:*",
     "@opg/game-stolen-words": "workspace:*",
+    "@opg/game-tongue-tied": "workspace:*",
     "@opg/i18n": "workspace:*",
     "@opg/protocol": "workspace:*",
     "@opg/ui": "workspace:*",

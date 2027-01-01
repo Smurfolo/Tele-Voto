@@ -37,5 +37,9 @@ export function makeContent(count: number) {
       kind: "scraps",
       items: numbers.map((i) => ({ id: `c-${i}`, prompt: `excuse ${i}`, openers: [`one ${i}`, `two ${i}`, `three ${i}`], glue: ["the", "a", "is", "not"] })),
     },
+    "forbidden-words": {
+      kind: "forbidden-words",
+      items: numbers.map((i) => ({ id: `w-${i}`, word: `word ${i}`, forbidden: ["one", "two", "three", "four", "five"] })),
+    },
   } satisfies Record<ContentKind, GameContent>;
 }

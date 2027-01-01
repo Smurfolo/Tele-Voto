@@ -22,6 +22,7 @@ function copyFor(t: Dictionary, id: string): GameCopy | undefined {
     ["pitch-night", t.pitchNight],
     ["stolen-words", t.stolenWords],
     ["lifeboat", t.lifeboat],
+    ["tongue-tied", t.tongueTied],
   ]);
   return copies.get(id);
 }
@@ -56,6 +57,7 @@ export function gameRules(t: Dictionary, id: string): GameRules | undefined {
     ["pitch-night", rules.pitchNight],
     ["stolen-words", rules.stolenWords],
     ["lifeboat", rules.lifeboat],
+    ["tongue-tied", rules.tongueTied],
   ]);
   return byId.get(id);
 }

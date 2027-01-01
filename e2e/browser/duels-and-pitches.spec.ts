@@ -1,4 +1,4 @@
-// Botta Secca, Invenzioni Assurde and Frasi Rubate as our players meet them: a TV and a full room of phones,
+// Botta Secca, Invenzioni Assurde, Frasi Rubate and Guai a Dirlo as our players meet them: a TV and a full room of phones,
 // in Italian, from the lobby to the final scores. Each phone does whatever its screen asks for.
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { it } from "../../packages/i18n/src/it";
@@ -31,6 +31,7 @@ async function write(page: Page, label: string, text: string): Promise<void> {
 const wordsToSteal = (page: Page) => page.getByRole("group", { name: it.stolenWords.wordsToSteal }).getByRole("button");
 const answers = (page: Page) => page.locator("button[aria-pressed]:enabled");
 const nextVote = (page: Page) => page.getByRole("button", { name: /^Avanti ·/, disabled: false });
+const passes = (page: Page) => page.getByRole("button", { name: /^Passo \(/, disabled: false });
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
 interface Move {
@@ -65,6 +66,11 @@ const MOVES: readonly Move[] = [
       await button(page, it.pitchNight.invest).click();
     },
   },
+  // Guai a Dirlo: the speaker spends every pass, then has each word guessed; the other team calls whatever it can.
+  { isAsked: (page) => button(page, it.tongueTied.start).isVisible(), play: (page) => button(page, it.tongueTied.start).click() },
+  { isAsked: (page) => passes(page).isVisible(), play: (page) => passes(page).click() },
+  { isAsked: (page) => button(page, it.tongueTied.guessedIt).isVisible(), play: (page) => button(page, it.tongueTied.guessedIt).click() },
+  { isAsked: (page) => button(page, it.tongueTied.caught).isVisible(), play: (page) => button(page, it.tongueTied.caught).click() },
   // Every reveal, once this phone may vote it on.
   { isAsked: (page) => nextVote(page).isVisible(), play: (page) => nextVote(page).click() },
   { isAsked: async (page) => (await answers(page).count()) === 2, play: (page) => answers(page).first().click() },
@@ -94,6 +100,8 @@ const GAMES = [
   { title: it.snapBack.title, screens: [it.snapBack.writeTitle, it.duel.votesAreIn] },
   { title: it.pitchNight.title, screens: [it.pitchNight.problemTitle, it.pitchNight.drawTitle, it.pitchNight.theProblem, it.pitchNight.investTitle, it.pitchNight.winner] },
   { title: it.stolenWords.title, screens: [it.stolenWords.collectTitle, it.stolenWords.composeTitle, it.duel.votesAreIn] },
+  // The teams show before a turn and after it, never during.
+  { title: it.tongueTied.title, screens: [it.tongueTied.teams.first, it.tongueTied.passesLeft, it.tongueTied.teams.second] },
 ];
 
 for (const { title, screens } of GAMES) {

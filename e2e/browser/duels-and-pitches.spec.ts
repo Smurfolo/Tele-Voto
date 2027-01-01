@@ -154,7 +154,8 @@ const DONE = new RegExp(it.duel.doneOfTotal.replaceAll(/\{\w+\}/g, String.raw`\d
 /** What the last phone to join reads where the others would look at the TV. */
 const PHONE_GAMES = [
   { title: it.snapBack.title, screens: [DONE, it.duel.votesAreIn] },
-  { title: it.pitchNight.title, screens: [DONE, new RegExp(it.pitchNight.presents.replace("{name}", ".+")), it.duel.votesAreIn] },
+  // The last phone to hand in never waits for the others, so only what every phone must show.
+  { title: it.pitchNight.title, screens: [new RegExp(it.pitchNight.presents.replace("{name}", ".+")), it.duel.votesAreIn] },
   { title: it.stolenWords.title, screens: [DONE, it.duel.votesAreIn] },
   { title: it.tongueTied.title, screens: [it.tongueTied.teams.first, it.tongueTied.teams.second] },
 ];

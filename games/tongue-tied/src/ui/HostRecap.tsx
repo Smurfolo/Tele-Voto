@@ -2,8 +2,8 @@
 import { useEffect, useRef } from "react";
 import { Icon, Marker, playerName, useCue } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
-import { outcomeSchema, type Outcome, type PlayedCard } from "../state";
-import { OUTCOME_COLORS, OUTCOME_ICONS } from "./common";
+import type { Outcome, PlayedCard } from "../state";
+import { byOutcome, OUTCOME_COLORS, OUTCOME_ICONS } from "./common";
 import type { HostProps } from "./Host";
 import { TeamPanel } from "./TeamPanel";
 
@@ -34,9 +34,7 @@ export function HostRecap({ view, room }: HostProps) {
     playRef.current("slam");
   }, []);
   const { played, teams, gained, speakerId } = view;
-  const rows = outcomeSchema.options
-    .map((outcome) => ({ outcome, cards: played.filter((card) => card.outcome === outcome) }))
-    .filter(({ cards }) => cards.length > 0);
+  const rows = byOutcome(played);
   return (
     <div style={{ flexGrow: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 28 }}>
       <Marker size={60} level={1}>{format(t.tongueTied.turnOver, { name: playerName(room.players, speakerId, t.common.someone) })}</Marker>

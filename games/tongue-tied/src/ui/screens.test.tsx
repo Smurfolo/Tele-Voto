@@ -35,13 +35,14 @@ function show(label: string) {
   const { room } = previewOf(label);
   if (room.game === null) throw new Error(`${label} has no game on`);
   const { view, deadline, timerStartedAt } = room.game;
+  const stage = room.sharedScreen ? null : tongueHostViewSchema.parse(room.game.stage);
   const timing = { deadline, timerStartedAt, clock: { now: () => room.serverNow } };
   render(
     <LocaleProvider>
       {room.role === "host" ? (
         <tongueTiedUi.Host view={tongueHostViewSchema.parse(view)} room={room} {...timing} />
       ) : (
-        <tongueTiedUi.Phone view={tonguePlayerViewSchema.parse(view)} room={room} {...timing} stage={null} send={send} />
+        <tongueTiedUi.Phone view={tonguePlayerViewSchema.parse(view)} room={room} {...timing} stage={stage} send={send} />
       )}
     </LocaleProvider>,
   );
@@ -110,4 +111,52 @@ it("sounds the buzzer for a forbidden word, once, and nothing for what was alrea
   expect(play).not.toHaveBeenCalled();
   rerender(tv({ ...view, played: [...view.played, { word: "Gatto", outcome: "slip" }] }));
   expect(play.mock.calls).toEqual([["buzzer", undefined]]);
+});
+
+it("shows both teams and the room code before a turn when there is no TV", () => {
+  show("Phone (no-TV): ready, about to listen");
+  expect(screen.getByText("Room BKTZ")).toBeTruthy();
+  for (const { name } of previewOf("Phone (no-TV): ready, about to listen").room.players) expect(screen.getByText(name)).toBeTruthy();
+});
+
+it("tells whoever guesses who describes and what the last word was when there is no TV, but never the next one", () => {
+  show("Phone (no-TV): talk, guessing the first word");
+  expect(screen.getByText("Wilhelmina A describes")).toBeTruthy();
+  expect(screen.queryByText(STRESS_TEXT)).toBeNull();
+  cleanup();
+  show("Phone (no-TV): talk, guessing");
+  expect(screen.getByText("The last one was")).toBeTruthy();
+  expect(screen.getByText("Forbidden: 1")).toBeTruthy();
+});
+
+it("goes over the turn's words on the phone when there is no TV", () => {
+  show("Phone (no-TV): recap, points");
+  for (const row of ["Guessed", "Forbidden", "Passed", "Out of time"]) expect(screen.getByText(row)).toBeTruthy();
+  expect(screen.getAllByRole("listitem").length).toBe(16);
+});
+
+it("buzzes for a forbidden word and for the end of the turn when there is no TV, and stays still beside one", () => {
+  const vibrate = vi.fn<(pattern: number | number[]) => boolean>(() => true);
+  Object.defineProperty(navigator, "vibrate", { configurable: true, value: vibrate });
+  const { room } = previewOf("Phone (no-TV): talk, guessing");
+  if (room.role !== "player" || room.game === null) throw new Error("the preview is not a phone in a game");
+  const view = tonguePlayerViewSchema.parse(room.game.view);
+  const base = tongueHostViewSchema.parse(room.game.stage);
+  const phone = (stage: TongueHostView | null) => (
+    <LocaleProvider>
+      <tongueTiedUi.Phone view={view} room={room} deadline={null} timerStartedAt={null} clock={{ now: () => room.serverNow }} stage={stage} send={vi.fn<(action: TongueAction) => void>()} />
+    </LocaleProvider>
+  );
+  const slipped: TongueHostView = { ...base, played: [...base.played, { word: "Gatto", outcome: "slip" }] };
+  const { rerender } = render(phone(base));
+  expect(vibrate).not.toHaveBeenCalled();
+  rerender(phone(slipped));
+  expect(vibrate).toHaveBeenCalledTimes(1);
+  rerender(phone({ ...slipped, phase: "recap" }));
+  expect(vibrate).toHaveBeenCalledTimes(2);
+  cleanup();
+  const beside = render(phone(null));
+  beside.rerender(phone(null));
+  expect(vibrate).toHaveBeenCalledTimes(2);
+  Reflect.deleteProperty(navigator, "vibrate");
 });

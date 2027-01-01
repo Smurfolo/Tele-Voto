@@ -22,6 +22,12 @@ describe("Tongue Tied played by bots", () => {
     for (const award of result.awards) expect(AWARD_IDS).toContain(award.id);
   });
 
+  // The harness holds every phone's stage to the TV's own view, all game long.
+  it("finishes with phones only", () => {
+    const result = runBotPlaythrough({ game: tongueTied, content: CONTENT, players: 6, seed: 12, sharedScreen: false });
+    expect(result.finished).toBe(true);
+  });
+
   it("sends only views the web app can read, unchanged", () => {
     for (const json of viewsOfPlaythrough({ game: tongueTied, content: CONTENT, players: 5, seed: 9 })) {
       const parsed = [tongueHostViewSchema, tonguePlayerViewSchema].map((schema) => schema.safeParse(JSON.parse(json)));

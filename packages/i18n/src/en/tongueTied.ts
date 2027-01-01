@@ -13,6 +13,7 @@ export const tongueTied = {
   noWordYet: "Here goes the first word!",
   passesLeft: "Passes left",
   outcomes: { guessed: "Guessed", slip: "Forbidden", pass: "Passed", bell: "Out of time" },
+  tally: "{outcome}: {count}",
   turnOver: "{name}'s turn is over",
   nothingPlayed: "Not a single word!",
   yourTurn: "Your turn!",

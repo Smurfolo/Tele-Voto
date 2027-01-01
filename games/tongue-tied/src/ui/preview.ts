@@ -48,17 +48,27 @@ function tv(label: string, view: TongueHostView) {
 
 const ROLES = { p0: "speaker", p2: "guesser", p1: "listener" } as const;
 
-function phone(label: string, you: keyof typeof ROLES, host: TongueHostView) {
+function playerView(you: keyof typeof ROLES, host: TongueHostView): TonguePlayerView {
   const role = ROLES[you];
   const myTeam = role === "listener" ? 1 : 0;
-  const view: TonguePlayerView = {
+  return {
     ...host,
     role,
     myTeam,
     card: host.phase === "talk" && role !== "guesser" ? CARD : null,
     myPoints: host.gained?.[myTeam] ?? null,
   };
-  return phonePreview(label, you, { id: ID, canReact: host.phase === "recap", view });
+}
+
+function phone(label: string, you: keyof typeof ROLES, host: TongueHostView) {
+  return phonePreview(label, you, { id: ID, canReact: host.phase === "recap", view: playerView(you, host) });
+}
+
+/** The same phone in a room with no TV: it carries the host view as its stage. */
+function noTvPhone(label: string, you: keyof typeof ROLES, host: TongueHostView) {
+  const { room, ...preview } = phone(label, you, host);
+  const game = room.game === null ? null : { ...room.game, stage: host };
+  return { ...preview, label: `Phone (no-TV): ${label}`, room: { ...room, sharedScreen: false, hostConnected: false, game }, stage: host };
 }
 
 export const tongueTiedPreviews = [
@@ -76,8 +86,16 @@ export const tongueTiedPreviews = [
   phone("talk, listening", "p1", LATER),
   phone("recap, points", "p0", RECAP),
   phone("recap, no points", "p1", EMPTY),
+  noTvPhone("ready, my turn", "p0", HOST),
+  noTvPhone("ready, about to listen", "p1", HOST),
+  noTvPhone("talk, speaking", "p0", LATER),
+  noTvPhone("talk, guessing", "p2", LATER),
+  noTvPhone("talk, guessing the first word", "p2", TALK),
+  noTvPhone("talk, listening", "p1", LATER),
+  noTvPhone("recap, points", "p0", RECAP),
+  noTvPhone("recap, no points", "p1", EMPTY),
 ];
 
 export const tongueTiedMoments: PreviewMoment[] = [
-  { host: "Host: recap", chip: "recap", durationMs: RECAP_MS, phones: ["Phone: recap, points", "Phone: recap, no points"], noTvPhones: [] },
+  { host: "Host: recap", chip: "recap", durationMs: RECAP_MS, phones: ["Phone: recap, points", "Phone: recap, no points"], noTvPhones: ["Phone (no-TV): recap, points", "Phone (no-TV): recap, no points"] },
 ];

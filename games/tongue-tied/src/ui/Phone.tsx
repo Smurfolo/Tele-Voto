@@ -1,14 +1,15 @@
 // Tongue Tied on a phone: the card for whoever speaks and for the team that listens, and nothing
-// that gives it away for whoever has to guess it.
+// that gives it away for whoever has to guess it. With no TV in the room it carries the stage too.
 import type { ComponentProps } from "react";
-import { Button, Card, fitTextSize, formatPoints, Icon, Marker, MomentCard, PhaseEnter, PhoneScreen, PhoneStrip, playerAvatar, playerName, Timer, type GameUi } from "@opg/ui";
+import { Button, Card, fitTextSize, formatPoints, Icon, Marker, MomentCard, PhaseEnter, phoneRoomCode, PhoneScreen, PhoneStrip, playerAvatar, playerName, Timer, type GameUi } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import type { TongueAction, TongueHostView, TonguePlayerView } from "../state";
 import { TEAM_LOOKS, teamName, turnOf } from "./common";
+import { StageLastWord, StageTally, StageTeams, StageWords, useStageBuzz } from "./Stage";
 import { LISTENER_SETTLE_MS, SPEAKER_SETTLE_MS, useSettled } from "./useSettled";
 
 export type PhoneProps = ComponentProps<GameUi<TongueHostView, TonguePlayerView, TongueAction>["Phone"]>;
-type SceneProps = Pick<PhoneProps, "view" | "room" | "send">;
+type SceneProps = Pick<PhoneProps, "view" | "room" | "send" | "stage">;
 
 /** The word has to fit the narrowest phone, less the card's own edges. */
 const WORD_WIDTH = 270;
@@ -22,7 +23,7 @@ function Detail({ children }: { children: string }) {
   return <div style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.35 }}>{children}</div>;
 }
 
-function Ready({ view, room, send }: SceneProps) {
+function ReadyCard({ view, room, send }: SceneProps) {
   const { t } = useLocale();
   const copy = t.tongueTied;
   const name = useSpeakerName({ view, room });
@@ -47,6 +48,16 @@ function Ready({ view, room, send }: SceneProps) {
   );
 }
 
+function Ready(props: SceneProps) {
+  const { stage, room } = props;
+  return (
+    <>
+      <ReadyCard {...props} />
+      {stage === null ? null : <StageTeams stage={stage} players={room.players} />}
+    </>
+  );
+}
+
 function ForbiddenCard({ card }: { card: NonNullable<TonguePlayerView["card"]> }) {
   const { t } = useLocale();
   return (
@@ -63,19 +74,29 @@ function ForbiddenCard({ card }: { card: NonNullable<TonguePlayerView["card"]> }
   );
 }
 
-function Talk({ view, send }: SceneProps) {
+/** For whoever guesses: nothing of the card, but with no TV also who to listen to and how it is going. */
+function Guessing({ view, room, stage }: SceneProps) {
+  const { t } = useLocale();
+  const copy = t.tongueTied;
+  const name = useSpeakerName({ view, room });
+  return (
+    <MomentCard background={TEAM_LOOKS[view.myTeam].background} avatar={stage === null ? null : playerAvatar(room.players, view.speakerId)}>
+      <Marker size={52} level={1}>{copy.guessNow}</Marker>
+      <Detail>{stage === null ? copy.guessNowDetail : format(copy.describes, { name })}</Detail>
+      {stage === null ? null : <StageTally stage={stage} />}
+      {stage === null ? null : <StageLastWord stage={stage} />}
+    </MomentCard>
+  );
+}
+
+function Talk(props: SceneProps) {
+  const { view, stage, send } = props;
   const { t } = useLocale();
   const copy = t.tongueTied;
   const at = { turn: view.turnNumber - 1, card: view.played.length };
   const isSettled = useSettled(`${at.turn}:${at.card}`, view.role === "listener" ? LISTENER_SETTLE_MS : SPEAKER_SETTLE_MS);
-  if (view.card === null) {
-    return (
-      <MomentCard background={TEAM_LOOKS[view.myTeam].background}>
-        <Marker size={52} level={1}>{copy.guessNow}</Marker>
-        <Detail>{copy.guessNowDetail}</Detail>
-      </MomentCard>
-    );
-  }
+  if (view.card === null) return <Guessing {...props} />;
+  const tally = stage === null ? null : <StageTally stage={stage} />;
   if (view.role === "listener") {
     return (
       <>
@@ -84,6 +105,7 @@ function Talk({ view, send }: SceneProps) {
           <Icon name="hush" size={34} />
           {copy.caught}
         </Button>
+        {tally}
       </>
     );
   }
@@ -97,11 +119,12 @@ function Talk({ view, send }: SceneProps) {
       <Button fullWidth variant="secondary" disabled={!isSettled || view.passesLeft === 0} onClick={() => send({ type: "pass", ...at })}>
         {format(copy.pass, { count: view.passesLeft })}
       </Button>
+      {tally}
     </>
   );
 }
 
-function Recap({ view }: SceneProps) {
+function MyPoints({ view }: Pick<SceneProps, "view">) {
   const { t } = useLocale();
   const copy = t.tongueTied;
   const { myTeam, teams } = view;
@@ -121,16 +144,41 @@ function Recap({ view }: SceneProps) {
   );
 }
 
+/** The same news in one line, on top of a stage that says the rest. */
+function StagePoints({ view }: Pick<SceneProps, "view">) {
+  const { t } = useLocale();
+  const points = view.myPoints ?? 0;
+  return (
+    <Card variant="L" background={points > 0 ? "var(--opg-highlight-soft)" : undefined} style={{ padding: "14px 16px", textAlign: "center" }}>
+      <Marker size={38} level={1}>{points > 0 ? format(t.duel.points, { points: formatPoints(points) }) : t.tongueTied.noPoints}</Marker>
+      <Detail>{format(t.tongueTied.forYourTeam, { team: teamName(t, view.myTeam) })}</Detail>
+    </Card>
+  );
+}
+
+/** With no TV the words and the teams follow: the points shrink to make room. */
+function Recap({ view, room, stage }: SceneProps) {
+  if (stage === null) return <MyPoints view={view} />;
+  return (
+    <>
+      <StagePoints view={view} />
+      <StageTeams stage={stage} players={room.players} />
+      <StageWords stage={stage} />
+    </>
+  );
+}
+
 const SCENES = { ready: Ready, talk: Talk, recap: Recap };
 
-export function Phone({ view, room, deadline, clock, send }: PhoneProps) {
+export function Phone({ view, room, deadline, clock, send, stage }: PhoneProps) {
   const { t } = useLocale();
+  useStageBuzz(stage);
   const Scene = SCENES[view.phase];
   return (
-    <PhoneScreen>
+    <PhoneScreen roomCode={phoneRoomCode(room)}>
       <PhoneStrip gameName={t.tongueTied.title} progress={`${turnOf(t, view)} · ${teamName(t, view.myTeam)}`} right={<Timer deadline={deadline} clock={clock} />} />
       <PhaseEnter phaseKey={`${view.turnNumber}:${view.phase}:${view.speakerId}`}>
-        <Scene view={view} room={room} send={send} />
+        <Scene view={view} room={room} send={send} stage={stage} />
       </PhaseEnter>
     </PhoneScreen>
   );

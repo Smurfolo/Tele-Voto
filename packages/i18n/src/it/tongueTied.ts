@@ -15,6 +15,7 @@ export const tongueTied: Dictionary["tongueTied"] = {
   noWordYet: "Via con la prima parola!",
   passesLeft: "Passi rimasti",
   outcomes: { guessed: "Indovinate", slip: "Vietate", pass: "Passate", bell: "Tempo scaduto" },
+  tally: "{outcome}: {count}",
   turnOver: "Fine turno per {name}",
   nothingPlayed: "Nemmeno una parola!",
   yourTurn: "Tocca a te!",

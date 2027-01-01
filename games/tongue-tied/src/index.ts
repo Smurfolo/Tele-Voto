@@ -238,5 +238,7 @@ export const tongueTied: GameDefinition<TongueState, TongueAction, TongueHostVie
   scores: (state) => state.scores,
   bot,
   awards,
+  // Everything happens out loud, and every phone has the clock: the stage only adds the score.
+  noTv: true,
   canReact: (state) => state.phase === "recap",
 };

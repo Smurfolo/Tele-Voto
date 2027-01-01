@@ -1,7 +1,7 @@
 // What the TV and the phones share: how each team looks, and how each card left the table.
 import { format, type Dictionary } from "@opg/i18n";
 import type { IconName } from "@opg/ui";
-import type { Outcome, TeamIndex, TongueHostView } from "../state";
+import { outcomeSchema, type Outcome, type PlayedCard, type TeamIndex, type TongueHostView } from "../state";
 
 interface TeamLook {
   icon: IconName;
@@ -22,6 +22,13 @@ export const OUTCOME_COLORS = {
   pass: "var(--opg-ink-secondary)",
   bell: "var(--opg-ink-secondary)",
 } satisfies Record<Outcome, string>;
+
+/** A turn's cards by how they went, leaving out what never happened. */
+export function byOutcome(played: readonly PlayedCard[]): Array<{ outcome: Outcome; cards: PlayedCard[] }> {
+  return outcomeSchema.options
+    .map((outcome) => ({ outcome, cards: played.filter((card) => card.outcome === outcome) }))
+    .filter(({ cards }) => cards.length > 0);
+}
 
 export function teamName(t: Dictionary, team: TeamIndex): string {
   return team === 0 ? t.tongueTied.teams.first : t.tongueTied.teams.second;

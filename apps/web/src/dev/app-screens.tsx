@@ -115,7 +115,9 @@ function stressPlayers(
 // fixture look TV-only, so "no shared screen" always showed every game blocked. Written out rather
 // than read from the games' rules, because every page the layout suite opens would load those rules
 // too. `screens.test.ts` fails when `ALL_GAMES` and the rules disagree.
-const NO_TV_GAME_IDS = new Set(["imposter", "most-likely-to", "sketch-phone", "doodle-bluff"]);
+const NO_TV_GAME_IDS = new Set([
+  "imposter", "real-or-nah", "most-likely-to", "sketch-phone", "doodle-bluff", "snap-back", "pitch-night", "stolen-words", "tongue-tied",
+]);
 
 /** Every game the landing page shows, as the room-view shape the lobby/picker expect. */
 export const ALL_GAMES: GameSummary[] = LANDING_GAMES.map((game) =>
@@ -249,11 +251,11 @@ function LobbyWorstScreen() {
     players,
     games,
     sharedScreen: false,
-    // "real-or-nah" is not `noTv`, so picking it with no shared screen is exactly the blocked
+    // "lifeboat" is not `noTv`, so picking it with no shared screen is exactly the blocked
     // case `SelectedGameSection` warns about: the old fixture picked "doodle-bluff" instead,
     // which *is* `noTv`, so `BlockedReason` and the escape line (naming every noTv alternative)
     // never rendered here despite the "no shared screen" label promising that state.
-    selectedGameId: "real-or-nah",
+    selectedGameId: "lifeboat",
   });
   return <PhoneLobby view={view} onChangeAvatar={ignore} onLeave={ignore} />;
 }
@@ -299,8 +301,8 @@ function VipControlsWorstScreen() {
     // never blocked — the "blocked" chip on the tile, the longer `gameNeedsSharedScreen`
     // disabled-start reason, and the `playOnTvLaptopAdds` hint (naming every blocked game)
     // never rendered here despite "no shared screen" being part of this fixture's label.
-    // "real-or-nah" is not `noTv`, so it exercises all three.
-    selectedGameId: "real-or-nah",
+    // "lifeboat" is not `noTv`, so it exercises all three.
+    selectedGameId: "lifeboat",
   });
   return (
     <PhoneVipControls

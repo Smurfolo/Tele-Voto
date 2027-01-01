@@ -775,5 +775,6 @@ export const realOrNah: GameDefinition<
   scores,
   bot,
   awards: realOrNahAwards,
+  noTv: true,
   canReact: (state) => isReactPhase(state.phase),
 };

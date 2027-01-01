@@ -57,3 +57,26 @@ async function lockVote(phone: Phone): Promise<void> {
   await phone.page.locator("button[aria-pressed]").first().click();
   await phone.page.getByRole("button", { name: /Lock in/ }).click();
 }
+
+/** The whole game with no TV: each phone reads the lies, the truth and the standings on its own screen. */
+export async function playRealOrNahNoTv(phones: Phone[]): Promise<void> {
+  await repeat(FACTS_PER_GAME, async () => {
+    await onEvery(phones, "Your lie", "no-tv real-or-nah write phase");
+    await submitLies(phones);
+    await onEvery(phones, "Which one is real?", "no-tv real-or-nah vote phase");
+    await lockVotes(phones);
+    await onEvery(phones, "REAL", "no-tv real-or-nah truth");
+    await onEvery(phones, "Standings", "no-tv real-or-nah standings");
+    await voteNext(phones);
+  });
+}
+
+/** Waits for these words on every phone, then holds the screen to the layout checks. */
+async function onEvery(phones: Phone[], text: string, label: string): Promise<void> {
+  await Promise.all(
+    phones.map(async ({ page }) => {
+      await expect(page.getByText(text, { exact: true }).first()).toBeVisible({ timeout: 45_000 });
+    }),
+  );
+  await assertPhones(phones, label);
+}

@@ -1227,13 +1227,13 @@ describe("api e2e", () => {
   it("refuses to start a TV-only game with no shared screen", async () => {
     const lobby = await makeNoTvLobby(3);
     const vip = noTvVipOf(lobby);
-    vip.send({ t: "pick-game", gameId: "real-or-nah" });
+    vip.send({ t: "pick-game", gameId: "lifeboat" });
     await Promise.all(
       lobby.players.map((player) =>
         player.waitFor(
-          safe((client) => playerViewOf(client).selectedGameId === "real-or-nah"),
+          safe((client) => playerViewOf(client).selectedGameId === "lifeboat"),
           WAIT_MS,
-          "pick real-or-nah (no-tv)",
+          "pick lifeboat (no-tv)",
         ),
       ),
     );
@@ -1242,7 +1242,7 @@ describe("api e2e", () => {
       (client) =>
         client.errors.some((error) => error.code === "invalid-action"),
       WAIT_MS,
-      "invalid-action (no-tv start real-or-nah)",
+      "invalid-action (no-tv start lifeboat)",
     );
     const refusal = vip.errors.find((error) => error.code === "invalid-action");
     expect(refusal?.message).toBe("This game plays on a shared screen.");

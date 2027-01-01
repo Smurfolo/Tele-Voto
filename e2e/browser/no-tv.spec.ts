@@ -16,6 +16,7 @@ import {
   playOneRoundNoTv,
 } from "./no-tv";
 import { assertLayout } from "./layout-check";
+import { playRealOrNahNoTv } from "./real-or-nah";
 
 async function closePhones(phones: Phone[]): Promise<void> {
   await Promise.all(phones.map((phone) => phone.context.close()));
@@ -104,7 +105,7 @@ test("a phone reloads mid-reveal and lands on the settled state", async ({
   await closePhones(phones);
 });
 
-test("Real or Nah shows disabled with its reason, read the same by every phone", async ({
+test("Lifeboat shows disabled with its reason, read the same by every phone", async ({
   browser,
 }) => {
   const { code, starter } = await startRoomFromPhone(browser, "Ava");
@@ -117,17 +118,17 @@ test("Real or Nah shows disabled with its reason, read the same by every phone",
 
   await vip.page
     .locator("button[aria-pressed]")
-    .filter({ hasText: "Real or Nah" })
+    .filter({ hasText: "Lifeboat" })
     .click();
   await expect(
     vip.page
       .locator("button[aria-pressed]")
-      .filter({ hasText: "Real or Nah" })
+      .filter({ hasText: "Lifeboat" })
       .getByText("Plays on a shared screen."),
   ).toBeVisible();
   await expect(
     vip.page.getByText(
-      "Real or Nah plays on a shared screen. Turn that on to start it.",
+      "Lifeboat plays on a shared screen. Turn that on to start it.",
     ),
   ).toBeVisible();
 
@@ -137,9 +138,20 @@ test("Real or Nah shows disabled with its reason, read the same by every phone",
       expect(phone.page.getByText("Plays on a shared screen.")).toBeVisible(),
     ),
   );
-  await assertLayout(vip.page, "phone", "no-tv Real or Nah disabled (VIP)");
+  await assertLayout(vip.page, "phone", "no-tv Lifeboat disabled (VIP)");
   const other = others[0];
-  if (other) await assertLayout(other.page, "phone", "no-tv Real or Nah disabled (non-VIP)");
+  if (other) await assertLayout(other.page, "phone", "no-tv Lifeboat disabled (non-VIP)");
 
+  await closePhones(phones);
+});
+
+test("three phones play a full Real or Nah game with no TV page open", async ({ browser }) => {
+  test.setTimeout(600_000);
+  const { code, starter } = await startRoomFromPhone(browser, "Ava");
+  const phones = [starter, ...(await Promise.all(["Ben", "Cleo"].map((name) => joinPhone(browser, code, name))))];
+  const vip = await findVip(phones);
+  await startGame(vip.page, "Real or Nah");
+  await playRealOrNahNoTv(phones);
+  await Promise.all(phones.map(({ page }) => expect(page.getByText("Final scores").first()).toBeVisible({ timeout: 60_000 })));
   await closePhones(phones);
 });

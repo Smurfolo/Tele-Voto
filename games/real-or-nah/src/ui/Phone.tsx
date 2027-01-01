@@ -10,6 +10,8 @@ import {
   LinedCard,
   Marker,
   PhaseEnter,
+  PhoneProgress,
+  phoneRoomCode,
   PhoneScreen,
   PhoneStrip,
   PRESSABLE_CLASS,
@@ -23,6 +25,7 @@ import type { Dictionary } from "@opg/i18n";
 import {
   LIE_MAX_LENGTH,
   type RonAction,
+  type RonHostView,
   type RonLieError,
   type RonPlayerView,
 } from "../types";
@@ -35,6 +38,8 @@ export interface PhoneProps {
   deadline: number | null;
   timerStartedAt: number | null;
   clock: ServerClock;
+  /** The TV's own view in a room with no TV. */
+  stage?: RonHostView | null;
   send: (action: RonAction) => void;
 }
 
@@ -43,11 +48,11 @@ function timedPhase(phase: RonPlayerView["phase"]): boolean {
   return phase === "write" || phase === "vote";
 }
 
-export function Phone({ view, room, deadline, timerStartedAt, clock, send }: PhoneProps) {
+export function Phone({ view, room, deadline, timerStartedAt, clock, stage, send }: PhoneProps) {
   const { t } = useLocale();
   const timed = timedPhase(view.phase);
   return (
-    <PhoneScreen finalRoundsLeft={doubledRoundsLeft(view.pointsMultiplier, { number: view.factNumber, count: view.factCount })}>
+    <PhoneScreen roomCode={phoneRoomCode(room)} finalRoundsLeft={doubledRoundsLeft(view.pointsMultiplier, { number: view.factNumber, count: view.factCount })}>
       <PhoneStrip
         gameName={t.realOrNah.title}
         progress={format(t.realOrNah.factOf, { number: view.factNumber, count: view.factCount })}
@@ -66,6 +71,7 @@ export function Phone({ view, room, deadline, timerStartedAt, clock, send }: Pho
         deadline={deadline}
         timerStartedAt={timerStartedAt}
         clock={clock}
+        stage={stage}
         send={send}
       />
     </PhoneScreen>
@@ -78,8 +84,9 @@ function PhoneBody({
   deadline,
   timerStartedAt,
   clock,
+  stage = null,
   send,
-}: Omit<PhoneProps, "room"> & { room: PlayerRoomView }) {
+}: PhoneProps) {
   let phase: ReactNode;
   if (view.phase === "write") {
     phase = <WritePhase view={view} send={send} />;
@@ -89,8 +96,8 @@ function PhoneBody({
     phase = (
       <PhoneReveal
         view={view}
-        players={room.players}
-        myId={room.you}
+        room={room}
+        stage={stage}
         deadline={deadline}
         timerStartedAt={timerStartedAt}
         clock={clock}
@@ -100,8 +107,16 @@ function PhoneBody({
   return (
     <PhaseEnter phaseKey={`${view.factNumber}:${view.phase}`}>
       {phase}
+      {stage === null ? null : <WaitingFor view={view} stage={stage} room={room} />}
     </PhaseEnter>
   );
+}
+
+/** With no TV, a phone that is done shows who the room still waits for. */
+function WaitingFor({ view, stage, room }: { view: RonPlayerView; stage: RonHostView; room: PlayerRoomView }) {
+  const isDone = { write: view.myLie !== null, vote: view.myPick !== null, reveal: false }[view.phase];
+  if (!isDone) return null;
+  return <PhoneProgress playerIds={stage.playerIds} doneIds={view.phase === "write" ? stage.submittedIds : stage.votedIds} players={room.players} />;
 }
 
 function lieErrorText(t: Dictionary, error: RonLieError | null): string | undefined {

@@ -4,6 +4,7 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import type { ServerClock } from "@opg/ui";
 import { LocaleProvider } from "@opg/i18n";
 import { PhoneReveal, ordinalOf } from "./PhoneReveal";
+import { RON_REVEAL } from "../reveal-plan";
 import { RON_REVEAL_PREVIEW_START, realOrNahPreviews } from "./preview";
 
 describe("ordinalOf", () => {
@@ -43,12 +44,12 @@ function phoneSample(label: string) {
   if (preview === undefined) throw new Error(`no preview labelled ${label}`);
   if (preview.room.role !== "player") throw new Error(`${label} is not a phone`);
   if (!("myPick" in preview.view)) throw new Error(`${label} is not a player view`);
-  return { view: preview.view, room: preview.room };
+  return { view: preview.view, room: preview.room, stage: preview.stage ?? null };
 }
 
 /** Mounts the phone reveal as if `elapsedMs` had passed since it started. */
 function setup(label: string, elapsedMs: number) {
-  const { view, room } = phoneSample(label);
+  const { view, room, stage } = phoneSample(label);
   let fakeNow = RON_REVEAL_PREVIEW_START + elapsedMs;
   const clock: ServerClock = { now: () => fakeNow };
   const advanceTo = (targetMs: number) => {
@@ -65,8 +66,8 @@ function setup(label: string, elapsedMs: number) {
     <LocaleProvider>
       <PhoneReveal
         view={view}
-        players={room.players}
-        myId={room.you}
+        room={room}
+        stage={stage}
         deadline={room.game?.deadline ?? null}
         timerStartedAt={room.game?.timerStartedAt ?? null}
         clock={clock}
@@ -140,5 +141,28 @@ describe("PhoneReveal, mounted late", () => {
     vi.useFakeTimers();
     setup("Phone: Dov found the truth", 24999);
     expect(screen.getByText("You found it!")).toBeTruthy();
+  });
+});
+
+const text = () => document.body.textContent ?? "";
+
+describe("PhoneReveal with no TV in the room", () => {
+  it("reads each lie out as the TV would, and keeps the truth for last", () => {
+    vi.useFakeTimers();
+    const { advanceTo } = setup("Phone (no-TV): reveal", 0);
+    expect(screen.queryByText("Written by")).toBeNull();
+    expect(text()).not.toContain("REAL");
+    advanceTo(6000);
+    expect(screen.getAllByText("Written by").length).toBeGreaterThan(0);
+    expect(text()).not.toContain("REAL");
+    advanceTo(RON_REVEAL.capMs + RON_REVEAL.truthHoldMs);
+    expect(text()).toContain("REAL");
+    expect(text()).toContain("Standings");
+  });
+
+  it("leaves one title on the screen: this player's own news", () => {
+    vi.useFakeTimers();
+    setup("Phone (no-TV): reveal", RON_REVEAL.capMs + RON_REVEAL.truthHoldMs);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 });

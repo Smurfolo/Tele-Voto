@@ -1,7 +1,8 @@
 // Real or Nah: the phone's personal reveal cards. Each card lands 200ms after its TV beat,
 // buzzing once on live entry; a late mount (reconnect) shows every card reached so far in silence.
+// With no TV in the room only the latest card stays, above the reveal itself.
 import { useMemo, useRef } from "react";
-import type { PlayerId, PlayerSummary } from "@opg/protocol";
+import type { PlayerId, PlayerRoomView, PlayerSummary } from "@opg/protocol";
 import type { ServerClock } from "@opg/ui";
 import {
   anchorAt,
@@ -15,7 +16,8 @@ import {
 } from "@opg/ui";
 import { useLocale } from "@opg/i18n";
 import { revealDurationMs, revealPlan } from "../reveal-plan";
-import { planLiesOf, type RonPlayerView } from "../types";
+import { planLiesOf, type RonHostView, type RonPlayerView } from "../types";
+import { StageReveal } from "./PhoneStage";
 import {
   hostRevealBeats,
   personalCardBeats,
@@ -130,15 +132,17 @@ function CardStack({
 
 export interface PhoneRevealProps {
   view: RonPlayerView;
-  players: PlayerSummary[];
-  myId: PlayerId;
+  room: PlayerRoomView;
+  /** The TV's own view when there is no TV. */
+  stage?: RonHostView | null;
   deadline: number | null;
   timerStartedAt: number | null;
   clock: ServerClock;
 }
 
 export function PhoneReveal(props: PhoneRevealProps) {
-  const { view, players, myId } = props;
+  const { view, room, stage = null } = props;
+  const { players, you: myId } = room;
   const { t } = useLocale();
   const reveal = view.reveal;
   const buzz = useBuzz();
@@ -181,6 +185,25 @@ export function PhoneReveal(props: PhoneRevealProps) {
     reached(moment, tvBeats, "truth-in") &&
     !reached(moment, tvBeats, "standings-in");
   const shownCards = cards.slice(0, cardMoment.index + 1);
+
+  if (stage !== null) {
+    const news = cards[cardMoment.index];
+    return (
+      <div ref={rootRef} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        {news === undefined ? null : <ResultCard key={news.id} card={news} live={cardMoment.live} level={1} />}
+        <StageReveal
+          stage={stage}
+          room={room}
+          reveal={reveal}
+          deadline={props.deadline}
+          timerStartedAt={props.timerStartedAt}
+          clock={props.clock}
+          isStandingsOut={reached(moment, tvBeats, "standings-in")}
+          hasNews={news !== undefined}
+        />
+      </div>
+    );
+  }
 
   return (
     <div ref={rootRef} style={{ flexGrow: 1, display: "flex", flexDirection: "column" }}>

@@ -12,14 +12,28 @@ const COINS = 5;
 test.use({ storageState: { cookies: [], origins: [] } });
 test.setTimeout(900_000);
 
-async function join(browser: Browser, code: string, name: string): Promise<Phone> {
-  const { context, page } = await newPhonePage(browser);
-  await page.goto(`/${code}`);
+/** Takes a seat from the join form on this phone. */
+async function sitDown({ name, page }: Phone): Promise<void> {
   await page.getByLabel(it.join.yourNameLabel).fill(name);
   await page.getByRole("button", { name: it.join.join, exact: true }).click();
   await page.getByRole("button", { name: it.avatarPicker.done }).click();
   await expect(page.getByText(it.lobby.youreIn).or(page.getByText(it.picker.youreVip)).first()).toBeVisible();
-  return { name, context, page };
+}
+
+async function join(browser: Browser, code: string, name: string): Promise<Phone> {
+  const phone = { name, ...(await newPhonePage(browser)) };
+  await phone.page.goto(`/${code}`);
+  await sitDown(phone);
+  return phone;
+}
+
+/** Everyone else joins the VIP's room, and the VIP starts this game. */
+async function fillAndStart(browser: Browser, { vip, code, names, title }: { vip: Phone; code: string; names: readonly string[]; title: string }): Promise<Phone[]> {
+  const phones = [vip, ...(await Promise.all(names.map((name) => join(browser, code, name))))];
+  for (const { page } of phones) page.setDefaultTimeout(3000);
+  await vip.page.locator("button[aria-pressed]").filter({ hasText: title }).click();
+  await vip.page.getByRole("button", { name: it.picker.startNamedGame.replace("{game}", title) }).click();
+  return phones;
 }
 
 /** Fills the field called this and sends it. */
@@ -86,14 +100,30 @@ async function play(phone: Phone, isOver: () => boolean): Promise<void> {
   await play(phone, isOver);
 }
 
-/** Holds every screen of the TV this game must show, in order, to the layout rules. */
-async function watch(tv: Page, title: string, screens: readonly string[]): Promise<void> {
+type Surface = "tv" | "phone";
+
+/** Holds every screen this game must show here, in order, to the layout rules. */
+async function watch(page: Page, surface: Surface, title: string, screens: readonly (string | RegExp)[]): Promise<void> {
   const [text, ...rest] = screens;
   if (text === undefined) return;
-  await expect(tv.getByText(text, { exact: true }).first()).toBeVisible({ timeout: 120_000 });
-  await assertLayout(tv, "tv", `${title}: ${text}`);
-  await tv.screenshot({ path: test.info().outputPath(`tv-${rest.length}.png`) });
-  await watch(tv, title, rest);
+  await expect(page.getByText(text, { exact: true }).first()).toBeVisible({ timeout: 120_000 });
+  await assertLayout(page, surface, `${title}: ${text}`);
+  await page.screenshot({ path: test.info().outputPath(`${surface}-${rest.length}.png`) });
+  await watch(page, surface, title, rest);
+}
+
+/** Plays every phone to the final scores while this screen is watched. */
+async function playOut(phones: readonly Phone[], watching: () => Promise<void>, screen: Page): Promise<void> {
+  let over = false;
+  const playing = Promise.all(phones.map((phone) => play(phone, () => over)));
+  try {
+    await watching();
+    await expect(screen.getByText(it.results.finalScores).first()).toBeVisible({ timeout: 600_000 });
+  } finally {
+    over = true;
+    await playing;
+  }
+  await Promise.all(phones.map((phone) => phone.context.close()));
 }
 
 const GAMES = [
@@ -111,22 +141,34 @@ for (const { title, screens } of GAMES) {
     await tv.waitForURL(/\/host\/[A-Z]{4}$/);
     const code = tv.url().split("/").pop() ?? "";
     const vip = await join(browser, code, NAMES[0] ?? "");
-    const phones = [vip, ...(await Promise.all(NAMES.slice(1).map((name) => join(browser, code, name))))];
-    for (const { page } of phones) page.setDefaultTimeout(3000);
-    await vip.page.locator("button[aria-pressed]").filter({ hasText: title }).click();
-    await vip.page.getByRole("button", { name: it.picker.startNamedGame.replace("{game}", title) }).click();
+    const phones = await fillAndStart(browser, { vip, code, names: NAMES.slice(1), title });
 
     // Nobody writes before the TV has caught up, or its first screen would be gone unseen.
     await expect(tv.getByText(screens[0] ?? title, { exact: true }).first()).toBeVisible({ timeout: 60_000 });
-    let over = false;
-    const playing = Promise.all(phones.map((phone) => play(phone, () => over)));
-    try {
-      await watch(tv, title, screens);
-      await expect(tv.getByText(it.results.finalScores).first()).toBeVisible({ timeout: 600_000 });
-    } finally {
-      over = true;
-      await playing;
-    }
-    await Promise.all(phones.map((phone) => phone.context.close()));
+    await playOut(phones, () => watch(tv, "tv", title, screens), tv);
+  });
+}
+
+const DONE = new RegExp(it.duel.doneOfTotal.replaceAll(/\{\w+\}/g, String.raw`\d+`));
+
+/** What the last phone to join reads where the others would look at the TV. */
+const PHONE_GAMES = [
+  { title: it.snapBack.title, screens: [DONE, it.duel.votesAreIn] },
+  { title: it.pitchNight.title, screens: [DONE, new RegExp(it.pitchNight.presents.replace("{name}", ".+")), it.duel.votesAreIn] },
+  { title: it.stolenWords.title, screens: [DONE, it.duel.votesAreIn] },
+  { title: it.tongueTied.title, screens: [it.tongueTied.teams.first, it.tongueTied.teams.second] },
+];
+
+for (const { title, screens } of PHONE_GAMES) {
+  test(`four phones play ${title} to the final scores with no TV`, async ({ browser }) => {
+    const vip = { name: NAMES[0] ?? "", ...(await newPhonePage(browser)) };
+    await vip.page.goto("/");
+    await vip.page.getByRole("button", { name: it.landing.startRoom }).click();
+    await vip.page.waitForURL(/\/[A-Z]{4}$/);
+    const code = vip.page.url().split("/").pop() ?? "";
+    await sitDown(vip);
+    const phones = await fillAndStart(browser, { vip, code, names: NAMES.slice(1, 4), title });
+    const watched = phones.at(-1) ?? vip;
+    await playOut(phones, () => watch(watched.page, "phone", title, screens), watched.page);
   });
 }

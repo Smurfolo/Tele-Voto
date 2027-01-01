@@ -41,7 +41,7 @@ export const rules = {
   },
   snapBack: {
     step1: "Two prompts land on your phone. Write something funny for each.",
-    step2: "Someone else gets the same prompt: your answers face off on the TV.",
+    step2: "Someone else gets the same prompt: your answers face off in a vote.",
     step3: "Everyone else votes for the one they like best.",
     points: "Each duel is worth 1,000, shared out by votes. Win them all: 250 more.",
     tip: "Names stay hidden until the votes are in, so keep a straight face.",

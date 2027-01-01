@@ -63,7 +63,7 @@ export function phonePreview(label: string, you: PlayerId, game: PreviewGame) {
 }
 
 /** The same phone in a room with no TV: it carries the host view as its stage. */
-export function noTvPreview<Stage>({ label, room, ...preview }: ReturnType<typeof phonePreview>, stage: Stage) {
+export function noTvPreview<View, Stage>({ label, room, ...preview }: { label: string; surface: "phone"; view: View; room: PlayerRoomView }, stage: Stage) {
   const game = room.game === null ? null : { ...room.game, stage };
   return { ...preview, label: label.replace("Phone:", "Phone (no-TV):"), room: { ...room, sharedScreen: false, hostConnected: false, game }, stage };
 }

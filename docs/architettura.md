@@ -51,13 +51,22 @@ I giocatori finti si alzano se per 20 secondi non c'è nessuna persona collegata
 `lobby.mp3` (attesa), `tension.mp3` (voto) e `fanfare.mp3` (corona, 2,9 secondi: la musica di attesa riparte dopo 3) sono originali e nascono da `node scripts/make-music.mjs`, che richiede ffmpeg. Le note sono nello script. Il giro è la zona `loopStartSec`–`loopEndSec` in `packages/ui/src/audio/credits.ts`: il file ha mezzo secondo in più ai lati, perché l'MP3 aggiunge silenzio ai bordi. Quando il nostro repository avrà un indirizzo, va messo in `assetUrl`.
 
 ## Tre giochi nostri
-Solo con TV, da 3 a 8 giocatori. Superano la stessa suite di sicurezza degli altri.
+Con la TV o con i soli telefoni, da 3 a 8 giocatori. Superano la stessa suite di sicurezza degli altri.
 - **Botta Secca** (`games/snap-back`): due spunti a testa, ogni spunto è un duello. Due giri, il secondo vale doppio.
 - **Invenzioni Assurde** (`games/pitch-night`): si scrive un problema, si disegna l'invenzione per il problema di un altro e si vende quella di un terzo. Poi cinque gettoni a testa, mai sulla propria.
 - **Frasi Rubate** (`games/stolen-words`): tre domande innocue, poi due scomode a cui si risponde solo con parole scritte dagli altri.
 - I duelli dei due giochi stanno in `packages/sdk/src/duel.ts`; schermate comuni in `packages/ui/src/duel` e `waiting`.
 - Prova in stanza vera, in otto: `e2e/browser/duels-and-pitches.spec.ts`.
 - `useArrivals` vuole la lista della vista così com'è: una copia nuova a ogni disegno manda la TV in ciclo e la svuota.
+
+## Solo telefoni
+Nove giochi su dieci si possono fare senza TV (`noTv: true` nella `GameDefinition`). Resta escluso Si Salvi Chi Sa: pista, sabotaggi e minigiochi vivono sullo schermo comune. Senza TV ogni telefono riceve in `stage` la vista della TV, oltre alla propria; con la TV `stage` è `null`.
+- **Duelli** (Botta Secca e Frasi Rubate): `packages/ui/src/duel/DuelPhoneStage.tsx`. Chi non vota legge frase e risposte; alla rivelazione prima i voti, poi vincitore, autori, punti e parole prestate, con gli stessi tempi della TV.
+- **`PhoneProgress`** (stesso file): facce di chi ha finito e di chi manca, per le attese di tutti i giochi.
+- **Invenzioni Assurde** (`ui/PhoneStage.tsx`): il disegno in vendita è su tutti i telefoni e si stringe sugli schermi bassi, così «Ho finito» resta sopra le reazioni.
+- **Guai a Dirlo** (`ui/Stage.tsx`): squadre, conto del turno e parole uscite. La carta resta nascosta a chi indovina.
+- **Contaballe** (`ui/PhoneStage.tsx`): riusa la colonna di `Watch.tsx`, con i punti e l'ultima balla in alto, poi la classifica. Il progetto originale lo teneva solo su TV perché la rivelazione rende di più guardata insieme, non per un limite tecnico.
+- Le anteprime si chiamano «Phone (no-TV): …» e si creano con `noTvPreview`. `stage-coverage.test.tsx` ne pretende una per ogni fase. Partite vere: `e2e/browser/duels-and-pitches.spec.ts` e `no-tv.spec.ts`.
 
 ## Regole dei giochi
 
@@ -78,7 +87,7 @@ Nella corsa finale di Si Salvi Chi Sa, `ui/Race.tsx` disegna un solo tratto di m
 - La stanza mostra solo i primi tre premi: in `awards` i più rari vengono per primi.
 
 ## Guai a Dirlo
-`games/tongue-tied`, solo con TV, 4–8 giocatori, due squadre estratte a sorte. A turno uno descrive a voce la parola che ha sul telefono; i compagni indovinano a voce, gli avversari vedono la stessa carta e premono «L'ha detta!» se sentono una parola vietata.
+`games/tongue-tied`, con la TV o con i soli telefoni, 4–8 giocatori, due squadre estratte a sorte. A turno uno descrive a voce la parola che ha sul telefono; i compagni indovinano a voce, gli avversari vedono la stessa carta e premono «L'ha detta!» se sentono una parola vietata.
 
 - Fasi: `ready` (25 s, parte con «Via!» o da sola), `talk` (60 s), `recap` (20 s, con «Avanti»). Quattro turni per squadra, due nella partita veloce. Al massimo 3 passi e 16 carte a turno.
 - Punti: 200 per parola indovinata a tutta la squadra che parla, 200 per parola vietata a tutta l'altra. Arrivano nel riepilogo. Una squadra vince insieme: con più di tre vincitori il finale mostra il pari merito.

@@ -1,12 +1,12 @@
 // The reveal for someone who joined mid-game: the fact, and each lie as the TV gets to it, in
-// one column. This game plays on a shared screen only, so unlike the others it has no phone
-// stage to borrow. Points and standings stay on the TV; they are nothing to someone not playing.
+// one column. Points and standings stay on the TV; they are nothing to someone not playing. The
+// players' own stage, in a room with no TV (see PhoneStage), is this column with the points in it.
 import { useMemo } from "react";
 import type { ReactNode } from "react";
 import type { PlayerId, PlayerRoomView } from "@opg/protocol";
-import { anchorAt, Card, Highlight, Icon, Stamp, useMoment } from "@opg/ui";
+import { anchorAt, Card, formatPoints, Highlight, Icon, Stamp, useMoment } from "@opg/ui";
 import type { WatchProps } from "@opg/ui";
-import { useLocale } from "@opg/i18n";
+import { format, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { revealDurationMs, revealPlan } from "../reveal-plan";
 import { planLiesOf } from "../types";
@@ -23,6 +23,7 @@ interface ShownLie {
   lie: RonFooledLie;
   authorShown: boolean;
   fooledShown: boolean;
+  pointsShown: boolean;
 }
 
 /** The lies the TV has reached, in its own order: the ones nobody fell for, then the rest. */
@@ -30,16 +31,21 @@ function shownLies(reveal: RonReveal, plan: readonly RonPlanLie[], progress: Rev
   const byId = new Map(reveal.lies.map((lie) => [lie.optionId, lie]));
   const duds = progress.dudsShown ? plan.filter((each) => each.fooledCount === 0) : [];
   const steps = [
-    ...duds.map(({ optionId }) => ({ optionId, authorShown: true, fooledShown: true })),
+    ...duds.map(({ optionId }) => ({ optionId, authorShown: true, fooledShown: true, pointsShown: false })),
     ...progress.lies
       .filter((each) => each.shown)
-      .map(({ optionId, flipped, fooledShown }) => ({ optionId, authorShown: flipped, fooledShown })),
+      .map(({ optionId, flipped, fooledShown, pointsShown }) => ({ optionId, authorShown: flipped, fooledShown, pointsShown })),
   ];
   return steps.flatMap(({ optionId, ...shown }) => {
     // A lie whose author was removed mid-reveal has left the ballot.
     const lie = byId.get(optionId);
     return lie === undefined ? [] : [{ lie, ...shown }];
   });
+}
+
+/** ES2022 has no Array#toReversed, and `Array#reverse` mutates. */
+function newestFirst(lies: readonly ShownLie[]): ShownLie[] {
+  return lies.flatMap((_, at) => lies.slice(lies.length - 1 - at, lies.length - at));
 }
 
 function People({ ids, room }: { ids: readonly PlayerId[]; room: PlayerRoomView }) {
@@ -76,8 +82,20 @@ function Fooled({ ids, room, t }: { ids: readonly PlayerId[]; room: PlayerRoomVi
   );
 }
 
-function LieCard({ shown, room, t }: { shown: ShownLie; room: PlayerRoomView; t: Dictionary }) {
-  const { lie, authorShown, fooledShown } = shown;
+/** What the lie paid whoever wrote it. */
+function Paid({ points, t }: { points: number; t: Dictionary }) {
+  return <div style={{ fontSize: 18, fontWeight: 700, color: "var(--opg-marker-text)" }}>{format(t.duel.points, { points: formatPoints(points) })}</div>;
+}
+
+interface LieCardProps {
+  shown: ShownLie;
+  withPoints: boolean;
+  room: PlayerRoomView;
+  t: Dictionary;
+}
+
+function LieCard({ shown, withPoints, room, t }: LieCardProps) {
+  const { lie, authorShown, fooledShown, pointsShown } = shown;
   return (
     <Card style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 6 }}>
       <div dir="auto" style={{ fontSize: 19, fontWeight: 700, overflowWrap: "anywhere" }}>
@@ -89,6 +107,7 @@ function LieCard({ shown, room, t }: { shown: ShownLie; room: PlayerRoomView; t:
         </Labelled>
       ) : null}
       {fooledShown ? <Fooled ids={lie.fooledIds} room={room} t={t} /> : null}
+      {withPoints && pointsShown && lie.authorId !== null ? <Paid points={lie.points} t={t} /> : null}
     </Card>
   );
 }
@@ -110,12 +129,13 @@ function Finders({ ids, room, t }: { ids: readonly PlayerId[]; room: PlayerRoomV
 }
 
 /** The fact, its blank filled in on the beat the TV fills it. */
-function FactCard({ view, reveal, progress, room, t }: {
+function FactCard({ view, reveal, progress, room, t, level }: {
   view: RonHostView;
   reveal: RonReveal;
   progress: RevealProgress;
   room: PlayerRoomView;
   t: Dictionary;
+  level: 1 | 2;
 }) {
   return (
     <Card variant="M" style={{ padding: "14px 16px", ...COLUMN }}>
@@ -123,7 +143,7 @@ function FactCard({ view, reveal, progress, room, t }: {
         prompt={view.prompt}
         answer={progress.truthShown ? reveal.answer : null}
         blank={{ width: 90, height: 12 }}
-        level={1}
+        level={level}
         style={{ fontSize: 19, fontWeight: 400, lineHeight: 1.35 }}
       />
       {progress.truthShown ? (
@@ -141,19 +161,26 @@ function FactCard({ view, reveal, progress, room, t }: {
   );
 }
 
-function RevealColumn(props: WatchProps<RonHostView> & { reveal: RonReveal }) {
-  const { view, reveal, room } = props;
+type RevealColumnProps = WatchProps<RonHostView> & {
+  reveal: RonReveal;
+  /** On a player's own phone with no TV: the points too, and the latest lie on top, in sight. */
+  staged?: { level: 1 | 2 };
+};
+
+export function RevealColumn(props: RevealColumnProps) {
+  const { view, reveal, room, staged } = props;
   const { t } = useLocale();
   const plan = useMemo(() => planLiesOf(reveal), [reveal]);
   const segments = useMemo(() => revealPlan({ lies: plan }), [plan]);
   const beats = useMemo(() => hostRevealBeats(segments), [segments]);
   const startedAt = anchorAt(props.timerStartedAt, props.deadline, revealDurationMs({ lies: plan }));
   const progress = revealProgress(segments, beats, useMoment(beats, startedAt, props.clock));
+  const lies = shownLies(reveal, plan, progress);
   return (
     <div style={COLUMN}>
-      <FactCard view={view} reveal={reveal} progress={progress} room={room} t={t} />
-      {shownLies(reveal, plan, progress).map((shown) => (
-        <LieCard key={shown.lie.optionId} shown={shown} room={room} t={t} />
+      <FactCard view={view} reveal={reveal} progress={progress} room={room} t={t} level={staged?.level ?? 1} />
+      {(staged === undefined ? lies : newestFirst(lies)).map((shown) => (
+        <LieCard key={shown.lie.optionId} shown={shown} withPoints={staged !== undefined} room={room} t={t} />
       ))}
     </div>
   );

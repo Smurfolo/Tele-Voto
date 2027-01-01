@@ -42,7 +42,7 @@ export const rules: Dictionary["rules"] = {
   },
   snapBack: {
     step1: "Arrivano due frasi sul telefono. Rispondete in modo divertente.",
-    step2: "Qualcun altro ha la stessa frase: le risposte si sfidano in TV.",
+    step2: "Qualcun altro ha la stessa frase: le risposte si sfidano al voto.",
     step3: "Tutti gli altri votano la risposta che preferiscono.",
     points: "Ogni duello vale 1.000, divisi in base ai voti. Se li prendi tutti: altri 250.",
     tip: "I nomi escono solo dopo il voto: faccia seria.",

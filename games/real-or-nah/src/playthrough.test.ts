@@ -130,17 +130,9 @@ describe("real-or-nah bot playthroughs", () => {
     });
   }
 
-  // Real or Nah is TV-only: a no-TV room refuses to start it.
-  it("refuses to start in a no-TV room", async () => {
+  it("plays to the end in a no-TV room", async () => {
     const { runBotPlaythrough } = await loadTestingHarness();
-    expect(() =>
-      runBotPlaythrough({
-        game: realOrNah,
-        content: CONTENT,
-        players: 3,
-        seed: 1003,
-        sharedScreen: false,
-      }),
-    ).toThrow(/plays on a shared screen/);
+    const result = runBotPlaythrough({ game: realOrNah, content: CONTENT, players: 3, seed: 1003, sharedScreen: false });
+    expect(result.finished).toBe(true);
   });
 });

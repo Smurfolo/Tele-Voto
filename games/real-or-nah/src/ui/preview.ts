@@ -9,6 +9,7 @@ import type {
 import { DEFAULT_ROOM_OPTIONS } from "@opg/protocol";
 import type { Fact } from "@opg/sdk";
 import type { PreviewMoment, PreviewStep } from "@opg/ui";
+import { noTvPreview } from "@opg/ui/preview";
 import { RON_REVEAL, revealDurationMs } from "../reveal-plan";
 import {
   isReactPhase,
@@ -945,13 +946,42 @@ const finalStressHostReveal: RonHostView = {
 const finalStressPhoneWrite: RonPlayerView = { ...stressPhoneWrite, ...FINAL };
 const finalStressPhoneVote: RonPlayerView = { ...stressPhoneVote, ...FINAL };
 
-export const realOrNahPreviews: Array<{
+interface RonPreview {
   label: string;
   surface: "host" | "phone";
   view: RonHostView | RonPlayerView;
   room: HostRoomView | PlayerRoomView;
+  stage?: RonHostView;
   steps?: readonly PreviewStep[];
-}> = [
+}
+
+const phoneWithNoTv = (label: string, view: RonPlayerView, room: PlayerRoomView, stage: RonHostView): RonPreview =>
+  noTvPreview({ label: `Phone: ${label}`, surface: "phone", view, room }, stage);
+
+/** Far enough into the reveal for a first lie to be up, and not the truth. */
+const MID_REVEAL = RON_REVEAL_PREVIEW_START + 6000;
+
+/** The same phones with no TV in the room. */
+const NO_TV: readonly RonPreview[] = [
+  phoneWithNoTv("lie locked in", phoneWriteLocked, playerRoom(phoneWriteLocked, WRITE_DEADLINE), hostWrite),
+  phoneWithNoTv("vote locked in", phoneVoteLocked, playerRoom(phoneVoteLocked, VOTE_DEADLINE), hostVote),
+  phoneWithNoTv("reveal", phoneReveal, playerRevealRoom(phoneReveal, REVEAL), hostReveal),
+  phoneWithNoTv("reveal, first lies", phoneReveal, { ...playerRevealRoom(phoneReveal, REVEAL), serverNow: MID_REVEAL }, hostReveal),
+  phoneWithNoTv(
+    "worst case, reveal (91-char prompt, 13-char answer, 8 long names)",
+    stressPhoneReveal,
+    playerRevealRoom(stressPhoneReveal, STRESS_REVEAL, { you: STRESS_ME, players: STRESS_PLAYERS }),
+    stressHostReveal,
+  ),
+  phoneWithNoTv(
+    "worst case, standings (8 long names)",
+    stressPhoneReveal,
+    { ...playerRevealRoom(stressPhoneReveal, STRESS_REVEAL, { you: STRESS_ME, players: STRESS_PLAYERS }), serverNow: revealDeadlineFor(STRESS_REVEAL) - 500 },
+    stressHostReveal,
+  ),
+];
+
+export const realOrNahPreviews: RonPreview[] = [
   {
     label: "Host: write",
     surface: "host",
@@ -1225,6 +1255,7 @@ export const realOrNahPreviews: Array<{
       players: STRESS_PLAYERS,
     }),
   },
+  ...NO_TV,
 ];
 
 function revealMoment(
@@ -1238,14 +1269,11 @@ function revealMoment(
     chip,
     durationMs: revealDurationMs({ lies: planLiesOf(reveal) }),
     phones,
-    noTvPhones: [],
+    noTvPhones: reveal === REVEAL ? ["Phone (no-TV): reveal"] : [],
   };
 }
 
-/**
- * The reveal previews `/dev/moments` replays. Each reveal runs as long as its own lies need;
- * Real or Nah has no no-TV mode, so no moment has a no-TV phone.
- */
+/** The reveal previews `/dev/moments` replays. Each reveal runs as long as its own lies need. */
 export const realOrNahMoments: PreviewMoment[] = [
   revealMoment("Host: reveal, 3 foolers", "3 foolers", REVEAL, [
     "Phone: reveal",
